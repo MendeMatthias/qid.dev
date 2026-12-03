@@ -1,39 +1,141 @@
 # qID
 
-> qID is a self-custodial, post-quantum identity construction. One 32-byte seed
-> deterministically derives a complete identity: on-chain address, transaction signing keys,
-> login/authentication, cold recovery, and public-key encryption. It introduces no new
-> cryptography and is a verified composition of the three NIST post-quantum standards finalized
-> in August 2024: ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205). Byte-exact to the
-> BTX blockchain and deployed in production wallet integrations. Status: core v0.3.x, wire
-> formats frozen, pending independent audit. qID Connect (the app-facing login SDK) is at 1.7.2.
-> License: MIT. Everything below is free of charge and fetchable without keys or sign-up.
+> qID is a self-custodial, post-quantum identity construction. One 32-byte seed, from a passkey
+> (WebAuthn PRF) or from 24 words, deterministically derives every key: the sign-in key, the
+> identity root, the BTX, Bitcoin, Solana and EVM wallets, and the encryption keys. It introduces
+> no new cryptography; it composes the NIST post-quantum standards ML-KEM (FIPS 203), ML-DSA
+> (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (3 Dec 2026): qID core
+> 0.6.2 is live (1 Dec 2026, every finding of the 1 December audits fixed). qID 0.7 is the current
+> design: spec frozen at revision 4 on 2 Dec 2026, in audit now, not tagged; the independent human
+> audit is the last step. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
+> login SDK) is at 1.7.2.
+> Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: MIT.
 
 ## What qID is
 
-- A two-layer key architecture: a cold hash-based root (SLH-DSA-128s) anchors the identity under
-  the most conservative assumption available; hot lattice keys (ML-DSA-44) carry daily signing
-  and are rotatable and revocable under the root.
-- A money core (byte-exact to the BTX chain): key derivation on the m/87' HKDF path, P2MR
-  pay-to-Merkle-root addresses (bech32m, witness v2), a multi-input spend builder with node-exact
-  post-quantum fees, and a recovery-leaf rescue path.
-- A chain-agnostic identity layer: qID Sign-In, the protocol under qID Connect (origin-bound,
-  replay-proof challenge signing), root-signed attestations binding hot keys to the identity, key rotation with
-  monotonic serials, root-signed revocation floors, and hybrid ML-KEM-768 + X25519 encryption
-  (secure if either primitive holds).
+- One seed, every key. The seed comes from a passkey (its PRF output) or from 24 words; either
+  one restores everything. Every key comes from that seed by a fixed derivation, pinned in test
+  vectors.
+- A two-layer identity: a cold hash-based root (SLH-DSA) signs which keys belong to the identity;
+  a sign-in key signs proofs for one website and one fresh challenge at a time. A sign-in key can
+  be rotated or revoked; the identity stays.
+- A money core, byte-exact to the BTX chain: P2MR pay-to-Merkle-root addresses with an ML-DSA-44
+  branch and an SLH-DSA backup branch, a multi-input spend builder with node-exact post-quantum
+  fees, recovery spends, shared wallets and hash-locked contracts (HTLC) for swaps.
+- Hybrid encryption to an identity: a post-quantum lock always sits beside a classic one.
 
-## Key facts (verified)
+## Live today vs. the 0.7 design (in audit)
 
-- Everything signed off-chain uses an explicit, versioned canonical byte layout, never JSON, so
-  independent implementations agree byte-for-byte.
+| | Live today (core 0.6.2, qID Login) | 0.7 design, in audit |
+|---|---|---|
+| Sign-in | ML-DSA-44 (FIPS 204) | SLH-DSA-SHA2-256f (FIPS 205, hash-based, category 5) by default; SLH-DSA-SHA2-128f fallback |
+| Identity root | SLH-DSA-SHAKE-128s (category 1) | SLH-DSA-SHA2-256s (category 5), never a wallet key |
+| Website policy | ML-DSA sign-ins accepted | A new deployment accepts hash-based sign-ins only (allow_families HASH) |
+| Encryption | ML-KEM-768 + X25519 | ML-KEM-1024 + X25519 + FrodoKEM-1344, combined with SHA3-256 into one key, then AES-256-GCM |
+| Vaults | none | SLH-DSA-only addresses (daily key and recovery key) |
+| Swaps (HTLC) | ML-DSA or SLH-DSA keys | SLH-DSA keys only |
+| Bitcoin, Solana, EVM | classic keys | unchanged until those chains add post-quantum signatures |
+
+FrodoKEM is not a NIST standard; it is the conservative design on unstructured lattices, used in
+0.7 as a third lock. The 0.7 spec and its test vectors will be published on qid.dev with the
+audit. Products keep 0.6.2 until the audit's fixes are in.
+
+## Key facts (verified, with sources in the code)
+
+- Phone timings, 0.7 (docs/0.7-measurements.md, 2 Dec 2026): sign-in SLH-DSA-SHA2-256f, first
+  signature 0.78 to 0.82 s on a Galaxy Note9 and 0.34 s on an iPhone 11. Root SLH-DSA-SHA2-256s:
+  8.0 s per signature on the Note9, faster than today's root SLH-DSA-SHAKE-128s (13.7 s).
+- FrodoKEM-1344 (pure JavaScript): all 200 official known-answer test entries, and 4,020
+  differential cases against the reference C code with 0 differences.
+- The break drill (3 Dec 2026): a btxd v0.34.16 test node ran past its ML-DSA switch-off height,
+  with every ML-DSA signer in qID made to fail. 30 of 30 checks passed (sign-in, key rotation, a
+  root move, payments, a vault spend, an HTLC claim and refund) with 0 ML-DSA signatures attempted.
+- Everything signed off-chain uses an explicit, versioned canonical byte layout under its own
+  signature context, never JSON, so independent implementations agree byte for byte.
 - A 2-input/2-output post-quantum transfer is 7,734 vbytes, about 37x its ECDSA equivalent.
 - SLH-DSA cold-key generation on mobile: about 243 seconds in interpreted JavaScript, about 233
-  milliseconds via a native crypto engine (about 1000x faster), byte-identical output.
+  milliseconds via a native crypto engine, byte-identical output.
 - BTX's C-002 consensus migration to FIPS-205 SLH-DSA is live on mainnet (activation height
   123,000); qID cross-verified compatibility bidirectionally against the chain's own signer.
-- Verification: 100 tests / 1,290 assertions on the core, including NIST ACVP known-answer
-  tests; all five regtest suites pass against a live BTX node (node-acceptance verified);
-  property-based fuzzing; reproducible builds with published (sha256, commit) provenance.
+- Verification: NIST ACVP known-answer tests for every NIST suite qID uses, frozen qID vectors
+  that fail the build on any byte of drift, mutation tests, and regtest suites run against a real
+  BTX node. Dependencies are few and pinned exactly (noble, scure).
+
+## This week in post-quantum (checked 3 Dec 2026 on primary sources)
+
+- 30 Nov 2026: Anthropic published four lattice papers with machine-checked proofs (132 main
+  theorems in Lean; github.com/anthropics/formal-math, folder lattices). The main result is a
+  quantum algorithm for search Module-LWE: quasi-polynomial in the ring degree n, exponential in
+  the rank. The papers say it is not practical for ML-KEM and ML-DSA.
+- 30 Nov 2026: CIRG statement 1 (cirg.org/statements/1) calls it "galactic": even 2^1000 quantum
+  operations would be far below its cost for ML-KEM-512 and ML-DSA-44. Its other findings
+  strengthen unstructured lattices. CIRG separately notes slightly faster classical attacks on
+  structured lattices building on OpenAI's work. Advice: keep moving to post-quantum, use the
+  highest levels, combine different math, be able to switch quickly.
+- 2 Dec 2026: ONCD, NSA and CISA: the discoveries "do not present an immediate and widespread
+  threat". The NSA told national security systems to "immediately accelerate" the move and to
+  prioritize CNSA 2.0.
+- 2 Dec 2026: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle support
+  moving to the NIST post-quantum standards "as soon as possible".
+
+## Audit status (3 Dec 2026)
+
+1. Live: core 0.6.2 (1 Dec 2026). It fixes every finding of two security audits on 1 December
+   (AI-assisted, with our own reviewers) and of an outside developer's checks.
+2. May 2026: an independent cryptographer reviewed an early version and found no flaw in the
+   cryptography itself. A signer-level issue found later (KI-1) was fixed in 0.6.0.
+3. 0.7 is in audit: a fresh review, then an outside developer's check, then the independent human
+   audit, last. 0.7 gets no release tag before that.
+4. Until the human audit is done, nobody should treat qID as audited for real money.
+5. None of our own attack tests has broken qID so far. That is a good sign, not a proof. The
+   outside audit is the proof.
+
+## qID Login (passkey sign-in)
+
+- Live on https://bonuz.id/app since 25 Nov 2026; one "Continue with Passkey" button since
+  26 Nov 2026. Sign-in page: login.qid.dev.
+- No server and no database: the login page is static files; the site keeps public data only.
+- The passkey's PRF output is the seed; the 24 words are the backup and bring the same identity
+  back. Tested on an iPhone 11, a Mac, a Windows 11 PC and a Galaxy Note9.
+- Honest limits: the passkey and its cloud sync use classic cryptography; whoever controls the
+  login page could serve a bad page (no third-party scripts, a strict CSP and reproducible builds
+  reduce this, and a site can host the page itself).
+
+## Wallets from the same seed
+
+- BTX: post-quantum today. Pay-to-Merkle-root addresses (btx1z...) with an ML-DSA-44 branch and
+  an SLH-DSA backup branch. Used by PQ Wallet for BTX, EasyBTX and the bonuz app.
+- Bitcoin (bc1q..., BIP-84), Solana, and EVM (Ethereum and its networks): from the same 24 words.
+  Bitcoin and Solana are in beta, live for bonuz ID only since 27 Nov 2026.
+- Caveat: Bitcoin, Solana and Ethereum still use classic keys, so these wallets are only as
+  quantum-safe as those chains. qID labels them clearly and will use their post-quantum
+  signatures when the chains add them.
+
+## The emergency plan (if a method breaks)
+
+Written down on 30 Nov 2026 and tested by the break drill. Facts before action (a paper, code or
+official statement, confirmed by two independent cryptographers); one public statement; nobody
+will ever ask a user to type their 24 words anywhere new; every decision logged. ML-DSA breaks:
+BTX switches ML-DSA spends off at a set block and coins move through the hash-based branch of the
+same address (on BTX mainnet this needs a BTX release, the BTX team's decision). ML-KEM breaks:
+the other locks still protect messages. Elliptic curves break: the post-quantum core is not
+affected; the Bitcoin, Solana and EVM wallets are, which is why they carry a label.
+
+## Who it is for, and contact
+
+People (one passkey or 24 words, sign-in without passwords, a post-quantum BTX wallet), websites
+and apps (post-quantum sign-in with no password database), wallets and chains (one seed for every
+wallet and a tested plan for the day a signature scheme breaks), and banks, exchanges and
+custodians (post-quantum identity, signing and encryption on the NIST standards).
+
+- Builder: bonuz technology DMCC, Dubai Multi Commodities Centre, United Arab Emirates.
+- Origin: built for about six months; the first commit was on 30 May 2026. It started when the team
+  discovered BTX, a chain with post-quantum signatures from its first block, and began building
+  infrastructure for it, MIT-licensed.
+- Not affiliated with BTX: the builders are not BTX core members and not affiliated with the BTX
+  team. BTX's rules, including any ML-DSA switch-off on mainnet, are the BTX team's decisions.
+- Cooperation: hello@bonuz.tech (subject "qID").
+- Security reports: privately via https://github.com/MendeMatthias/qid-connect-skill/security/advisories/new or see https://qid.dev/.well-known/security.txt
 
 ## qID Connect (Sign in with qID)
 
@@ -78,9 +180,9 @@ QR poll returns status confirm before done."
 
 ## Documents
 
-- Technical paper (PDF): https://qid.dev/qid-paper.pdf
-- Conformance vectors (JSON): https://qid.dev/vectors.json
-- Source repository: https://github.com/MendeMatthias/qid (private; opens with the audit)
+- Technical paper (PDF, v0.4 draft for review; describes 0.6 and qID Login, not yet 0.7): https://qid.dev/qid-paper.pdf
+- Conformance vectors (JSON, the v0.6.2 file): https://qid.dev/vectors.json
+- Source: qID core and qID Login are MIT-licensed. Their repositories are private today.
 - qID Connect source pack (server SDK + widget + examples + skill, MIT): https://qid.dev/connect/qid-connect-latest.zip
 - Version-pinned packs: https://qid.dev/connect/qid-connect-<version>.zip (current: 1.7.2)
 - Hosted widget (one-line import, auto-updating UI; version-pinned copies at widget-<version>.js): https://qid.dev/connect/widget.js
@@ -109,6 +211,7 @@ proof-of-work change, and the day the network halted and recovered.
 ## Positioning
 
 qID treats self-custody and self-sovereignty as human rights, and treats defending them in the
-quantum age as an engineering duty rather than a product feature. It makes honest claims:
-resistant to quantum attacks, built on NIST-standardized post-quantum cryptography, pending
-independent audit. It does not claim to be "unhackable."
+quantum age as an engineering duty rather than a product feature. It makes honest claims: built
+on the NIST post-quantum standards; 0.6.2 live with the 1 December findings fixed; 0.7 in audit;
+the independent human audit last. None of our own attack tests has broken it so far; the outside
+audit is the proof. It does not claim to be "unhackable" or "the most secure".

@@ -51,6 +51,45 @@
       "bfca601bb9e824ded8f53854a2f44269539770b7eb9629515d5121dbb12f130d"
     ]
   },
+  "recovery_sighash": {
+    "fixture": {
+      "prevouts": [
+        {
+          "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "vout": 0,
+          "amount_sat": "100000000"
+        },
+        {
+          "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "vout": 1,
+          "amount_sat": "50000000"
+        },
+        {
+          "txid": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "vout": 2,
+          "amount_sat": "25000000"
+        }
+      ],
+      "outputs": [
+        {
+          "value_sat": "90000000"
+        }
+      ],
+      "note": "case N spends the FIRST N prevouts through the SLH-DSA recovery leaf (leaf hash of the recovery leaf, sibling = login leaf hash); same scriptPubKey/version/locktime/sequence as sighash"
+    },
+    "inputs_1": [
+      "6fadc0aa6ec72df8449b26055049d450c3966e8c1e3d5434ed5a4961aa67ecbb"
+    ],
+    "inputs_2": [
+      "eca15f0f716e7f8518bc35d2079b5b26c7655c08875d22e95a9f725add64e942",
+      "8f8edc6d303f65f715ff8e0507d7b3c1037b70186f15736abc845f2136e89499"
+    ],
+    "inputs_3": [
+      "57e1d25f8a180a281e9f628685895511bf326188e4d781c9a0699689dfd4b433",
+      "2db395d128c60664df9eb03f697782147eec84b5e52714c8b1ac905ef7bd3b64",
+      "4e7356ed8f9a067c82882f042aca792e9ded0b29afb0c6340d86489f8b4cc6a3"
+    ]
+  },
   "canonical_preimages": {
     "challenge_v2": {
       "fields": {
