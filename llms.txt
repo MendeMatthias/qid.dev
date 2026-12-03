@@ -7,7 +7,8 @@
 > (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (3 Dec 2026): qID core
 > 0.6.2 is live (1 Dec 2026, every finding of the 1 December audits fixed). qID 0.7 is the current
 > design: spec frozen at revision 4 on 2 Dec 2026, in audit now, not tagged; the independent human
-> audit is the last step. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect is at 1.7.2.
+> audit is the last step. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
+> login SDK) is at 1.7.2.
 > Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: MIT.
 
 ## What qID is
