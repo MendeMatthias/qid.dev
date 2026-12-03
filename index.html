@@ -322,6 +322,11 @@
   .sub-h { font-size: 19px; margin: 44px 0 4px; letter-spacing: -0.01em; }
 
   .contact { background: var(--bg2); }
+  .pilot { display: flex; flex-direction: column; color: inherit; }
+  a.pilot:hover { text-decoration: none; border-color: var(--border2); }
+  .pilot p { flex: 1; }
+  .pilot .go { margin-top: 14px; font-size: 13px; color: var(--accent); }
+  .pilot .go::after { content: " \2197"; }
 
   .with-fig { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; }
   .fig { margin: 30px 0 0; }
@@ -395,28 +400,28 @@
         <button class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">Developers <span class="chev" aria-hidden="true">▾</span></button>
         <div class="nav-menu" role="menu">
           <a role="menuitem" href="#standards">Standards<span>What is live, and what 0.7 sets</span></a>
-          <a role="menuitem" href="https://build.qid.dev">Build on BTX<span>The infra is done. Bring your app</span></a>
-          <a role="menuitem" href="/connect/integrate/">Integrate qID Connect<span>BTX wallet sign-in in 15 to 30 minutes</span></a>
-          <a role="menuitem" href="https://dashboard.qid.dev">Dashboard<span>Register &amp; manage your integration</span></a>
-          <a role="menuitem" href="/connect/qid-connect-latest.zip" download>Download pack<span>Server SDK, widget &amp; examples</span></a>
-          <a role="menuitem" href="/qid-paper.pdf">Paper<span>v0.4 draft, Nov 2026</span></a>
-          <a role="menuitem" href="/vectors.json">Test vectors<span>0.6.2, byte for byte</span></a>
+          <a role="menuitem" href="https://build.qid.dev" target="_blank" rel="noopener">Build on BTX<span>The infra is done. Bring your app</span></a>
+          <a role="menuitem" href="/connect/integrate/" target="_blank" rel="noopener">Integrate qID Connect<span>BTX wallet sign-in in 15 to 30 minutes</span></a>
+          <a role="menuitem" href="https://dashboard.qid.dev" target="_blank" rel="noopener">Dashboard<span>Register &amp; manage your integration</span></a>
+          <a role="menuitem" href="/connect/qid-connect-latest.zip" download target="_blank" rel="noopener">Download pack<span>Server SDK, widget &amp; examples</span></a>
+          <a role="menuitem" href="/qid-paper.pdf" target="_blank" rel="noopener">Paper<span>v0.4 draft, Nov 2026</span></a>
+          <a role="menuitem" href="/vectors.json" target="_blank" rel="noopener">Test vectors<span>0.6.2, byte for byte</span></a>
         </div>
       </div>
 
       <div class="nav-dd" data-dd>
         <button class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">Try <span class="chev" aria-hidden="true">▾</span></button>
         <div class="nav-menu" role="menu">
-          <a role="menuitem" href="https://bonuz.id/app">qID Login on bonuz ID<span>Continue with Passkey, live</span></a>
-          <a role="menuitem" href="https://build.qid.dev">Real wallet sign-in<span>Scan with the bonuz app, live</span></a>
-          <a role="menuitem" href="https://build.qid.dev/showcase">Showcase<span>Every live integration, one page</span></a>
-          <a role="menuitem" href="/connect/">Browser demo<span>No wallet needed, runs locally</span></a>
-          <a role="menuitem" href="https://play.qid.dev">Play the game<span>Quantum Reflex, a real qID Connect sign-in</span></a>
+          <a role="menuitem" href="https://bonuz.id/app" target="_blank" rel="noopener">qID Login on bonuz ID<span>Continue with Passkey, live</span></a>
+          <a role="menuitem" href="https://build.qid.dev" target="_blank" rel="noopener">Real wallet sign-in<span>Scan with the bonuz app, live</span></a>
+          <a role="menuitem" href="https://build.qid.dev/showcase" target="_blank" rel="noopener">Showcase<span>Every live integration, one page</span></a>
+          <a role="menuitem" href="/connect/" target="_blank" rel="noopener">Browser demo<span>No wallet needed, runs locally</span></a>
+          <a role="menuitem" href="https://play.qid.dev" target="_blank" rel="noopener">Play the game<span>Quantum Reflex, a real qID Connect sign-in</span></a>
         </div>
       </div>
 
       <a href="#work-with-us">Contact</a>
-      <a class="btn btn-primary nav-signin" href="https://dashboard.qid.dev">Sign in with qID</a>
+      <a class="btn btn-primary nav-signin" href="https://dashboard.qid.dev" target="_blank" rel="noopener">Sign in with qID</a>
       <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
     </nav>
   </div>
@@ -433,9 +438,9 @@
         standards by bonuz technology DMCC in Dubai.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#work-with-us">Work with us</a>
-          <a class="btn btn-ghost" href="https://bonuz.id/app">Try it on bonuz ID &rarr;</a>
+          <a class="btn btn-ghost" href="https://bonuz.id/app" target="_blank" rel="noopener">Try it on bonuz ID &rarr;</a>
           <a class="btn btn-ghost" href="#v07">What 0.7 changes</a>
-          <a class="btn btn-ghost" href="/qid-paper.pdf">Read the paper</a>
+          <a class="btn btn-ghost" href="/qid-paper.pdf" target="_blank" rel="noopener">Read the paper</a>
           <span class="tag">live: 0.6.2 &middot; 0.7 in audit</span>
         </div>
       </div>
@@ -523,11 +528,11 @@
         sign-in, and FrodoKEM beside ML-KEM and X25519), and a switch that is tested (the break drill below).
       </div>
       <p class="src">Sources, read on 3 Dec 2026:
-        <a href="https://github.com/anthropics/formal-math/tree/main/lattices">anthropics/formal-math, lattices</a> &middot;
-        <a href="https://cirg.org/statements/1">CIRG statement 1</a> &middot;
-        <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/">ONCD, NSA and CISA joint statement</a> &middot;
-        <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/">NSA press release</a> &middot;
-        <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">joint industry statement</a>.
+        <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener">anthropics/formal-math, lattices</a> &middot;
+        <a href="https://cirg.org/statements/1" target="_blank" rel="noopener">CIRG statement 1</a> &middot;
+        <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/" target="_blank" rel="noopener">ONCD, NSA and CISA joint statement</a> &middot;
+        <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/" target="_blank" rel="noopener">NSA press release</a> &middot;
+        <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener">joint industry statement</a>.
       </p>
     </div>
   </section>
@@ -780,7 +785,7 @@
         </div></div>
         <div class="sec-item"><span class="n">06</span><div>
           <h4>Responsible disclosure</h4>
-          <p>Report privately via <a href="https://github.com/MendeMatthias/qid-connect-skill/security/advisories/new">GitHub security advisories</a>, or see <a href="/.well-known/security.txt">security.txt</a>. Real findings get credit.</p>
+          <p>Report privately via <a href="https://github.com/MendeMatthias/qid-connect-skill/security/advisories/new" target="_blank" rel="noopener">GitHub security advisories</a>, or see <a href="/.well-known/security.txt" target="_blank" rel="noopener">security.txt</a>. Real findings get credit.</p>
         </div></div>
       </div>
       <div class="prov"><b>$</b> shasum -a 256 dist/qid.bundle.js
@@ -827,13 +832,13 @@
           <h3>Language-neutral vectors</h3>
           <p>One JSON file: seed &rarr; keys &rarr; addresses &rarr; sighashes &rarr; signing preimages.
           Reproduce every value byte for byte, or the implementation is wrong.
-          <a href="/vectors.json">vectors.json</a> is the 0.6.2 file.</p>
+          <a href="/vectors.json" target="_blank" rel="noopener">vectors.json</a> is the 0.6.2 file.</p>
         </div>
         <div class="card">
           <h3>The written spec</h3>
           <p>The 0.7 spec is frozen at revision 4: a suite registry pinned by hash, every signed layout,
           and the website's rules and state. It comes to qid.dev with its vectors. Today: the
-          <a href="/qid-paper.pdf">paper</a> (v0.4 draft, describes 0.6 and qID Login).</p>
+          <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper</a> (v0.4 draft, describes 0.6 and qID Login).</p>
         </div>
       </div>
     </div>
@@ -842,38 +847,119 @@
   <section id="for">
     <div class="wrap">
       <div class="kicker">Who it is for</div>
-      <h2>People, sites, chains and banks.</h2>
-      <div class="grid2">
+      <h2>From one person&rsquo;s sign-in to a bank&rsquo;s vault.</h2>
+      <p class="lede">Data taken today can be stored and opened later, once a large quantum computer
+      exists. Anything that must stay secret or provable for ten years or more needs post-quantum keys
+      now. NIST plans to retire today&rsquo;s RSA and elliptic-curve keys by 2035, and the NSA has told
+      national security systems to move now.</p>
+
+      <h3 class="sub-h">Everyday use</h3>
+      <div class="grid2 for-grid">
         <div class="user">
-          <div class="name">People</div>
-          <p>One passkey or 24 words, one identity, sign-in without passwords, and a post-quantum BTX wallet. Try it today on bonuz ID.</p>
+          <div class="name">Sign in without a password</div>
+          <p>One passkey button on a website. There is no password to steal, and the sign-in proof is post-quantum. Live on bonuz ID.</p>
         </div>
         <div class="user">
-          <div class="name">Websites and apps</div>
-          <p>Add &ldquo;sign in with qID&rdquo; and get post-quantum sign-in proofs, with no password database to leak.</p>
+          <div class="name">One backup for everything</div>
+          <p>24 words on paper bring back your identity, your sign-in and your wallets on a new phone.</p>
         </div>
         <div class="user">
-          <div class="name">Wallets and chains</div>
-          <p>One seed for every chain, and a tested emergency plan for the day a signature scheme breaks.</p>
+          <div class="name">Private messages and files</div>
+          <p>Encryption keys come from the same seed. What is sent to your identity opens only with your keys.</p>
         </div>
         <div class="user">
-          <div class="name">Banks, exchanges and custodians</div>
-          <p>Identity, signing and encryption on the NIST standards, at the sizes the NSA asks for (ML-KEM-1024, category 5 roots in 0.7), with a written and drilled plan for a break. The NSA now says to move immediately. This is a way to start.</p>
+          <div class="name">Coins on every chain</div>
+          <p>BTX, Bitcoin, Solana and EVM wallets from the same 24 words. The classic chains are clearly labelled.</p>
         </div>
       </div>
-      <h3 class="sub-h">Running today</h3>
-      <div class="users">
+
+      <h3 class="sub-h">Institutions</h3>
+      <div class="grid2 for-grid">
         <div class="user">
+          <div class="name">Banks and payment companies</div>
+          <p>Customer sign-in and transaction signing on the NIST standards, encryption for records that must stay private for decades, and a written, drilled plan for the day a method breaks.</p>
+        </div>
+        <div class="user">
+          <div class="name">Exchanges and custodians</div>
+          <p>Cold storage and vaults on hash-based keys (SLH-DSA only in 0.7), and a switch-off of the lattice signatures that was tested on a real BTX test chain.</p>
+        </div>
+        <div class="user">
+          <div class="name">Blockchains and wallets</div>
+          <p>Post-quantum addresses, byte-exact test vectors for a second implementation, and one seed for every chain a user holds.</p>
+        </div>
+        <div class="user">
+          <div class="name">Governments and public services</div>
+          <p>A digital identity the citizen holds, not a central database. Signatures on documents and records that stay checkable after quantum computers arrive.</p>
+        </div>
+        <div class="user">
+          <div class="name">Defense and critical infrastructure</div>
+          <p>Protecting systems and communications with the largest standard sizes (ML-KEM-1024, category 5 SLH-DSA roots), three independent locks on every message, and keys that can change method without a new identity. qID has no national security certification today; that work would be done with a partner.</p>
+        </div>
+        <div class="user">
+          <div class="name">Healthcare and insurance</div>
+          <p>Patient and policy records must stay private for a lifetime. Post-quantum encryption protects them from data taken today and opened later.</p>
+        </div>
+        <div class="user">
+          <div class="name">Companies and software makers</div>
+          <p>Staff and customer sign-in with one button and no password database to leak. Add it with qID Connect in about an hour.</p>
+        </div>
+        <div class="user">
+          <div class="name">Researchers and auditors</div>
+          <p>A written design, byte-exact test vectors and a break drill to check. Real findings get credit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pilots">
+    <div class="wrap">
+      <div class="kicker">Pilots and samples</div>
+      <h2>Running today.</h2>
+      <p class="lede">Every place qID runs now. All of them run today&rsquo;s live version. None runs 0.7 yet: they move once the audit is final.</p>
+      <div class="grid3 pilots">
+        <a class="user pilot" href="https://bonuz.id/app" target="_blank" rel="noopener">
+          <div class="name">bonuz ID</div>
+          <p>qID Login: one &ldquo;Continue with Passkey&rdquo; button, live since 25 November. Bitcoin and Solana wallets in beta.</p>
+          <span class="go">bonuz.id</span>
+        </a>
+        <a class="user pilot" href="https://www.btc2btx.com" target="_blank" rel="noopener">
+          <div class="name">btc2btx</div>
+          <p>The BTC to BTX gateway. Sign in with qID in a production app with strict security rules.</p>
+          <span class="go">btc2btx.com</span>
+        </a>
+        <a class="user pilot" href="https://pq-wallet.com" target="_blank" rel="noopener">
           <div class="name">PQ Wallet for BTX</div>
-          <p>Self-custodial desktop wallet. Sends real value on BTX mainnet through qID's spend core, pinned in CI by sha256.</p>
-        </div>
-        <div class="user">
+          <p>Self-custodial desktop wallet. Sends real value on BTX mainnet through qID&rsquo;s spend core, pinned in CI by sha256.</p>
+          <span class="go">pq-wallet.com</span>
+        </a>
+        <a class="user pilot" href="https://bonuz.xyz/btx-wallet" target="_blank" rel="noopener">
+          <div class="name">bonuz Wallet</div>
+          <p>A BTX wallet in the bonuz app, built on qID, with hardware-accelerated key generation: a 4-minute step now takes a quarter second, byte-identical.</p>
+          <span class="go">bonuz.xyz</span>
+        </a>
+        <a class="user pilot" href="https://play.qid.dev" target="_blank" rel="noopener">
+          <div class="name">Quantum Reflex</div>
+          <p>A reaction-time game. The leaderboard is keyed by BTX address, and the login is the whole account system.</p>
+          <span class="go">play.qid.dev</span>
+        </a>
+        <a class="user pilot" href="https://build.qid.dev" target="_blank" rel="noopener">
+          <div class="name">build.qid.dev</div>
+          <p>The builder site. Sign in for real: scan with the bonuz app, or paste from PQ Wallet for BTX.</p>
+          <span class="go">build.qid.dev</span>
+        </a>
+        <a class="user pilot" href="https://dashboard.qid.dev" target="_blank" rel="noopener">
+          <div class="name">qID Dashboard</div>
+          <p>The developer portal. It signs you in with qID itself. Register an app and check it from the outside.</p>
+          <span class="go">dashboard.qid.dev</span>
+        </a>
+        <a class="user pilot" href="/connect/" target="_blank" rel="noopener">
+          <div class="name">Browser demo</div>
+          <p>The whole sign-in with no wallet installed. Your browser plays the site, the server and the phone. Nothing leaves the page.</p>
+          <span class="go">qid.dev/connect</span>
+        </a>
+        <div class="user pilot">
           <div class="name">EasyBTX</div>
-          <p>The BTX miner. Sweeps mined coins to cold storage with qID's sweep builder.</p>
-        </div>
-        <div class="user">
-          <div class="name">bonuz</div>
-          <p>qID Login on bonuz ID, and a BTX wallet in the bonuz app built on qID, with hardware-accelerated key generation that brings a 4-minute operation down to a quarter second, byte-identical.</p>
+          <p>The BTX miner. Sweeps mined coins to cold storage with qID&rsquo;s sweep builder.</p>
         </div>
       </div>
     </div>
@@ -893,14 +979,14 @@
       team's decisions.</p>
       <p class="lede">We are open to cooperation with banks, exchanges, custodians, wallets and chains.</p>
       <ol class="steps">
-        <li><span><b>Try it:</b> sign in with a passkey on <a href="https://bonuz.id/app">bonuz ID</a>.</span></li>
-        <li><span><b>Read the design:</b> the <a href="/qid-paper.pdf">paper</a> today. The 0.7 spec and test vectors come here.</span></li>
+        <li><span><b>Try it:</b> sign in with a passkey on <a href="https://bonuz.id/app" target="_blank" rel="noopener">bonuz ID</a>.</span></li>
+        <li><span><b>Read the design:</b> the <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper</a> today. The 0.7 spec and test vectors come here.</span></li>
         <li><span><b>Work with us:</b> write to <a href="mailto:hello@bonuz.tech?subject=qID%20cooperation">hello@bonuz.tech</a> with &ldquo;qID&rdquo; in the subject.</span></li>
-        <li><span><b>Break it:</b> cryptographers and security researchers, please try. Report privately via <a href="https://github.com/MendeMatthias/qid-connect-skill/security/advisories/new">GitHub security advisories</a>. Real findings get credit.</span></li>
+        <li><span><b>Break it:</b> cryptographers and security researchers, please try. Report privately via <a href="https://github.com/MendeMatthias/qid-connect-skill/security/advisories/new" target="_blank" rel="noopener">GitHub security advisories</a>. Real findings get credit.</span></li>
       </ol>
       <div class="cta">
         <a class="btn btn-primary" href="mailto:hello@bonuz.tech?subject=qID%20cooperation">Email hello@bonuz.tech</a>
-        <a class="btn btn-ghost" href="https://bonuz.id/app">Try it on bonuz ID &rarr;</a>
+        <a class="btn btn-ghost" href="https://bonuz.id/app" target="_blank" rel="noopener">Try it on bonuz ID &rarr;</a>
       </div>
     </div>
   </section>
@@ -911,16 +997,16 @@
     <div>© 2026 qID · built by bonuz technology DMCC, Dubai, UAE · MIT license</div>
     <nav class="foot-links" aria-label="Footer">
       <a href="#work-with-us">Work with us</a>
-      <a href="https://bonuz.id/app">bonuz ID</a>
-      <a href="/connect/">qID Connect demo</a>
-      <a href="/connect/integrate/">Integration guide</a>
-      <a href="https://dashboard.qid.dev">Dashboard</a>
-      <a href="https://build.qid.dev">Build on BTX</a>
-      <a href="/qid-paper.pdf">Technical paper</a>
-      <a href="/vectors.json">Test vectors</a>
-      <a href="/connect/changelog/">Changelog</a>
-      <a href="/history/">Timeline</a>
-      <a href="/ai/">For AI agents</a>
+      <a href="https://bonuz.id/app" target="_blank" rel="noopener">bonuz ID</a>
+      <a href="/connect/" target="_blank" rel="noopener">qID Connect demo</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integration guide</a>
+      <a href="https://dashboard.qid.dev" target="_blank" rel="noopener">Dashboard</a>
+      <a href="https://build.qid.dev" target="_blank" rel="noopener">Build on BTX</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Technical paper</a>
+      <a href="/vectors.json" target="_blank" rel="noopener">Test vectors</a>
+      <a href="/connect/changelog/" target="_blank" rel="noopener">Changelog</a>
+      <a href="/history/" target="_blank" rel="noopener">Timeline</a>
+      <a href="/ai/" target="_blank" rel="noopener">For AI agents</a>
     </nav>
   </div>
 </footer>
