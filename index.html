@@ -50,6 +50,7 @@
       "programmingLanguage": "JavaScript",
       "license": "https://opensource.org/licenses/MIT",
       "softwareVersion": "0.6.2",
+      "dateCreated": "2026-05-30",
       "author": { "@type": "Person", "name": "Mende Matthias" },
       "publisher": { "@id": "https://qid.dev/#org" },
       "description": "Post-quantum identity library on NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA), byte-exact to the BTX chain. Version 0.6.2 is live. Version 0.7 (in audit) signs in with SLH-DSA by default, uses category 5 SLH-DSA roots, and encrypts with ML-KEM-1024, X25519 and FrodoKEM-1344 together.",
@@ -321,6 +322,19 @@
   .sub-h { font-size: 19px; margin: 44px 0 4px; letter-spacing: -0.01em; }
 
   .contact { background: var(--bg2); }
+
+  .with-fig { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; }
+  .fig { margin: 30px 0 0; }
+  .fig img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); }
+  .fig img.lt { display: none; }
+  [data-theme="light"] .fig img.dk { display: none; }
+  [data-theme="light"] .fig img.lt { display: block; }
+  .fig figcaption { margin-top: 10px; font-size: 13px; color: var(--faint); line-height: 1.6; }
+  .fig-center { max-width: 420px; margin: 40px auto 0; }
+  @media (max-width: 880px) {
+    .with-fig { grid-template-columns: 1fr; gap: 0; }
+    .with-fig .fig { max-width: 420px; }
+  }
   .contact .cta { margin-top: 30px; }
 
   @media (max-width: 700px) {
@@ -474,13 +488,19 @@
       <h2>A new attack on lattice math. Far from practical, and taken seriously.</h2>
       <p class="lede">Read on the primary sources, not the headlines. Nothing here breaks Bitcoin, RSA
       or the NIST post-quantum standards today.</p>
+      <div class="with-fig">
       <ol class="steps">
         <li><span><span class="date">30 Nov</span>&ensp;<b>Anthropic published four papers on lattices</b>, with
-        machine-checked proofs. The main one is a quantum algorithm against Module-LWE, the math under
-        ML-KEM and ML-DSA.</span></li>
+        machine-checked proofs (132 main theorems in Lean). The main one is a quantum algorithm for search
+        Module-LWE, the math under ML-KEM and ML-DSA. Its cost is quasi-polynomial in the ring degree n,
+        but grows exponentially with the rank. The standards fix n at 256 and grow the rank, so the attack
+        is strong where they stay fixed and weak where they grow. The papers say the algorithms are not
+        practical for ML-KEM and ML-DSA.</span></li>
         <li><span><span class="date">30 Nov</span>&ensp;<b>CIRG</b>, the Cryptography Incident Review Group,
         called the scale of the attack &ldquo;galactic&rdquo;: it &ldquo;falls far short of compromising the
-        current NIST standards&rdquo;. Its advice: keep moving to post-quantum cryptography, use the highest
+        current NIST standards&rdquo;. Even 2<sup>1000</sup> quantum operations would be far below its cost
+        for the smallest sizes, ML-KEM-512 and ML-DSA-44. The other findings strengthen the theory behind
+        unstructured lattices, the kind FrodoKEM uses. Its advice: keep moving to post-quantum cryptography, use the highest
         security level you can, combine schemes built on different math, and be able to switch quickly.</span></li>
         <li><span><span class="date">2 Dec</span>&ensp;<b>The White House cyber office (ONCD), the NSA and CISA</b>
         said the recent AI discoveries &ldquo;do not present an immediate and widespread threat&rdquo;. The
@@ -490,6 +510,12 @@
         OpenAI and Oracle</b> said together that they support the move to the NIST post-quantum standards
         &ldquo;as soon as possible&rdquo;.</span></li>
       </ol>
+      <figure class="fig">
+        <img class="dk" src="/diagrams/lattice-result-dark.webp" width="864" height="1080" loading="lazy" decoding="async" alt="The lattice result in one picture. Structured lattices (Module-LWE), ML-KEM and ML-DSA: a new quantum attack, quasi-polynomial in the ring degree n and exponential in the rank k; at real sizes more than 2 to the 1000 quantum operations. Unstructured lattices, FrodoKEM: no new attack. Hash-based SLH-DSA: untouched.">
+        <img class="lt" src="/diagrams/lattice-result-light.webp" width="864" height="1080" loading="lazy" decoding="async" alt="The lattice result in one picture. Structured lattices (Module-LWE), ML-KEM and ML-DSA: a new quantum attack, quasi-polynomial in the ring degree n and exponential in the rank k; at real sizes more than 2 to the 1000 quantum operations. Unstructured lattices, FrodoKEM: no new attack. Hash-based SLH-DSA: untouched.">
+        <figcaption>Anthropic reported no better classical attack. CIRG separately notes slightly faster classical attacks on structured lattices, building on OpenAI's work.</figcaption>
+      </figure>
+      </div>
       <div class="quote">
         <b>What it means for qID:</b> the identity root has been hash-based from day one, and
         encryption always had a classic partner. The 0.7 design, frozen on 2 December, does what CIRG
@@ -545,6 +571,11 @@
           chains, and labelled that way.</p>
         </div>
       </div>
+      <figure class="fig fig-center">
+        <img class="dk" src="/diagrams/one-seed-dark.webp" width="864" height="1080" loading="lazy" decoding="async" alt="One seed, every key. One 32-byte seed, made by your passkey (PRF) or written down as 24 words, gives the sign-in key, the hash-based identity root, the BTX wallet, keys for private messages, and Bitcoin, Solana and EVM wallets with classic keys that are not quantum-safe until those chains upgrade.">
+        <img class="lt" src="/diagrams/one-seed-light.webp" width="864" height="1080" loading="lazy" decoding="async" alt="One seed, every key. One 32-byte seed, made by your passkey (PRF) or written down as 24 words, gives the sign-in key, the hash-based identity root, the BTX wallet, keys for private messages, and Bitcoin, Solana and EVM wallets with classic keys that are not quantum-safe until those chains upgrade.">
+        <figcaption>The same in one picture. The person holds the seed; no company does.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -815,7 +846,7 @@
       <div class="grid2">
         <div class="user">
           <div class="name">People</div>
-          <p>One passkey or 24 words, one identity, sign-in without passwords, and a post-quantum BTX wallet. Today on bonuz ID.</p>
+          <p>One passkey or 24 words, one identity, sign-in without passwords, and a post-quantum BTX wallet. Try it today on bonuz ID.</p>
         </div>
         <div class="user">
           <div class="name">Websites and apps</div>
@@ -823,11 +854,11 @@
         </div>
         <div class="user">
           <div class="name">Wallets and chains</div>
-          <p>One seed for every wallet, and a tested plan for the day a signature scheme breaks.</p>
+          <p>One seed for every chain, and a tested emergency plan for the day a signature scheme breaks.</p>
         </div>
         <div class="user">
           <div class="name">Banks, exchanges and custodians</div>
-          <p>Post-quantum identity, signing and encryption on the NIST standards, with a written and drilled emergency plan. The NSA now says to move immediately. This is a way to start.</p>
+          <p>Identity, signing and encryption on the NIST standards, at the sizes the NSA asks for (ML-KEM-1024, category 5 roots in 0.7), with a written and drilled plan for a break. The NSA now says to move immediately. This is a way to start.</p>
         </div>
       </div>
       <h3 class="sub-h">Running today</h3>
@@ -853,8 +884,13 @@
       <div class="kicker">Work with us</div>
       <h2>Built by bonuz technology DMCC, Dubai.</h2>
       <p class="lede">qID is built by bonuz technology DMCC, a company in the Dubai Multi Commodities
-      Centre, United Arab Emirates. We are open to cooperation with banks, exchanges, custodians, wallets
-      and chains.</p>
+      Centre, United Arab Emirates. We have built it for about six months: the first commit was on
+      30 May 2026. It started when we discovered BTX, a chain that runs post-quantum signatures from its
+      first block. It inspired us, and we began building infrastructure for it, MIT-licensed.</p>
+      <p class="lede"><b>We are not BTX core members and not affiliated with the BTX team.</b> We are
+      enthusiasts of an epic technology. qID's own design and code are ours, and BTX's rules are the BTX
+      team's decisions.</p>
+      <p class="lede">We are open to cooperation with banks, exchanges, custodians, wallets and chains.</p>
       <ol class="steps">
         <li><span><b>Try it:</b> sign in with a passkey on <a href="https://bonuz.id/app">bonuz ID</a>.</span></li>
         <li><span><b>Read the design:</b> the <a href="/qid-paper.pdf">paper</a> today. The 0.7 spec and test vectors come here.</span></li>

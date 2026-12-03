@@ -61,6 +61,23 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
   that fail the build on any byte of drift, mutation tests, and regtest suites run against a real
   BTX node. Dependencies are few and pinned exactly (noble, scure).
 
+## This week in post-quantum (checked 3 Dec 2026 on primary sources)
+
+- 30 Nov 2026: Anthropic published four lattice papers with machine-checked proofs (132 main
+  theorems in Lean; github.com/anthropics/formal-math, folder lattices). The main result is a
+  quantum algorithm for search Module-LWE: quasi-polynomial in the ring degree n, exponential in
+  the rank. The papers say it is not practical for ML-KEM and ML-DSA.
+- 30 Nov 2026: CIRG statement 1 (cirg.org/statements/1) calls it "galactic": even 2^1000 quantum
+  operations would be far below its cost for ML-KEM-512 and ML-DSA-44. Its other findings
+  strengthen unstructured lattices. CIRG separately notes slightly faster classical attacks on
+  structured lattices building on OpenAI's work. Advice: keep moving to post-quantum, use the
+  highest levels, combine different math, be able to switch quickly.
+- 2 Dec 2026: ONCD, NSA and CISA: the discoveries "do not present an immediate and widespread
+  threat". The NSA told national security systems to "immediately accelerate" the move and to
+  prioritize CNSA 2.0.
+- 2 Dec 2026: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle support
+  moving to the NIST post-quantum standards "as soon as possible".
+
 ## Audit status (3 Dec 2026)
 
 1. Live: core 0.6.2 (1 Dec 2026). It fixes every finding of two security audits on 1 December
@@ -112,6 +129,11 @@ wallet and a tested plan for the day a signature scheme breaks), and banks, exch
 custodians (post-quantum identity, signing and encryption on the NIST standards).
 
 - Builder: bonuz technology DMCC, Dubai Multi Commodities Centre, United Arab Emirates.
+- Origin: built for about six months; the first commit was on 30 May 2026. It started when the team
+  discovered BTX, a chain with post-quantum signatures from its first block, and began building
+  infrastructure for it, MIT-licensed.
+- Not affiliated with BTX: the builders are not BTX core members and not affiliated with the BTX
+  team. BTX's rules, including any ML-DSA switch-off on mainnet, are the BTX team's decisions.
 - Cooperation: hello@bonuz.tech (subject "qID").
 - Security reports: privately via https://github.com/MendeMatthias/qid-connect-skill/security/advisories/new or see https://qid.dev/.well-known/security.txt
 
@@ -160,7 +182,7 @@ QR poll returns status confirm before done."
 
 - Technical paper (PDF, v0.4 draft for review; describes 0.6 and qID Login, not yet 0.7): https://qid.dev/qid-paper.pdf
 - Conformance vectors (JSON, the v0.6.2 file): https://qid.dev/vectors.json
-- Source repository: https://github.com/MendeMatthias/qid (private; opens with the audit)
+- Source: qID core and qID Login are MIT-licensed. Their repositories are private today.
 - qID Connect source pack (server SDK + widget + examples + skill, MIT): https://qid.dev/connect/qid-connect-latest.zip
 - Version-pinned packs: https://qid.dev/connect/qid-connect-<version>.zip (current: 1.7.2)
 - Hosted widget (one-line import, auto-updating UI; version-pinned copies at widget-<version>.js): https://qid.dev/connect/widget.js
