@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>qID: post-quantum identity, byte-exact to the chain</title>
-<meta name="description" content="One 32-byte seed becomes a complete post-quantum identity: keys, address, login, recovery, and encryption. Pure JavaScript on NIST FIPS 203/204/205, byte-exact to BTX." />
-<meta property="og:title" content="qID: post-quantum identity" />
-<meta property="og:description" content="Keys, addresses, spends, login, recovery, and encryption, all from one seed. NIST FIPS 203/204/205, byte-exact to BTX." />
+<title>qID: post-quantum identity, one seed for every key</title>
+<meta name="description" content="One seed, from a passkey or 24 words, makes every key: post-quantum sign-in, identity root, BTX, Bitcoin, Solana and EVM wallets, and encryption. NIST FIPS 203/204/205. qID 0.7 is in audit. Built by bonuz technology DMCC, Dubai." />
+<meta property="og:title" content="qID: post-quantum identity, one seed for every key" />
+<meta property="og:description" content="Sign-in, identity, wallets and encryption from one seed. Hash-based sign-in, three-lock encryption and a tested switch-off plan in qID 0.7, now in audit." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://qid.dev/" />
 <meta property="og:site_name" content="qID" />
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="An obsidian phone beams emerald light to a blue world; midway, stars form a key and shield. qID." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="qID: post-quantum identity" />
-<meta name="twitter:description" content="Keys, addresses, spends, login, recovery, and encryption, all from one seed. NIST FIPS 203/204/205." />
+<meta name="twitter:title" content="qID: post-quantum identity, one seed for every key" />
+<meta name="twitter:description" content="Sign-in, identity, wallets and encryption from one seed. NIST FIPS 203/204/205. qID 0.7 is in audit." />
 <meta name="twitter:image" content="https://qid.dev/og.png?v=5" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e12" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafcfd" />
@@ -28,11 +28,19 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://qid.dev/#org",
+      "name": "bonuz technology DMCC",
+      "email": "hello@bonuz.tech",
+      "address": { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" }
+    },
+    {
       "@type": "WebSite",
       "@id": "https://qid.dev/#website",
       "url": "https://qid.dev/",
       "name": "qID",
-      "description": "Post-quantum identity: keys, addresses, spends, login, recovery, and encryption from one seed. NIST FIPS 203/204/205, byte-exact to the BTX chain."
+      "publisher": { "@id": "https://qid.dev/#org" },
+      "description": "Post-quantum identity: one seed, from a passkey or 24 words, makes the sign-in key, the identity root, the wallets and the encryption keys. NIST FIPS 203/204/205, byte-exact to the BTX chain."
     },
     {
       "@type": "SoftwareSourceCode",
@@ -41,18 +49,21 @@
       "url": "https://qid.dev/",
       "programmingLanguage": "JavaScript",
       "license": "https://opensource.org/licenses/MIT",
+      "softwareVersion": "0.6.2",
       "author": { "@type": "Person", "name": "Mende Matthias" },
-      "description": "Post-quantum identity library built on NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA). Byte-exact to the BTX chain; chain-agnostic login, attestation, revocation, and hybrid encryption.",
-      "keywords": "post-quantum cryptography, PQC, ML-DSA, SLH-DSA, ML-KEM, FIPS 204, FIPS 205, FIPS 203, identity, BTX, quantum-resistant, self-custody, self-sovereignty"
+      "publisher": { "@id": "https://qid.dev/#org" },
+      "description": "Post-quantum identity library on NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA), byte-exact to the BTX chain. Version 0.6.2 is live. Version 0.7 (in audit) signs in with SLH-DSA by default, uses category 5 SLH-DSA roots, and encrypts with ML-KEM-1024, X25519 and FrodoKEM-1344 together.",
+      "keywords": "post-quantum cryptography, PQC, ML-DSA, SLH-DSA, ML-KEM, FrodoKEM, FIPS 203, FIPS 204, FIPS 205, hash-based signatures, passkey, identity, BTX, crypto agility, self-custody"
     },
     {
       "@type": "ScholarlyArticle",
       "@id": "https://qid.dev/qid-paper.pdf",
-      "headline": "qID: A Post-Quantum Identity Construction from NIST-Standardized Primitives",
+      "headline": "qID: A Post-Quantum Identity Construction",
+      "version": "v0.4 (draft for review)",
       "author": { "@type": "Person", "name": "Mende Matthias" },
-      "datePublished": "2026-07",
+      "datePublished": "2026-11",
       "url": "https://qid.dev/qid-paper.pdf",
-      "about": "post-quantum identity, self-custody, NIST FIPS 203/204/205",
+      "about": "post-quantum identity, passkey sign-in, self-custody, NIST FIPS 203/204/205",
       "isPartOf": { "@id": "https://qid.dev/#website" }
     },
     {
@@ -160,7 +171,7 @@
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(ellipse 55% 60% at 78% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
   }
-  .hero-inner { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 60px; padding: 104px 0 92px; align-items: center; }
+  .hero-inner { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 60px; padding-block: 104px 92px; align-items: center; }
   .hero-inner > *, .grid2 > *, .grid3 > *, .users > *, .sec-item > div { min-width: 0; } /* let code blocks scroll instead of widening the page */
   body { overflow-x: clip; }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 650; }
@@ -273,8 +284,62 @@
   .foot a { color: var(--muted); }
   .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
 
+
+  /* ---- added 2026-12: news, numbered lists, standards table, plan, contact ---- */
+  .lede + .lede { margin-top: 14px; }
+  .steps { margin-top: 30px; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 14px; max-width: 80ch; }
+  .steps > li { counter-increment: st; display: flex; gap: 14px; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+  .steps > li::before {
+    content: counter(st); flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px; margin-top: 1px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); border: 1px solid var(--border2);
+  }
+  .steps > li b { color: var(--text); font-weight: 600; }
+  .date { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--cyan); white-space: nowrap; }
+  .src { margin-top: 22px; font-size: 13px; color: var(--faint); max-width: 90ch; line-height: 1.7; }
+  .src a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--border2); }
+  .src a:hover { color: var(--accent); }
+  .note-card { margin-top: 30px; }
+
+  .std-wrap { margin-top: 38px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--panel); }
+  table.std { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+  table.std th, table.std td { text-align: left; vertical-align: top; padding: 14px 18px; border-top: 1px solid var(--border); }
+  table.std thead th { border-top: 0; background: var(--bg2); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+  table.std thead th.c07 { color: var(--accent); }
+  table.std tbody th { color: var(--text); font-weight: 600; width: 17%; }
+  table.std td { color: var(--muted); width: 41.5%; }
+  table.std td b { color: var(--text); font-weight: 600; }
+  .std-foot { margin-top: 16px; font-size: 13.5px; color: var(--faint); max-width: 90ch; }
+
+  .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 30px; }
+  .case { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .case h4 { font-size: 15.5px; margin-bottom: 6px; }
+  .case p { color: var(--muted); font-size: 14.2px; line-height: 1.6; }
+  .pill-classic { color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); }
+  .pill-07 { color: var(--cyan); border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent); }
+  h3 .pill { margin-left: auto; }
+  .sub-h { font-size: 19px; margin: 44px 0 4px; letter-spacing: -0.01em; }
+
+  .contact { background: var(--bg2); }
+  .contact .cta { margin-top: 30px; }
+
+  @media (max-width: 700px) {
+    section { padding: 72px 0; }
+    .wrap { padding: 0 16px; }
+    table.std, table.std tbody, table.std tr, table.std th, table.std td { display: block; width: auto; }
+    table.std thead { display: none; }
+    table.std tr { border-top: 1px solid var(--border); padding: 14px 16px; }
+    table.std tbody tr:first-child { border-top: 0; }
+    table.std th, table.std td { border: 0; padding: 0; }
+    table.std tbody th { font-size: 16px; margin-bottom: 8px; width: auto; }
+    table.std td { margin-top: 8px; }
+    table.std td::before { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 650; margin-bottom: 2px; }
+    table.std td.live::before { content: "Live today"; color: var(--muted); }
+    table.std td.v07::before { content: "0.7 design, in audit"; color: var(--accent); }
+    .hero-code pre { font-size: 11.5px; padding: 16px 14px; }
+  }
   @media (max-width: 880px) {
-    .hero-inner { grid-template-columns: 1fr; padding: 56px 0 48px; }
+    .hero-inner { grid-template-columns: 1fr; padding-block: 56px 48px; }
     .grid2, .grid3, .users, .sec-list { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
@@ -308,33 +373,35 @@
     <a class="logo" href="#"><span><span class="q">q</span>ID</span><span class="dot" aria-hidden="true"></span></a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
     <nav class="nav-links" id="primary-nav" aria-label="Main">
-      <a href="#layers">Overview</a>
+      <a href="#one-seed">Overview</a>
+      <a href="#v07">0.7</a>
       <a href="#security">Security</a>
 
       <div class="nav-dd" data-dd>
         <button class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">Developers <span class="chev" aria-hidden="true">▾</span></button>
         <div class="nav-menu" role="menu">
+          <a role="menuitem" href="#standards">Standards<span>What is live, and what 0.7 sets</span></a>
           <a role="menuitem" href="https://build.qid.dev">Build on BTX<span>The infra is done. Bring your app</span></a>
-          <a role="menuitem" href="/connect/integrate/">Integrate<span>Add qID Connect in 15 to 30 minutes</span></a>
+          <a role="menuitem" href="/connect/integrate/">Integrate qID Connect<span>BTX wallet sign-in in 15 to 30 minutes</span></a>
           <a role="menuitem" href="https://dashboard.qid.dev">Dashboard<span>Register &amp; manage your integration</span></a>
           <a role="menuitem" href="/connect/qid-connect-latest.zip" download>Download pack<span>Server SDK, widget &amp; examples</span></a>
-          <a role="menuitem" href="/connect/how">How it works</a>
-          <a role="menuitem" href="#standard">Spec</a>
-          <a role="menuitem" href="/qid-paper.pdf">Paper</a>
+          <a role="menuitem" href="/qid-paper.pdf">Paper<span>v0.4 draft, Nov 2026</span></a>
+          <a role="menuitem" href="/vectors.json">Test vectors<span>0.6.2, byte for byte</span></a>
         </div>
       </div>
 
       <div class="nav-dd" data-dd>
         <button class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">Try <span class="chev" aria-hidden="true">▾</span></button>
         <div class="nav-menu" role="menu">
+          <a role="menuitem" href="https://bonuz.id/app">qID Login on bonuz ID<span>Continue with Passkey, live</span></a>
           <a role="menuitem" href="https://build.qid.dev">Real wallet sign-in<span>Scan with the bonuz app, live</span></a>
           <a role="menuitem" href="https://build.qid.dev/showcase">Showcase<span>Every live integration, one page</span></a>
           <a role="menuitem" href="/connect/">Browser demo<span>No wallet needed, runs locally</span></a>
           <a role="menuitem" href="https://play.qid.dev">Play the game<span>Quantum Reflex, a real qID Connect sign-in</span></a>
-          <a role="menuitem" href="/forge/">Relic Forge<span>BTX artifact mint studio · private preview</span></a>
         </div>
       </div>
 
+      <a href="#work-with-us">Contact</a>
       <a class="btn btn-primary nav-signin" href="https://dashboard.qid.dev">Sign in with qID</a>
       <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
     </nav>
@@ -347,29 +414,35 @@
       <div>
         <span class="eyebrow">Post-quantum identity &middot; NIST FIPS 203 / 204 / 205</span>
         <h1><span class="grad">Identity that outlives</span><br /><span class="thin">the quantum computer.</span></h1>
-        <p class="sub">One 32-byte seed becomes a complete post-quantum identity: keys, addresses,
-        spends, login, recovery, encryption. Pure JavaScript, zero dependencies, byte-exact to the
-        BTX chain.</p>
+        <p class="sub">One seed makes every key: your sign-in, your identity, your wallets and your
+        encryption. The seed comes from your passkey or your 24 words. Built on the NIST post-quantum
+        standards by bonuz technology DMCC in Dubai.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="https://dashboard.qid.dev">Sign in with qID</a>
-          <a class="btn btn-ghost" href="/connect/">See the live demo &rarr;</a>
-          <a class="btn btn-ghost" href="https://play.qid.dev">Play the game</a>
+          <a class="btn btn-primary" href="#work-with-us">Work with us</a>
+          <a class="btn btn-ghost" href="https://bonuz.id/app">Try it on bonuz ID &rarr;</a>
+          <a class="btn btn-ghost" href="#v07">What 0.7 changes</a>
           <a class="btn btn-ghost" href="/qid-paper.pdf">Read the paper</a>
-          <span class="tag">source opens with the independent audit</span>
+          <span class="tag">live: 0.6.2 &middot; 0.7 in audit</span>
         </div>
       </div>
       <div class="hero-code">
         <div class="window">
-          <div class="window-bar"><i></i><i></i><i></i><span>identity.js</span></div>
-<pre><code><span class="c-kw">import</span> { <span class="c-fn">createIdentity</span>, <span class="c-fn">randomSeed</span> } <span class="c-kw">from</span> <span class="c-str">'qid'</span>;
+          <div class="window-bar"><i></i><i></i><i></i><span>one-seed.txt</span></div>
+<pre><code><span class="c-str">passkey (PRF)</span>  or  <span class="c-str">24 words</span>
+     │
+  <span class="c-fn">one 32-byte seed</span>
+     │
+     ├─ <span class="c-pr">sign-in key</span>    SLH-DSA-SHA2-256f
+     ├─ <span class="c-pr">identity root</span>  SLH-DSA-SHA2-256s
+     ├─ <span class="c-pr">BTX wallet</span>     ML-DSA-44 + SLH-DSA
+     ├─ <span class="c-pr">vaults, swaps</span>  SLH-DSA only
+     ├─ <span class="c-pr">encryption</span>     ML-KEM-1024 + X25519
+     │                 + FrodoKEM-1344
+     └─ <span class="c-pr">BTC·SOL·EVM</span>    <span class="c-kw">classic keys, labelled</span>
 
-<span class="c-kw">const</span> id = <span class="c-fn">createIdentity</span>(<span class="c-fn">randomSeed</span>());
-
-id.<span class="c-pr">btxAddress</span>    <span class="c-cm">// btx1z… receives value on-chain</span>
-id.<span class="c-pr">identityRoot</span>  <span class="c-cm">// stable root, survives key rotation</span>
-id.<span class="c-pr">login</span>         <span class="c-cm">// ML-DSA-44 signs spends &amp; logins</span>
-id.<span class="c-pr">recovery</span>      <span class="c-cm">// SLH-DSA-128s cold, hash-based</span>
-id.<span class="c-pr">attestation</span>   <span class="c-cm">// root-signed, canonical bytes (v3)</span>
+<span class="c-cm">// 0.7 design, in audit. Live today (0.6.2,</span>
+<span class="c-cm">// qID Login): ML-DSA-44 sign-in, SLH-DSA-</span>
+<span class="c-cm">// SHAKE-128s root, ML-KEM-768 + X25519.</span>
 </code></pre>
         </div>
       </div>
@@ -378,10 +451,10 @@ id.<span class="c-pr">attestation</span>   <span class="c-cm">// root-signed, ca
 
   <div class="trust">
     <div class="wrap trust-inner">
-      <span class="trust-item"><span class="tick">✓</span><b>73/73 tests</b>&nbsp;byte-pinned consensus vectors</span>
-      <span class="trust-item"><span class="tick">✓</span><b>Reproducible builds</b>&nbsp;provenance published</span>
-      <span class="trust-item"><span class="tick">✓</span><b>Node-verified</b>&nbsp;address KAT + testmempoolaccept</span>
-      <span class="trust-item"><span class="tick">✓</span><b>FIPS-205 live</b>&nbsp;C-002 active on mainnet</span>
+      <span class="trust-item"><span class="tick">✓</span><b>Live since 25 Nov</b>&nbsp;qID Login on bonuz ID</span>
+      <span class="trust-item"><span class="tick">✓</span><b>30 / 30</b>&nbsp;break-drill checks, 0 ML-DSA signatures</span>
+      <span class="trust-item"><span class="tick">✓</span><b>200 / 200</b>&nbsp;official FrodoKEM test vectors</span>
+      <span class="trust-item"><span class="tick">✓</span><b>In audit</b>&nbsp;0.7, the human audit last</span>
     </div>
   </div>
 
@@ -395,36 +468,254 @@ id.<span class="c-pr">attestation</span>   <span class="c-cm">// root-signed, ca
     </div>
   </section>
 
-  <section id="layers">
+  <section id="news">
+    <div class="wrap">
+      <div class="kicker">This week in post-quantum &middot; checked 3 Dec 2026</div>
+      <h2>A new attack on lattice math. Far from practical, and taken seriously.</h2>
+      <p class="lede">Read on the primary sources, not the headlines. Nothing here breaks Bitcoin, RSA
+      or the NIST post-quantum standards today.</p>
+      <ol class="steps">
+        <li><span><span class="date">30 Nov</span>&ensp;<b>Anthropic published four papers on lattices</b>, with
+        machine-checked proofs. The main one is a quantum algorithm against Module-LWE, the math under
+        ML-KEM and ML-DSA.</span></li>
+        <li><span><span class="date">30 Nov</span>&ensp;<b>CIRG</b>, the Cryptography Incident Review Group,
+        called the scale of the attack &ldquo;galactic&rdquo;: it &ldquo;falls far short of compromising the
+        current NIST standards&rdquo;. Its advice: keep moving to post-quantum cryptography, use the highest
+        security level you can, combine schemes built on different math, and be able to switch quickly.</span></li>
+        <li><span><span class="date">2 Dec</span>&ensp;<b>The White House cyber office (ONCD), the NSA and CISA</b>
+        said the recent AI discoveries &ldquo;do not present an immediate and widespread threat&rdquo;. The
+        NSA told national security systems to &ldquo;immediately accelerate&rdquo; the move to post-quantum
+        cryptography and to prioritize CNSA&nbsp;2.0.</span></li>
+        <li><span><span class="date">2 Dec</span>&ensp;<b>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft,
+        OpenAI and Oracle</b> said together that they support the move to the NIST post-quantum standards
+        &ldquo;as soon as possible&rdquo;.</span></li>
+      </ol>
+      <div class="quote">
+        <b>What it means for qID:</b> the identity root has been hash-based from day one, and
+        encryption always had a classic partner. The 0.7 design, frozen on 2 December, does what CIRG
+        advises: the highest levels (category 5 roots, ML-KEM-1024), different kinds of math (hash-based
+        sign-in, and FrodoKEM beside ML-KEM and X25519), and a switch that is tested (the break drill below).
+      </div>
+      <p class="src">Sources, read on 3 Dec 2026:
+        <a href="https://github.com/anthropics/formal-math/tree/main/lattices">anthropics/formal-math, lattices</a> &middot;
+        <a href="https://cirg.org/statements/1">CIRG statement 1</a> &middot;
+        <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/">ONCD, NSA and CISA joint statement</a> &middot;
+        <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/">NSA press release</a> &middot;
+        <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">joint industry statement</a>.
+      </p>
+    </div>
+  </section>
+
+  <section id="one-seed">
     <div class="wrap">
       <div class="kicker">What it is</div>
-      <h2>Two layers. One seed.</h2>
-      <p class="lede">qID pairs a hash-based cold root with a fast lattice hot key. The most conservative
-      cryptographic assumption anchors the identity, and the fast one carries the daily load. The money core is
-      byte-exact to BTX; the identity layer works anywhere, with or without a chain.</p>
+      <h2>One seed, every key.</h2>
+      <p class="lede">Your passkey makes one 32-byte seed, through a passkey feature called PRF. Or you
+      keep it as 24 words on paper. Either one opens everything. Every key below comes from that seed by
+      a fixed derivation, pinned in test vectors, so the same seed always gives the same keys.</p>
+      <div class="grid3">
+        <div class="card">
+          <h3>Sign-in key <span class="pill pill-pq">post-quantum</span></h3>
+          <p>Signs a proof for one website at a time, bound to that site and a fresh challenge. It can
+          never move funds. It can be rotated; your account stays.</p>
+        </div>
+        <div class="card">
+          <h3>Identity root <span class="pill pill-pq">hash-based</span></h3>
+          <p>Signs who you are: which sign-in and encryption keys are yours. It can revoke a lost sign-in
+          key. Your qID never changes.</p>
+        </div>
+        <div class="card">
+          <h3>BTX wallet <span class="pill pill-pq">post-quantum</span></h3>
+          <p>Byte for byte what the BTX node makes. Each address has an ML-DSA branch for daily use and
+          an SLH-DSA branch as a hash-based backup.</p>
+        </div>
+        <div class="card">
+          <h3>Vaults and swaps <span class="pill pill-07">0.7</span></h3>
+          <p>Addresses and swap locks with SLH-DSA keys only, so they still spend if ML-DSA is ever
+          switched off.</p>
+        </div>
+        <div class="card">
+          <h3>Encryption <span class="pill pill-pq">post-quantum</span></h3>
+          <p>Messages to your identity, and your own backups, under keys only your seed makes. A
+          post-quantum lock always sits beside a classic one.</p>
+        </div>
+        <div class="card">
+          <h3>Other chains <span class="pill pill-classic">classic</span></h3>
+          <p>Bitcoin, Solana and EVM wallets from the same 24 words. Only as quantum-safe as those
+          chains, and labelled that way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="standards">
+    <div class="wrap">
+      <div class="kicker">The standards</div>
+      <h2>What is live today, and what 0.7 sets.</h2>
+      <p class="lede">Live today is qID core 0.6.2 and qID Login. 0.7 is the current design: its
+      standards are set and its spec was frozen on 2 December. It is in audit now.</p>
+      <div class="std-wrap">
+        <table class="std">
+          <thead><tr><th scope="col">Part</th><th scope="col">Live today</th><th scope="col" class="c07">0.7 design, in audit</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sign-in</th>
+              <td class="live"><b>ML-DSA-44</b> (FIPS 204, lattice). A site can switch ML-DSA off with one setting, and then it fails closed.</td>
+              <td class="v07"><b>SLH-DSA-SHA2-256f</b> (FIPS 205, hash-based, category 5) by default. SLH-DSA-SHA2-128f stays as the fallback.</td></tr>
+            <tr><th scope="row">Identity root</th>
+              <td class="live"><b>SLH-DSA-SHAKE-128s</b> (FIPS 205, category 1).</td>
+              <td class="v07"><b>SLH-DSA-SHA2-256s</b> (category 5), a root of its own, never a wallet key. An existing identity moves to it and keeps its id.</td></tr>
+            <tr><th scope="row">Website policy</th>
+              <td class="live">ML-DSA sign-ins accepted.</td>
+              <td class="v07">A new deployment accepts <b>hash-based sign-ins only</b>.</td></tr>
+            <tr><th scope="row">Encryption</th>
+              <td class="live"><b>ML-KEM-768</b> (FIPS 203) + <b>X25519</b>. Safe while either one holds.</td>
+              <td class="v07">Three locks: <b>ML-KEM-1024 + X25519 + FrodoKEM-1344</b>, bound into one SHA3-256 key, then AES-256-GCM.</td></tr>
+            <tr><th scope="row">BTX addresses</th>
+              <td class="live">Pay-to-Merkle-root, byte-exact to the node: an ML-DSA-44 branch and an SLH-DSA backup branch.</td>
+              <td class="v07">The same addresses. New: no ML-DSA spend is signed once the network's switch-off window is near; change goes to fresh addresses; one address book finds every address of the seed.</td></tr>
+            <tr><th scope="row">Vaults</th>
+              <td class="live">None.</td>
+              <td class="v07"><b>SLH-DSA-only</b> addresses: a daily key and a recovery key, with an optional watch-only view.</td></tr>
+            <tr><th scope="row">Swaps (HTLC)</th>
+              <td class="live">ML-DSA or SLH-DSA keys.</td>
+              <td class="v07"><b>SLH-DSA keys only</b>, so a swap can still be claimed or refunded after an ML-DSA switch-off.</td></tr>
+            <tr><th scope="row">Signed objects</th>
+              <td class="live">Each kind signed under its own FIPS 204/205 context (core, since 0.6.0).</td>
+              <td class="v07">The same, and the signature covers the object itself, not a SHA-256 digest of it.</td></tr>
+            <tr><th scope="row">Other chains</th>
+              <td class="live">Bitcoin, Solana, EVM: classic keys.</td>
+              <td class="v07">Unchanged. They follow when those chains add post-quantum signatures.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="std-foot">FIPS 203 is ML-KEM, FIPS 204 is ML-DSA, FIPS 205 is SLH-DSA. FrodoKEM is not a NIST
+      standard: it is the reference design on unstructured lattices, used in 0.7 as a third lock beside two
+      others. The rest is AES-256 and the SHA-2 and SHA-3 hash families. Our tests include the official
+      NIST test vectors for every NIST suite qID uses.</p>
+    </div>
+  </section>
+
+  <section id="v07">
+    <div class="wrap">
+      <div class="kicker">qID 0.7 &middot; the current design</div>
+      <h2>Built for the day a method breaks.</h2>
+      <p class="lede">0.7 is how qID is built now. Its design and standards are set, and its spec was frozen
+      on 2 December (revision 4). It is in audit, and it comes to qid.dev with its spec and test vectors.
+      Products keep 0.6.2 until the audit's fixes are in.</p>
+      <div class="sec-list">
+        <div class="sec-item"><span class="n">01</span><div>
+          <h4>Hash-based sign-in by default</h4>
+          <p>SLH-DSA-SHA2-256f. On our slowest target phone, a Galaxy Note9, the first signature takes 0.78 to 0.82&nbsp;s. On an iPhone&nbsp;11, 0.34&nbsp;s.</p>
+        </div></div>
+        <div class="sec-item"><span class="n">02</span><div>
+          <h4>Category 5 roots</h4>
+          <p>SLH-DSA-SHA2-256s, NIST's highest category. 8.0&nbsp;s per signature on the Note9, and a root signs rarely. That is faster than today's root there (13.7&nbsp;s).</p>
+        </div></div>
+        <div class="sec-item"><span class="n">03</span><div>
+          <h4>A hash-only website policy</h4>
+          <p>A new deployment accepts hash-based sign-ins only. Then no lattice attack signs anyone in, and once a site holds an identity's 0.7 state, an old ML-DSA key cannot get back in.</p>
+        </div></div>
+        <div class="sec-item"><span class="n">04</span><div>
+          <h4>Three-lock encryption</h4>
+          <p>ML-KEM-1024, X25519 and FrodoKEM-1344, bound into one key. A break of one lock leaves the other two standing. Our FrodoKEM matches all 200 official test vectors and 4,020 random cases against the reference C code, with 0 differences.</p>
+        </div></div>
+        <div class="sec-item"><span class="n">05</span><div>
+          <h4>Vaults and SLH-DSA-only swaps</h4>
+          <p>Vault addresses hold SLH-DSA keys only, and new swap locks take SLH-DSA keys on both sides. Both are proven on a BTX v0.34.16 test node, also after the ML-DSA switch-off.</p>
+        </div></div>
+        <div class="sec-item"><span class="n">06</span><div>
+          <h4>The break drill: 30 of 30</h4>
+          <p>A test node ran past its ML-DSA switch-off, with every ML-DSA signer in qID made to fail. Sign-in, key rotation, a root move, payments, a vault spend and a swap all worked through hash-based keys. 0 ML-DSA signatures were attempted.</p>
+        </div></div>
+      </div>
+      <div class="quote">
+        <b>The honest claim:</b> none of our own attack tests has broken qID so far. That is a good sign,
+        not a proof. The outside audit is the proof. We never say &ldquo;unbreakable&rdquo;.
+      </div>
+    </div>
+  </section>
+
+  <section id="login">
+    <div class="wrap">
+      <div class="kicker">qID Login</div>
+      <h2>Live on bonuz ID since 25 November.</h2>
+      <p class="lede">A passkey sign-in any site can add. Since 26 November it is the one &ldquo;Continue
+      with Passkey&rdquo; button on bonuz ID. It has no server and no database: the login page is static
+      files, and the site keeps public data only.</p>
       <div class="grid2">
         <div class="card">
-          <h3>The money core <span class="pill pill-pq">BTX-exact</span></h3>
-          <p>Everything a self-custodial post-quantum wallet needs, reproducing the node's own bytes.</p>
+          <h3>What real devices proved</h3>
+          <p>Tested on an iPhone&nbsp;11, a Mac, a Windows&nbsp;11 PC and a Galaxy Note9.</p>
           <ul>
-            <li>ML-DSA-44 login key + SLH-DSA-128s recovery root, derived on BTX's m/87&prime; path</li>
-            <li>P2MR (pay-to-Merkle-root) addresses: bech32m, witness v2, network-strict decoding</li>
-            <li>Multi-input spend builder: coin selection, node-exact PQ fees, change, max-fee clamp</li>
-            <li>Sighash commits to every input and output, so a lying explorer can't redirect value</li>
-            <li>Recovery-leaf rescue path, era-aware (legacy pre-C-002, FIPS-205 today)</li>
+            <li>One passkey gives the same qID everywhere: on iPhone and Mac through iCloud sync, and on Windows through &ldquo;use my phone&rdquo;.</li>
+            <li>Android works, alone and over the QR code.</li>
+            <li>Lost passkey: the 24 words bring the same identity back. Tested by machine so far.</li>
+            <li>The tests found real platform limits, such as Safari refusing to make a passkey inside another site's frame. The design works around each one.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>The identity layer <span class="pill pill-any">chain-agnostic</span></h3>
-          <p>A cold root that vouches for hot keys, CA-style: self-custodial, no third party in the trust path.</p>
+          <h3>Honest limits</h3>
           <ul>
-            <li>qID Sign-In: origin-bound, replay-proof challenge signing (WebAuthn-style), the protocol under qID Connect</li>
-            <li>Key rotation with monotonic serials + root-signed revocation floors</li>
-            <li>Hybrid encryption: ML-KEM-768 + X25519, secure if either primitive holds</li>
-            <li>Canonical signing preimages, so nothing signed is ever JSON</li>
-            <li>Relying-party verifier with pluggable storage, safe on any backend</li>
+            <li>The passkey and its cloud sync (Apple, Google or a password manager) use classic cryptography.</li>
+            <li>Whoever controls the login page could serve a bad page. That is the largest risk. No third-party scripts, a strict CSP and reproducible builds reduce it, and a site can host the page itself.</li>
+            <li>Live sign-in is ML-DSA-44 under an SLH-DSA-SHAKE-128s root, NIST category 1. 0.7 brings hash-based sign-in and category 5 roots.</li>
+            <li>Anyone with the 24 words owns the account and the coins. Nobody will ever ask you to type them anywhere new.</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wallets">
+    <div class="wrap">
+      <div class="kicker">Wallets</div>
+      <h2>Every wallet from the same seed.</h2>
+      <p class="lede">BTX first, because it is post-quantum today. Then the chains people already hold.</p>
+      <div class="grid2">
+        <div class="card">
+          <h3>BTX <span class="pill pill-pq">post-quantum</span></h3>
+          <p>Byte-exact to the BTX node: <span class="mono">btx1z…</span> pay-to-Merkle-root addresses with an ML-DSA-44 branch and an SLH-DSA backup branch. Used by PQ Wallet for BTX, EasyBTX and the bonuz app.</p>
+        </div>
+        <div class="card">
+          <h3>Bitcoin <span class="pill pill-classic">classic</span></h3>
+          <p><span class="mono">bc1q…</span> (BIP-84) from the 24 words. In beta, live for bonuz ID since 27 November.</p>
+        </div>
+        <div class="card">
+          <h3>Solana <span class="pill pill-classic">classic</span></h3>
+          <p>The Solana address of the same 24 words, the bonuz app's way. In beta, live for bonuz ID since 27 November.</p>
+        </div>
+        <div class="card">
+          <h3>EVM <span class="pill pill-classic">classic</span></h3>
+          <p>Ethereum and its networks: the address any wallet shows for the 24 words, proven once at sign-up on a site that asks for it. Every sign-in stays post-quantum.</p>
+        </div>
+      </div>
+      <div class="quote">
+        <b>The caveat:</b> Bitcoin, Solana and Ethereum still use classic keys, so these wallets are only as
+        quantum-safe as those chains. The chains must upgrade themselves. qID labels them clearly, and is
+        ready to use their post-quantum signatures when they add them.
+      </div>
+    </div>
+  </section>
+
+  <section id="emergency">
+    <div class="wrap">
+      <div class="kicker">The emergency plan</div>
+      <h2>If a method breaks.</h2>
+      <p class="lede">Written down on 30 November. Most of the tools already exist in the code, and the
+      break drill tests them. Four rules come first:</p>
+      <ol class="steps">
+        <li><span><b>Facts before action.</b> Nothing is switched on a rumor. A break counts when there is a paper, code or an official statement, and two independent cryptographers confirm it hits the sizes we use.</span></li>
+        <li><span><b>One voice.</b> One public statement: what is affected, what is not, and what users must do. Often: nothing yet.</span></li>
+        <li><span><b>Nobody will ever ask you to type your 24 words anywhere new.</b> A &ldquo;quantum upgrade&rdquo; that asks for your seed is a scam.</span></li>
+        <li><span><b>Every decision is logged</b> with a time, a reason and a name.</span></li>
+      </ol>
+      <h3 class="sub-h">Then, case by case</h3>
+      <div class="cases">
+        <div class="case"><h4>ML-DSA breaks</h4><p>BTX switches ML-DSA spends off after a set block. Coins move through the hash-based branch of the same address. Sign-in moves to hash-based keys; the account stays. Limit: on BTX mainnet this needs a new BTX release, the BTX team's decision. We agree the procedure with them in advance.</p></div>
+        <div class="case"><h4>ML-KEM breaks</h4><p>The other locks still protect messages. A new encryption version follows.</p></div>
+        <div class="case"><h4>Hash functions weaken</h4><p>Very unlikely. Roots move to a new method, signed by the old and the new key.</p></div>
+        <div class="case"><h4>Elliptic curves break</h4><p>The post-quantum core is not affected. The Bitcoin, Solana and EVM wallets are, which is why they carry a label.</p></div>
+        <div class="case"><h4>A bug in our own code</h4><p>The most likely case. Private fix, new release, then a public report.</p></div>
       </div>
     </div>
   </section>
@@ -433,41 +724,58 @@ id.<span class="c-pr">attestation</span>   <span class="c-cm">// root-signed, ca
     <div class="wrap">
       <div class="kicker">Security posture</div>
       <h2>Built adversarial-first.</h2>
-      <p class="lede">qID has been through repeated adversarial audit rounds, and the important properties
-      aren't asserted. They're machine-checked on every commit.</p>
+      <p class="lede">The important properties are not asserted. They are checked by running code, on every
+      change.</p>
       <div class="sec-list">
         <div class="sec-item"><span class="n">01</span><div>
-          <h4>Negative-space tests</h4>
-          <p>Tests that break on backdoor classes: hedged signatures must differ, a one-satoshi mutation must change every sighash, and the bundle must contain zero <span class="mono">Math.random</span>.</p>
+          <h4>Execute, do not read</h4>
+          <p>Every real defect in earlier qID audits was found by running code with hostile inputs. Each fix lands with a test that fails before it, and a mutant that proves the test bites.</p>
         </div></div>
         <div class="sec-item"><span class="n">02</span><div>
-          <h4>Reproducible, pinned, provable</h4>
-          <p>The shipped bundle rebuilds byte-identical from source in CI, and every release publishes its sha256&nbsp;&harr;&nbsp;commit pair so vendors verify what they pin.</p>
+          <h4>Official test vectors</h4>
+          <p>NIST ACVP vectors for every NIST suite qID uses, every official FrodoKEM test vector, and frozen qID vectors that fail the build on any byte of drift.</p>
         </div></div>
         <div class="sec-item"><span class="n">03</span><div>
-          <h4>Total-contract verifiers</h4>
-          <p>Attestation, revocation, and login verification never throw on attacker-shaped input, and property-based fuzzing holds them to it.</p>
+          <h4>The node is the judge</h4>
+          <p>Spends, vaults, swaps and the ML-DSA switch-off run against a real BTX v0.34.16 node on a test chain, not against our own idea of it.</p>
         </div></div>
         <div class="sec-item"><span class="n">04</span><div>
           <h4>Fail-closed everywhere</h4>
-          <p>Wrong network? Throws. Truncated seed? Throws. Swapped keys that would mint an unspendable address? Throws. Silent wrong answers are treated as the worst bug class.</p>
+          <p>Wrong network? Throws. Truncated seed? Throws. A sign-in or attestation verifier never throws on attacker-shaped input; it refuses with a reason. Silent wrong answers are the worst bug class.</p>
         </div></div>
         <div class="sec-item"><span class="n">05</span><div>
-          <h4>Zero runtime dependencies</h4>
-          <p>Audited noble/scure cryptography, pinned exactly and bundled. The page you're reading follows the same rule: no third-party requests.</p>
+          <h4>Few, pinned dependencies</h4>
+          <p>The noble and scure libraries, pinned exactly and bundled. FrodoKEM is our own code, so it is first in the audit. The page you are reading makes no third-party requests.</p>
         </div></div>
         <div class="sec-item"><span class="n">06</span><div>
           <h4>Responsible disclosure</h4>
-          <p>A real security policy with response targets. Report privately via <a href="https://github.com/MendeMatthias/qid-connect-skill/security/advisories/new">GitHub security advisories</a>, or see <a href="/.well-known/security.txt">security.txt</a>.</p>
+          <p>Report privately via <a href="https://github.com/MendeMatthias/qid-connect-skill/security/advisories/new">GitHub security advisories</a>, or see <a href="/.well-known/security.txt">security.txt</a>. Real findings get credit.</p>
         </div></div>
       </div>
-      <div class="quote">
-        <b>The honest claim:</b> resistant to quantum attacks, built on NIST-standardized post-quantum
-        cryptography (FIPS 203, 204, 205), pending independent audit. We don't say "unhackable."
-        Precision is the security feature.
-      </div>
       <div class="prov"><b>$</b> shasum -a 256 dist/qid.bundle.js
-<b>9155a691f753fd51c7293205f96ef497d4862a823923eada2d239b32e513485e</b>  reproducible @ effefa1 (v0.3.0)</div>
+<b>4f627e1a7253a1bee839d573a4b94db69a4bf151c1e25309616bcdb68049d70e</b>  v0.6.2 (live)
+<b>#</b> the 0.7 bundle hash is written at its tag, after the audit</div>
+    </div>
+  </section>
+
+  <section id="audit">
+    <div class="wrap">
+      <div class="kicker">Audit status</div>
+      <h2>Honestly, as of 3 December.</h2>
+      <ol class="steps">
+        <li><span><b>Live: core 0.6.2</b> (1 December). It fixes every finding of two security audits on 1 December (AI-assisted, with our own reviewers) and of an outside developer's checks.</span></li>
+        <li><span><b>May 2026:</b> an independent cryptographer reviewed an early version and found no flaw in the cryptography itself. A signer-level issue found later was fixed in 0.6.0.</span></li>
+        <li><span><b>0.7 is in audit now:</b> first a fresh review, then an outside developer's check, then the independent human audit. 0.7 gets no release tag before that.</span></li>
+        <li><span><b>Until the human audit is done,</b> nobody should treat qID as audited for real money.</span></li>
+        <li><span><b>So far, none of our own attack tests has broken it.</b> That is a good sign, not a proof. The outside audit is the proof.</span></li>
+      </ol>
+      <div class="status">
+        <span class="s"><span class="on"></span>0.6.2 · live, 1 Dec findings fixed</span>
+        <span class="s"><span class="on"></span>0.7 · spec frozen 2 Dec</span>
+        <span class="s"><span class="soon"></span>0.7 · in audit</span>
+        <span class="s"><span class="soon"></span>Independent human audit · the last step</span>
+        <span class="s"><span class="soon"></span>Core source opens · with the audit</span>
+      </div>
     </div>
   </section>
 
@@ -480,29 +788,49 @@ id.<span class="c-pr">attestation</span>   <span class="c-cm">// root-signed, ca
       <div class="grid3">
         <div class="card">
           <h3>Canonical byte layouts</h3>
-          <p>Everything signed off-chain (attestations, login challenges, revocations) signs an explicit,
-          versioned byte layout. A Rust or Swift implementation produces identical signatures or fails loudly.</p>
+          <p>Everything signed off-chain (attestations, sign-in challenges, revocations, root moves) signs
+          an explicit, versioned byte layout under its own context. A Rust or Swift implementation produces
+          identical bytes or fails loudly.</p>
         </div>
         <div class="card">
           <h3>Language-neutral vectors</h3>
           <p>One JSON file: seed &rarr; keys &rarr; addresses &rarr; sighashes &rarr; signing preimages.
-          Reproduce every value byte-for-byte, or the implementation is wrong. Point your CI at it.</p>
+          Reproduce every value byte for byte, or the implementation is wrong.
+          <a href="/vectors.json">vectors.json</a> is the 0.6.2 file.</p>
         </div>
         <div class="card">
-          <h3>The written convention</h3>
-          <p>The full identity convention (derivation paths, attestation format, login protocol, revocation)
-          as a versioned spec, developed in review with the BTX core team.</p>
+          <h3>The written spec</h3>
+          <p>The 0.7 spec is frozen at revision 4: a suite registry pinned by hash, every signed layout,
+          and the website's rules and state. It comes to qid.dev with its vectors. Today: the
+          <a href="/qid-paper.pdf">paper</a> (v0.4 draft, describes 0.6 and qID Login).</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="adoption">
+  <section id="for">
     <div class="wrap">
-      <div class="kicker">Running today</div>
-      <h2>Three integrations, one frozen core.</h2>
-      <p class="lede">Every consumer pins a byte-frozen, hash-verified snapshot and re-vendors deliberately.
-      No CDN, no floating versions, no surprises.</p>
+      <div class="kicker">Who it is for</div>
+      <h2>People, sites, chains and banks.</h2>
+      <div class="grid2">
+        <div class="user">
+          <div class="name">People</div>
+          <p>One passkey or 24 words, one identity, sign-in without passwords, and a post-quantum BTX wallet. Today on bonuz ID.</p>
+        </div>
+        <div class="user">
+          <div class="name">Websites and apps</div>
+          <p>Add &ldquo;sign in with qID&rdquo; and get post-quantum sign-in proofs, with no password database to leak.</p>
+        </div>
+        <div class="user">
+          <div class="name">Wallets and chains</div>
+          <p>One seed for every wallet, and a tested plan for the day a signature scheme breaks.</p>
+        </div>
+        <div class="user">
+          <div class="name">Banks, exchanges and custodians</div>
+          <p>Post-quantum identity, signing and encryption on the NIST standards, with a written and drilled emergency plan. The NSA now says to move immediately. This is a way to start.</p>
+        </div>
+      </div>
+      <h3 class="sub-h">Running today</h3>
       <div class="users">
         <div class="user">
           <div class="name">PQ Wallet for BTX</div>
@@ -514,14 +842,28 @@ id.<span class="c-pr">attestation</span>   <span class="c-cm">// root-signed, ca
         </div>
         <div class="user">
           <div class="name">bonuz</div>
-          <p>Multi-chain mobile app. BTX wallet built on qID with hardware-accelerated key generation that brings a 4-minute operation down to a quarter second, byte-identical.</p>
+          <p>qID Login on bonuz ID, and a BTX wallet in the bonuz app built on qID, with hardware-accelerated key generation that brings a 4-minute operation down to a quarter second, byte-identical.</p>
         </div>
       </div>
-      <div class="status">
-        <span class="s"><span class="on"></span>v0.3.0 · wire formats frozen</span>
-        <span class="s"><span class="on"></span>C-002 / FIPS-205 compatibility confirmed with BTX core</span>
-        <span class="s"><span class="soon"></span>Independent audit · next milestone</span>
-        <span class="s"><span class="soon"></span>Open source · with the audit</span>
+    </div>
+  </section>
+
+  <section id="work-with-us" class="contact">
+    <div class="wrap">
+      <div class="kicker">Work with us</div>
+      <h2>Built by bonuz technology DMCC, Dubai.</h2>
+      <p class="lede">qID is built by bonuz technology DMCC, a company in the Dubai Multi Commodities
+      Centre, United Arab Emirates. We are open to cooperation with banks, exchanges, custodians, wallets
+      and chains.</p>
+      <ol class="steps">
+        <li><span><b>Try it:</b> sign in with a passkey on <a href="https://bonuz.id/app">bonuz ID</a>.</span></li>
+        <li><span><b>Read the design:</b> the <a href="/qid-paper.pdf">paper</a> today. The 0.7 spec and test vectors come here.</span></li>
+        <li><span><b>Work with us:</b> write to <a href="mailto:hello@bonuz.tech?subject=qID%20cooperation">hello@bonuz.tech</a> with &ldquo;qID&rdquo; in the subject.</span></li>
+        <li><span><b>Break it:</b> cryptographers and security researchers, please try. Report privately via <a href="https://github.com/MendeMatthias/qid-connect-skill/security/advisories/new">GitHub security advisories</a>. Real findings get credit.</span></li>
+      </ol>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:hello@bonuz.tech?subject=qID%20cooperation">Email hello@bonuz.tech</a>
+        <a class="btn btn-ghost" href="https://bonuz.id/app">Try it on bonuz ID &rarr;</a>
       </div>
     </div>
   </section>
@@ -529,14 +871,16 @@ id.<span class="c-pr">attestation</span>   <span class="c-cm">// root-signed, ca
 
 <footer>
   <div class="wrap foot">
-    <div>© 2026 qID · MIT license · <span class="mono">btx1z…</span> ready</div>
+    <div>© 2026 qID · built by bonuz technology DMCC, Dubai, UAE · MIT license</div>
     <nav class="foot-links" aria-label="Footer">
-      <a href="/connect/">Live demo</a>
+      <a href="#work-with-us">Work with us</a>
+      <a href="https://bonuz.id/app">bonuz ID</a>
+      <a href="/connect/">qID Connect demo</a>
       <a href="/connect/integrate/">Integration guide</a>
       <a href="https://dashboard.qid.dev">Dashboard</a>
       <a href="https://build.qid.dev">Build on BTX</a>
       <a href="/qid-paper.pdf">Technical paper</a>
-      <a href="/connect/qid-connect-latest.zip" download>Source pack</a>
+      <a href="/vectors.json">Test vectors</a>
       <a href="/connect/changelog/">Changelog</a>
       <a href="/history/">Timeline</a>
       <a href="/ai/">For AI agents</a>

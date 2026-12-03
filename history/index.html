@@ -5,7 +5,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>qID timeline: day one to today</title>
-<meta name="description" content="Every major step in qID since day one, dated from the commits: the library, the paper, qID Connect, the live integrations, and the security rounds." />
+<meta name="description" content="Every major step in qID since day one, dated from the commits: the library, the paper, qID Connect, qID Login, the live integrations, the security rounds and the 0.7 design." />
 <meta property="og:title" content="qID timeline" />
 <meta property="og:description" content="Every major step since day one, dated from the commits." />
 <meta property="og:type" content="website" />
@@ -32,7 +32,7 @@
   "url": "https://qid.dev/history/",
   "description": "Every major step in qID since day one, dated from the commits.",
   "datePublished": "2026-08-18",
-  "dateModified": "2026-11-19",
+  "dateModified": "2026-12-03",
   "isPartOf": { "@id": "https://qid.dev/#website" }
 }
 </script>
@@ -104,6 +104,7 @@
   .ev .t { font-weight: 700; font-size: 17px; margin-bottom: 4px; }
   .ev p { color: var(--body); font-size: 15px; line-height: 1.65; }
   .ev p a { color: var(--accent); }
+  .ev p code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: var(--muted); }
   .tag { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--cyan); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; margin-left: 8px; vertical-align: 2px; }
   .sec { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, var(--border)); }
   .res { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
@@ -141,7 +142,7 @@
 
 <span class="flag">the whole story, dated</span>
 <h1>The <span class="q">qID</span> timeline</h1>
-<p class="lede">Every major step since day one: the library, the paper, <b>qID Connect</b>, the live integrations, the wallet's road to the app stores, the research, and the security rounds that hardened all of it.</p>
+<p class="lede">Every major step since day one: the library, the paper, <b>qID Connect</b>, <b>qID Login</b>, the live integrations, the wallet's road to the app stores, the research, and the security rounds that hardened all of it.</p>
 <p class="src-note">Dates come from the commit history and the release changelog, not from memory.</p>
 
 <section class="month" aria-label="May 2026">
@@ -310,14 +311,62 @@
     <div class="t">Shared wallets in the core</div>
     <p>Multisig with post-quantum keys: dedicated co-signer keys per shared wallet, a 2-of-3, a treasury with a pure SLH-DSA emergency branch, and a personal wallet with an heir. A week later the core learns the node's own PSBT format, so a qID co-signer and a BTX node wallet can sign the same payment. Proven on a BTX 0.34.15 test chain: 3,000 random policies give the node's own addresses. Not in a tagged release yet.</p>
   </div></div>
+  <div class="ev"><time datetime="2026-11-13">Nov 13</time><div>
+    <div class="t">qID Login: the passkey makes the seed</div>
+    <p>The design for passkey sign-in is settled: the passkey's PRF output is the 32-byte seed, and nothing is stored anywhere. It was chosen after one passkey gave the same seed on a Mac and on an iPhone 11. The 24 words stay as the backup.</p>
+  </div></div>
   <div class="ev"><time datetime="2026-11-15">Nov 15</time><div>
     <div class="t">Hash-locked contracts</div>
     <p>The core can build, watch and spend the BTX hash-locked contract that btxd and SwapNet use for swaps, with ML-DSA or SLH-DSA keys on either path. Claims, refunds and wrong preimages behave as the node does, checked on a BTX 0.34.15 test chain. Not in a tagged release yet.</p>
   </div></div>
+  <div class="ev"><time datetime="2026-11-16">Nov 16</time><div>
+    <div class="t">qID Login 0.4.0</div>
+    <p>Decided after two days of real-device tests and a code review. The sign-in keys now come from their own seed, apart from the BTX wallet keys, so a key that signs you in cannot move funds. Published as 0.4.1 two days later.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-11-25">Nov 25</time><div>
+    <div class="t">Live on bonuz ID</div>
+    <p>qID Login switches on for <a href="https://bonuz.id/app">bonuz ID</a>. It has no server and no database: the login page is static files, and the site keeps public data only.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-11-26">Nov 26</time><div>
+    <div class="t">One button</div>
+    <p>Sign-in on bonuz ID becomes one “Continue with Passkey” button.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-11-27">Nov 27</time><div>
+    <div class="t">Bitcoin and Solana, in beta</div>
+    <p>Bitcoin (bc1q, BIP-84) and Solana addresses from the same 24 words, each with a signed proof. Switched on for bonuz ID only. These chains still use classic keys, and the wallets say so.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-11-28">Nov 28</time><div>
+    <div class="t">Swaps under attack <span class="tag">v0.4.1</span></div>
+    <p>Core 0.4.0 goes to its first outside test of the hash-locked contract. Our own review finds six ways a careless caller could lose the contract's coins on a btxd v0.34.16 test chain. 0.4.1 guards every one, and the node's verdict on each attack is recorded.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-11-29">Nov 29</time><div>
+    <div class="t">Stricter contract checks <span class="tag">v0.5.0</span></div>
+    <p>After an outside developer's review of 0.4.1, the core refuses a contract whose stated terms disagree with its scripts.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-11-30">Nov 30</time><div>
+    <div class="t">Ready for the outside audit <span class="tag">v0.6.0</span></div>
+    <p>Core 0.6.0 is the version for integrations to build on. It fixes the high finding of our own audit (KI-1): identity signatures now sign under their own context. Every key and address is unchanged: PQ Wallet's check reports 1,990 comparisons and 0 differences.</p>
+  </div></div>
+</section>
+
+<section class="month" aria-label="December 2026">
+  <h2>December <span class="yr">2026</span></h2>
+  <div class="ev"><time datetime="2026-12-01">Dec 1</time><div>
+    <div class="t">Two audits, one release <span class="tag">v0.6.2</span></div>
+    <p>Two security audits on 1 December (AI-assisted, with our own reviewers) and an outside developer's check. Core 0.6.2 fixes every finding. It is the version that is live today. Bundle sha256 <code>4f627e1a…d70e</code>.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-02">Dec 2</time><div>
+    <div class="t">qID 0.7: the design is frozen</div>
+    <p>The 0.7 spec is frozen at revision 4. Sign-in is hash-based by default, with SLH-DSA-SHA2-256f: on a Galaxy Note9 the first signature takes 0.78 to 0.82 s, on an iPhone 11 0.34 s. The identity root moves to SLH-DSA-SHA2-256s, NIST category 5: 8.0 s on the Note9, faster than today's root (13.7 s).</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-03">Dec 3</time><div>
+    <div class="t">Three locks and the break drill</div>
+    <p>FrodoKEM-1344 in pure JavaScript matches all 200 official test vectors and 4,020 random cases against the reference C code, with 0 differences. Encryption to an identity now uses three locks: ML-KEM-1024, X25519 and FrodoKEM-1344, bound into one key. Then the break drill: a test node ran past its ML-DSA switch-off, and 30 of 30 checks passed with hash-based keys only, with 0 ML-DSA signatures attempted. 0.7 is in audit now. It gets no release tag before the independent human audit.</p>
+  </div></div>
 </section>
 
 <div class="outro">
-  <b>How this page is made.</b> Curated by hand from the commit history and the release changelog. It records what shipped and when, in the same voice as everything else here: resistant to quantum attacks, built on NIST-standardized post-quantum cryptography, pending independent audit. Never "unhackable". For every Connect release in detail, see the <a href="/connect/changelog/">changelog</a>. For the research series, see <a href="https://easybtx.com/research/">easybtx.com/research</a>.
+  <b>How this page is made.</b> Curated by hand from the commit history and the release changelog. It records what shipped and when, in the same voice as everything else here. Built on the NIST post-quantum standards. 0.6.2 is live with the 1 December findings fixed, 0.7 is in audit, and the independent human audit is the last step. None of our own attack tests has broken qID so far; the outside audit is the proof. Never "unhackable". For every Connect release in detail, see the <a href="/connect/changelog/">changelog</a>. For the research series, see <a href="https://easybtx.com/research/">easybtx.com/research</a>.
 </div>
 
 </div>
