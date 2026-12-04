@@ -3,5 +3,6 @@ Allow: /
 
 # LLM-readable summary (see https://llmstxt.org)
 # https://qid.dev/llms.txt
+# Full text, with the technical paper: https://qid.dev/llms-full.txt
 
 Sitemap: https://qid.dev/sitemap.xml
