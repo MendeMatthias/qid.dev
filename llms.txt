@@ -180,7 +180,7 @@ QR poll returns status confirm before done."
 
 ## Documents
 
-- Technical paper (PDF, v0.4 draft for review; describes 0.6 and qID Login, not yet 0.7): https://qid.dev/qid-paper.pdf
+- Technical paper (PDF, v0.5 draft for review, December 2026; describes core 0.6.2, the 0.7 design in audit, and qID Login): https://qid.dev/qid-paper.pdf
 - Conformance vectors (JSON, the v0.6.2 file): https://qid.dev/vectors.json
 - Source: qID core and qID Login are MIT-licensed. Their repositories stay private while independent
   reviewers and accuracy work continue; full open source is planned after that.
