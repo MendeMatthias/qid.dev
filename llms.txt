@@ -4,11 +4,12 @@
 > (WebAuthn PRF) or from 24 words, deterministically derives every key: the sign-in key, the
 > identity root, the BTX, Bitcoin, Solana and EVM wallets, and the encryption keys. It introduces
 > no new cryptography; it composes the NIST post-quantum standards ML-KEM (FIPS 203), ML-DSA
-> (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (3 Dec 2026): qID core
+> (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (4 Dec 2026): qID core
 > 0.6.2 is live (1 Dec 2026, every finding of the 1 December audits fixed). qID 0.7 is the current
 > design: spec frozen at revision 4 on 2 Dec 2026, in audit now, not tagged; the independent human
 > audit is the last step. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
-> login SDK) is at 1.7.2.
+> login SDK) is at 1.7.2. The technical paper is v0.5 (draft for review, 4 Dec 2026):
+> https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
 > Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: MIT.
 
 ## What qID is
@@ -42,9 +43,13 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
 
 ## Key facts (verified, with sources in the code)
 
-- Phone timings, 0.7 (docs/0.7-measurements.md, 2 Dec 2026): sign-in SLH-DSA-SHA2-256f, first
-  signature 0.78 to 0.82 s on a Galaxy Note9 and 0.34 s on an iPhone 11. Root SLH-DSA-SHA2-256s:
-  8.0 s per signature on the Note9, faster than today's root SLH-DSA-SHAKE-128s (13.7 s).
+- Phone timings, 0.7 (paper v0.5, Table 3b; measured 3 Dec 2026 in each phone's browser with the
+  real 0.7 code). Sign-in SLH-DSA-SHA2-256f, first signature: 153 ms on an iPhone 17 Pro Max,
+  341 ms on an iPhone 11, 751 to 870 ms on a Galaxy Note9, 932 to 969 ms on an iPhone 6s. Root
+  SLH-DSA-SHA2-256s, one signature: 1.63 s, 3.52 s, 7.65 to 7.72 s and 9.51 s. FrodoKEM-1344:
+  40 to 203 ms per operation; ML-KEM-1024: about 1 to 4 ms. A full 256f sign-in on the Note9
+  (derive, sign, verify) takes 0.97 to 1.04 s. Limits set before measuring: sign-in at most 1 s,
+  root at most 15 s, each FrodoKEM operation at most 1 s, on the slowest target phone.
 - FrodoKEM-1344 (pure JavaScript): all 200 official known-answer test entries, and 4,020
   differential cases against the reference C code with 0 differences.
 - The break drill (3 Dec 2026): a btxd v0.34.16 test node ran past its ML-DSA switch-off height,
@@ -52,7 +57,13 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
   root move, payments, a vault spend, an HTLC claim and refund) with 0 ML-DSA signatures attempted.
 - Everything signed off-chain uses an explicit, versioned canonical byte layout under its own
   signature context, never JSON, so independent implementations agree byte for byte.
-- A 2-input/2-output post-quantum transfer is 7,734 vbytes, about 37x its ECDSA equivalent.
+- Transaction sizes on BTX (measured node-exact, btxd v0.34.16): a 2-input/2-output post-quantum
+  transfer is 7,734 vbytes, about 37x its ECDSA equivalent. One ML-DSA-44 input adds 3,818 vB. An
+  SLH-DSA spend (recovery, vault or SLH-DSA swap) costs about 10,000 vB, because BTX prices a
+  transaction at the larger of its bytes and its signature-operation cost.
+- Signing is hedged: ML-DSA and SLH-DSA both add fresh randomness to every signature (the pinned
+  noble 0.7.1 library default). Earlier versions of the paper wrongly said SLH-DSA signs
+  deterministically; v0.5 corrects it.
 - SLH-DSA cold-key generation on mobile: about 243 seconds in interpreted JavaScript, about 233
   milliseconds via a native crypto engine, byte-identical output.
 - BTX's C-002 consensus migration to FIPS-205 SLH-DSA is live on mainnet (activation height
@@ -61,7 +72,7 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
   that fail the build on any byte of drift, mutation tests, and regtest suites run against a real
   BTX node. Dependencies are few and pinned exactly (noble, scure).
 
-## This week in post-quantum (checked 3 Dec 2026 on primary sources)
+## This week in post-quantum (checked 3 to 4 Dec 2026 on primary sources)
 
 - 30 Nov 2026: Anthropic published four lattice papers with machine-checked proofs (132 main
   theorems in Lean; github.com/anthropics/formal-math, folder lattices). The main result is a
@@ -75,15 +86,21 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
 - 2 Dec 2026: ONCD, NSA and CISA: the discoveries "do not present an immediate and widespread
   threat". The NSA told national security systems to "immediately accelerate" the move and to
   prioritize CNSA 2.0.
+- qID's answer (0.7 design, frozen 2 Dec 2026): hash-based signatures wherever qID decides, at the
+  highest level it can afford; three different locks for encryption (structured lattice, unstructured
+  lattice, elliptic curve); and a tested plan to switch ML-DSA off (the break drill, 3 Dec 2026).
 - 2 Dec 2026: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle support
   moving to the NIST post-quantum standards "as soon as possible".
 
-## Audit status (3 Dec 2026)
+## Audit status (4 Dec 2026)
 
 1. Live: core 0.6.2 (1 Dec 2026). It fixes every finding of two security audits on 1 December
    (AI-assisted, with our own reviewers) and of an outside developer's checks.
 2. May 2026: an independent cryptographer reviewed an early version and found no flaw in the
-   cryptography itself. A signer-level issue found later (KI-1) was fixed in 0.6.0.
+   cryptography itself. A signer-level issue found later (KI-1, high severity: up to 0.5 the identity root
+   would sign any 32-byte value handed to it as a spend, so a forged attestation could be signed) was fixed in 0.6.0. It is the one
+   high-severity finding in released code so far. The paper (v0.5, section 7.6) lists every review
+   with its date.
 3. 0.7 is in audit: a fresh review, then an outside developer's check, then the independent human
    audit, last. 0.7 gets no release tag before that.
 4. Until the human audit is done, nobody should treat qID as audited for real money.
@@ -180,7 +197,12 @@ QR poll returns status confirm before done."
 
 ## Documents
 
-- Technical paper (PDF, v0.5 draft for review, December 2026; describes core 0.6.2, the 0.7 design in audit, and qID Login): https://qid.dev/qid-paper.pdf
+- Technical paper (PDF, v0.5 draft for review, 4 Dec 2026, 41 pages; describes core 0.6.2, the 0.7 design in audit, and qID Login): https://qid.dev/qid-paper.pdf
+- The same paper as plain text, after this file: https://qid.dev/llms-full.txt
+- What v0.5 changed: it adds the lattice news of 30 Nov 2026, the whole 0.7 design, the phone
+  timings on four phones, the emergency plan and break drill, and a dated list of every review; it
+  corrects v0.4 on hedged SLH-DSA signing, on BTX having no public testnet, on what the domain tags
+  protect (KI-1), and on qID Login being live.
 - Conformance vectors (JSON, the v0.6.2 file): https://qid.dev/vectors.json
 - Source: qID core and qID Login are MIT-licensed. Their repositories stay private while independent
   reviewers and accuracy work continue; full open source is planned after that.
