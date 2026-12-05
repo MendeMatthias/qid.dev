@@ -136,7 +136,6 @@
   .logo { display: flex; align-items: baseline; gap: 8px; font-weight: 700; font-size: 20px; color: var(--text); }
   .logo:hover { text-decoration: none; }
   .logo .q { color: var(--accent); }
-  .logo .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); align-self: center; }
   .nav-links { display: flex; gap: 22px; margin-left: auto; align-items: center; font-size: 14.5px; }
   .nav-links a { color: var(--muted); }
   .nav-links a:hover { color: var(--text); text-decoration: none; }
@@ -187,7 +186,6 @@
   .hero-inner > *, .grid2 > *, .grid3 > *, .users > *, .sec-item > div { min-width: 0; } /* let code blocks scroll instead of widening the page */
   body { overflow-x: clip; }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 650; }
-  .eyebrow::before { content: ""; width: 28px; height: 1.5px; background: linear-gradient(90deg, var(--accent), var(--cyan)); }
   h1 { font-size: clamp(42px, 5.6vw, 68px); line-height: 1.04; letter-spacing: -0.028em; margin: 20px 0 24px; }
   h1 .grad {
     background: linear-gradient(92deg, var(--text) 25%, var(--accent) 80%);
@@ -400,7 +398,7 @@
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#"><span><span class="q">q</span>ID</span><span class="dot" aria-hidden="true"></span></a>
+    <a class="logo" href="#"><span><span class="q">q</span>ID</span></a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
     <nav class="nav-links" id="primary-nav" aria-label="Main">
       <a href="#one-seed">Overview</a>
