@@ -120,7 +120,10 @@
 
   @media (max-width: 560px) {
     .ev { grid-template-columns: 1fr; gap: 4px; padding: 15px 0; }
-    .nav-links a { padding: 8px 6px; }
+    .nav { flex-wrap: wrap; gap: 4px; padding: 10px 16px; }
+    .nav-links { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .nav-links a { padding: 6px 7px; font-size: 13px; white-space: nowrap; }
+    #themeToggle { margin-left: auto; flex: none; }
   }
 </style>
 </head>
