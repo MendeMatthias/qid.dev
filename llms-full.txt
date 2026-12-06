@@ -4,9 +4,9 @@
 > (WebAuthn PRF) or from 24 words, deterministically derives every key: the sign-in key, the
 > identity root, the BTX, Bitcoin, Solana and EVM wallets, and the encryption keys. It introduces
 > no new cryptography; it composes the NIST post-quantum standards ML-KEM (FIPS 203), ML-DSA
-> (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (4 Dec 2026): qID core
+> (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (6 Dec 2026): qID core
 > 0.6.2 is live (1 Dec 2026, every finding of the 1 December audits fixed). qID 0.7 is the current
-> design: spec frozen at revision 4 on 2 Dec 2026, in audit now, not tagged; the independent human
+> design: spec frozen on 2 Dec 2026 (now revision 7), in audit now, not tagged; the independent human
 > audit is the last step. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
 > login SDK) is at 1.7.2. The technical paper is v0.5 (draft for review, 4 Dec 2026):
 > https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
@@ -34,7 +34,7 @@
 | Website policy | ML-DSA sign-ins accepted | A new deployment accepts hash-based sign-ins only (allow_families HASH) |
 | Encryption | ML-KEM-768 + X25519 | ML-KEM-1024 + X25519 + FrodoKEM-1344, combined with SHA3-256 into one key, then AES-256-GCM |
 | Vaults | none | SLH-DSA-only addresses (daily key and recovery key) |
-| Swaps (HTLC) | ML-DSA or SLH-DSA keys | SLH-DSA keys only |
+| Swaps (HTLC) | ML-DSA or SLH-DSA keys | SLH-DSA keys by default; BTX's own lock (ML-DSA-44) too, refused near the switch-off |
 | Bitcoin, Solana, EVM | classic keys | unchanged until those chains add post-quantum signatures |
 
 FrodoKEM is not a NIST standard; it is the conservative design on unstructured lattices, used in
@@ -92,7 +92,7 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
 - 2 Dec 2026: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle support
   moving to the NIST post-quantum standards "as soon as possible".
 
-## Audit status (4 Dec 2026)
+## Audit status (6 Dec 2026)
 
 1. Live: core 0.6.2 (1 Dec 2026). It fixes every finding of two security audits on 1 December
    (AI-assisted, with our own reviewers) and of an outside developer's checks.
@@ -101,8 +101,9 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
    would sign any 32-byte value handed to it as a spend, so a forged attestation could be signed) was fixed in 0.6.0. It is the one
    high-severity finding in released code so far. The paper (v0.5, section 7.6) lists every review
    with its date.
-3. 0.7 is in audit: a fresh review, then an outside developer's check, then the independent human
-   audit, last. 0.7 gets no release tag before that.
+3. 0.7 so far: two internal audits (the second on 5 Dec 2026) and two checks by an outside
+   developer. No Critical or High finding; every Medium and Low finding is fixed, each with a test
+   that failed first. Next and last: the independent human audit. 0.7 gets no release tag before it.
 4. Until the human audit is done, nobody should treat qID as audited for real money.
 5. None of our own attack tests has broken qID so far. That is a good sign, not a proof. The
    outside audit is the proof.
@@ -198,6 +199,7 @@ QR poll returns status confirm before done."
 
 ## Documents
 
+- Who can use qID, by sector, and how to apply: https://qid.dev/for/
 - Technical paper (PDF, v0.5 draft for review, 4 Dec 2026, 41 pages; describes core 0.6.2, the 0.7 design in audit, and qID Login): https://qid.dev/qid-paper.pdf
 - The same paper as plain text, after this file: https://qid.dev/llms-full.txt
 - What v0.5 changed: it adds the lattice news of 30 Nov 2026, the whole 0.7 design, the phone
