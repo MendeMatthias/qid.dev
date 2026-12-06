@@ -32,7 +32,7 @@
   "url": "https://qid.dev/history/",
   "description": "Every major step in qID since day one, dated from the commits.",
   "datePublished": "2026-08-18",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-06",
   "isPartOf": { "@id": "https://qid.dev/#website" }
 }
 </script>
@@ -130,6 +130,7 @@
   <div class="nav">
     <a class="logo" href="/"><span><span class="q">q</span>ID</span></a>
     <nav class="nav-links" aria-label="Main">
+      <a href="/for/">Who can use it</a>
       <a href="/connect/changelog/" target="_blank" rel="noopener">Changelog</a>
       <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
       <a href="/connect/" target="_blank" rel="noopener">Live demo</a>
@@ -363,6 +364,14 @@
   <div class="ev"><time datetime="2026-12-03">Dec 3</time><div>
     <div class="t">Three locks and the break drill</div>
     <p>FrodoKEM-1344 in pure JavaScript matches all 200 official test vectors and 4,020 random cases against the reference C code, with 0 differences. Encryption to an identity now uses three locks: ML-KEM-1024, X25519 and FrodoKEM-1344, bound into one key. Then the break drill: a test node ran past its ML-DSA switch-off, and 30 of 30 checks passed with hash-based keys only, with 0 ML-DSA signatures attempted. 0.7 is in audit now. It gets no release tag before the independent human audit.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-05">Dec 5</time><div>
+    <div class="t">A second internal audit, and BTX&rsquo;s swap lock <span class="tag sec">audit</span></div>
+    <p>A second internal audit of 0.7, in a fresh context: 0 Critical, 0 High, 1 Medium, 5 Low and 3 Info. All nine are fixed, each with a test that failed first. The same day BTX decided that its swap lock holds ML-DSA-44 keys. 0.7 follows BTX&rsquo;s format in spec revision 7; SLH-DSA stays the default for qID&rsquo;s own swap locks.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-06">Dec 6</time><div>
+    <div class="t">Apache-2.0</div>
+    <p>qID moves to the Apache License 2.0: qID core, qID Login, qID Connect from its next version, and this website. The source will be published with the first public release.</p>
   </div></div>
 </section>
 

@@ -402,7 +402,7 @@
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
     <nav class="nav-links" id="primary-nav" aria-label="Main">
       <a href="#one-seed">Overview</a>
-      <a href="#v07">0.7</a>
+      <a href="/for/">Who can use it</a>
       <a href="#security">Security</a>
 
       <div class="nav-dd" data-dd>
@@ -448,7 +448,7 @@
         <div class="cta">
           <a class="btn btn-primary" href="#work-with-us">Work with us</a>
           <a class="btn btn-ghost" href="https://bonuz.id/app" target="_blank" rel="noopener">Try it on bonuz ID &rarr;</a>
-          <a class="btn btn-ghost" href="#v07">What 0.7 changes</a>
+          <a class="btn btn-ghost" href="/for/">Who can use it</a>
           <a class="btn btn-ghost" href="/qid-paper.pdf" target="_blank" rel="noopener">Read the paper</a>
           <span class="tag">live: 0.6.2 &middot; 0.7 in audit</span>
         </div>
@@ -463,7 +463,7 @@
      ├─ <span class="c-pr">sign-in key</span>    SLH-DSA-SHA2-256f
      ├─ <span class="c-pr">identity root</span>  SLH-DSA-SHA2-256s
      ├─ <span class="c-pr">BTX wallet</span>     ML-DSA-44 + SLH-DSA
-     ├─ <span class="c-pr">vaults, swaps</span>  SLH-DSA only
+     ├─ <span class="c-pr">vaults</span>         SLH-DSA only
      ├─ <span class="c-pr">encryption</span>     ML-KEM-1024 + X25519
      │                 + FrodoKEM-1344
      └─ <span class="c-pr">BTC·SOL·EVM</span>    <span class="c-kw">classic keys, labelled</span>
@@ -571,8 +571,8 @@
         </div>
         <div class="card">
           <h3>Vaults and swaps <span class="pill pill-07">0.7</span></h3>
-          <p>Addresses and swap locks with SLH-DSA keys only, so they still spend if ML-DSA is ever
-          switched off.</p>
+          <p>Vault addresses with SLH-DSA keys only, and swap locks with SLH-DSA keys by default, so
+          they still spend if ML-DSA is ever switched off.</p>
         </div>
         <div class="card">
           <h3>Encryption <span class="pill pill-pq">post-quantum</span></h3>
@@ -623,7 +623,7 @@
               <td class="v07"><b>SLH-DSA-only</b> addresses: a daily key and a recovery key, with an optional watch-only view.</td></tr>
             <tr><th scope="row">Swaps (HTLC)</th>
               <td class="live">ML-DSA or SLH-DSA keys.</td>
-              <td class="v07"><b>SLH-DSA keys only</b>, so a swap can still be claimed or refunded after an ML-DSA switch-off.</td></tr>
+              <td class="v07"><b>SLH-DSA keys</b> by default, so a swap can still be claimed or refunded after an ML-DSA switch-off. BTX&rsquo;s own swap lock (ML-DSA-44 keys) works too; a new one is refused once the switch-off window is near.</td></tr>
             <tr><th scope="row">Signed objects</th>
               <td class="live">Each kind signed under its own FIPS 204/205 context (core, since 0.6.0).</td>
               <td class="v07">The same, and the signature covers the object itself, not a SHA-256 digest of it.</td></tr>
@@ -645,7 +645,8 @@
       <div class="kicker">qID 0.7 &middot; the current design</div>
       <h2>Built for the day a method breaks.</h2>
       <p class="lede">0.7 is how qID is built now. Its design and standards are set, and its spec was frozen
-      on 2 December (revision 4). It is in audit, and it comes to qid.dev with its spec and test vectors.
+      on 2 December. It is at revision 7, which adds BTX&rsquo;s swap lock. It is in audit, and it comes to
+      qid.dev with its spec and test vectors.
       Products keep 0.6.2 until the audit's fixes are in.</p>
       <div class="sec-list">
         <div class="sec-item"><span class="n">01</span><div>
@@ -665,8 +666,8 @@
           <p>ML-KEM-1024, X25519 and FrodoKEM-1344, bound into one key. A break of one lock leaves the other two standing. Our FrodoKEM matches all 200 official test vectors and 4,020 random cases against the reference C code, with 0 differences.</p>
         </div></div>
         <div class="sec-item"><span class="n">05</span><div>
-          <h4>Vaults and SLH-DSA-only swaps</h4>
-          <p>Vault addresses hold SLH-DSA keys only, and new swap locks take SLH-DSA keys on both sides. Both are proven on a BTX v0.34.16 test node, also after the ML-DSA switch-off.</p>
+          <h4>Vaults and hash-based swaps</h4>
+          <p>Vault addresses hold SLH-DSA keys only, and swap locks take SLH-DSA keys by default. Both are proven on a BTX v0.34.16 test node, also after the ML-DSA switch-off. BTX&rsquo;s own swap lock, with ML-DSA-44 keys, is supported too.</p>
         </div></div>
         <div class="sec-item"><span class="n">06</span><div>
           <h4>The break drill: 30 of 30</h4>
@@ -806,20 +807,21 @@
   <section id="audit">
     <div class="wrap">
       <div class="kicker">Audit status</div>
-      <h2>Honestly, as of 3 December.</h2>
+      <h2>Honestly, as of 6 December.</h2>
       <ol class="steps">
         <li><span><b>Live: core 0.6.2</b> (1 December). It fixes every finding of two security audits on 1 December (AI-assisted, with our own reviewers) and of an outside developer's checks.</span></li>
         <li><span><b>May 2026:</b> an independent cryptographer reviewed an early version and found no flaw in the cryptography itself. A signer-level issue found later was fixed in 0.6.0.</span></li>
-        <li><span><b>0.7 is in audit now:</b> first a fresh review, then an outside developer's check, then the independent human audit. 0.7 gets no release tag before that.</span></li>
+        <li><span><b>0.7 so far:</b> two internal audits (the second on 5 December) and two checks by an outside developer. No Critical or High finding. Every Medium and Low finding is fixed, each with a test that failed first.</span></li>
+        <li><span><b>Next: the independent human audit.</b> 0.7 gets no release tag before it.</span></li>
         <li><span><b>Until the human audit is done,</b> nobody should treat qID as audited for real money.</span></li>
         <li><span><b>So far, none of our own attack tests has broken it.</b> That is a good sign, not a proof. The outside audit is the proof.</span></li>
       </ol>
       <div class="status">
         <span class="s"><span class="on"></span>0.6.2 · live, 1 Dec findings fixed</span>
         <span class="s"><span class="on"></span>0.7 · spec frozen 2 Dec</span>
-        <span class="s"><span class="soon"></span>0.7 · in audit</span>
+        <span class="s"><span class="on"></span>0.7 · two internal audits, fixed</span>
         <span class="s"><span class="soon"></span>Independent human audit · the last step</span>
-        <span class="s"><span class="soon"></span>Core source opens · with the audit</span>
+        <span class="s"><span class="soon"></span>Source published · with the first public release</span>
       </div>
     </div>
   </section>
@@ -845,7 +847,7 @@
         </div>
         <div class="card">
           <h3>The written spec</h3>
-          <p>The 0.7 spec is frozen at revision 4: a suite registry pinned by hash, every signed layout,
+          <p>The 0.7 spec, frozen and now at revision 7: a suite registry pinned by hash, every signed layout,
           and the website's rules and state. It comes to qid.dev with its vectors. Today: the
           <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper</a> (v0.5 draft: 0.6.2, the 0.7 design and qID Login).</p>
         </div>
@@ -917,6 +919,9 @@
           <p>A written design, byte-exact test vectors and a break drill to check. Real findings get credit.</p>
         </div>
       </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="/for/">Who can use it, and how to apply</a>
+      </div>
     </div>
   </section>
 
@@ -977,16 +982,16 @@
   <section id="work-with-us" class="contact">
     <div class="wrap">
       <div class="kicker">Work with us</div>
-      <h2>Built by bonuz technology DMCC, Dubai.</h2>
-      <p class="lede">qID is built by bonuz technology DMCC, a company in the Dubai Multi Commodities
-      Centre, United Arab Emirates. We have built it for about six months: the first commit was on
-      30 May 2026. It started when we discovered BTX, a chain that runs post-quantum signatures from its
+      <h2>Built in Dubai, since May 2026.</h2>
+      <p class="lede">qID is built in Dubai, United Arab Emirates. We have built it for about six months:
+      the first commit was on 30 May 2026. It started when we discovered BTX, a chain that runs post-quantum signatures from its
       first block. It inspired us, and we began building infrastructure for it. qID is licensed under the Apache License 2.0.
       The source will be published with the first public release.</p>
       <p class="lede"><b>We are not BTX core members and not affiliated with the BTX team.</b> We are
       enthusiasts of an epic technology. qID's own design and code are ours, and BTX's rules are the BTX
       team's decisions.</p>
-      <p class="lede">We are open to cooperation with banks, exchanges, custodians, wallets and chains.</p>
+      <p class="lede">We are open to cooperation with banks, exchanges, custodians, wallets, chains and any
+      business that signs people in. <a href="/for/">See who can use qID, and how to apply.</a></p>
       <ol class="steps">
         <li><span><b>Try it:</b> sign in with a passkey on <a href="https://bonuz.id/app" target="_blank" rel="noopener">bonuz ID</a>.</span></li>
         <li><span><b>Read the design:</b> the <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper</a> today. The 0.7 spec and test vectors come here.</span></li>
@@ -1006,6 +1011,7 @@
     <div>© 2026 qID · built by bonuz technology DMCC, Dubai, UAE · Apache-2.0 license</div>
     <nav class="foot-links" aria-label="Footer">
       <a href="#work-with-us">Work with us</a>
+      <a href="/for/">Who can use it</a>
       <a href="https://bonuz.id/app" target="_blank" rel="noopener">bonuz ID</a>
       <a href="/connect/" target="_blank" rel="noopener">qID Connect demo</a>
       <a href="/connect/integrate/" target="_blank" rel="noopener">Integration guide</a>

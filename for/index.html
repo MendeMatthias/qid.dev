@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Who can use qID: sign-in, wallets and encryption, by sector</title>
+<meta name="description" content="Who qID is for: any website with a login, online shops, games, banks, exchanges, wallets, governments, defense, healthcare and more. What each one gets, what is live today, and how to apply." />
+<meta property="og:title" content="Who can use qID" />
+<meta property="og:description" content="Websites, shops, banks, exchanges, governments and more: what each one gets from post-quantum identity, and how to apply." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://qid.dev/for/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/og/og-home.jpg?v=6" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Who can use qID" />
+<meta name="twitter:description" content="Websites, shops, banks, exchanges, governments and more: what each one gets, and how to apply." />
+<meta name="twitter:image" content="https://qid.dev/og/og-home.jpg?v=6" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e12" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafcfd" />
+<link rel="canonical" href="https://qid.dev/for/" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://qid.dev/for/",
+  "name": "Who can use qID",
+  "url": "https://qid.dev/for/",
+  "description": "Who qID is for, by sector: what each one gets, what is live today, and how to apply.",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "isPartOf": { "@id": "https://qid.dev/#website" }
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<style>
+  :root {
+    --bg: #0a0e12; --bg2: #0d1319; --panel: #10161d; --border: #1e2a35; --border2: #2a3947;
+    --text: #e6edf3; --muted: #8b99a6; --faint: #5c6b78;
+    --accent: #5eeaa0; --accent-dim: #2d5e44; --accent-ink: #052e1c;
+    --cyan: #67e8f9; --warn: #e8c468;
+    --shadow: 0 12px 40px rgba(0,0,0,.4);
+    --body: color-mix(in srgb, #e6edf3 74%, #8b99a6);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #fafcfd; --bg2: #f2f6f9; --panel: #ffffff; --border: #e1e8ef; --border2: #cbd7e1;
+    --text: #16212b; --muted: #55656f; --faint: #8395a1;
+    --accent: #0c8f5f; --accent-dim: #bfe8d4; --accent-ink: #ffffff;
+    --cyan: #0e7490; --warn: #9a6b00;
+    --shadow: 0 12px 40px rgba(23,43,58,.10);
+    --body: color-mix(in srgb, #16212b 78%, #55656f);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1040px; margin: 0 auto; }
+  .logo { display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: 700; font-size: 18px; letter-spacing: .3px; }
+  .logo:hover { text-decoration: none; }
+  .logo .q { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { color: var(--muted); font-size: 13.5px; padding: 8px 10px; }
+  .nav-links a:hover, .nav-links a[aria-current] { color: var(--accent); text-decoration: none; }
+  #themeToggle { background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 13px; padding: 6px 10px; margin-left: 6px; }
+  #themeToggle:hover { border-color: var(--border2); color: var(--text); }
+
+  main { padding: 56px 0 80px; }
+  .flag { display: inline-block; border: 1px solid var(--border); border-radius: 999px; color: var(--accent); font-size: 12px; padding: 4px 13px; margin-bottom: 16px; }
+  h1 { font-size: clamp(32px, 5.5vw, 46px); line-height: 1.15; letter-spacing: -.4px; margin-bottom: 14px; }
+  h1 .q { color: var(--accent); }
+  .lede { color: var(--body); font-size: 17.5px; line-height: 1.65; max-width: 64ch; }
+  .lede + .lede { margin-top: 12px; }
+  .lede b { color: var(--text); }
+
+  .now { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; }
+  .now div { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; color: var(--body); font-size: 14.5px; }
+  .now b { color: var(--text); display: block; margin-bottom: 4px; font-size: 15px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; color: var(--muted); font-size: 13.5px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; padding: 2px 9px; border-radius: 999px; white-space: nowrap; vertical-align: 2px; }
+  .t-live { color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .t-pilot { color: var(--cyan); border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent); }
+  .t-audit { color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); }
+
+  section { margin-top: 64px; }
+  .kicker { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 650; margin-bottom: 10px; }
+  h2 { font-size: clamp(24px, 3.6vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin-bottom: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 26px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; }
+  .card h3 { font-size: 17px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .card h3 .tag { margin-left: auto; }
+  .card p { color: var(--body); font-size: 14.5px; }
+  .card .gets { margin-top: 10px; padding-left: 18px; color: var(--body); font-size: 14px; }
+  .card .gets li + li { margin-top: 4px; }
+  .card .eg { margin-top: auto; padding-top: 12px; color: var(--faint); font-size: 13px; }
+  .more { margin-top: 18px; font-size: 14.5px; }
+
+  .steps { margin-top: 26px; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 14px; max-width: 80ch; }
+  .steps > li { counter-increment: st; display: flex; gap: 14px; color: var(--body); font-size: 15.5px; line-height: 1.6; }
+  .steps > li::before {
+    content: counter(st); flex: 0 0 28px; height: 28px; border-radius: 50%;
+    border: 1px solid var(--border2); color: var(--accent); font-size: 13px; font-weight: 650;
+    display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .steps > li b { color: var(--text); font-weight: 600; }
+  .fields { margin-top: 18px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; color: var(--body); font-size: 14.5px; max-width: 80ch; }
+  .fields b { color: var(--text); }
+  .fields ul { margin-top: 6px; padding-left: 18px; }
+  .cta { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid transparent; }
+  .btn:hover { text-decoration: none; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { filter: brightness(1.07); }
+  .btn-ghost { border-color: var(--border2); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .honest { margin-top: 26px; border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; color: var(--body); font-size: 15px; max-width: 80ch; }
+  .honest b { color: var(--text); }
+
+  footer { border-top: 1px solid var(--border); padding: 22px 24px; }
+  .foot { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: space-between; color: var(--faint); font-size: 13px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .foot-links a { color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .grid, .now { grid-template-columns: 1fr; }
+    .nav { flex-wrap: wrap; gap: 4px; padding: 10px 16px; }
+    .nav-links { order: 3; width: 100%; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+    .nav-links a { padding: 6px 8px; white-space: nowrap; }
+    #themeToggle { margin-left: auto; }
+    .lede { font-size: 16px; }
+    main { padding-top: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><span><span class="q">q</span>ID</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/for/" aria-current="page">Who can use it</a>
+      <a href="/#security">Security</a>
+      <a href="/history/">Timeline</a>
+      <a href="#apply">Apply</a>
+      <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<span class="flag">for people, businesses and institutions</span>
+<h1>Who can use <span class="q">qID</span></h1>
+<p class="lede">qID gives each person one post-quantum identity: a sign-in, wallets and encryption, all
+from one seed that the person holds. Anyone who signs people in, holds value, or keeps records that must
+stay private or provable for years can build on it.</p>
+<p class="lede">Data taken today can be stored and opened later, once a large quantum computer exists.
+NIST plans to retire today&rsquo;s RSA and elliptic-curve keys by 2035, and the NSA has told national
+security systems to move now.</p>
+
+<div class="now">
+  <div><b>Live today</b>qID Login, a passkey sign-in, live on bonuz ID since 25 November. qID Connect,
+  sign-in with a BTX wallet, on sites such as btc2btx and build.qid.dev. Both run on core 0.6.2.</div>
+  <div><b>In audit</b>qID 0.7: hash-based sign-in, three-lock encryption and vaults. Until the
+  independent human audit is done, nobody should treat qID as audited for real money.</div>
+</div>
+
+<div class="legend" aria-label="What the labels mean">
+  <span><span class="tag t-live">live today</span>&ensp;you can use it now</span>
+  <span><span class="tag t-pilot">pilot</span>&ensp;we build it with you</span>
+  <span><span class="tag t-audit">after the audit</span>&ensp;built and tested, waits for the independent audit</span>
+</div>
+
+<section id="web" aria-labelledby="web-h">
+  <div class="kicker">Every website and app</div>
+  <h2 id="web-h">Anyone with a login button.</h2>
+  <p class="lede">The smallest step, and the one live today: replace the password with a passkey or a
+  wallet, and make the sign-in proof post-quantum.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Any website with a login <span class="tag t-live">live today</span></h3>
+      <p>One &ldquo;Continue with Passkey&rdquo; button. The site stores public data only.</p>
+      <ul class="gets">
+        <li>No password to store, reset or leak.</li>
+        <li>A sign-in proof bound to that one site, so a fake site cannot reuse it.</li>
+        <li>The same qID on phone, laptop and a new device.</li>
+      </ul>
+      <div class="eg">Running on bonuz ID.</div>
+    </div>
+    <div class="card">
+      <h3>Online shops <span class="tag t-live">live today</span></h3>
+      <p>Customer accounts without passwords, from the first visit to the checkout.</p>
+      <ul class="gets">
+        <li>No account takeovers from stolen password lists.</li>
+        <li>No &ldquo;forgot password&rdquo; emails at checkout.</li>
+        <li>A shop that takes BTX gets the customer&rsquo;s address from the same sign-in.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Games and communities <span class="tag t-live">live today</span></h3>
+      <p>The login is the whole account system: no email, no password, no user database to protect.</p>
+      <ul class="gets">
+        <li>Players keep one identity across games.</li>
+        <li>Scores and items can be tied to a BTX address.</li>
+      </ul>
+      <div class="eg">Quantum Reflex keys its leaderboard by BTX address: <a href="https://play.qid.dev" target="_blank" rel="noopener">play.qid.dev</a>.</div>
+    </div>
+    <div class="card">
+      <h3>Apps and software companies <span class="tag t-live">live today</span></h3>
+      <p>Staff and customer sign-in with one button, and no password database to leak.</p>
+      <ul class="gets">
+        <li>qID Connect: BTX wallet sign-in in 15 to 30 minutes, with a server SDK and a widget.</li>
+        <li>A dashboard to register an app and check it from the outside.</li>
+      </ul>
+      <div class="eg"><a href="/connect/integrate/" target="_blank" rel="noopener">Integration guide</a> &middot; <a href="https://dashboard.qid.dev" target="_blank" rel="noopener">Dashboard</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="money" aria-labelledby="money-h">
+  <div class="kicker">Money and digital assets</div>
+  <h2 id="money-h">Where a stolen key costs real money.</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Banks and payment companies <span class="tag t-pilot">pilot</span></h3>
+      <p>Customer sign-in and payment approval on the NIST standards.</p>
+      <ul class="gets">
+        <li>Transaction signing with keys that stay safe after quantum computers arrive.</li>
+        <li>Encryption for records that must stay private for decades.</li>
+        <li>A written, drilled plan for the day a method breaks.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Exchanges and custodians <span class="tag t-audit">after the audit</span></h3>
+      <p>Cold storage on keys that do not depend on lattice math.</p>
+      <ul class="gets">
+        <li>Vaults with hash-based keys only (SLH-DSA), a daily key and a recovery key.</li>
+        <li>A switch-off of the lattice signatures, tested on a real BTX test chain.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Wallets and blockchains <span class="tag t-live">live today</span></h3>
+      <p>Post-quantum addresses, byte for byte what the BTX node makes.</p>
+      <ul class="gets">
+        <li>One seed for every chain a user holds.</li>
+        <li>Test vectors that let a second implementation prove every byte.</li>
+      </ul>
+      <div class="eg">Used by PQ Wallet for BTX, EasyBTX and the bonuz app.</div>
+    </div>
+    <div class="card">
+      <h3>People who hold crypto <span class="tag t-live">live today</span></h3>
+      <p>One backup, 24 words on paper, for BTX, Bitcoin, Solana and EVM wallets.</p>
+      <ul class="gets">
+        <li>BTX is post-quantum today.</li>
+        <li>Bitcoin, Solana and Ethereum still use classic keys, and qID labels them that way.</li>
+      </ul>
+      <div class="eg">Bitcoin and Solana are in beta on bonuz ID.</div>
+    </div>
+  </div>
+  <p class="more"><a href="#apply">Apply for a pilot &rarr;</a></p>
+</section>
+
+<section id="institutions" aria-labelledby="inst-h">
+  <div class="kicker">Institutions</div>
+  <h2 id="inst-h">Records that must hold for decades.</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Governments and public services <span class="tag t-pilot">pilot</span></h3>
+      <p>A digital identity the citizen holds, not a central database.</p>
+      <ul class="gets">
+        <li>Signatures on documents and records that stay checkable after quantum computers arrive.</li>
+        <li>Recovery with 24 words, with no office visit needed.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Defense and critical infrastructure <span class="tag t-pilot">pilot</span></h3>
+      <p>Systems and communications protected at the largest standard sizes.</p>
+      <ul class="gets">
+        <li>ML-KEM-1024 and category 5 SLH-DSA roots.</li>
+        <li>Three independent locks on every message.</li>
+        <li>Keys that can change method without a new identity.</li>
+      </ul>
+      <div class="eg">qID has no national security certification today. That work would be done with a partner.</div>
+    </div>
+    <div class="card">
+      <h3>Healthcare and insurance <span class="tag t-pilot">pilot</span></h3>
+      <p>Patient and policy records must stay private for a lifetime.</p>
+      <ul class="gets">
+        <li>Post-quantum encryption against data taken today and opened later.</li>
+        <li>Patients and staff sign in without passwords.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Law firms, notaries and archives <span class="tag t-pilot">pilot</span></h3>
+      <p>Contracts, deeds and records that must be provable long after they are signed.</p>
+      <ul class="gets">
+        <li>Signatures under a hash-based root, which does not depend on lattice math.</li>
+        <li>Each kind of signed object is signed under its own context, so one cannot pass as another.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Universities and researchers <span class="tag t-live">live today</span></h3>
+      <p>A written design, byte-exact test vectors and a break drill to check.</p>
+      <ul class="gets">
+        <li>The paper and the test vectors are public.</li>
+        <li>Real findings get credit.</li>
+      </ul>
+      <div class="eg"><a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a> &middot; <a href="/vectors.json" target="_blank" rel="noopener">Test vectors</a></div>
+    </div>
+    <div class="card">
+      <h3>Security auditors <span class="tag t-live">live today</span></h3>
+      <p>Please try to break it. Report privately and get credit.</p>
+      <ul class="gets">
+        <li>Every fix lands with a test that failed before it.</li>
+      </ul>
+      <div class="eg"><a href="https://github.com/MendeMatthias/qid-connect-skill/security/advisories/new" target="_blank" rel="noopener">GitHub security advisories</a> &middot; <a href="/.well-known/security.txt" target="_blank" rel="noopener">security.txt</a></div>
+    </div>
+  </div>
+  <p class="more"><a href="#apply">Apply for a pilot &rarr;</a></p>
+</section>
+
+<section id="apply" aria-labelledby="apply-h">
+  <div class="kicker">How to start</div>
+  <h2 id="apply-h">Try it, build it, or apply.</h2>
+  <ol class="steps">
+    <li><span><b>Try it yourself.</b> Sign in with a passkey on <a href="https://bonuz.id/app" target="_blank" rel="noopener">bonuz ID</a>, or run the whole sign-in in the <a href="/connect/" target="_blank" rel="noopener">browser demo</a>, with no wallet needed.</span></li>
+    <li><span><b>Developers: build it in.</b> Follow the <a href="/connect/integrate/" target="_blank" rel="noopener">integration guide</a> and register your app on the <a href="https://dashboard.qid.dev" target="_blank" rel="noopener">dashboard</a>.</span></li>
+    <li><span><b>Businesses and institutions: apply.</b> For a pilot, an integration, a licence or support, write to <a href="mailto:hello@bonuz.tech?subject=qID%20application">hello@bonuz.tech</a> with &ldquo;qID&rdquo; in the subject. The button below fills in the questions.</span></li>
+  </ol>
+  <div class="fields">
+    <b>What to tell us</b>
+    <ul>
+      <li>Your organisation and your sector.</li>
+      <li>What you want to protect: sign-in, payments, records, messages or something else.</li>
+      <li>What you need: a pilot, an integration, a licence or support.</li>
+      <li>Your timeline, and who we should talk to.</li>
+    </ul>
+  </div>
+  <div class="cta">
+    <a class="btn btn-primary" href="mailto:hello@bonuz.tech?subject=qID%20application&amp;body=Organisation%3A%20%0ASector%3A%20%0AWhat%20we%20want%20to%20protect%3A%20%0AWhat%20we%20need%20(pilot%2C%20integration%2C%20licence%20or%20support)%3A%20%0ATimeline%3A%20%0AContact%3A%20%0A">Apply by email</a>
+    <a class="btn btn-ghost" href="https://bonuz.id/app" target="_blank" rel="noopener">Try it on bonuz ID &rarr;</a>
+    <a class="btn btn-ghost" href="/qid-paper.pdf" target="_blank" rel="noopener">Read the paper</a>
+  </div>
+  <div class="honest">
+    <b>The honest line:</b> built on the NIST post-quantum standards, and pending the independent
+    audit. None of our own attack tests has broken qID so far. That is a good sign, not a proof. We
+    never say &ldquo;unbreakable&rdquo;.
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/#work-with-us">Work with us</a>
+      <a href="/connect/" target="_blank" rel="noopener">Live demo</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
+      <a href="/history/">Timeline</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const stored = localStorage.getItem('qid.theme');
+  const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+  function apply(theme) { theme === 'light' ? root.setAttribute('data-theme', 'light') : root.removeAttribute('data-theme'); }
+  apply(stored || (systemLight.matches ? 'light' : 'dark'));
+  systemLight.addEventListener('change', (e) => { if (!localStorage.getItem('qid.theme')) apply(e.matches ? 'light' : 'dark'); });
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const next = root.hasAttribute('data-theme') ? 'dark' : 'light';
+    localStorage.setItem('qid.theme', next);
+    apply(next);
+  });
+})();
+</script>
+
+</body>
+</html>
