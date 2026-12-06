@@ -6,7 +6,7 @@
 // Use: <div data-qid-ai-prompt></div> and <script src="https://qid.dev/ai/ai-prompt.js" defer></script>.
 // A container that already holds a <pre> and a <button> keeps them: the <pre> gets this prompt and the
 // button opens the pop-up. An empty container gets both made for it.
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 (function () {
   "use strict";
 

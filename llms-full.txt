@@ -10,7 +10,7 @@
 > audit is the last step. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
 > login SDK) is at 1.7.2. The technical paper is v0.5 (draft for review, 4 Dec 2026):
 > https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
-> Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: MIT.
+> Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: Apache-2.0.
 
 ## What qID is
 
@@ -148,7 +148,8 @@ custodians (post-quantum identity, signing and encryption on the NIST standards)
 - Builder: bonuz technology DMCC, Dubai Multi Commodities Centre, United Arab Emirates.
 - Origin: built for about six months; the first commit was on 30 May 2026. It started when the team
   discovered BTX, a chain with post-quantum signatures from its first block, and began building
-  infrastructure for it. MIT-licensed; full open source is planned after the independent reviews.
+  infrastructure for it. Licensed under the Apache License 2.0; the source will be published with
+  the first public release.
 - Not affiliated with BTX: the builders are not BTX core members and not affiliated with the BTX
   team. BTX's rules, including any ML-DSA switch-off on mainnet, are the BTX team's decisions.
 - Cooperation: hello@bonuz.tech (subject "qID").
@@ -204,8 +205,9 @@ QR poll returns status confirm before done."
   corrects v0.4 on hedged SLH-DSA signing, on BTX having no public testnet, on what the domain tags
   protect (KI-1), and on qID Login being live.
 - Conformance vectors (JSON, the v0.6.2 file): https://qid.dev/vectors.json
-- Source: qID core and qID Login are MIT-licensed. Their repositories stay private while independent
-  reviewers and accuracy work continue; full open source is planned after that.
+- Source: qID is licensed under the Apache License 2.0. The source will be published with the first public release.
+  This covers qID core, qID Login and this website. The core and Login repositories stay private
+  until then.
 - qID Connect source pack (server SDK + widget + examples + skill, MIT): https://qid.dev/connect/qid-connect-latest.zip
 - Version-pinned packs: https://qid.dev/connect/qid-connect-<version>.zip (current: 1.7.2)
 - Hosted widget (one-line import, auto-updating UI; version-pinned copies at widget-<version>.js): https://qid.dev/connect/widget.js
