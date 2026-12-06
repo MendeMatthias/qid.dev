@@ -12,7 +12,7 @@
 //   - an address that prefills the prompt grows past the length ai-prompt.js allows.
 // So a new pack copied into connect/ cannot go out with an old prompt: bump the version in
 // ai/ai-prompt.js, paste the same text into ai/index.html, and run this again.
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

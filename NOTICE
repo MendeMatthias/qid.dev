@@ -1,0 +1,14 @@
+qID website (qid.dev)
+Copyright 2026 Matthias Mende
+
+Licensed under the Apache License, Version 2.0. See the file LICENSE.
+
+The qID Connect packs and widget files in connect/ are published under the
+MIT License, as stated inside each of them, with the notices of the
+libraries they bundle, and stay MIT.
+
+This product includes software developed by third parties.
+mintstudio/qid-verify.bundle.js bundles @noble/post-quantum, @noble/hashes,
+@noble/curves and @scure/base, each under the MIT License. ai/ai-prompt.js
+includes icons from @lobehub/icons-static-svg, under the MIT License. Their
+copyright notices and licence texts are in THIRD-PARTY-NOTICES.md.
