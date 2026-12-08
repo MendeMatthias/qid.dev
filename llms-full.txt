@@ -8,7 +8,7 @@
 > 0.6.2 is live (1 Dec 2026, every finding of the 1 December audits fixed). qID 0.7 is the current
 > design: spec frozen on 2 Dec 2026 (now revision 7), in audit now, not tagged; the independent human
 > audit is the last step. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
-> login SDK) is at 1.7.2. The technical paper is v0.5 (draft for review, 4 Dec 2026):
+> login SDK) is at 1.7.2. The technical paper is 0.7.1 (draft for review, 9 Dec 2026):
 > https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
 > Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: Apache-2.0.
 
@@ -43,7 +43,7 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
 
 ## Key facts (verified, with sources in the code)
 
-- Phone timings, 0.7 (paper v0.5, Table 3b; measured 3 Dec 2026 in each phone's browser with the
+- Phone timings, 0.7 (paper 0.7.1, Table 3b; measured 3 Dec 2026 in each phone's browser with the
   real 0.7 code). Sign-in SLH-DSA-SHA2-256f, first signature: 153 ms on an iPhone 17 Pro Max,
   341 ms on an iPhone 11, 751 to 870 ms on a Galaxy Note9, 932 to 969 ms on an iPhone 6s. Root
   SLH-DSA-SHA2-256s, one signature: 1.63 s, 3.52 s, 7.65 to 7.72 s and 9.51 s. FrodoKEM-1344:
@@ -99,7 +99,7 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
 2. May 2026: an independent cryptographer reviewed an early version and found no flaw in the
    cryptography itself. A signer-level issue found later (KI-1, high severity: up to 0.5 the identity root
    would sign any 32-byte value handed to it as a spend, so a forged attestation could be signed) was fixed in 0.6.0. It is the one
-   high-severity finding in released code so far. The paper (v0.5, section 7.6) lists every review
+   high-severity finding in released code so far. The paper (0.7.1, section 7.6) lists every review
    with its date.
 3. 0.7 so far: two internal audits (the second on 5 Dec 2026) and two checks by an outside
    developer. No Critical or High finding; every Medium and Low finding is fixed, each with a test
@@ -200,11 +200,17 @@ QR poll returns status confirm before done."
 ## Documents
 
 - Who can use qID, by sector, and how to apply: https://qid.dev/for/
-- Technical paper (PDF, v0.5 draft for review, 4 Dec 2026, 41 pages; describes core 0.6.2, the 0.7 design in audit, and qID Login): https://qid.dev/qid-paper.pdf
+- Questions and answers (stolen seed, what a site stores, passkeys, wallet sign-in, key changes): https://qid.dev/faq/
+- Technical paper (PDF, 0.7.1 draft for review, 9 Dec 2026, 52 pages; describes core 0.6.2 (live), core 0.7.0 (released on 8 Dec 2026, in no product yet), the unreleased 0.7.1 work, qID Login, applications and wallets): https://qid.dev/qid-paper.pdf
 - The same paper as plain text, after this file: https://qid.dev/llms-full.txt
-- What v0.5 changed: it adds the lattice news of 30 Nov 2026, the whole 0.7 design, the phone
+- What 0.7.1 changed: core 0.7.0 is released (tag v0.7.0, 8 Dec 2026) and the specification is at
+  revision 9; the revealed-key rules follow the login key, and a login key that leaves the wallet
+  counts as revealed from then on; a new section 9 on applications, with the application sheet for
+  connected devices (no device runs qID today); a new section 10 on wallets (BTX is post-quantum;
+  Bitcoin, Solana and EVM are classical until their chains change; plans are marked as plans).
+- What v0.5 changed: it added the lattice news of 30 Nov 2026, the whole 0.7 design, the phone
   timings on four phones, the emergency plan and break drill, and a dated list of every review; it
-  corrects v0.4 on hedged SLH-DSA signing, on BTX having no public testnet, on what the domain tags
+  corrected v0.4 on hedged SLH-DSA signing, on BTX having no public testnet, on what the domain tags
   protect (KI-1), and on qID Login being live.
 - Conformance vectors (JSON, the v0.6.2 file): https://qid.dev/vectors.json
 - Source: qID is licensed under the Apache License 2.0. The source will be published with the first public release.
@@ -245,17 +251,17 @@ audit is the proof. It does not claim to be "unhackable" or "the most secure".
 
 ---
 
-# Full text: qID technical paper v0.5 (draft for review, 4 December 2026)
+# Full text: qID technical paper 0.7.1 (draft for review, 9 December 2026)
 
 The PDF of the same text: https://qid.dev/qid-paper.pdf
 
 # qID: A Post-Quantum Identity Construction
 
-**One seed for every key, on the NIST post-quantum standards: core 0.6.2 (live), the 0.7 design (in audit), and qID Login**
+**One seed for every key, on the NIST post-quantum standards: core 0.6.2 (live), core 0.7.0 (released), and qID Login**
 
 **Mende Matthias** · bonuz technology DMCC, Dubai · qid.dev
 
-Technical Report, v0.5 (draft for review) · December 2026 · *Preprint, pending independent audit*
+Technical Report, 0.7.1 (draft for review) · December 2026 · *Preprint, pending independent audit*
 
 > *“Self-custody and self-sovereignty are human rights. In the quantum age, defending them is an
 > engineering duty, not a feature.”*
@@ -271,17 +277,25 @@ cryptography**. It composes the three NIST post-quantum standards of August 2024
 ML-DSA (FIPS 204) and SLH-DSA (FIPS 205), with HKDF, SHA-2, SHA-3, X25519 and AES-256-GCM, and in
 its 0.7 design adds FrodoKEM as a third, independent key-encapsulation lock.
 
-This revision describes three things and keeps them apart. **Core 0.6.2** is the live release
-(1 December 2026): a hash-based identity root (SLH-DSA-SHAKE-128s), lattice sign-in and spend keys
+This revision describes three things and keeps them apart. **Core 0.6.2** is the release the
+products run (1 December 2026): a hash-based identity root (SLH-DSA-SHAKE-128s), lattice sign-in and spend keys
 (ML-DSA-44), and hybrid ML-KEM-768 + X25519 encryption, byte-exact to the BTX blockchain and
-verified against its node. **The 0.7 design** (specification frozen at revision 4 on 2 December
-2026, now in audit) answers the lattice result published on 30 November 2026 with one rule:
+verified against its node. **Core 0.7.0** (released on 8 December 2026; specification frozen on
+2 December 2026; built to its revision 8 of 8 December) answers the lattice result published on 30 November 2026 with one rule:
 hash-based signatures wherever qID decides, at the highest level it can afford. New identities
 sign in with SLH-DSA-SHA2-256f and hold a category 5 SLH-DSA-SHA2-256s root that is no longer the
 on-chain recovery key; relying parties accept hash-based sign-ins only by default; encryption
 binds ML-KEM-1024, X25519 and FrodoKEM-1344 into one key; and a possible switch-off of ML-DSA
-spends on BTX was rehearsed end to end on a test chain (30 of 30 checks). **qID Login** (§8) is a
+spends on BTX was rehearsed end to end on a test chain (30 of 30 checks). The specification has since
+reached revision 9, a change of text that core 0.7.0 already meets. **qID Login** (§8) is a
 passkey web sign-in built on the core, live on login.qid.dev and on bonuz ID since November 2026.
+
+qID began with BTX. BTX built SLH-DSA and ML-DSA into the consensus of a live blockchain, and that
+was the inspiration and the starting point for this work (§1.1). The login is the larger use: §9
+covers applications, from websites and banks to the application sheet for connected devices, and
+says what runs today and what is not built. The same 24 words also open Bitcoin, Solana and EVM
+wallets. qID derives those keys and they work, but they are classical and **not** post-quantum;
+only the BTX wallet is. §10 says which wallet is which and what is planned.
 
 We specify canonical byte layouts, publish conformance vectors, and describe a verification method
 built from NIST known-answer tests, differential testing against reference C code, property-based
@@ -289,17 +303,28 @@ fuzzing, mutation testing and *negative-space tests*. We report measured costs o
 category 5 hash-based sign-in signs in 0.34 s on an iPhone 11 and 0.75 to 0.87 s on a 2018 Android
 phone; a category 5 root signature takes 3.5 s and 7.7 s on the same phones. We close with an
 honest security analysis, an emergency plan for the break of any one method, and the audit status:
-none of our own attack tests has broken qID so far, which is a good sign and not a proof. The
-outside audit is the proof, and it has not happened yet.
+none of our own attack tests has broken qID so far, and an external audit of the 0.7 code has no
+finding open, which is a good sign and not a proof. The independent human audit is the proof, and
+it has not happened yet.
 
-**Status at a glance (4 December 2026).**
+**Status at a glance (8 December 2026).**
 
-1. **Live:** qID core 0.6.2 is the current release (1 December 2026). PQ Wallet for BTX, EasyBTX
-   and the bonuz app vendor the core, each pinning its own snapshot (§9). qID Login 0.5.1 runs on
+1. **Live:** qID core 0.6.2 (1 December 2026) is the core the products run. PQ Wallet for BTX, EasyBTX
+   and the bonuz app vendor it, each pinning its own snapshot (§11). qID Login 0.5.1 runs on
    login.qid.dev and on bonuz ID, marked Beta.
-2. **Designed, built, in audit:** qID 0.7 (specification revision 4, frozen 2 December 2026). No
-   product runs it yet, and it gets no release tag before the audits in §7.6.
-3. **Not done:** the independent human audit. Until it is done, nobody should treat qID as audited
+2. **Released, not yet in a product:** qID core 0.7.0 (8 December 2026; specification frozen
+   2 December 2026; built to its revision 8 of 8 December). It was tagged after the audits in §7.6, with every
+   finding fixed and the full proof run again. No product runs it yet.
+3. **On the main branch, in no release:** 0.7.1 is in progress. This paper was compared with the
+   core repository at commit `3c006b3`, where the package version is `0.7.1-dev` and `v0.7.0` is
+   the latest tag. It holds specification revision 9 (text only) and one longer refusal text. No
+   key, address, script, sighash, vector or consumer snapshot changes. This paper is numbered
+   0.7.1 after that state of the core, not after a release.
+4. **Not post-quantum, and labelled:** the Bitcoin, Solana and EVM wallets of the same 24 words
+   (§10).
+5. **Not built:** a qID inside a device. qID has not been tested on device hardware, and no
+   device runs it (§9).
+6. **Not done:** the independent human audit. Until it is done, nobody should treat qID as audited
    for real money.
 
 ---
@@ -328,6 +353,14 @@ relying party learn that a key was rotated away? How is an encryption key bound 
 so it cannot be substituted in transit? And, for an identity people use to sign in to websites:
 where does the seed live, how does a person get it back on a new device, and what does a website
 learn? qID is a concrete answer to these questions, built exclusively from standardized components.
+
+**Where qID started.** The inspiration came from BTX. BTX is a blockchain whose consensus has
+checked post-quantum signatures from its first block: a lattice signature, ML-DSA, for the everyday
+spend and a hash-based one for the recovery branch of every address, which has been SLH-DSA as
+FIPS 205 defines it since the migration of §4.3 (§3.2). Seeing both standards in use on a live chain was
+the starting point. A BTX address already held a lattice key and a hash-based key from one seed;
+qID asks what else that seed can be: a sign-in, an identity root, an encryption key, and the same
+thing for a device. We are not BTX core members and not affiliated with the BTX team.
 
 ### 1.2 November 2026: a new attack on lattice math
 
@@ -390,8 +423,9 @@ qID does not propose new cryptographic schemes, does not claim security proofs b
 its standardized components, and does not claim quantum safety for its classical components:
 the secp256k1 EVM key (in the core, disabled by default; in qID Login, used for one signature at
 sign-up, §8.8), the X25519 half of hybrid encryption (which only ever *adds* to security, §5.3),
-and, in qID Login, the passkey, its cloud sync, and the TLS connections around the login page
-(§8.10). A qID Login sign-in proof is post-quantum. The things around it are not, and this paper
+the Bitcoin and Solana wallets of the same 24 words (§10), and, in qID Login, the passkey, its
+cloud sync, and the TLS connections around the login page (§8.10). A qID Login sign-in proof is
+post-quantum. The things around it are not, and this paper
 says which is which.
 
 ## 2. Preliminaries
@@ -422,7 +456,7 @@ The 0.7 design (§5.4) moves every signature that qID itself chooses to SLH-DSA,
 a phone can afford it, and adds two more foundations to encryption. Its defaults are in Table 1b.
 BTX consensus still fixes ML-DSA-44 and SLH-DSA-SHAKE-128s for on-chain keys, so those stay.
 
-**Table 1b. Defaults of the 0.7 design (frozen specification, revision 4, 2 December 2026).**
+**Table 1b. Defaults of core 0.7.0 (frozen specification, revision 8, 8 December 2026).**
 
 | Role | Scheme | Registry id | NIST cat. | Public key | Signature / CT |
 |---|---|---|---|---|---|
@@ -436,7 +470,8 @@ BTX consensus still fixes ML-DSA-44 and SLH-DSA-SHAKE-128s for on-chain keys, so
 | On-chain spend (fixed by BTX) | ML-DSA-44 | 0x0001 | 2 | 1,312 B | 2,420 B |
 | On-chain recovery, vault, swap (fixed by BTX) | SLH-DSA-SHAKE-128s | 0x0011 | 1 | 32 B | 7,856 B |
 
-FrodoKEM-976 (0x0221, category 3) is the listed alternative to 1344. A typical 0.7 sign-in proof
+Revision 9 of the specification (8 December 2026) changes no row of this table. FrodoKEM-976
+(0x0221, category 3) is the listed alternative to 1344. A typical 0.7 sign-in proof
 (256f key, 256s root) is about 80 KB raw and 160 KB as hex JSON; with a 128f key it is about 95 KB
 as JSON.
 
@@ -610,6 +645,7 @@ okm = HKDF-SHA256(ikm = s, salt = "BTX-qID/kdf-0.7",
 | `qid/vault-view` | vault number | the viewing secret of a vault |
 | `qid/vault-heir` | vault number | reserved; 0.7 derives no key under it |
 | `qid/swap` | index | HTLC claim and refund keys, one index per swap |
+| `qid/swap-mldsa44` | index | ML-DSA-44 keys of BTX's swap lock (revision 7; the row is in the specification, not in the pinned registry file) |
 
 Labels contain no zero byte and each label's fields have a fixed length, so `info` is injective.
 One key, one role: no key under one label is ever used under another.
@@ -711,14 +747,31 @@ None of these changes consensus or any existing byte.
    wallet chain, `mr(mldsa(m/87'/0'/0'/c/i), pk_slh(m/87'/0'/0'/c/i))`, which is what btxd's own
    descriptor wallet derives, so a seed imported into the node sees the same addresses. It still
    scans the older identity-rotation family. At `(0, 0)` both families are the same address.
+   For every other `(c, i)` the two families give two different addresses that hold the **same**
+   ML-DSA login key and differ only in the other leaf. So every rule below about a revealed key
+   follows the login key, not the script (specification revision 8).
 2. **The address book.** A list of every address of the seed, as scripts with no keys, so the wallet
    shows one balance across addresses, shows it while locked, and exports a watch-only list. It is
    watched by script, never by the `mr()` descriptor, because the descriptor contains the ML-DSA key.
-3. **An address is spent whole.** An ML-DSA public key is published when its address is spent through
-   its login leaf. A spend through that leaf must therefore take every coin the caller lists for that
-   address (`address_not_spent_whole`). A coin that arrives later at a revealed address is moved at
-   once, preferably through the hash-based recovery leaf. Fresh-address change exists and is off by
-   default until every app sharing a seed reads the address book.
+3. **A login key is spent whole.** An ML-DSA public key is published when either address of the key
+   is spent through its login leaf. A spend through that leaf must therefore take every coin the
+   caller lists at both addresses of that key (`address_not_spent_whole`). A coin that arrives later
+   at an address of a revealed key is moved at once, preferably through the hash-based recovery leaf.
+   Fresh-address change exists and is off by default until every app sharing a seed reads the address
+   book; it skips an address whose key is revealed at its other address.
+
+   **What counts as revealed.** A login key is revealed when its ML-DSA public key is public or in
+   another party's hands: a transaction spent the login leaf of either address, a 0.6 attestation
+   named the key, or the key left the wallet for another script. The third case is revision 9
+   (8 December 2026). btxd's own wallet can export a receive address's ML-DSA key (`exportpqkey`)
+   for a swap lock or a multisig. Such a key counts as revealed from the moment it leaves, whether
+   or not that script is ever spent, and through which leaf. Others hold it from then on: both sides
+   build a swap lock, and a multisig's co-signers hold every key. A spend is no signal either,
+   because a lock spent through its other leaf puts only this leaf's hash on chain. Core does not
+   watch the chain. It takes the revealed scripts as input, so the product passes the key's wallet
+   address as revealed as soon as it exports the key. A revealed script that the address book does
+   not list is refused, never skipped, and since the 0.7.1 work on the main branch that refusal
+   names this way out itself.
 4. **Vaults.** A `vault` address has two SLH-DSA-SHAKE-128s leaves (daily and recovery) and no ML-DSA
    key at all, so it has nothing to reveal. An optional third leaf is an opaque hash,
    `t_j = HMAC-SHA256(v, "BTX-qID/vault-tweak-v1" || be32(j))`, keyed by a viewing secret `v`. A
@@ -727,11 +780,23 @@ None of these changes consensus or any existing byte.
    gives watch-only, not unlinkability. An heir leaf was designed and then removed (2 December 2026):
    inheritance is a product of its own, and a hidden heir key is a quiet way for a dishonest product
    to take coins later. Both vault shapes are proven on btxd v0.34.16.
-5. **HTLCs take SLH-DSA keys only.** An ML-DSA key in either branch of a new lock is refused
+5. **qID's own HTLCs take SLH-DSA keys only.** An ML-DSA key in either branch of a new lock is refused
    (`p2mr_key_mldsa`), because an ML-DSA lock is how a swap gets stuck after a switch-off. This is the
    same rule as the swap core from 0.2.4 on. Existing ML-DSA locks can still be read and spent. Swap
    keys come from `qid/swap(index)`, one unused index per swap, and the index is written into the
    swap's rescue file so a restore from the seed finds the key.
+
+   **BTX's swap lock is a second key profile (revision 7, 5 December 2026).** BTX decided that its
+   swap lock holds ML-DSA-44 keys on both sides and that it takes no second lock form, so a wallet
+   that swaps with BTX's swap nodes has to build that lock. Core builds it only when the caller asks
+   for it by name (`keyProfile: 'ml-dsa-44'`), with keys from `qid/swap-mldsa44(index)`, a block
+   height as the locktime and the chain state as a required input. Nobody can spend such a lock
+   after a switch-off, so core refuses a new one whose refund height plus the margin reaches the
+   switch-off window, and holds the same rule before a reveal. The claim and the refund of a lock
+   that is already open are never refused for the switch-off: a refusal would only leave the coins
+   where nobody can move them later. Core's own swap keys (`qid/swap`, `qid/swap-mldsa44`) are
+   separate keys and never login keys, so the revealed-key rule of item 3 concerns only a product
+   that exports a login key from btxd's wallet into such a lock.
 
 ### 4.5 The ML-DSA switch-off and the chain-state input
 
@@ -880,13 +945,15 @@ as AEAD associated data, so swapping either component fails authentication; all-
 outputs (low-order points) are rejected on both sides. The recipient keys are attested (§5.1),
 so a substituted encryption key fails verification before any ciphertext is produced, which
 addresses the classic unauthenticated-KEM substitution attack. Neither mode provides forward
-secrecy (recipient keys are long-lived); ratcheting is future work (§9). qID Login does not use
+secrecy (recipient keys are long-lived); ratcheting is future work (§11). qID Login does not use
 encryption and leaves the KEM and X25519 keys out of its attestations.
 
-### 5.4 The 0.7 identity layer (designed and built, in audit)
+### 5.4 The 0.7 identity layer (released in 0.7.0)
 
-The 0.7 specification (frozen at revision 4 on 2 December 2026) follows six rules, accepted on
-1 December 2026 after the lattice result of §1.2:
+The 0.7 specification (frozen on 2 December 2026; core 0.7.0 is built to its revision 8 of 8 December) follows six rules, accepted on
+1 December 2026 after the lattice result of §1.2. Revision 9, of the same day and after the tag,
+changes one rule of the chain layer (§4.4, item 3) and no behaviour of core, so core 0.7.0
+implements it as it is:
 
 1. Hash-based wherever qID decides.
 2. Lattices only where BTX requires them, with the key unpublished until it spends.
@@ -911,7 +978,9 @@ FrodoKEM's 21.5 KB key.
 **Root rotation.** `rootrot-v2` is signed by the old root and accepted by a signature of the new root,
 so a rotation to a mistyped or foreign key cannot happen. `qid_id` never changes. A relying party
 that has not pinned the new root counts the identity at the strength of its weakest unpinned root.
-Rotation is migration, not recovery: **root compromise stays terminal**.
+Rotation is migration, not recovery: **root compromise stays terminal**. An identity can rotate its
+root four times. A proof carries at most four rotations, so a fifth could not be shown to any
+relying party. Core does not count them; a product must not make a fifth.
 
 **The registry.** Suites and KEMs are rows of one JSON file, pinned by its SHA-256
 (`65d94d4a…017107`). An implementation refuses to start if the hash does not match. Each row has a
@@ -969,8 +1038,8 @@ phone we measured (a 2018 Samsung Galaxy Note9) encrypting and opening one takes
 
 The core reference implementation is commented JavaScript over the noble and scure cryptographic
 libraries [13], pinned to exact versions and bundled. At the 0.6.2 release `src/qid.js` had 3,184
-lines and the relying-party verifier `src/qid-verify.js` 412. With the 0.7 build on the main branch
-the source has 6,728 lines in all (`src/qid.js` 3,333; `src/qid-verify.js` 508; the rest are the
+lines and the relying-party verifier `src/qid-verify.js` 412. On the main branch at commit `3c006b3`
+the source has 7,374 lines in all (`src/qid.js` 3,605; `src/qid-verify.js` 619; the rest are the
 0.7 registry, codec, identity objects and relying party, the KEM combiner, a FrodoKEM implementation
 of 0.7's own, the wallet layer and the passkey helper).
 
@@ -978,7 +1047,9 @@ The noble hash and curve libraries have had independent audits. The pinned post-
 `@noble/post-quantum` 0.7.1, which supplies ML-KEM, ML-DSA and SLH-DSA, was self-audited by its
 author at version 0.6.1; we know of no independent audit of the version pinned here. The bundle
 makes zero network requests and contains zero `Math.random` call sites (enforced by test). Consumers
-vendor the bundle **byte-frozen** and hash-pinned (0.6.2: sha256 `4f627e1a…d70e`). CI proves the
+vendor the bundle **byte-frozen** and hash-pinned (0.6.2: sha256 `4f627e1a…d70e`; 0.7.0:
+`a8d096da…2f32`; the unreleased bundle on the main branch differs from 0.7.0's in one line, a
+refusal text, and is `20d9d4ff…ead7`). CI proves the
 bundle rebuilds byte-identically from the pinned source and publishes the (SHA-256 ↔ commit)
 provenance pair, upgrading the pin from "same bytes as before" to "bytes of *this* reviewable
 source." qID Login vendors the core bundle this way (its `vendor/qid-core`, with both hashes pinned
@@ -1008,16 +1079,19 @@ For 0.7 the same layers were extended, and three more were added:
    passes all 200 entries of the official KAT files, and its error sampler was checked on all 65,536
    inputs. A differential run against the reference C implementation found zero differences in
    4,020 cases at the phase-4 gate (and 2,020 in a later rerun), corrupted ciphertexts included.
-7. **Mutation testing.** A script makes 513 deliberate faults in the source (a removed check, a
-   flipped comparison, a wrong constant), and the test suite must fail on each. All 513 are caught,
-   and CI checks that every mutant can be set up, after a full run found 12 that could not test what
-   they named.
+7. **Mutation testing.** A script makes deliberate faults in the source (a removed check, a
+   flipped comparison, a wrong constant), and the test suite must fail on each. At the tag `v0.7.0`
+   there were 683, all caught; the main branch has 685. CI checks that every mutant can be set up,
+   after a full run found 12 that could not test what they named.
 8. **Chain proofs and the break drill.** Every 0.7 chain feature was proven on btxd v0.34.16, and
-   the ML-DSA switch-off was rehearsed end to end (§4.5).
+   the ML-DSA switch-off was rehearsed end to end (§4.5). The release proof ran on btxd v0.34.16
+   and on v0.34.18.
 
 Conformance for an independent implementation is 7 positive and 65 negative vectors, each with the
-exact reason code, plus 64 pinned argument guards of the 0.7 builders. On the main branch the suite
-has about 670 unit tests, all passing, plus every regtest and the break drill. qID Login's own tests
+exact reason code, 40 negative vectors for core's own errors, and 64 pinned argument guards of the
+0.7 builders. At the tag `v0.7.0` the suite had 841 unit tests, all passing, plus 21 node test
+suites with 424 checks and the break drill (§7.6). The 0.7.1 work on the main branch adds tests
+and two mutants. qID Login's own tests
 are described in §8.11.
 
 ### 6.3 Performance on constrained targets
@@ -1201,12 +1275,12 @@ And one answer per case:
 3. **Hash functions weaken.** Roots move by root rotation to a different hash family (SHA2 and SHAKE
    sets are both registered).
 4. **Elliptic curves break.** The post-quantum core is not affected. The Bitcoin, Solana and EVM
-   wallets are, which is why they carry a label.
+   wallets are, which is why they carry a label (§10).
 5. **A bug in our own code.** In our view the most likely case: fix, release, and say so.
 
 ### 7.6 Reviews and audit status
 
-**None of our own attack tests has broken it so far; the outside audit is the proof.** What has
+**None of our own attack tests has broken it so far; the independent human audit is the proof.** What has
 happened, in order:
 
 1. **26 May 2026:** an independent cryptographer's review plus a line-by-line self-read. It found no
@@ -1226,10 +1300,46 @@ happened, in order:
    high/medium), all resolved in revision 2; repchic's review of revision 3, resolved in revision 4.
 8. **The 0.7 build:** a review of the encryption layer found no high, one medium and six lows, all
    fixed with tests and mutants.
+9. **3 to 4 December:** a fresh-context audit of the whole 0.7 scope: no critical, no high, one
+   medium, five lows and ten informational notes; the HTLC and swap paths came out clean. All six
+   findings are fixed, each with a failing test first and a mutant; the medium one is specification
+   revision 5.
+10. **4 December:** repchic's check of the 0.7 package: one low finding (a policy branch's fields
+    were not checked against its script, also present in 0.6.0 to 0.6.2) and four smaller points, all
+    fixed; specification revision 6. The full proof ran again on the fixed code: every unit test,
+    every mutant, every regtest and the break drill.
+11. **4 December:** repchic's re-run of the fixed package on two newer node builds: every regtest
+    passes; two new points (one low, also present in 0.5.0 to 0.6.2: a policy's network was fixed by
+    no script and no sighash; one informational), both fixed.
+12. **5 December:** a second internal audit in a fresh context: no critical, no high, one medium,
+    five lows and three informational notes. No finding moves coins or shows a key. All nine are
+    fixed; the auditor then reviewed the fixes, and the two informational points that review left
+    are fixed too.
+13. **5 to 6 December:** BTX's swap lock (specification revision 7, §4.4), then repchic's check of
+    it with his own swap core: the ten vector locks build to the same bytes on both sides, and a
+    whole swap passed on two node builds. One informational point, fixed.
+14. **6 to 8 December:** an external audit of the 0.7 code (issue #122 of the core repository). Its
+    first pass found one low finding (two addresses of a wallet hold one ML-DSA login key, and the
+    revealed-key rules compared scripts) and three notes, all fixed. Its update 1 found no new
+    finding and asked for three hardening points on that rule and four notes, all done. Its updates
+    2 and 3, on the final code and on specification revision 8, have no finding.
+15. **7 to 8 December:** repchic's two re-runs of the fixed code, each on three node builds: every
+    test passes. The first gave two low points and one note, all answered in the API documentation
+    and in specification revision 8. The second has no finding; it added one sentence to the API
+    documentation and left one error text for the next release.
+16. **8 December:** specification revision 8, text only: it writes down what the code does since the
+    external audit's fixes. The full proof passed on the release tree: 841 unit tests, all 683
+    mutants caught, 21 node test suites with 424 checks on btxd v0.34.16 and on v0.34.18, and the
+    break drill. Then the tag `v0.7.0`.
+17. **8 December, after the tag:** repchic's check of the tagged code (commit `74a31f9`) led to
+    specification revision 9 (§4.4, item 3), text only. One refusal text, left for the next
+    release by his earlier check (item 15), got its extra sentence. No rule of core, no vector and
+    no reason code changed. repchic proposed the sentence of
+    revision 9; neither reviewer has read the revision as it was written. This work is on the main
+    branch (commit `3c006b3`) and in no release.
 
-Still to come before any 0.7 release (no `v0.7.0` tag before them): a fresh-context audit of the
-whole 0.7 scope, then repchic's check, then an **independent human audit**. The human audit is also
-pending for 0.6.2, and it is required before any wider real-value use. qID Login has had internal
+Still to come: an **independent human audit**. It is pending for 0.6.2 and for 0.7.0, and it is
+required before any wider real-value use. qID Login has had internal
 and AI-run reviews and no outside human review.
 
 ## 8. qID Login: the identity as a web sign-in
@@ -1238,7 +1348,7 @@ qID Login lets any website accept a qID as its sign-in, with the post-quantum pr
 site's own server. §8.1 to §8.11 describe the design as of qID Login 0.4.1 (commit `f26509b`,
 18 November 2026). §8.12 lists what changed after it. qID Login has served `login.qid.dev` since
 25 November 2026 (0.4.4), and bonuz ID offers it as a sign-in, marked Beta. The current version is
-0.5.1. It runs on core 0.6 formats; the move to the 0.7 objects is planned after the 0.7 audits.
+0.5.1. It runs on core 0.6 formats; the move to the 0.7 objects is planned and not done.
 
 **Terms.** In this section an *identity* is a qID Login identity, named by its `qid_id`, and the
 *root* is its identity root. That is a different key from the core identity of §5 and §7.1 (the
@@ -1333,7 +1443,9 @@ only as strong as the weaker of the two.
 **Wallets stay on the master seed.** The 24 words open the same BTX and EVM wallets in any wallet
 that takes them, and that never changes. Note that the qID core can also derive an EVM key (BIP-32
 on the raw seed, §1.4); qID Login does not use it. It uses the BIP-39 seed of the words, so that
-any common wallet shows the same address for the same 24 words.
+any common wallet shows the same address for the same 24 words. The Bitcoin and Solana wallets
+added in 0.5.0 (§8.12) come from the same BIP-39 seed. §10 lists every wallet with its signature
+scheme.
 
 **Private networks.** By default every site sees the same user id (the *shared* network). A site
 may instead name a private network, a domain it controls (it must be the site's own host or a parent of it,
@@ -1475,7 +1587,7 @@ The 24 words are not the daily way in. They are for a person who lost their pass
 ### 8.6 The sign-in proof: the qID Login profile of sign-in v3
 
 qID Login implements a small, fixed profile of the sign-in v3 draft (in the qID core repository),
-in its own MIT-licensed protocol package. Byte layouts, with `lp(x) = compactSize(|x|) || x`:
+in its own protocol package, licensed under Apache-2.0. Byte layouts, with `lp(x) = compactSize(|x|) || x`:
 
 ```
 login-v3   = 0x03 || u16BE(suite) || qid_id(32) || key_id(32) || nonce(32)
@@ -1698,7 +1810,7 @@ Firebase adapters are tested against token shapes only. **No outside human has r
 3. **27 November, 0.5.0: wallet addresses, Beta.** A Bitcoin address (BIP-84, `bc1q…`) and a Solana
    address (`m/44'/501'`), each with a signed proof that binds it to the qID (`qid-wallet-link-v1`).
    They are behind a build switch, on for bonuz ID only. These are classical keys and carry that
-   label (§1.4).
+   label (§1.4, §10).
 4. **28 November, 0.5.1:** strict signature checks for those proofs: Solana ed25519 without the
    permissive ZIP-215 rules, and Bitcoin signatures in low-S form only.
 5. **30 November to 1 December: pre-audit fixes.** End-to-end tests of a sign-in with an SLH-DSA
@@ -1706,7 +1818,255 @@ Firebase adapters are tested against token shapes only. **No outside human has r
    week of minutes, never past 2^30); strict base64 everywhere; a proof that carries a root rotation
    chain is refused (qID Login has none yet); and a relying-party allow-list of sign-in suites.
 
-## 9. Deployment status and future work
+## 9. Applications: every login and every device
+
+Wallets are one use of a qID (§10). The larger one is the login. Everything that is connected has
+a login today, from a water kettle to a nuclear silo, and almost all of them rest on a password or
+on an elliptic-curve key. qID is meant for all of them: the same construction, at the same
+strength, at every level of that scale. This section says where it runs today, where it is a pilot
+or a plan, and what is not built.
+
+The scale is a picture of the problem, not a list of customers. qID has no national security or
+military certification, no such system uses it, and nothing in this paper should be read to
+suggest otherwise.
+
+### 9.1 Where qID applies, and where it runs today
+
+**Table 10. Applications by field, with their status as qid.dev shows it.**
+
+| Field | What qID does there | Status |
+|---|---|---|
+| Websites, shops, games, apps | Replaces the password with a passkey or a BTX wallet sign-in. The site stores public data only, and a proof made for one site is useless on another | **Live** (qID Login, qID Connect) |
+| Wallets and blockchains | Post-quantum BTX addresses, byte for byte what the BTX node makes; one seed for every chain a person holds (§10) | **Live** (core 0.6.2) |
+| Banks and payment companies | Customer sign-in and payment approval on the NIST standards, transaction signing with post-quantum keys, encryption for records that must stay private for decades, and a drilled plan for the day a method breaks (§7.5) | Pilot |
+| Exchanges and custodians | Vaults with hash-based keys only, and a tested switch-off of the lattice signatures (§4.4, §4.5) | Released in core 0.7.0, in no product yet |
+| Governments, healthcare, law, archives | An identity the person holds; signatures and records that stay checkable for decades | Pilot |
+| Defense and critical infrastructure | The largest standard parameter sets, three independent locks on a message, keys that can change method without a new identity (§5.4, §5.5) | Pilot. No national security certification |
+| Connected devices | The owner signs in to the device's app, or the device holds a qID of its own (§9.2 to §9.4) | The first can be built today. The second is not built |
+
+**Where it runs today.** These are the uses qid.dev lists:
+
+1. **bonuz ID** offers qID Login, one "Continue with Passkey" button (§8.12). The Bitcoin and
+   Solana wallets are in beta there since 27 November 2026.
+2. **PQ Wallet for BTX,** a self-custodial desktop wallet, sends real value on BTX mainnet through
+   the qID core.
+3. **EasyBTX,** the BTX miner, sweeps mined coins with the core's sweep builder, and **the bonuz
+   app** uses the core for its BTX wallet.
+4. **qID Connect,** the sign-in with a BTX wallet, runs on btc2btx, on the game Quantum Reflex
+   (`play.qid.dev`, whose leaderboard is keyed by BTX address), on `build.qid.dev` and on the qID
+   Dashboard (`dashboard.qid.dev`).
+
+**qID has not been tested on device hardware. No device runs qID today.**
+
+**Banks, and why the licence is Apache-2.0.** We see bank applications as the main commercial
+opportunity: pilots, integration, licensing and support for institutions whose sign-ins, payment
+approvals and records have to hold for decades. That is the reason for the licence. Under
+Apache-2.0 a bank, or anyone else, can read the code, build on it and ship it without asking, and
+an institution that wants more than the code can work with us. No bank is among the live uses
+qid.dev lists today.
+
+### 9.2 The application sheet: twenty connected devices
+
+IoT Analytics expected 21.1 billion connected IoT devices by the end of 2025 [28], against about
+8 billion people. Most of them are sold with an account: the buyer signs in to the maker's app, and
+the device talks to the maker's servers. Each of those accounts is a password that can leak, and
+each device is a thing that should be able to prove what it is.
+
+A device meets qID in one of two ways.
+
+- **Way A, the person signs in to the device.** The owner signs in to the maker's app or site with
+  a qID, and the app controls the device. The device itself is unchanged.
+- **Way B, the device has a qID of its own.** The device holds a seed and signs for itself.
+
+```mermaid title="Figure 2. Two ways a device meets qID. Way A can be built with what is live. Way B is not built."
+flowchart LR
+    P["person's qID"] -->|"signs in (qID Login, qID Connect)"| M["maker's app or site"]
+    M -->|"controls"| D1["device, unchanged"]
+    D2["device with its own seed"] -->|"signs a challenge"| G["proof that it is genuine"]
+    D2 -->|"opens"| U["updates sealed for it"]
+    D2 -->|"derives"| A["its own BTX address"]
+```
+
+**Table 11. The application sheet: twenty connected devices.**
+
+| Group | Devices | Way A: the owner signs in (can be built today) | Way B: what a qID in the device would add (not built) |
+|---|---|---|---|
+| Kitchen and laundry | smart kettle, fridge, washer | One sign-in for the maker's app, with no password to leak | The appliance proves it is the maker's product before it takes an update |
+| Air and climate | air conditioner, air purifier, thermostat | The same sign-in for every member of a household | Commands accepted only with a fresh signed challenge, not a stored password |
+| Light and power | light bulb, smart plug | The same | A cheap device that still cannot be imitated by a copy |
+| Cleaning | robot vacuum | The same | Its map of the home encrypted to keys the owner holds |
+| Security and access | camera, doorbell, door lock | A sign-in proof bound to the maker's site, so a look-alike site cannot reuse it | The lock opens for a signed, single-use challenge; the camera's recordings are encrypted to the owner |
+| Media | speaker, TV | The same sign-in on every screen | Purchases approved by a signature, not by a stored card |
+| Network and office | router, printer | An admin sign-in with no default password | The router proves its firmware state to the owner; the printer accepts jobs from signed senders |
+| Wearable | watch | The watch as a second device of the person's own qID | Its own sign-in key under the owner's root, revocable when the watch is lost |
+| Mobility and energy | car, EV charger, drone | The owner's account with the maker | The car and the charger each hold a BTX address and settle a charge between themselves; the drone signs its flight log |
+
+The right-hand column describes uses. It does not describe features of a product, and no row of it
+has been built or tested.
+
+### 9.3 Way A: what can be built today
+
+Way A needs nothing new. A maker's app or site adds qID Login (§8) or qID Connect (§11) like any
+other site, the person signs in, and the site stores public data only. Everything in §8 applies
+unchanged, including its limits: the login page is the largest risk, and the passkey provider holds
+what makes the seed (§8.10). The device gains nothing by itself. It is as safe as the maker's
+servers and its own firmware were before.
+
+No device maker is among the uses qid.dev lists today.
+
+### 9.4 Way B: a qID inside the device
+
+What the construction already offers for a device that holds a seed:
+
+1. **An identity that is a formula.** The device's keys, its qID id and its BTX address all follow
+   from its seed (§3, §8.3). No server has to hand them out.
+2. **A proof that it is genuine.** The device signs a fresh challenge (§5.2, §5.4). A maker can
+   vouch for a device's key with a signature of the maker's own root, the same way a root vouches
+   for a sign-in key. How a maker's root and a device's root relate is not specified anywhere yet.
+3. **Updates only it can read.** A firmware update can be encrypted to the device's attested KEM
+   keys (§5.5), and signed by the maker.
+4. **A wallet.** Every seed derives a BTX address (§3.2). A device with a seed can hold BTX and
+   pay or be paid. If devices get identities, most wallets will not belong to people.
+5. **Rotation and revocation.** A lost or resold device's key can be rotated away and revoked by
+   the root that vouched for it (§5.2, §5.4).
+
+What is missing, and why this is not built:
+
+1. **No implementation for small chips.** The reference implementation is JavaScript (§6.1). The
+   only native path today is the SLH-DSA key generation in the bonuz app (§6.3). A device needs
+   the algorithms in C or Rust on a microcontroller, in constant time, with a tested random source.
+2. **No measurements.** Every number in this paper is from a phone or a PC (Table 3b). We have
+   measured nothing on a microcontroller and state no figure for one.
+3. **Size.** A category 5 sign-in proof is about 80 KB, an SLH-DSA signature is 7,856 to
+   49,856 bytes, and an encrypted envelope to the default KEM set is about 24.5 KB (§2.1, §5.5).
+   That is small for a phone and large for a sensor on a slow radio link. A device profile would
+   have to choose smaller parameter sets, and with them a lower category.
+4. **Fees and block space.** A BTX payment through an ML-DSA leaf is 3,873 vB, and through an
+   SLH-DSA leaf about 10,000 vB (Table 2). Many small payments between machines need a design for
+   that, and none exists here.
+5. **Where the seed comes from.** If the maker generates the seed at the factory, the maker can
+   keep a copy, and the device's identity is the maker's. If the device generates it, the device
+   needs good randomness and a secure element that never gives the seed out. A device has no
+   24 words on paper and no passkey, so backup and recovery need their own answer.
+6. **Root compromise stays terminal** (§7.1). A device that is opened and read is lost, and the
+   design has to make that the loss of one device, not of a product line.
+7. **The firmware.** A key in a device proves which device signed. It does not prove that the
+   firmware asking for the signature is honest.
+
+### 9.5 Planned: easier ways in
+
+The 24 words and the passkey are the ways in today (§8.4, §8.5). Planned, not built, and with no
+date: a biometric way in that uses gestures, so that a person has nothing to remember, and a
+sign-in to an existing qID through Google, Apple or email. Each would be linked to a qID that
+already exists. Each adds a dependency, and a way in is only as strong as its weakest link, so the
+qID alone stays the strongest form. Neither is specified, and neither is in any release.
+
+### 9.6 What this section does not claim
+
+No device runs qID, and qID has not been tested on device hardware. No device maker and no bank
+is among the live uses qid.dev lists. qID has no certification for any device class, and no national security or
+military certification. The count of devices is the size of the field, not of a market qID has.
+What can be said about strength is this. No published attack, classical or quantum, breaks the
+parameter sets qID uses, the lattice result of November 2026 included (§1.2). The signatures and
+the encryption are built to withstand every attack known today, at the level their standards
+(FIPS 203, 204 and 205) state for those parameter sets. That is the state of knowledge, not a
+promise about the future, and this paper claims no security beyond it (§1.4). It is also why qID
+does not rest on one method: sign-in and root are hash-based, encryption has three locks, every
+algorithm can be replaced without a new identity (§5.4), and there is a drilled plan for the day
+one breaks (§7.5). The independent human audit is still to come (§7.6).
+
+## 10. Wallets: which are post-quantum today
+
+A qID is one seed, written as 24 words. Those words are ordinary BIP-39 words [17], so they open
+more than one wallet. This section says, wallet by wallet, which signature protects the coins, and
+it keeps what is live apart from what is planned.
+
+### 10.1 The wallets of one seed
+
+**Table 12. The wallets of a qID, and the signature that protects each.**
+
+| Wallet | Key and path | Signature that spends | Post-quantum today? | Where it is live |
+|---|---|---|---|---|
+| **BTX** | `s`, §3.1: spend key and recovery key of one P2MR address | ML-DSA-44 (FIPS 204, category 2) on the everyday leaf; SLH-DSA-SHAKE-128s (FIPS 205, category 1) on the recovery leaf | **Yes** | Core 0.6.2 in PQ Wallet for BTX, EasyBTX and the bonuz app (§11) |
+| BTX vault (0.7) | `qid/vault-daily`, `qid/vault-recovery`, §3.3 | SLH-DSA-SHAKE-128s only, no lattice key | **Yes** | Core 0.7.0, released, in no product yet (§4.4) |
+| Bitcoin | BIP-39 seed of the words, BIP-84 `m/84'/0'/0'/0/0`, `bc1q…` | ECDSA on secp256k1 | **No** | qID Login 0.5.x, Beta, on for bonuz ID only (§8.12) |
+| Solana | BIP-39 seed of the words, `m/44'/501'/0'/0/0` | Ed25519 | **No** | qID Login 0.5.x, Beta, on for bonuz ID only (§8.12) |
+| EVM (Ethereum and compatible chains) | BIP-39 seed of the words, `m/44'/60'/0'/0/0` | ECDSA on secp256k1 | **No** | qID Login, for the one-time address proof at sign-up (§8.8) |
+
+Three notes on the table.
+
+1. **Only the BTX wallet is post-quantum.** BTX consensus accepts ML-DSA and SLH-DSA signatures
+   and no elliptic-curve signature (§1.3), so qID can sign for it with the NIST standards. qID
+   derives the Bitcoin, Solana and EVM keys from the same words, and they work as wallets on those
+   chains. But those chains accept only elliptic-curve signatures today, and a wallet can be no
+   stronger than the signature its chain checks. So these three stay classical until their chains
+   are post-quantum themselves, and qID labels them that way wherever it shows them.
+2. **The core has an EVM key of its own.** `deriveEvmAddress` derives a secp256k1 key by BIP-32 on
+   the raw seed. It is off by default and gives a different address from the one in the table. qID
+   Login does not use it (§8.2).
+3. **The other keys of a qID are not wallets.** For orientation: in core 0.7 the sign-in key and
+   the identity root are SLH-DSA (hash-based, category 5 by default), and encryption binds
+   ML-KEM-1024, FrodoKEM-1344 and X25519 (§5.4, §5.5). The live qID Login still signs in with
+   ML-DSA-44 under an SLH-DSA-SHAKE-128s root (§8.6), and live encryption in core 0.6.2 is
+   ML-KEM-768 with X25519 (§5.3).
+
+### 10.2 What a quantum attacker gets from a classical wallet
+
+A large quantum computer running Shor's algorithm [1] computes a private key from a public key on
+secp256k1 or Ed25519. For the three classical wallets that means:
+
+1. **The coins behind a known public key.** A Solana address is the public key. An EVM or Bitcoin
+   address is a hash of it, and the key itself is published by the first transaction that spends
+   from the address. In qID Login the EVM account opening publishes it too (Table 9).
+2. **Not the seed, and not the post-quantum keys.** Every path from the seed to a classical key
+   passes through hardened derivation steps, which are HMAC-SHA-512 computations. A broken
+   classical key does not lead back to the 24 words, to the BTX wallet, to the sign-in key or to
+   the identity root.
+3. **Possibly the neighbours of the broken key.** Other addresses of the same classical account
+   can fall with it if that account's extended public key is known to the attacker.
+
+The reverse does not hold: whoever has the 24 words has every wallet in Table 12 (Table 4).
+
+A person who wants value to stay safe against a quantum attacker keeps it in BTX today, in a vault
+address once a product carries core 0.7. That is a statement about the signature schemes. It is
+not an audit result: §7.6 applies to the BTX wallet as to everything else.
+
+### 10.3 Other chains: what is planned
+
+**Every chain that becomes post-quantum can be integrated.** A new signature scheme is a new row
+in the registry and a new derivation label, never a new format (§3.3, §5.4). So when a chain
+accepts a post-quantum signature, the wallet for that chain can get a post-quantum key from the
+same 24 words. Whether and when a chain does that is for its own developers to decide.
+
+**Solana and Ethereum: we intend to do these ourselves.** This is a plan. Nothing is agreed with
+either project, nothing is built, and there are no dates.
+
+**Other chains** can integrate qID themselves, since the core is Apache-2.0, or work with us, for
+example through grants.
+
+**What Solana has published.** The Solana Foundation wrote on 3 December 2026 that core developers
+target 31 March 2027 for bringing post-quantum asset security to Solana mainnet [27]. The
+mechanism it describes is *recovery keys*: a holder registers backup keys under several
+post-quantum signature schemes in a new native program, planned for the first quarter of 2027, and
+if one scheme breaks the network moves to a key the holder still has. The schemes it lists are
+Falcon-512, ML-DSA-44 and SLH-DSA-128s. It also names a separate, hash-based upgrade of Solana's
+consensus, targeted for the end of 2027, and says post-quantum signatures have run in a test
+cluster since October 2026. These are Solana's targets as that post states them. They are not
+ours, and they can move.
+
+**What that means for the plan.** We intend to derive post-quantum recovery keys for the Solana
+wallet from the same seed and to try them early on Solana's test network, once the recovery-key
+program can be used. Two of the three schemes Solana lists, ML-DSA-44 and SLH-DSA at the 128s size,
+are schemes qID already derives keys for. That is an observation, not a claim of compatibility.
+Which hash variant of SLH-DSA Solana takes, how a key is registered, and how the proof of ownership
+for the existing Ed25519 key works were not yet published in a form we could build against. Until
+a qID key has been registered on a Solana network and a transfer has been made with it, the Solana
+wallet of a qID stays in the "No" column of Table 12.
+
+**Bitcoin and Ethereum.** This paper states no timetable for a post-quantum signature on either
+chain, because we have read none at a primary source.
+
+## 11. Deployment status and future work
 
 **qID core (0.6.2, live).** Products vendor a tagged release of the core, byte-frozen and
 hash-pinned, and each moves to a new tag on its own schedule:
@@ -1725,13 +2085,25 @@ the pilots that run today. The C-002 migration (§4.3) is live on mainnet.
 Its repository is private for now. Before any wider real-value use: the remaining real-device tests
 (§8.11) and an independent security review of the SDK, server library and login page.
 
-**qID 0.7 (built, in audit).** The specification is frozen at revision 4 and the build is complete
-through the break drill, on the main branch. No product runs it and nothing is tagged. The order is
-fixed: the audits of §7.6, their fixes, the full proof again (tests, mutants, regtests, break drill),
-then the tag, then the products, with qID Login and the pilots moving to the 0.7 objects.
+**qID 0.7 (released as 0.7.0 on 8 December 2026).** The specification is frozen, the release is built to its revision 8, and
+the build is complete through the break drill. The order was: the audits of
+§7.6, their fixes, the full proof again (tests, mutants, regtests, break drill), then the tag
+`v0.7.0`. No product runs it yet. Next come the products, each through the migration gate that
+compares its vendored core with the new one, with qID Login and the pilots moving to the 0.7 objects.
+
+**qID 0.7.1 (in progress, not released).** On the main branch at commit `3c006b3`: specification
+revision 9 (a login key that leaves the wallet counts as revealed from then on), the longer refusal
+text for a script the address book does not list, the compatibility table of `v0.7.0` among the
+pinned releases, and a fix in the tool that compares two core bundles. No key, address, script,
+sighash, vector or consumer snapshot changes. There is no `v0.7.1` tag.
 
 **Not built, and not decided.** Transaction signing in the login page, a revocation feed, moving a
 qID to a new passkey, a BTX address proof (§8.7), and qID Login pricing.
+
+**Planned, with no date.** Post-quantum wallets for Solana and Ethereum once those chains accept
+post-quantum signatures, with Solana tried early on its test network (§10.3). A qID that lives
+inside a device (§9.4). A biometric way in with gestures (§9.5). None is built, and none is a
+commitment.
 
 **Future work.** Inheritance as a product of its own (the vault heir leaf, §4.4); stealth payments;
 composite signature suites; FN-DSA and HQC once FIPS 206 and FIPS 207 are final; reading the chain
@@ -1739,7 +2111,7 @@ state from the node directly once btxd's `pq_signing` field is settled; ratchete
 messaging; M-of-N guardian recovery; durable relying-party store adapters; and a growing
 conformance corpus as independent implementations appear.
 
-## 10. Conclusion
+## 12. Conclusion
 
 qID shows that a complete post-quantum identity covering funds, login, recovery, encryption,
 rotation and revocation can be assembled *today* from finalized NIST standards, with byte-level
@@ -1757,8 +2129,10 @@ The construction's value is not novelty but composition discipline: conservative
 permanence lives, canonical bytes where interoperability lives, loud stops where a silent fallback
 would split an identity, and tests that make even the *absence* of a security property loud. What
 remains classical (the passkey, its sync, the QR-code transport, TLS, the labelled Bitcoin, Solana and
-EVM wallets) is named, not hidden. None of our own attack tests has broken qID so far; the outside
-audit is the proof, and it has not happened yet.
+EVM wallets) is named, not hidden: of the wallets a qID carries, only the BTX wallet is post-quantum
+today. None of our own attack tests has broken qID so far, and an
+external audit of the 0.7 code has no finding open; the independent human audit is the proof, and
+it has not happened yet.
 
 ## References
 
@@ -1843,16 +2217,23 @@ D. Stebila. *Frodo: Take off the ring! Practical, Quantum-Secure Key Exchange fr
 
 [26] NIST. *FIPS 202: SHA-3 Standard*, 2015; *SP 800-38D: Galois/Counter Mode (GCM)*, 2007.
 
+[27] Solana Foundation. *Solana Is Going Post-Quantum.* 3 December 2026.
+[solana.com/news/solana-is-going-post-quantum](https://solana.com/news/solana-is-going-post-quantum)
+
+[28] IoT Analytics. *State of IoT 2025: Number of connected IoT devices growing 14% to 21.1 billion
+globally.* 28 October 2025.
+[iot-analytics.com/number-connected-iot-devices](https://iot-analytics.com/number-connected-iot-devices/)
+
 ---
 
 **Artifacts.** Live site: [qid.dev](https://qid.dev) · Conformance vectors: [qid.dev/vectors.json](https://qid.dev/vectors.json)
 (mirrors `test/vectors.json`) · Specifications: *BTX Post-Quantum Identity Convention*, v0.3,
-*qID Sign-In v3* (draft), and *qID core 0.7* (frozen, revision 4, 2 December 2026, with its
-registry and vectors), in the qID repository, which is licensed under Apache-2.0 and private until the
+*qID Sign-In v3* (draft), and *qID core 0.7* (frozen 2 December 2026; core 0.7.0 implements its revision 8; revision 9 of
+8 December changes no behaviour of core; with its registry and vectors), in the qID repository, which is licensed under Apache-2.0 and private until the
 independent reviews · qID Login: design, security and device-test documents in the qID Login
 repository (private for now) · Contact and security policy: SECURITY.md.
 
 **Acknowledgments.** The BTX core team for the C-002 migration and review collaboration; repchic
-for the reviews of the swap core, of 0.6.0 and of the 0.7 specification; Mostafa Talaat for the
-qID Login pre-audit fixes; the independent reviewers of §7.6; and the bonuz engineering team for
-the mobile native-keygen work and its measurements.
+for the reviews of the swap core, of 0.6.0 and of the 0.7 specification; Mostafa Abouzeid for the
+qID Login pre-audit fixes; the external audit and the early reviewers of §7.6; and the bonuz
+engineering team for the mobile native-keygen work and its measurements.
