@@ -231,9 +231,24 @@
   .filmsec { padding: 56px 0; border-bottom: 1px solid var(--border); background: var(--bg); }
   .filmsec h2 { text-align: center; margin-bottom: 22px; }
   .filmbox { margin: 0 auto; max-width: 960px; }
-  .filmbox video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0a0e12; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+  .filmbox video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0a0e12; border-radius: 14px; border: 1px solid var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 26px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 90px color-mix(in srgb, var(--accent) 22%, transparent); }
   .filmbox.tall { max-width: 360px; }
   .filmbox.tall video { aspect-ratio: 9 / 16; }
+  .filmsec { padding-top: 72px; }
+  dialog.filmpop { border: 0; padding: 0; background: transparent; color: var(--text); width: min(92vw, 720px); max-height: 94dvh; overflow: visible; margin: auto; }
+  dialog.filmpop.tall { width: min(84vw, calc((94dvh - 120px) * 9 / 16), 380px); }
+  dialog.filmpop::backdrop { background: rgba(5, 8, 11, .78); backdrop-filter: blur(3px); }
+  dialog.filmpop[open] { animation: filmpop-in .28s ease-out; }
+  @keyframes filmpop-in { from { transform: translateY(10px); } to { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { dialog.filmpop[open] { animation: none; } }
+  .filmpop-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .filmpop-head b { font-size: 17px; font-weight: 700; color: #e6edf3; }
+  .filmpop-head button { background: #10161d; border: 1px solid #2a3947; color: #e6edf3; border-radius: 10px; min-width: 44px; min-height: 44px; font-size: 20px; line-height: 1; cursor: pointer; }
+  .filmpop-head button:hover { border-color: var(--accent); }
+  .filmpop .filmbox { max-width: none; }
+  .filmpop-foot { margin-top: 12px; text-align: center; }
+  .filmpop-foot button { background: none; border: 0; color: #8b99a6; font: inherit; font-size: 14.5px; cursor: pointer; min-height: 44px; padding: 0 12px; }
+  .filmpop-foot button:hover { color: #e6edf3; }
   .filmlink { text-align: center; margin-top: 14px; font-size: 14.5px; color: var(--muted); }
   .manifesto { padding: 88px 0; background: var(--bg2); position: relative; overflow: hidden; }
   .manifesto::before {
@@ -507,16 +522,45 @@
       <p class="filmlink">Share it: <a href="/explainer/">qid.dev/explainer</a></p>
     </div>
   </div>
+  <dialog class="filmpop" id="filmpop" aria-labelledby="filmpop-title">
+    <div class="filmpop-head">
+      <b id="filmpop-title">Watch the explainer &middot; 1:48</b>
+      <button type="button" id="filmpop-x" aria-label="Close">&times;</button>
+    </div>
+    <div class="filmbox" id="popbox">
+      <video id="popfilm" controls playsinline preload="none" poster="/explainer/poster-wide.jpg" width="1920" height="1080"
+             aria-label="qID explainer film, 1 minute 48 seconds, with narration">
+        <source src="/explainer/qid-explainer-wide.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="filmpop-foot"><button type="button" id="filmpop-later">Not now, it stays on the page</button></div>
+  </dialog>
   <script>
   // A phone held upright gets the tall cut; everything else gets the wide one. Chosen once, before anything loads.
   (function () {
-    if (!window.matchMedia('(max-width: 720px) and (orientation: portrait)').matches) return;
-    var v = document.getElementById('film');
-    document.getElementById('filmbox').classList.add('tall');
-    v.poster = '/explainer/poster-tall.jpg';
-    v.width = 1080; v.height = 1920;
-    v.querySelector('source').src = '/explainer/qid-explainer-tall.mp4';
-    v.load();
+    var tall = window.matchMedia('(max-width: 720px) and (orientation: portrait)').matches;
+    function pick(videoId, boxId) {
+      if (!tall) return;
+      var v = document.getElementById(videoId);
+      document.getElementById(boxId).classList.add('tall');
+      v.poster = '/explainer/poster-tall.jpg';
+      v.width = 1080; v.height = 1920;
+      v.querySelector('source').src = '/explainer/qid-explainer-tall.mp4';
+      v.load();
+    }
+    pick('film', 'filmbox'); pick('popfilm', 'popbox');
+
+    // The start pop-up: once per visit, and not when the visitor came for a section (#...) of the page.
+    var pop = document.getElementById('filmpop'), pv = document.getElementById('popfilm');
+    if (!pop.showModal || location.hash) return;
+    try { if (sessionStorage.getItem('qid-film-pop')) return; sessionStorage.setItem('qid-film-pop', '1'); } catch (e) {}
+    if (tall) pop.classList.add('tall');
+    function close() { pv.pause(); pop.close(); }
+    pop.addEventListener('close', function () { pv.pause(); });
+    pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+    document.getElementById('filmpop-x').addEventListener('click', close);
+    document.getElementById('filmpop-later').addEventListener('click', close);
+    setTimeout(function () { pop.showModal(); }, 900);
   })();
   </script>
 

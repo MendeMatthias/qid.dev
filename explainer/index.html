@@ -55,10 +55,10 @@
   .logo:hover { text-decoration: none; }
   .logo .q { color: var(--accent); }
   .home { font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
-  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 16px 28px; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 24px 28px; }
   h1 { font-size: clamp(20px, 3.2vw, 28px); letter-spacing: -0.015em; font-weight: 700; text-align: center; margin: 0 0 14px; }
   .film { width: 100%; max-width: min(1120px, calc((100dvh - 230px) * 16 / 9)); }
-  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0a0e12; border: 1px solid var(--border); border-radius: 12px; }
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0a0e12; border-radius: 12px; border: 1px solid var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 26px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 90px color-mix(in srgb, var(--accent) 22%, transparent); }
   .film.tall { max-width: min(430px, calc((100dvh - 230px) * 9 / 16)); }
   .film.tall video { aspect-ratio: 9 / 16; }
   .next { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
