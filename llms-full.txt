@@ -185,7 +185,7 @@ There is an open-source Agent Skill that teaches a coding assistant to wire qID 
 correctly for its stack, plus a zero-dependency checker that verifies a live integration.
 Human-readable page: https://qid.dev/ai
 
-- Skill repository (MIT, standalone install): https://github.com/MendeMatthias/qid-connect-skill
+- Skill repository (Apache-2.0, standalone install): https://github.com/MendeMatthias/qid-connect-skill
 - Skill entry point (fetchable): https://raw.githubusercontent.com/MendeMatthias/qid-connect-skill/main/SKILL.md
 - Live-integration checker: https://raw.githubusercontent.com/MendeMatthias/qid-connect-skill/main/scripts/check-integration.mjs
 - The same skill ships inside every release pack at skills/qid-connect/.
@@ -982,7 +982,7 @@ vendor the bundle **byte-frozen** and hash-pinned (0.6.2: sha256 `4f627e1a…d70
 bundle rebuilds byte-identically from the pinned source and publishes the (SHA-256 ↔ commit)
 provenance pair, upgrading the pin from "same bytes as before" to "bytes of *this* reviewable
 source." qID Login vendors the core bundle this way (its `vendor/qid-core`, with both hashes pinned
-by a test) and adds its own sign-in v3 protocol code on top (§8). The core is MIT-licensed.
+by a test) and adds its own sign-in v3 protocol code on top (§8). The core is licensed under Apache-2.0.
 
 ### 6.2 Five verification layers
 
@@ -1848,7 +1848,7 @@ D. Stebila. *Frodo: Take off the ring! Practical, Quantum-Secure Key Exchange fr
 **Artifacts.** Live site: [qid.dev](https://qid.dev) · Conformance vectors: [qid.dev/vectors.json](https://qid.dev/vectors.json)
 (mirrors `test/vectors.json`) · Specifications: *BTX Post-Quantum Identity Convention*, v0.3,
 *qID Sign-In v3* (draft), and *qID core 0.7* (frozen, revision 4, 2 December 2026, with its
-registry and vectors), in the qID repository, which is MIT-licensed and private until the
+registry and vectors), in the qID repository, which is licensed under Apache-2.0 and private until the
 independent reviews · qID Login: design, security and device-test documents in the qID Login
 repository (private for now) · Contact and security policy: SECURITY.md.
 
