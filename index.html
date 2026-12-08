@@ -228,6 +228,13 @@
   section + section { border-top: 1px solid var(--border); }
 
   /* ---- manifesto / founder quote ---- */
+  .filmsec { padding: 56px 0; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .filmsec h2 { text-align: center; margin-bottom: 22px; }
+  .filmbox { margin: 0 auto; max-width: 960px; }
+  .filmbox video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0a0e12; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+  .filmbox.tall { max-width: 360px; }
+  .filmbox.tall video { aspect-ratio: 9 / 16; }
+  .filmlink { text-align: center; margin-top: 14px; font-size: 14.5px; color: var(--muted); }
   .manifesto { padding: 88px 0; background: var(--bg2); position: relative; overflow: hidden; }
   .manifesto::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -447,6 +454,7 @@
         standards by bonuz technology DMCC in Dubai.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#work-with-us">Work with us</a>
+          <a class="btn btn-ghost" href="#explainer">Watch the film &middot; 1:48</a>
           <a class="btn btn-ghost" href="https://bonuz.id/app" target="_blank" rel="noopener">Try it on bonuz ID &rarr;</a>
           <a class="btn btn-ghost" href="/for/">Who can use it</a>
           <a class="btn btn-ghost" href="/qid-paper.pdf" target="_blank" rel="noopener">Read the paper</a>
@@ -485,6 +493,32 @@
       <span class="trust-item"><span class="tick">✓</span><b>In audit</b>&nbsp;0.7, the human audit last</span>
     </div>
   </div>
+
+  <div class="filmsec" id="explainer">
+    <div class="wrap">
+      <h2>qID explained in under two minutes</h2>
+      <div class="filmbox" id="filmbox">
+        <video id="film" controls playsinline preload="none" poster="/explainer/poster-wide.jpg" width="1920" height="1080"
+               aria-label="qID explainer film, 1 minute 48 seconds, with narration">
+          <source src="/explainer/qid-explainer-wide.mp4" type="video/mp4" />
+          <a href="/explainer/">Watch the film</a>
+        </video>
+      </div>
+      <p class="filmlink">Share it: <a href="/explainer/">qid.dev/explainer</a></p>
+    </div>
+  </div>
+  <script>
+  // A phone held upright gets the tall cut; everything else gets the wide one. Chosen once, before anything loads.
+  (function () {
+    if (!window.matchMedia('(max-width: 720px) and (orientation: portrait)').matches) return;
+    var v = document.getElementById('film');
+    document.getElementById('filmbox').classList.add('tall');
+    v.poster = '/explainer/poster-tall.jpg';
+    v.width = 1080; v.height = 1920;
+    v.querySelector('source').src = '/explainer/qid-explainer-tall.mp4';
+    v.load();
+  })();
+  </script>
 
   <section class="manifesto">
     <div class="wrap">
