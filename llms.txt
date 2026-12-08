@@ -8,7 +8,7 @@
 > 0.6.2 is live (1 Dec 2026, every finding of the 1 December audits fixed). qID 0.7 is the current
 > design: spec frozen on 2 Dec 2026 (now revision 7), in audit now, not tagged; the independent human
 > audit is the last step. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
-> login SDK) is at 1.7.2. The technical paper is v0.5 (draft for review, 4 Dec 2026):
+> login SDK) is at 1.7.2. The technical paper is 0.7.1 (draft for review, 9 Dec 2026):
 > https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
 > Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: Apache-2.0.
 
@@ -43,7 +43,7 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
 
 ## Key facts (verified, with sources in the code)
 
-- Phone timings, 0.7 (paper v0.5, Table 3b; measured 3 Dec 2026 in each phone's browser with the
+- Phone timings, 0.7 (paper 0.7.1, Table 3b; measured 3 Dec 2026 in each phone's browser with the
   real 0.7 code). Sign-in SLH-DSA-SHA2-256f, first signature: 153 ms on an iPhone 17 Pro Max,
   341 ms on an iPhone 11, 751 to 870 ms on a Galaxy Note9, 932 to 969 ms on an iPhone 6s. Root
   SLH-DSA-SHA2-256s, one signature: 1.63 s, 3.52 s, 7.65 to 7.72 s and 9.51 s. FrodoKEM-1344:
@@ -99,7 +99,7 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
 2. May 2026: an independent cryptographer reviewed an early version and found no flaw in the
    cryptography itself. A signer-level issue found later (KI-1, high severity: up to 0.5 the identity root
    would sign any 32-byte value handed to it as a spend, so a forged attestation could be signed) was fixed in 0.6.0. It is the one
-   high-severity finding in released code so far. The paper (v0.5, section 7.6) lists every review
+   high-severity finding in released code so far. The paper (0.7.1, section 7.6) lists every review
    with its date.
 3. 0.7 so far: two internal audits (the second on 5 Dec 2026) and two checks by an outside
    developer. No Critical or High finding; every Medium and Low finding is fixed, each with a test
@@ -201,11 +201,16 @@ QR poll returns status confirm before done."
 
 - Who can use qID, by sector, and how to apply: https://qid.dev/for/
 - Questions and answers (stolen seed, what a site stores, passkeys, wallet sign-in, key changes): https://qid.dev/faq/
-- Technical paper (PDF, v0.5 draft for review, 4 Dec 2026, 41 pages; describes core 0.6.2, the 0.7 design in audit, and qID Login): https://qid.dev/qid-paper.pdf
+- Technical paper (PDF, 0.7.1 draft for review, 9 Dec 2026, 52 pages; describes core 0.6.2 (live), core 0.7.0 (released on 8 Dec 2026, in no product yet), the unreleased 0.7.1 work, qID Login, applications and wallets): https://qid.dev/qid-paper.pdf
 - The same paper as plain text, after this file: https://qid.dev/llms-full.txt
-- What v0.5 changed: it adds the lattice news of 30 Nov 2026, the whole 0.7 design, the phone
+- What 0.7.1 changed: core 0.7.0 is released (tag v0.7.0, 8 Dec 2026) and the specification is at
+  revision 9; the revealed-key rules follow the login key, and a login key that leaves the wallet
+  counts as revealed from then on; a new section 9 on applications, with the application sheet for
+  connected devices (no device runs qID today); a new section 10 on wallets (BTX is post-quantum;
+  Bitcoin, Solana and EVM are classical until their chains change; plans are marked as plans).
+- What v0.5 changed: it added the lattice news of 30 Nov 2026, the whole 0.7 design, the phone
   timings on four phones, the emergency plan and break drill, and a dated list of every review; it
-  corrects v0.4 on hedged SLH-DSA signing, on BTX having no public testnet, on what the domain tags
+  corrected v0.4 on hedged SLH-DSA signing, on BTX having no public testnet, on what the domain tags
   protect (KI-1), and on qID Login being live.
 - Conformance vectors (JSON, the v0.6.2 file): https://qid.dev/vectors.json
 - Source: qID is licensed under the Apache License 2.0. The source will be published with the first public release.
