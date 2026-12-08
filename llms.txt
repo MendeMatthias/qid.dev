@@ -200,6 +200,7 @@ QR poll returns status confirm before done."
 ## Documents
 
 - Who can use qID, by sector, and how to apply: https://qid.dev/for/
+- Questions and answers (stolen seed, what a site stores, passkeys, wallet sign-in, key changes): https://qid.dev/faq/
 - Technical paper (PDF, v0.5 draft for review, 4 Dec 2026, 41 pages; describes core 0.6.2, the 0.7 design in audit, and qID Login): https://qid.dev/qid-paper.pdf
 - The same paper as plain text, after this file: https://qid.dev/llms-full.txt
 - What v0.5 changed: it adds the lattice news of 30 Nov 2026, the whole 0.7 design, the phone

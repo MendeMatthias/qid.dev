@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>qID questions and answers: is it safer than what exists?</title>
+<meta name="description" content="Plain answers about qID for people who know crypto wallets: what a stolen seed means, what a site stores, what the passkey protects, how keys change, and how it differs from a passkey or a wallet sign-in." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:title" content="qID: questions and answers" />
+<meta property="og:description" content="What if the 24 words are stolen? What does a site store? How is it different from a passkey or a wallet sign-in? Plain answers, limits included." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://qid.dev/faq/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/og/og-faq.jpg?v=1" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A dark city of emerald crystal towers; text: Questions and answers. Is it safer than what exists? qid.dev/faq" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="qID: questions and answers" />
+<meta name="twitter:description" content="What if the 24 words are stolen? What does a site store? How is it different from a passkey or a wallet sign-in? Plain answers, limits included." />
+<meta name="twitter:image" content="https://qid.dev/og/og-faq.jpg?v=1" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e12" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafcfd" />
+<link rel="canonical" href="https://qid.dev/faq/" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://qid.dev/faq/",
+  "name": "qID: questions and answers",
+  "url": "https://qid.dev/faq/",
+  "inLanguage": "en",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "isPartOf": {
+    "@id": "https://qid.dev/#website"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wallets already have a 24-word seed phrase. What is new here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 24 words are not the new part. They are the same kind of backup a wallet has, and they hold the same 256 bits. What is new is what the keys do: one of them signs you in to websites, so a site checks a proof and never holds a password. And the keys that sign use the NIST post-quantum standards, not the elliptic curves that most wallets and passkeys use today."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is this safer than what exists? Only because it has more words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. 24 words here are as strong as 24 words in any wallet, and qID does not claim more. The gain is in other places: a website keeps nothing that can sign you in, a proof made for one site is useless on another, and the signatures are built to hold against a quantum computer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "One seed for everything. If it is stolen, is everything gone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Anyone with the 24 words owns the identity and the coins, for good. Nothing rotates the words, and no company can lock the thief out or give the account back. That is as serious as in any wallet, and a little more, because the same words also sign you in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "So what limits that risk, and what does not?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "What limits it: the words are not used day to day, the sites you sign in to never see the seed, and the key that signs you in can never move funds. If only that sign-in key leaks, the identity root replaces it and revokes the old one, and your account stays. What does not limit it: a stolen seed. Keep the words on paper, and remember that nobody will ever ask you to type them anywhere new."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I lose my phone, or my words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A lost phone is fine if your passkey syncs to another device, or if you saved the words: the 24 words bring back the same identity and the same wallets. Lost words are fine as long as you still have the passkey. If you lose both, you are locked out. There is no reset, because nobody else holds a copy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The film says a password can be stolen and this cannot. Where exactly is the protection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At the service. A site keeps only public data about you: your id, a public key and a few counters. A thief who copies that database gets nothing that can sign in. Each sign-in is a signature over a fresh question and the site's own address, and it works once, so a recorded or phished proof is useless anywhere else. What can still be stolen is on your side: your words, or the account behind your passkey."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the fingerprint protect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The fingerprint unlocks a passkey on your device, and the passkey makes the seed. A passkey answers only to the real login domain, which the browser checks, so a look-alike page cannot use it. The limit: the passkey is kept and synced by Apple, Google or a password manager. Whoever takes over that account can make the seed too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the weakest points?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three, and we name them. The 24 words, if someone gets them. The account behind your passkey. And the login page itself: whoever controls it could serve a bad page that reads seeds, which is the largest risk. No third-party scripts, a strict policy and reproducible builds reduce it, and a site can host the page itself. The honest limits and the audit status are on the front page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The film says you change the key and you are still you. Do you swap one of the words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The words never change. Your seed can make many sign-in keys, and your identity root, a separate key from the same seed, signs which one is valid now. To change the sign-in key, the root signs the next one and revokes the old one. Sites know you by an id made from the root, so your account stays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the method itself be replaced, if one breaks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and that is what the line in the film is about. In the 0.7 design the root can move to a key of a new algorithm. The move is signed by the old root and by the new one, and your id does not change. It is an upgrade path, not a rescue: someone who has stolen the seed can do the same."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does every website see the same key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default, yes. Every site sees the same id and the same public keys, so sites that compare notes can tell it is the same person. That is by design, and it is a cost. A site can ask for a private network instead, which gives an id that cannot be linked to the others. The proof itself is always made for one site and one question."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from a passkey?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A passkey is a separate key for each site, on elliptic curves, kept by your passkey provider. qID uses a passkey only as the door to your seed. The proof a site checks is post-quantum, the identity is the same on every site, and 24 words that you hold bring it back without the provider. The price is the one above: one seed to protect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is it different from signing in with a wallet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A wallet sign-in usually signs with the key that also holds your coins, on elliptic curves. In qID the sign-in key is a key of its own: it can never move funds, and it is post-quantum. With qID Login, the passkey sign-in, a site gets no BTX address. qID Connect is the other way in, for sites that want a BTX wallet sign-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What has a quantum computer to do with my login?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Passkeys and most wallets sign with elliptic curves, and a large quantum computer would break those. None exists today, and NIST plans to retire these keys by 2035. qID signs with the NIST post-quantum standards, on two different kinds of math, so one break does not take everything. Live today, the sign-in key is ML-DSA, a lattice method, under a hash-based root; the 0.7 design, in audit, makes the sign-in hash-based too. Some parts around it stay classic and are labelled: the passkey and its sync, and the Bitcoin, Solana and EVM wallets. What is live, and what 0.7 sets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a service have to change, and what does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It adds a sign-in button and a server library that checks the proof. In place of a password hash it stores your id and public data, so there is no password database left to leak. With qID Login no server of ours is in the sign-in path, and a site needs no registration. qID is licensed under the Apache License 2.0, and the source will be published with the first public release. The integration guide has the steps. For a pilot or support, apply here."
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<style>
+  :root {
+    --bg: #0a0e12; --bg2: #0d1319; --panel: #10161d; --border: #1e2a35; --border2: #2a3947;
+    --text: #e6edf3; --muted: #8b99a6; --faint: #5c6b78;
+    --accent: #5eeaa0; --accent-dim: #2d5e44; --accent-ink: #052e1c;
+    --body: color-mix(in srgb, #e6edf3 74%, #8b99a6);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #fafcfd; --bg2: #f2f6f9; --panel: #ffffff; --border: #e1e8ef; --border2: #cbd7e1;
+    --text: #16212b; --muted: #55656f; --faint: #8395a1;
+    --accent: #0c8f5f; --accent-dim: #bfe8d4; --accent-ink: #ffffff;
+    --body: color-mix(in srgb, #16212b 78%, #55656f);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1040px; margin: 0 auto; }
+  .logo { display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: 700; font-size: 18px; letter-spacing: .3px; }
+  .logo:hover { text-decoration: none; }
+  .logo .q { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { color: var(--muted); font-size: 13.5px; padding: 8px 10px; }
+  .nav-links a:hover, .nav-links a[aria-current] { color: var(--accent); text-decoration: none; }
+  #themeToggle { background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 13px; padding: 6px 10px; margin-left: 6px; }
+  #themeToggle:hover { border-color: var(--border2); color: var(--text); }
+
+  main { padding: 56px 0 80px; }
+  h1 { font-size: clamp(32px, 5.5vw, 46px); line-height: 1.15; letter-spacing: -.4px; margin-bottom: 14px; }
+  h1 .q { color: var(--accent); }
+  .lede { color: var(--body); font-size: 17.5px; line-height: 1.65; max-width: 64ch; }
+  .lede + .lede { margin-top: 12px; }
+  .toc { margin-top: 26px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--border2); border-radius: 10px; color: var(--text); font-size: 14.5px; font-weight: 600; }
+  .toc a:hover { border-color: var(--accent); text-decoration: none; }
+
+  section { margin-top: 60px; }
+  h2 { font-size: clamp(24px, 3.6vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin-bottom: 18px; }
+  .qa { display: grid; gap: 14px; }
+  .item { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; }
+  .item h3 { font-size: 18px; line-height: 1.35; letter-spacing: -.1px; margin-bottom: 8px; }
+  .item p { color: var(--body); font-size: 15.5px; line-height: 1.65; max-width: 70ch; }
+  .item p.more { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+
+  .honest { margin-top: 60px; border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; color: var(--body); font-size: 15px; max-width: 70ch; }
+  .honest b { color: var(--text); }
+  .cta { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid transparent; }
+  .btn:hover { text-decoration: none; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { filter: brightness(1.07); }
+  .btn-ghost { border-color: var(--border2); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  footer { border-top: 1px solid var(--border); padding: 22px 24px; }
+  .foot { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: space-between; color: var(--faint); font-size: 13px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .foot-links a { color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    .nav { flex-wrap: wrap; gap: 4px; padding: 10px 16px; }
+    .nav-links { order: 3; width: 100%; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+    .nav-links a { padding: 6px 8px; white-space: nowrap; }
+    #themeToggle { margin-left: auto; }
+    html { scroll-padding-top: 110px; }
+    .lede { font-size: 16px; }
+    main { padding-top: 36px; }
+    section { margin-top: 44px; }
+    .item { padding: 18px 18px; }
+    .item h3 { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><span><span class="q">q</span>ID</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/" aria-current="page">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#security">Security</a>
+      <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<h1>Questions and answers about <span class="q">qID</span></h1>
+<p class="lede">These are the questions people who know crypto wallets ask after
+<a href="/explainer/">the film</a>. The first one is usually: I already have 24 words, so why is this
+safer? The answers are short, and they include the limits.</p>
+<ul class="toc" aria-label="On this page">
+    <li><a href="#seed">The seed and the 24 words</a></li>
+    <li><a href="#protection">Where the protection is</a></li>
+    <li><a href="#compared">Compared with what exists</a></li>
+    <li><a href="#services">For services</a></li>
+</ul>
+
+<section id="seed" aria-labelledby="seed-h">
+  <h2 id="seed-h">The seed and the 24 words</h2>
+  <div class="qa">
+    <article class="item" id="new">
+      <h3>Wallets already have a 24-word seed phrase. What is new here?</h3>
+      <p>The 24 words are not the new part. They are the same kind of backup a wallet has, and they hold the same 256 bits. What is new is what the keys do: one of them signs you in to websites, so a site checks a proof and never holds a password. And the keys that sign use the NIST post-quantum standards, not the elliptic curves that most wallets and passkeys use today.</p>
+    </article>
+    <article class="item" id="more-words">
+      <h3>Why is this safer than what exists? Only because it has more words?</h3>
+      <p>No. 24 words here are as strong as 24 words in any wallet, and qID does not claim more. The gain is in other places: a website keeps nothing that can sign you in, a proof made for one site is useless on another, and the signatures are built to hold against a quantum computer.</p>
+    </article>
+    <article class="item" id="stolen">
+      <h3>One seed for everything. If it is stolen, is everything gone?</h3>
+      <p>Yes. Anyone with the 24 words owns the identity and the coins, for good. Nothing rotates the words, and no company can lock the thief out or give the account back. That is as serious as in any wallet, and a little more, because the same words also sign you in.</p>
+    </article>
+    <article class="item" id="limits">
+      <h3>So what limits that risk, and what does not?</h3>
+      <p>What limits it: the words are not used day to day, the sites you sign in to never see the seed, and the key that signs you in can never move funds. If only that sign-in key leaks, the identity root replaces it and revokes the old one, and your account stays. What does not limit it: a stolen seed. Keep the words on paper, and remember that nobody will ever ask you to type them anywhere new.</p>
+    </article>
+    <article class="item" id="lost">
+      <h3>What if I lose my phone, or my words?</h3>
+      <p>A lost phone is fine if your passkey syncs to another device, or if you saved the words: the 24 words bring back the same identity and the same wallets. Lost words are fine as long as you still have the passkey. If you lose both, you are locked out. There is no reset, because nobody else holds a copy.</p>
+    </article>
+  </div>
+</section>
+
+<section id="protection" aria-labelledby="protection-h">
+  <h2 id="protection-h">Where the protection is</h2>
+  <div class="qa">
+    <article class="item" id="where">
+      <h3>The film says a password can be stolen and this cannot. Where exactly is the protection?</h3>
+      <p>At the service. A site keeps only public data about you: your id, a public key and a few counters. A thief who copies that database gets nothing that can sign in. Each sign-in is a signature over a fresh question and the site&rsquo;s own address, and it works once, so a recorded or phished proof is useless anywhere else. What can still be stolen is on your side: your words, or the account behind your passkey.</p>
+    </article>
+    <article class="item" id="fingerprint">
+      <h3>What does the fingerprint protect?</h3>
+      <p>The fingerprint unlocks a passkey on your device, and the passkey makes the seed. A passkey answers only to the real login domain, which the browser checks, so a look-alike page cannot use it. The limit: the passkey is kept and synced by Apple, Google or a password manager. Whoever takes over that account can make the seed too.</p>
+    </article>
+    <article class="item" id="weakest">
+      <h3>What are the weakest points?</h3>
+      <p>Three, and we name them. The 24 words, if someone gets them. The account behind your passkey. And the login page itself: whoever controls it could serve a bad page that reads seeds, which is the largest risk. No third-party scripts, a strict policy and reproducible builds reduce it, and a site can host the page itself.</p>
+      <p class="more"><a href="/#login">The honest limits</a> and <a href="/#audit">the audit status</a> are on the front page.</p>
+    </article>
+    <article class="item" id="change-key">
+      <h3>The film says you change the key and you are still you. Do you swap one of the words?</h3>
+      <p>No. The words never change. Your seed can make many sign-in keys, and your identity root, a separate key from the same seed, signs which one is valid now. To change the sign-in key, the root signs the next one and revokes the old one. Sites know you by an id made from the root, so your account stays.</p>
+    </article>
+    <article class="item" id="change-algorithm">
+      <h3>Can the method itself be replaced, if one breaks?</h3>
+      <p>Yes, and that is what the line in the film is about. In the 0.7 design the root can move to a key of a new algorithm. The move is signed by the old root and by the new one, and your id does not change. It is an upgrade path, not a rescue: someone who has stolen the seed can do the same.</p>
+    </article>
+    <article class="item" id="same-key">
+      <h3>Does every website see the same key?</h3>
+      <p>By default, yes. Every site sees the same id and the same public keys, so sites that compare notes can tell it is the same person. That is by design, and it is a cost. A site can ask for a private network instead, which gives an id that cannot be linked to the others. The proof itself is always made for one site and one question.</p>
+    </article>
+  </div>
+</section>
+
+<section id="compared" aria-labelledby="compared-h">
+  <h2 id="compared-h">Compared with what exists</h2>
+  <div class="qa">
+    <article class="item" id="passkey">
+      <h3>How is this different from a passkey?</h3>
+      <p>A passkey is a separate key for each site, on elliptic curves, kept by your passkey provider. qID uses a passkey only as the door to your seed. The proof a site checks is post-quantum, the identity is the same on every site, and 24 words that you hold bring it back without the provider. The price is the one above: one seed to protect.</p>
+    </article>
+    <article class="item" id="wallet-sign-in">
+      <h3>How is it different from signing in with a wallet?</h3>
+      <p>A wallet sign-in usually signs with the key that also holds your coins, on elliptic curves. In qID the sign-in key is a key of its own: it can never move funds, and it is post-quantum. With qID Login, the passkey sign-in, a site gets no BTX address. qID Connect is the other way in, for sites that want a BTX wallet sign-in.</p>
+    </article>
+    <article class="item" id="quantum">
+      <h3>What has a quantum computer to do with my login?</h3>
+      <p>Passkeys and most wallets sign with elliptic curves, and a large quantum computer would break those. None exists today, and NIST plans to retire these keys by 2035. qID signs with the NIST post-quantum standards, on two different kinds of math, so one break does not take everything. Live today, the sign-in key is ML-DSA, a lattice method, under a hash-based root; the 0.7 design, in audit, makes the sign-in hash-based too.</p>
+      <p class="more">Some parts around it stay classic and are labelled: the passkey and its sync, and the Bitcoin, Solana and EVM wallets. <a href="/#standards">What is live, and what 0.7 sets.</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="services" aria-labelledby="services-h">
+  <h2 id="services-h">For services</h2>
+  <div class="qa">
+    <article class="item" id="service">
+      <h3>What does a service have to change, and what does it cost?</h3>
+      <p>It adds a sign-in button and a server library that checks the proof. In place of a password hash it stores your id and public data, so there is no password database left to leak. With qID Login no server of ours is in the sign-in path, and a site needs no registration. qID is licensed under the Apache License 2.0, and the source will be published with the first public release.</p>
+      <p class="more"><a href="/connect/integrate/">The integration guide</a> has the steps. For a pilot or support, <a href="/for/#apply">apply here</a>.</p>
+    </article>
+  </div>
+</section>
+
+<p class="honest"><b>The honest claim:</b> none of our own attack tests has broken qID so far. That is
+a good sign, not a proof. The outside audit is the proof. We never say &ldquo;unbreakable&rdquo;.</p>
+
+<div class="cta">
+  <a class="btn btn-primary" href="/explainer/">Watch the film, 1:48</a>
+  <a class="btn btn-ghost" href="/">See what qID is</a>
+  <a class="btn btn-ghost" href="/qid-paper.pdf" target="_blank" rel="noopener">Read the paper</a>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/explainer/">Film</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#work-with-us">Work with us</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
+      <a href="/history/">Timeline</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  let stored = null;
+  try { stored = localStorage.getItem('qid.theme'); } catch (e) {}
+  const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+  function apply(theme) { theme === 'light' ? root.setAttribute('data-theme', 'light') : root.removeAttribute('data-theme'); }
+  apply(stored || (systemLight.matches ? 'light' : 'dark'));
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    const next = root.hasAttribute('data-theme') ? 'dark' : 'light';
+    try { localStorage.setItem('qid.theme', next); } catch (e) {}
+    apply(next);
+  });
+})();
+</script>
+</body>
+</html>
