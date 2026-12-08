@@ -4,10 +4,10 @@
 > (WebAuthn PRF) or from 24 words, deterministically derives every key: the sign-in key, the
 > identity root, the BTX, Bitcoin, Solana and EVM wallets, and the encryption keys. It introduces
 > no new cryptography; it composes the NIST post-quantum standards ML-KEM (FIPS 203), ML-DSA
-> (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (6 Dec 2026): qID core
-> 0.6.2 is live (1 Dec 2026, every finding of the 1 December audits fixed). qID 0.7 is the current
-> design: spec frozen on 2 Dec 2026 (now revision 7), in audit now, not tagged; the independent human
-> audit is the last step. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
+> (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (9 Dec 2026): qID core
+> 0.6.2 is live (1 Dec 2026, every finding of the 1 December audits fixed). qID core 0.7.0 was
+> released on 8 Dec 2026 (tag v0.7.0; spec frozen on 2 Dec 2026, now revision 9) and runs in no
+> product yet; the independent human audit has not happened yet. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
 > login SDK) is at 1.7.2. The technical paper is 0.7.1 (draft for review, 9 Dec 2026):
 > https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
 > Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: Apache-2.0.
@@ -25,9 +25,9 @@
   fees, recovery spends, shared wallets and hash-locked contracts (HTLC) for swaps.
 - Hybrid encryption to an identity: a post-quantum lock always sits beside a classic one.
 
-## Live today vs. the 0.7 design (in audit)
+## Live today vs. core 0.7.0 (released, in no product yet)
 
-| | Live today (core 0.6.2, qID Login) | 0.7 design, in audit |
+| | Live today (core 0.6.2, qID Login) | Core 0.7.0, released |
 |---|---|---|
 | Sign-in | ML-DSA-44 (FIPS 204) | SLH-DSA-SHA2-256f (FIPS 205, hash-based, category 5) by default; SLH-DSA-SHA2-128f fallback |
 | Identity root | SLH-DSA-SHAKE-128s (category 1) | SLH-DSA-SHA2-256s (category 5), never a wallet key |
@@ -38,8 +38,8 @@
 | Bitcoin, Solana, EVM | classic keys | unchanged until those chains add post-quantum signatures |
 
 FrodoKEM is not a NIST standard; it is the conservative design on unstructured lattices, used in
-0.7 as a third lock. The 0.7 spec and its test vectors will be published on qid.dev with the
-audit. Products keep 0.6.2 until the audit's fixes are in.
+0.7 as a third lock. The 0.7 spec and its test vectors will be published on qid.dev. Products
+keep 0.6.2 until each has moved to 0.7 through its own migration check.
 
 ## Key facts (verified, with sources in the code)
 
@@ -92,7 +92,7 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
 - 2 Dec 2026: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle support
   moving to the NIST post-quantum standards "as soon as possible".
 
-## Audit status (6 Dec 2026)
+## Audit status (9 Dec 2026)
 
 1. Live: core 0.6.2 (1 Dec 2026). It fixes every finding of two security audits on 1 December
    (AI-assisted, with our own reviewers) and of an outside developer's checks.
@@ -101,12 +101,14 @@ audit. Products keep 0.6.2 until the audit's fixes are in.
    would sign any 32-byte value handed to it as a spend, so a forged attestation could be signed) was fixed in 0.6.0. It is the one
    high-severity finding in released code so far. The paper (0.7.1, section 7.6) lists every review
    with its date.
-3. 0.7 so far: two internal audits (the second on 5 Dec 2026) and two checks by an outside
-   developer. No Critical or High finding; every Medium and Low finding is fixed, each with a test
-   that failed first. Next and last: the independent human audit. 0.7 gets no release tag before it.
+3. 0.7: two internal audits (the second on 5 Dec 2026), an external audit of the code (6 to 8 Dec
+   2026) and several checks by an outside developer. No Critical or High finding; every Medium and
+   Low finding is fixed, each with a test that failed first, and the external audit has no finding
+   open. Core 0.7.0 was released on 8 Dec 2026 (tag v0.7.0) and runs in no product yet. Next: the
+   independent human audit, pending for 0.6.2 and for 0.7.0.
 4. Until the human audit is done, nobody should treat qID as audited for real money.
 5. None of our own attack tests has broken qID so far. That is a good sign, not a proof. The
-   outside audit is the proof.
+   independent human audit is the proof, and it has not happened yet.
 
 ## qID Login (passkey sign-in)
 
@@ -245,9 +247,9 @@ proof-of-work change, and the day the network halted and recovered.
 
 qID treats self-custody and self-sovereignty as human rights, and treats defending them in the
 quantum age as an engineering duty rather than a product feature. It makes honest claims: built
-on the NIST post-quantum standards; 0.6.2 live with the 1 December findings fixed; 0.7 in audit;
-the independent human audit last. None of our own attack tests has broken it so far; the outside
-audit is the proof. It does not claim to be "unhackable" or "the most secure".
+on the NIST post-quantum standards; 0.6.2 live with the 1 December findings fixed; core 0.7.0 released and
+in no product yet; the independent human audit still to come. None of our own attack tests has broken
+it so far; the independent human audit is the proof. It does not claim to be "unhackable" or "the most secure".
 
 ---
 
