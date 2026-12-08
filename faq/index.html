@@ -105,6 +105,14 @@
     },
     {
       "@type": "Question",
+      "name": "Is qID a cold wallet, a hot wallet, or something in between?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hot in daily use, with a cold backup. When you sign in, your passkey makes the seed on your online device and the keys are built in the login page for that moment. qID stores no seed, in the browser or on any server. The 24 words can stay offline on paper. Signing in and sending money use different keys: the sign-in key can never move funds, and the BTX wallet has keys of its own from the same seed, which qID Login never builds. A seed is only cold if it was never on an online device, and a seed that comes from a synced passkey is not. For value that should stay cold, the 0.7 design adds vault addresses with hash-based keys only."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Does qID protect me from phishing?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -197,6 +205,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It adds a sign-in button and a server library that checks the proof. In place of a password hash it stores your id and public data, so there is no password database left to leak. With qID Login no server of ours is in the sign-in path, and a site needs no registration. qID is licensed under the Apache License 2.0, and the source will be published with the first public release. The integration guide has the steps. For a pilot or support, apply here."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the film talk about a nuclear silo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The kettle and the silo mark the two ends of the scale of things that need a login: the cheapest device in a household and the most critical system there is. The point is that one login design can serve both, because the service checks a proof and keeps nothing secret. It is a picture, not a claim. qID has no national security or military certification, and it runs in no such system."
       }
     },
     {
@@ -376,6 +392,11 @@ safer? The answers are short, and they include the limits.</p>
       <h3>What does the fingerprint protect?</h3>
       <p>The fingerprint unlocks a passkey on your device, and the passkey makes the seed. A passkey answers only to the real login domain, which the browser checks, so a look-alike page cannot use it. The limit: the passkey is kept and synced by Apple, Google or a password manager. Whoever takes over that account can make the seed too.</p>
     </article>
+    <article class="item" id="hot-or-cold">
+      <h3>Is qID a cold wallet, a hot wallet, or something in between?</h3>
+      <p>Hot in daily use, with a cold backup. When you sign in, your passkey makes the seed on your online device and the keys are built in the login page for that moment. qID stores no seed, in the browser or on any server. The 24 words can stay offline on paper. Signing in and sending money use different keys: the sign-in key can never move funds, and the BTX wallet has keys of its own from the same seed, which qID Login never builds.</p>
+      <p class="more">A seed is only cold if it was never on an online device, and a seed that comes from a synced passkey is not. For value that should stay cold, the 0.7 design adds vault addresses with hash-based keys only.</p>
+    </article>
     <article class="item" id="phishing">
       <h3>Does qID protect me from phishing?</h3>
       <p>From the common kind, yes. A passkey answers only to the real login domain, and a proof is signed for one site, so a fake site gets nothing it can use elsewhere. It does not protect you if you type your 24 words into a fake page: then everything is gone. That is why the words are only ever typed on the login domain itself, and you should check the address bar first.</p>
@@ -445,6 +466,10 @@ safer? The answers are short, and they include the limits.</p>
       <h3>What does a service have to change, and what does it cost?</h3>
       <p>It adds a sign-in button and a server library that checks the proof. In place of a password hash it stores your id and public data, so there is no password database left to leak. With qID Login no server of ours is in the sign-in path, and a site needs no registration. qID is licensed under the Apache License 2.0, and the source will be published with the first public release.</p>
       <p class="more"><a href="/connect/integrate/">The integration guide</a> has the steps. For a pilot or support, <a href="/for/#apply">apply here</a>.</p>
+    </article>
+    <article class="item" id="nuclear-silo">
+      <h3>Why does the film talk about a nuclear silo?</h3>
+      <p>The kettle and the silo mark the two ends of the scale of things that need a login: the cheapest device in a household and the most critical system there is. The point is that one login design can serve both, because the service checks a proof and keeps nothing secret. It is a picture, not a claim. qID has no national security or military certification, and it runs in no such system.</p>
     </article>
   </div>
 </section>
