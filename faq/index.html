@@ -52,7 +52,7 @@
       "name": "Why is this safer than what exists? Only because it has more words?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. 24 words here are as strong as 24 words in any wallet, and qID does not claim more. The gain is in other places: a website keeps nothing that can sign you in, a proof made for one site is useless on another, and the signatures are built to hold against a quantum computer."
+        "text": "No. The number of words is not the point: 12 or 24 words say nothing about quantum safety, and 24 words here are as strong as 24 words in any wallet. A wallet is only as safe as the signature scheme behind it. The gain is there and at the service: the signatures are built to hold against a quantum computer, a website keeps nothing that can sign you in, and a proof made for one site is useless on another."
       }
     },
     {
@@ -69,6 +69,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "What limits it: the words are not used day to day, the sites you sign in to never see the seed, and the key that signs you in can never move funds. If only that sign-in key leaks, the identity root replaces it and revokes the old one, and your account stays. What does not limit it: a stolen seed. Keep the words on paper, and remember that nobody will ever ask you to type them anywhere new."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to remember 24 words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You write them down once and keep the paper. Day to day you sign in with a passkey and your fingerprint. The words are the backup for the day the passkey is gone, and they stay the one thing you must protect."
       }
     },
     {
@@ -93,6 +101,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The fingerprint unlocks a passkey on your device, and the passkey makes the seed. A passkey answers only to the real login domain, which the browser checks, so a look-alike page cannot use it. The limit: the passkey is kept and synced by Apple, Google or a password manager. Whoever takes over that account can make the seed too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does qID protect me from phishing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From the common kind, yes. A passkey answers only to the real login domain, and a proof is signed for one site, so a fake site gets nothing it can use elsewhere. It does not protect you if you type your 24 words into a fake page: then everything is gone. That is why the words are only ever typed on the login domain itself, and you should check the address bar first."
       }
     },
     {
@@ -153,10 +169,42 @@
     },
     {
       "@type": "Question",
+      "name": "Is my crypto at risk from quantum computers today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not today. No quantum computer exists that can do it. The risk is later: once one can work out a private key from a public key, as it could for ECDSA and RSA, a key that sits untouched in a vault can still be broken. Keys on the post-quantum standards survive that. The chains have to upgrade too, so the Bitcoin, Solana and EVM wallets of a qID stay classic until they do. One example: the Solana Foundation said on 3 December 2026 that its developers target 31 March 2027 for post-quantum recovery keys on mainnet. Source."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does post-quantum not protect against?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most of what goes wrong today. Most losses come from hacks, malware and people being tricked into giving something away. Post-quantum cryptography stops none of those. It answers one threat: a key being broken by math, on a machine that does not exist yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use qID without any crypto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. qID Login is a passkey sign-in. You need no coins and no wallet app, and the keys that sign you in hold no coins, ever. The same seed could open a BTX wallet, but nothing makes you use it."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What does a service have to change, and what does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It adds a sign-in button and a server library that checks the proof. In place of a password hash it stores your id and public data, so there is no password database left to leak. With qID Login no server of ours is in the sign-in path, and a site needs no registration. qID is licensed under the Apache License 2.0, and the source will be published with the first public release. The integration guide has the steps. For a pilot or support, apply here."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will there be an easier way in than 24 words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is planned, not built, and it has no date. The 24 words are the first, technical form, right for institutions and for people who already hold wallets. The plan is a sign-in to your qID through Google, Apple or email, and an experimental biometric login with gestures, so that there is nothing to remember. You would create the qID first and then link the convenience login to it: setup takes a little longer, then it works the same everywhere. The trade-off, said plainly: a Google or Apple way in adds a dependency and can lower safety. Using the qID alone stays the safest way."
       }
     }
   ]
@@ -169,14 +217,14 @@
   :root {
     --bg: #0a0e12; --bg2: #0d1319; --panel: #10161d; --border: #1e2a35; --border2: #2a3947;
     --text: #e6edf3; --muted: #8b99a6; --faint: #5c6b78;
-    --accent: #5eeaa0; --accent-dim: #2d5e44; --accent-ink: #052e1c;
+    --accent: #5eeaa0; --accent-dim: #2d5e44; --accent-ink: #052e1c; --warn: #e8c468;
     --body: color-mix(in srgb, #e6edf3 74%, #8b99a6);
     color-scheme: dark;
   }
   :root[data-theme="light"] {
     --bg: #fafcfd; --bg2: #f2f6f9; --panel: #ffffff; --border: #e1e8ef; --border2: #cbd7e1;
     --text: #16212b; --muted: #55656f; --faint: #8395a1;
-    --accent: #0c8f5f; --accent-dim: #bfe8d4; --accent-ink: #ffffff;
+    --accent: #0c8f5f; --accent-dim: #bfe8d4; --accent-ink: #ffffff; --warn: #9a6b00;
     --body: color-mix(in srgb, #16212b 78%, #55656f);
     color-scheme: light;
   }
@@ -223,6 +271,7 @@
   .item h3 { font-size: 18px; line-height: 1.35; letter-spacing: -.1px; margin-bottom: 8px; }
   .item p { color: var(--body); font-size: 15.5px; line-height: 1.65; max-width: 70ch; }
   .item p.more { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+  .item p.plan { display: inline-block; margin: 0 0 10px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .03em; color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); }
 
   .honest { margin-top: 60px; border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; color: var(--body); font-size: 15px; max-width: 70ch; }
   .honest b { color: var(--text); }
@@ -281,7 +330,9 @@ safer? The answers are short, and they include the limits.</p>
     <li><a href="#seed">The seed and the 24 words</a></li>
     <li><a href="#protection">Where the protection is</a></li>
     <li><a href="#compared">Compared with what exists</a></li>
-    <li><a href="#services">For services</a></li>
+    <li><a href="#quantum">What post-quantum does, and does not</a></li>
+    <li><a href="#using">Using it</a></li>
+    <li><a href="#planned">Planned, not built</a></li>
 </ul>
 
 <section id="seed" aria-labelledby="seed-h">
@@ -293,7 +344,7 @@ safer? The answers are short, and they include the limits.</p>
     </article>
     <article class="item" id="more-words">
       <h3>Why is this safer than what exists? Only because it has more words?</h3>
-      <p>No. 24 words here are as strong as 24 words in any wallet, and qID does not claim more. The gain is in other places: a website keeps nothing that can sign you in, a proof made for one site is useless on another, and the signatures are built to hold against a quantum computer.</p>
+      <p>No. The number of words is not the point: 12 or 24 words say nothing about quantum safety, and 24 words here are as strong as 24 words in any wallet. A wallet is only as safe as the signature scheme behind it. The gain is there and at the service: the signatures are built to hold against a quantum computer, a website keeps nothing that can sign you in, and a proof made for one site is useless on another.</p>
     </article>
     <article class="item" id="stolen">
       <h3>One seed for everything. If it is stolen, is everything gone?</h3>
@@ -302,6 +353,10 @@ safer? The answers are short, and they include the limits.</p>
     <article class="item" id="limits">
       <h3>So what limits that risk, and what does not?</h3>
       <p>What limits it: the words are not used day to day, the sites you sign in to never see the seed, and the key that signs you in can never move funds. If only that sign-in key leaks, the identity root replaces it and revokes the old one, and your account stays. What does not limit it: a stolen seed. Keep the words on paper, and remember that nobody will ever ask you to type them anywhere new.</p>
+    </article>
+    <article class="item" id="remember">
+      <h3>Do I have to remember 24 words?</h3>
+      <p>No. You write them down once and keep the paper. Day to day you sign in with a passkey and your fingerprint. The words are the backup for the day the passkey is gone, and they stay the one thing you must protect.</p>
     </article>
     <article class="item" id="lost">
       <h3>What if I lose my phone, or my words?</h3>
@@ -320,6 +375,10 @@ safer? The answers are short, and they include the limits.</p>
     <article class="item" id="fingerprint">
       <h3>What does the fingerprint protect?</h3>
       <p>The fingerprint unlocks a passkey on your device, and the passkey makes the seed. A passkey answers only to the real login domain, which the browser checks, so a look-alike page cannot use it. The limit: the passkey is kept and synced by Apple, Google or a password manager. Whoever takes over that account can make the seed too.</p>
+    </article>
+    <article class="item" id="phishing">
+      <h3>Does qID protect me from phishing?</h3>
+      <p>From the common kind, yes. A passkey answers only to the real login domain, and a proof is signed for one site, so a fake site gets nothing it can use elsewhere. It does not protect you if you type your 24 words into a fake page: then everything is gone. That is why the words are only ever typed on the login domain itself, and you should check the address bar first.</p>
     </article>
     <article class="item" id="weakest">
       <h3>What are the weakest points?</h3>
@@ -352,21 +411,52 @@ safer? The answers are short, and they include the limits.</p>
       <h3>How is it different from signing in with a wallet?</h3>
       <p>A wallet sign-in usually signs with the key that also holds your coins, on elliptic curves. In qID the sign-in key is a key of its own: it can never move funds, and it is post-quantum. With qID Login, the passkey sign-in, a site gets no BTX address. qID Connect is the other way in, for sites that want a BTX wallet sign-in.</p>
     </article>
-    <article class="item" id="quantum">
+  </div>
+</section>
+
+<section id="quantum" aria-labelledby="quantum-h">
+  <h2 id="quantum-h">What post-quantum does, and does not</h2>
+  <div class="qa">
+    <article class="item" id="quantum-login">
       <h3>What has a quantum computer to do with my login?</h3>
       <p>Passkeys and most wallets sign with elliptic curves, and a large quantum computer would break those. None exists today, and NIST plans to retire these keys by 2035. qID signs with the NIST post-quantum standards, on two different kinds of math, so one break does not take everything. Live today, the sign-in key is ML-DSA, a lattice method, under a hash-based root; the 0.7 design, in audit, makes the sign-in hash-based too.</p>
       <p class="more">Some parts around it stay classic and are labelled: the passkey and its sync, and the Bitcoin, Solana and EVM wallets. <a href="/#standards">What is live, and what 0.7 sets.</a></p>
     </article>
+    <article class="item" id="crypto-at-risk">
+      <h3>Is my crypto at risk from quantum computers today?</h3>
+      <p>Not today. No quantum computer exists that can do it. The risk is later: once one can work out a private key from a public key, as it could for ECDSA and RSA, a key that sits untouched in a vault can still be broken. Keys on the post-quantum standards survive that. The chains have to upgrade too, so the Bitcoin, Solana and EVM wallets of a qID stay classic until they do.</p>
+      <p class="more">One example: the Solana Foundation said on 3 December 2026 that its developers target 31 March 2027 for post-quantum recovery keys on mainnet. <a href="https://solana.com/news/solana-is-going-post-quantum" target="_blank" rel="noopener">Source</a>.</p>
+    </article>
+    <article class="item" id="not-protected">
+      <h3>What does post-quantum not protect against?</h3>
+      <p>Most of what goes wrong today. Most losses come from hacks, malware and people being tricked into giving something away. Post-quantum cryptography stops none of those. It answers one threat: a key being broken by math, on a machine that does not exist yet.</p>
+    </article>
   </div>
 </section>
 
-<section id="services" aria-labelledby="services-h">
-  <h2 id="services-h">For services</h2>
+<section id="using" aria-labelledby="using-h">
+  <h2 id="using-h">Using it</h2>
   <div class="qa">
+    <article class="item" id="no-crypto">
+      <h3>Can I use qID without any crypto?</h3>
+      <p>Yes. qID Login is a passkey sign-in. You need no coins and no wallet app, and the keys that sign you in hold no coins, ever. The same seed could open a BTX wallet, but nothing makes you use it.</p>
+    </article>
     <article class="item" id="service">
       <h3>What does a service have to change, and what does it cost?</h3>
       <p>It adds a sign-in button and a server library that checks the proof. In place of a password hash it stores your id and public data, so there is no password database left to leak. With qID Login no server of ours is in the sign-in path, and a site needs no registration. qID is licensed under the Apache License 2.0, and the source will be published with the first public release.</p>
       <p class="more"><a href="/connect/integrate/">The integration guide</a> has the steps. For a pilot or support, <a href="/for/#apply">apply here</a>.</p>
+    </article>
+  </div>
+</section>
+
+<section id="planned" aria-labelledby="planned-h">
+  <h2 id="planned-h">Planned, not built</h2>
+  <div class="qa">
+    <article class="item" id="easier-way-in">
+      <h3>Will there be an easier way in than 24 words?</h3>
+      <p class="plan">Roadmap. Not built, and no date.</p>
+      <p>That is planned, not built, and it has no date. The 24 words are the first, technical form, right for institutions and for people who already hold wallets. The plan is a sign-in to your qID through Google, Apple or email, and an experimental biometric login with gestures, so that there is nothing to remember. You would create the qID first and then link the convenience login to it: setup takes a little longer, then it works the same everywhere.</p>
+      <p class="more">The trade-off, said plainly: a Google or Apple way in adds a dependency and can lower safety. Using the qID alone stays the safest way.</p>
     </article>
   </div>
 </section>
