@@ -116,6 +116,19 @@ body > header, .site-header, .topnav {
   -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
 }
 
+/* header links: heavier, so they are easy to read and tap (owner asked, light mode most) */
+.nav-links a, .nav-dd-btn, .nav .right a, .site-header a.home, .site-header nav a,
+.topnav a.home, body > header a.home, .brand > span { font-weight: 500; }
+:root[data-theme="light"] :is(.nav-links a, .nav-dd-btn, .nav .right a, .site-header a.home,
+  .site-header nav a, .topnav a.home, body > header a.home, .brand > span) { font-weight: 600; }
+.nav-menu a span { font-weight: 400; }
+@media (min-width: 761px) {  /* the small arrow after "Developers" and "Try" */
+  .nav-dd-btn .chev { display: inline-block; width: 6px; height: 6px; margin-left: 1px;
+    border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+    transform: translateY(-2px) rotate(45deg); }
+  .nav-dd-btn[aria-expanded="true"] .chev { transform: translateY(1px) rotate(-135deg); }
+}
+
 /* ---------- glass cards ---------- */
 .card, .user, .case, .std-wrap, .quote, .status .s, article.item, .cell, .outro, .now div, .fields,
 .panel, .stat, .step, .notice, .safe, .callout, .page main > section, .note.info, .realscan, .how {
