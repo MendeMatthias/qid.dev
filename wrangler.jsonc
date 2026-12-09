@@ -1,0 +1,13 @@
+// Cloudflare serves this repository as static files: the whole folder, as it is, no build.
+// A Worker with static assets is used rather than Cloudflare Pages because only then do the
+// zone's TLS settings (TLS 1.3 only) apply to the site.
+// The qid.dev and www.qid.dev domains are attached in the Cloudflare dashboard, not here.
+{
+  "name": "qid-dev",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

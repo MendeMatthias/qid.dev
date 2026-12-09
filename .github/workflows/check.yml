@@ -15,3 +15,13 @@ jobs:
         with:
           node-version: 22
       - run: node tools/check-ai-prompt.mjs
+  # Fails when an inline script, inline style or style attribute changed and _headers was not
+  # rebuilt: the Content-Security-Policy lists them by hash. Fix: node tools/build-headers.mjs
+  headers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build-headers.mjs --check

@@ -1,0 +1,157 @@
+#!/usr/bin/env node
+// Writes /_headers, the response headers Cloudflare sends for this site.
+//
+//   node tools/build-headers.mjs          rewrite _headers
+//   node tools/build-headers.mjs --check  fail if _headers does not match the pages (CI runs this)
+//
+// Every page gets a Content-Security-Policy that names, by SHA-256 hash, exactly the inline
+// <script> and <style> blocks and style="" attributes that page contains. So after ANY edit to
+// an inline script, an inline style or a style attribute, run this tool and commit _headers,
+// or the browser will refuse the edited block. The check in .github/workflows/check.yml fails
+// the push if you forget.
+//
+// No dependencies. Needs Node 18 or newer.
+
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, dirname, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = join(ROOT, "_headers");
+const MAX_LINE = 2000; // Cloudflare limit for one line of _headers
+const MAX_RULES = 100; // Cloudflare limit for rules in _headers
+
+// Headers for every response.
+const EVERYWHERE = [
+  ["Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload"],
+  ["X-Content-Type-Options", "nosniff"],
+  ["Referrer-Policy", "strict-origin-when-cross-origin"],
+  ["X-Frame-Options", "DENY"],
+  ["Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"],
+];
+
+// What a page may load when nothing below says otherwise.
+const BASE = {
+  "default-src": ["'none'"],
+  "script-src": ["'self'"],
+  "style-src": ["'self'"],
+  "img-src": ["'self'", "data:"],
+  "media-src": ["'self'"],
+  "font-src": ["'self'"],
+  "connect-src": ["'self'"],
+  "manifest-src": ["'self'"],
+  "base-uri": ["'none'"],
+  "form-action": ["'self'"],
+  "frame-ancestors": ["'none'"],
+};
+
+// Pages that need more than the base, with the reason.
+const EXTRA = {
+  // Reads the BTX chain tip from api.btxscan.io and fetches a picture from a URL the visitor
+  // types in; shows and saves pictures as blob: URLs.
+  "/forge/": { "connect-src": ["'self'", "https:"], "img-src": ["'self'", "data:", "blob:", "https:"] },
+  // Saves the visitor's own file as a blob: URL.
+  "/mintstudio/": { "img-src": ["'self'", "data:", "blob:"] },
+  // The live qID Connect widget adds its own <style> element at run time, as it does on any
+  // site that embeds it. Its text is built in JavaScript, so it cannot be listed by hash.
+  "/connect/": { "style-src": ["'self'", "'unsafe-inline'"] },
+};
+
+// Responses that must carry no policy: browsers' built-in PDF viewers can break under one.
+const NO_POLICY = ["/*.pdf"];
+
+const sha = (text) => "'sha256-" + createHash("sha256").update(text, "utf8").digest("base64") + "'";
+
+// The HTML parser turns CRLF into LF before a browser hashes a block, so do the same.
+const lf = (s) => s.replace(/\r\n?/g, "\n");
+
+const decodeAttr = (s) =>
+  s.replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+
+function htmlFiles(dir, found = []) {
+  for (const name of readdirSync(dir).sort()) {
+    if (name === ".git" || name === "node_modules") continue;
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) htmlFiles(path, found);
+    else if (name.endsWith(".html")) found.push(path);
+  }
+  return found;
+}
+
+// The URL Cloudflare serves a file at: /a/index.html -> /a/, /b.html -> /b
+function urlOf(file) {
+  const rel = "/" + relative(ROOT, file).split(sep).join("/");
+  if (rel.endsWith("/index.html")) return rel.slice(0, -"index.html".length);
+  return rel.slice(0, -".html".length);
+}
+
+function inlineHashes(html) {
+  const scripts = new Set(), styles = new Set(), attrs = new Set();
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const tag = m[1];
+    if (/\bsrc\s*=/.test(tag)) continue;
+    const type = (tag.match(/\btype\s*=\s*["']?([^"'\s>]+)/i) || [])[1];
+    // Data blocks such as application/ld+json are never run, so they need no entry.
+    if (type && type !== "module" && !/javascript|ecmascript/i.test(type)) continue;
+    scripts.add(sha(m[2]));
+  }
+  for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) styles.add(sha(m[1]));
+  // Attributes are only looked for outside script and style blocks.
+  const markup = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  for (const m of markup.matchAll(/\sstyle\s*=\s*"([^"]*)"/gi)) attrs.add(sha(decodeAttr(m[1])));
+  for (const m of markup.matchAll(/\sstyle\s*=\s*'([^']*)'/gi)) attrs.add(sha(decodeAttr(m[1])));
+  if (/\son[a-z]+\s*=\s*["']/i.test(markup)) throw new Error("inline event handler (onclick=...) found: move it into a script");
+  return { scripts: [...scripts].sort(), styles: [...styles].sort(), attrs: [...attrs].sort() };
+}
+
+function policyFor(url, html) {
+  const p = structuredClone(BASE);
+  Object.assign(p, structuredClone(EXTRA[url] || {}));
+  const { scripts, styles, attrs } = inlineHashes(html);
+  p["script-src"].push(...scripts);
+  if (!p["style-src"].includes("'unsafe-inline'")) {
+    p["style-src"].push(...styles);
+    if (attrs.length) p["style-src"].push("'unsafe-hashes'", ...attrs);
+  }
+  return Object.entries(p).map(([k, v]) => `${k} ${v.join(" ")}`).join("; ") + "; upgrade-insecure-requests";
+}
+
+function build() {
+  const pages = htmlFiles(ROOT).map((file) => ({ url: urlOf(file), html: lf(readFileSync(file, "utf8")) }));
+  const notFound = pages.find((p) => p.url === "/404");
+  const lines = [
+    "# Made by tools/build-headers.mjs. Do not edit by hand: run that tool after changing",
+    "# an inline script, an inline style or a style attribute on any page.",
+    "",
+    "/*",
+    ...EVERYWHERE.map(([k, v]) => `  ${k}: ${v}`),
+    // Anything that is not a listed page (the not-found page above all) gets the 404 page's policy.
+    `  Content-Security-Policy: ${policyFor("/404", notFound ? notFound.html : "")}`,
+    "",
+  ];
+  for (const path of NO_POLICY) lines.push(path, "  ! Content-Security-Policy", "");
+  for (const { url, html } of pages.sort((a, b) => (a.url < b.url ? -1 : 1))) {
+    if (url === "/404") continue;
+    lines.push(url, "  ! Content-Security-Policy", `  Content-Security-Policy: ${policyFor(url, html)}`, "");
+  }
+  const tooLong = lines.filter((l) => l.length > MAX_LINE);
+  if (tooLong.length) throw new Error(`a line is over ${MAX_LINE} characters, which Cloudflare refuses: ${tooLong[0].slice(0, 80)}...`);
+  const rules = lines.filter((l) => l.startsWith("/")).length;
+  if (rules > MAX_RULES) throw new Error(`${rules} rules, Cloudflare allows ${MAX_RULES}`);
+  return lines.join("\n");
+}
+
+const text = build();
+if (process.argv.includes("--check")) {
+  const have = existsSync(OUT) ? lf(readFileSync(OUT, "utf8")) : "";
+  if (have !== text) {
+    console.error("_headers does not match the pages. An inline script, inline style or style attribute changed.");
+    console.error("Run:  node tools/build-headers.mjs   and commit _headers.");
+    process.exit(1);
+  }
+  console.log("_headers matches the pages.");
+} else {
+  writeFileSync(OUT, text);
+  console.log(`_headers written: ${text.split("\n").filter((l) => l.startsWith("/")).length} rules.`);
+}
