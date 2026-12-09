@@ -58,9 +58,6 @@ const EXTRA = {
   "/connect/": { "style-src": ["'self'", "'unsafe-inline'"] },
 };
 
-// Responses that must carry no policy: browsers' built-in PDF viewers can break under one.
-const NO_POLICY = ["/*.pdf"];
-
 const sha = (text) => "'sha256-" + createHash("sha256").update(text, "utf8").digest("base64") + "'";
 
 // The HTML parser turns CRLF into LF before a browser hashes a block, so do the same.
@@ -119,21 +116,21 @@ function policyFor(url, html) {
 
 function build() {
   const pages = htmlFiles(ROOT).map((file) => ({ url: urlOf(file), html: lf(readFileSync(file, "utf8")) }));
-  const notFound = pages.find((p) => p.url === "/404");
+  // Each page carries its own policy and the catch-all rule carries none. Cloudflare applies
+  // the rules in alphabetical order, not file order, so "/" runs before "/*": a policy on "/*"
+  // could not be taken off the front page again and the page would be held to both.
+  // So the not-found page, PDFs and other files are sent without a policy.
   const lines = [
     "# Made by tools/build-headers.mjs. Do not edit by hand: run that tool after changing",
     "# an inline script, an inline style or a style attribute on any page.",
     "",
     "/*",
     ...EVERYWHERE.map(([k, v]) => `  ${k}: ${v}`),
-    // Anything that is not a listed page (the not-found page above all) gets the 404 page's policy.
-    `  Content-Security-Policy: ${policyFor("/404", notFound ? notFound.html : "")}`,
     "",
   ];
-  for (const path of NO_POLICY) lines.push(path, "  ! Content-Security-Policy", "");
   for (const { url, html } of pages.sort((a, b) => (a.url < b.url ? -1 : 1))) {
-    if (url === "/404") continue;
-    lines.push(url, "  ! Content-Security-Policy", `  Content-Security-Policy: ${policyFor(url, html)}`, "");
+    if (url === "/404") continue; // served for unknown addresses, which no rule can list
+    lines.push(url, `  Content-Security-Policy: ${policyFor(url, html)}`, "");
   }
   const tooLong = lines.filter((l) => l.length > MAX_LINE);
   if (tooLong.length) throw new Error(`a line is over ${MAX_LINE} characters, which Cloudflare refuses: ${tooLong[0].slice(0, 80)}...`);
