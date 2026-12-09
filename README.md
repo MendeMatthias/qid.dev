@@ -18,7 +18,7 @@ Paths:
 - `/og/` the Open Graph cards used by the pages.
 - `/qid-paper.pdf` the technical paper.
 
-Response headers: `_headers` is read by Cloudflare Pages and sets HSTS, nosniff, frame and
+Response headers: `_headers` is read by Cloudflare (see `wrangler.jsonc`) and sets HSTS, nosniff, frame and
 referrer rules, and a Content-Security-Policy per page that lists that page's inline
 scripts, inline styles and style attributes by hash. It is generated: after changing any of
 those on a page, run `node tools/build-headers.mjs` and commit `_headers`. The `headers`

@@ -1,0 +1,4 @@
+# Not part of the site: never upload these.
+.git
+.wrangler
+node_modules

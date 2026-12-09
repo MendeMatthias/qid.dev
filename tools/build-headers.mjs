@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes /_headers, the response headers Cloudflare Pages sends for this site.
+// Writes /_headers, the response headers Cloudflare sends for this site.
 //
 //   node tools/build-headers.mjs          rewrite _headers
 //   node tools/build-headers.mjs --check  fail if _headers does not match the pages (CI runs this)
@@ -19,8 +19,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "_headers");
-const MAX_LINE = 2000; // Cloudflare Pages limit for one line of _headers
-const MAX_RULES = 100; // Cloudflare Pages limit for rules in _headers
+const MAX_LINE = 2000; // Cloudflare limit for one line of _headers
+const MAX_RULES = 100; // Cloudflare limit for rules in _headers
 
 // Headers for every response.
 const EVERYWHERE = [
@@ -79,7 +79,7 @@ function htmlFiles(dir, found = []) {
   return found;
 }
 
-// The URL Cloudflare Pages serves a file at: /a/index.html -> /a/, /b.html -> /b
+// The URL Cloudflare serves a file at: /a/index.html -> /a/, /b.html -> /b
 function urlOf(file) {
   const rel = "/" + relative(ROOT, file).split(sep).join("/");
   if (rel.endsWith("/index.html")) return rel.slice(0, -"index.html".length);
@@ -136,9 +136,9 @@ function build() {
     lines.push(url, "  ! Content-Security-Policy", `  Content-Security-Policy: ${policyFor(url, html)}`, "");
   }
   const tooLong = lines.filter((l) => l.length > MAX_LINE);
-  if (tooLong.length) throw new Error(`a line is over ${MAX_LINE} characters, which Cloudflare Pages refuses: ${tooLong[0].slice(0, 80)}...`);
+  if (tooLong.length) throw new Error(`a line is over ${MAX_LINE} characters, which Cloudflare refuses: ${tooLong[0].slice(0, 80)}...`);
   const rules = lines.filter((l) => l.startsWith("/")).length;
-  if (rules > MAX_RULES) throw new Error(`${rules} rules, Cloudflare Pages allows ${MAX_RULES}`);
+  if (rules > MAX_RULES) throw new Error(`${rules} rules, Cloudflare allows ${MAX_RULES}`);
   return lines.join("\n");
 }
 
