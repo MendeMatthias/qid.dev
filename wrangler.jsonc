@@ -8,6 +8,8 @@
   // The only code: worker/range.js sends films in pieces, which phones need to play them.
   // It runs for .mp4 addresses and nothing else.
   "main": "worker/range.js",
+  // Branch and pull-request builds run `wrangler preview`, which needs this block (it can stay empty).
+  "previews": {},
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
