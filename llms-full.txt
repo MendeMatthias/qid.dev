@@ -203,7 +203,8 @@ QR poll returns status confirm before done."
 
 - Who can use qID, by sector, and how to apply: https://qid.dev/for/
 - Questions and answers (stolen seed, what a site stores, passkeys, wallet sign-in, key changes): https://qid.dev/faq/
-- Technical paper (PDF, 0.7.1 draft for review, 9 Dec 2026, 52 pages; describes core 0.6.2 (live), core 0.7.0 (released on 8 Dec 2026, in no product yet), the unreleased 0.7.1 work, qID Login, applications and wallets): https://qid.dev/qid-paper.pdf
+- Article, "Your 24 words are not the point" (why the signature scheme matters and not the word count; what post-quantum does and does not protect against): https://qid.dev/24-words/
+- Technical paper (PDF, 0.7.1 draft for review, 9 Dec 2026, 52 pages; describes core 0.6.2 (live), core 0.7.0 and its patch 0.7.1 (released on 8 and 9 Dec 2026, in no product yet), qID Login, applications and wallets): https://qid.dev/qid-paper.pdf
 - The same paper as plain text, after this file: https://qid.dev/llms-full.txt
 - What 0.7.1 changed: core 0.7.0 is released (tag v0.7.0, 8 Dec 2026) and the specification is at
   revision 9; the revealed-key rules follow the login key, and a login key that leaves the wallet
@@ -321,12 +322,12 @@ it has not happened yet.
 2. **Released, not yet in a product:** qID core 0.7.0 (8 December 2026; specification frozen
    2 December 2026; built to its revision 8 of 8 December). It was tagged after the audits in §7.6, with every
    finding fixed and the full proof run again. No product runs it yet.
-3. **On the main branch, in no release:** 0.7.1 is in progress. This paper was compared with the
-   core repository at commit `ec1577c`, where the package version is `0.7.1-dev` and `v0.7.0` is
-   the latest tag. It holds specification revision 9 (text only), one longer refusal text and two
-   new wallet functions for a seed that held a 0.6 identity. No key, address, script, sighash,
-   pinned vector or consumer snapshot changes. This paper is numbered
-   0.7.1 after that state of the core, not after a release.
+3. **Released, not yet in a product:** qID core 0.7.1 (9 December 2026), a patch on 0.7.0. This
+   paper was compared with the core repository at the tag `v0.7.1` (commit `fceb3f4`). It holds
+   specification revision 9 (text only), one longer refusal text and two new wallet functions for
+   a seed that held a 0.6 identity. No key, address, script, sighash, pinned vector or consumer
+   snapshot changes, and no existing function changes. Revision 9 and the two functions have not
+   been read by a reviewer. This paper is numbered 0.7.1 after that release.
 4. **Not post-quantum, and labelled:** the Bitcoin, Solana and EVM wallets of the same 24 words
    (§10).
 5. **Not built:** a qID inside a device. qID has not been tested on device hardware, and no
@@ -777,8 +778,7 @@ None of these changes consensus or any existing byte.
    because a lock spent through its other leaf puts only this leaf's hash on chain. Core does not
    watch the chain. It takes the revealed scripts as input, so the product passes the key's wallet
    address as revealed as soon as it exports the key. A revealed script that the address book does
-   not list is refused, never skipped, and since the 0.7.1 work on the main branch that refusal
-   names this way out itself.
+   not list is refused, never skipped, and since 0.7.1 that refusal names this way out itself.
 4. **Vaults.** A `vault` address has two SLH-DSA-SHAKE-128s leaves (daily and recovery) and no ML-DSA
    key at all, so it has nothing to reveal. An optional third leaf is an opaque hash,
    `t_j = HMAC-SHA256(v, "BTX-qID/vault-tweak-v1" || be32(j))`, keyed by a viewing secret `v`. A
@@ -1008,8 +1008,8 @@ reason code, and the verification order is fixed in the specification.
 **Migration.** An existing identity gets a hash-based sign-in key attested by its old root at once
 (enough for a `HASH`-only relying party, at category 1), rotates to a category-5 root with
 `rootrot-v2`, and sweeps its funds once to a fresh address, because its 0.6 attestation published the
-ML-DSA key of its identity address. That sweep is the one action existing users need. On the main
-branch (0.7.1, not released) core gives a product two functions for it: `legacyRevealedScripts07`,
+ML-DSA key of its identity address. That sweep is the one action existing users need. Since
+0.7.1 core gives a product two functions for it: `legacyRevealedScripts07`,
 the list of scripts whose keys the 0.6 attestations published, and `nextReceiveEntry07`, the
 receive address above them, which is where the sweep goes.
 
@@ -1048,7 +1048,7 @@ phone we measured (a 2018 Samsung Galaxy Note9) encrypting and opening one takes
 
 The core reference implementation is commented JavaScript over the noble and scure cryptographic
 libraries [13], pinned to exact versions and bundled. At the 0.6.2 release `src/qid.js` had 3,184
-lines and the relying-party verifier `src/qid-verify.js` 412. On the main branch at commit `ec1577c`
+lines and the relying-party verifier `src/qid-verify.js` 412. At the tag `v0.7.1`
 the source has 7,424 lines in all (`src/qid.js` 3,605; `src/qid-verify.js` 619; the rest are the
 0.7 registry, codec, identity objects and relying party, the KEM combiner, a FrodoKEM implementation
 of 0.7's own, the wallet layer and the passkey helper).
@@ -1058,8 +1058,7 @@ The noble hash and curve libraries have had independent audits. The pinned post-
 author at version 0.6.1; we know of no independent audit of the version pinned here. The bundle
 makes zero network requests and contains zero `Math.random` call sites (enforced by test). Consumers
 vendor the bundle **byte-frozen** and hash-pinned (0.6.2: sha256 `4f627e1a…d70e`; 0.7.0:
-`a8d096da…2f32`; the unreleased bundle on the main branch, with the 0.7.1 work, is
-`4f9c9308…48ee`). CI proves the
+`a8d096da…2f32`; 0.7.1: `4f9c9308…48ee`). CI proves the
 bundle rebuilds byte-identically from the pinned source and publishes the (SHA-256 ↔ commit)
 provenance pair, upgrading the pin from "same bytes as before" to "bytes of *this* reviewable
 source." qID Login vendors the core bundle this way (its `vendor/qid-core`, with both hashes pinned
@@ -1091,7 +1090,7 @@ For 0.7 the same layers were extended, and three more were added:
    4,020 cases at the phase-4 gate (and 2,020 in a later rerun), corrupted ciphertexts included.
 7. **Mutation testing.** A script makes deliberate faults in the source (a removed check, a
    flipped comparison, a wrong constant), and the test suite must fail on each. At the tag `v0.7.0`
-   there were 683, all caught; the main branch has 699. CI checks that every mutant can be set up,
+   there were 683, all caught; at the tag `v0.7.1` there are 699, all caught. CI checks that every mutant can be set up,
    after a full run found 12 that could not test what they named.
 8. **Chain proofs and the break drill.** Every 0.7 chain feature was proven on btxd v0.34.16, and
    the ML-DSA switch-off was rehearsed end to end (§4.5). The release proof ran on btxd v0.34.16
@@ -1100,8 +1099,8 @@ For 0.7 the same layers were extended, and three more were added:
 Conformance for an independent implementation is 7 positive and 65 negative vectors, each with the
 exact reason code, 40 negative vectors for core's own errors, and 64 pinned argument guards of the
 0.7 builders. At the tag `v0.7.0` the suite had 841 unit tests, all passing, plus 21 node test
-suites with 424 checks and the break drill (§7.6). The 0.7.1 work on the main branch adds tests
-and 16 mutants. qID Login's own tests
+suites with 424 checks and the break drill (§7.6). Release 0.7.1 adds tests and 16 mutants: 862 unit
+tests and 699 mutants at its proof. qID Login's own tests
 are described in §8.11.
 
 ### 6.3 Performance on constrained targets
@@ -1347,7 +1346,9 @@ happened, in order:
     migration sweep (§5.4) were added, the second point of the fix the external audit had
     suggested. No existing function, no pinned vector and no reason code changed. repchic
     proposed the sentence of revision 9; neither reviewer has read the revision as it was
-    written. This work is on the main branch (commit `ec1577c`) and in no release.
+    written, and no reviewer has read the two functions. The full proof passed on the commit that
+    carries them: 862 unit tests, all 699 mutants caught, 21 node test suites with 424 checks on
+    btxd v0.34.16 and on v0.34.18, and the break drill. Then the tag `v0.7.1` (9 December).
 
 Still to come: an **independent human audit**. It is pending for 0.6.2 and for 0.7.0, and it is
 required before any wider real-value use. qID Login has had internal
@@ -2102,13 +2103,13 @@ the build is complete through the break drill. The order was: the audits of
 `v0.7.0`. No product runs it yet. Next come the products, each through the migration gate that
 compares its vendored core with the new one, with qID Login and the pilots moving to the 0.7 objects.
 
-**qID 0.7.1 (in progress, not released).** On the main branch at commit `ec1577c`: specification
+**qID 0.7.1 (released on 9 December 2026).** A patch on 0.7.0, at the tag `v0.7.1`: specification
 revision 9 (a login key that leaves the wallet counts as revealed from then on), the longer refusal
 text for a script the address book does not list, two new functions for the migration sweep of a
 seed that held a 0.6 identity (§5.4), the compatibility table of `v0.7.0` among the pinned
 releases, and a fix in the tool that compares two core bundles. No key, address, script, sighash,
-pinned vector or consumer snapshot changes, and no existing function changes. There is no `v0.7.1`
-tag.
+pinned vector or consumer snapshot changes, and no existing function changes. No product runs it
+yet. It is machine proof and internal review; the independent human audit is not done.
 
 **Not built, and not decided.** Transaction signing in the login page, a revocation feed, moving a
 qID to a new passkey, a BTX address proof (§8.7), and qID Login pricing.
