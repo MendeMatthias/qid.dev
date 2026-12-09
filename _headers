@@ -40,6 +40,10 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'sha256-lNyCZt0uxyAqPd/Wo1TmUlgjc0xbmcMwq2Bjm1vml9E=' 'unsafe-hashes' 'sha256-M4CIDgewa907evRAvDuT+N7kdeY7QBZDzdG3Gxc+1Jc=' 'sha256-YxxybPwz7BoES8VIyDsWJm9UG56L6lMmqAdLFxAaB30=' 'sha256-h0CoDfePqDrpfRckZtdhot/7NFaJoP9o+UMQF9Bpp/E=' 'sha256-q3nqK4VzeI/SowYCYQ/tCfo056B/JMutuSpzbJbHczk=' 'sha256-xGjZFQ3SDLMZrF2iVZLxP1NXg4JAkIc1g88q1vFHIzc='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
+/diagrams/src/one-seed
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-1d1NEXGIoae/vn+585e53/emhlY7+uQ/gJBUQYuLv3s='; style-src 'self' 'sha256-V2qwLcwPGMKlUyn1w5ML009sp+KLPB1PCxiBhLlZUF4='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
 /explainer/
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-1CxotQ8oe4DczHdk9hVOU9qacA6ri8pqwT+Vp21fmDI='; style-src 'self' 'sha256-Ob7QD+yPLZpXuz5zsyh7J2q7Xt4oaZ/3S7HqA4KMw6w='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
