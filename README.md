@@ -5,9 +5,12 @@ Static landing page for [qid.dev](https://qid.dev) — the post-quantum identity
 Self-contained, zero external requests. The qID source repository is private until the
 independent audit completes; see the site for status.
 
-Deploy: GitHub Pages from this repo (main, /). The canonical copy of this page lives in
-the qID repository under `site/`; changes land there first and are mirrored here. A push
-to `main` rebuilds Pages in about a minute; verify with `curl -sI https://qid.dev/`.
+Deploy: Cloudflare serves this repo as it is (Worker `qid-dev` with static files, see
+`wrangler.jsonc`; no build). The canonical copy of this page lives in the qID repository
+under `site/`; changes land there first and are mirrored here. A push to `main` is live in
+about a minute; verify with `curl -sI https://qid.dev/`. The only code is `worker/range.js`,
+which sends films in pieces so phones can play them. GitHub Pages was the host until
+9 December 2026; `CNAME` and `.nojekyll` are left from it.
 
 Paths:
 - `/` the landing page (`index.html`).
@@ -22,4 +25,4 @@ Response headers: `_headers` is read by Cloudflare (see `wrangler.jsonc`) and se
 referrer rules, and a Content-Security-Policy per page that lists that page's inline
 scripts, inline styles and style attributes by hash. It is generated: after changing any of
 those on a page, run `node tools/build-headers.mjs` and commit `_headers`. The `headers`
-check fails the push otherwise. GitHub Pages ignores the file.
+check fails the push otherwise.
