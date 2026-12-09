@@ -31,6 +31,20 @@ const EVERYWHERE = [
   ["Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"],
 ];
 
+// Files that other sites load from their own pages. Sites embed the hosted qID Connect widget
+// with  import { mountQidConnect } from "https://qid.dev/connect/widget.js"  and a browser
+// fetches a module script from another site in CORS mode: without Access-Control-Allow-Origin
+// it refuses the file and the widget never loads. GitHub Pages sent this header on every file;
+// Cloudflare sends it only when told to. Cross-Origin-Resource-Policy lets sites that isolate
+// themselves (Cross-Origin-Embedder-Policy) load the files too. The files are public and no
+// request to them carries a cookie, so "*" gives nothing away.
+const SHARED = {
+  "/connect/*": [
+    ["Access-Control-Allow-Origin", "*"],
+    ["Cross-Origin-Resource-Policy", "cross-origin"],
+  ],
+};
+
 // What a page may load when nothing below says otherwise.
 const BASE = {
   "default-src": ["'none'"],
@@ -128,6 +142,9 @@ function build() {
     ...EVERYWHERE.map(([k, v]) => `  ${k}: ${v}`),
     "",
   ];
+  for (const [path, headers] of Object.entries(SHARED)) {
+    lines.push(path, ...headers.map(([k, v]) => `  ${k}: ${v}`), "");
+  }
   for (const { url, html } of pages.sort((a, b) => (a.url < b.url ? -1 : 1))) {
     if (url === "/404") continue; // served for unknown addresses, which no rule can list
     lines.push(url, `  Content-Security-Policy: ${policyFor(url, html)}`, "");
