@@ -104,8 +104,9 @@ keep 0.6.2 until each has moved to 0.7 through its own migration check.
 3. 0.7: two internal audits (the second on 5 Dec 2026), an external audit of the code (6 to 8 Dec
    2026) and several checks by an outside developer. No Critical or High finding; every Medium and
    Low finding is fixed, each with a test that failed first, and the external audit has no finding
-   open. Core 0.7.0 was released on 8 Dec 2026 (tag v0.7.0) and runs in no product yet. Next: the
-   independent human audit, pending for 0.6.2 and for 0.7.0.
+   open. Core 0.7.0 was released on 8 Dec 2026 (tag v0.7.0) and runs in no product yet. Core 0.7.1, a
+   patch on 0.7.0, followed on 9 Dec 2026 (tag v0.7.1). Next: the independent human audit, pending
+   for 0.6.2 and for 0.7.
 4. Until the human audit is done, nobody should treat qID as audited for real money.
 5. None of our own attack tests has broken qID so far. That is a good sign, not a proof. The
    independent human audit is the proof, and it has not happened yet.
