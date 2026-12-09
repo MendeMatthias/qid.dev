@@ -5,8 +5,13 @@
 {
   "name": "qid-dev",
   "compatibility_date": "2026-11-01",
+  // The only code: worker/range.js sends films in pieces, which phones need to play them.
+  // It runs for .mp4 addresses and nothing else.
+  "main": "worker/range.js",
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*.mp4"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }
