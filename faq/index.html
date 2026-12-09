@@ -108,7 +108,7 @@
       "name": "Is qID a cold wallet, a hot wallet, or something in between?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hot in daily use, with a cold backup. When you sign in, your passkey makes the seed on your online device and the keys are built in the login page for that moment. qID stores no seed, in the browser or on any server. The 24 words can stay offline on paper. Signing in and sending money use different keys: the sign-in key can never move funds, and the BTX wallet has keys of its own from the same seed, which qID Login never builds. A seed is only cold if it was never on an online device, and a seed that comes from a synced passkey is not. Vault addresses, with hash-based keys only and no lattice key, are in core 0.7.0. It was released on 8 December 2026, and no product runs it yet. Technical detail: paper, section 4.4, 8.2 and 10.1."
+        "text": "Hot in daily use, with a cold backup. When you sign in, your passkey makes the seed on your online device and the keys are built in the login page for that moment. qID stores no seed, in the browser or on any server. The 24 words can stay offline on paper. Signing in and sending money use different keys: the sign-in key can never move funds, and the BTX wallet has keys of its own from the same seed, which qID Login never builds. A seed is only cold if it was never on an online device, and a seed that comes from a synced passkey is not. Vault addresses, with hash-based keys only and no lattice key, are in core 0.7.0, released on 8 December 2026. qID Login runs core 0.7.1 since 9 December, but it builds no wallet keys, so it has no vaults. Technical detail: paper, section 4.4, 8.2 and 10.1."
       }
     },
     {
@@ -140,7 +140,7 @@
       "name": "Can the method itself be replaced, if one breaks?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, and that is what the line in the film is about. In core 0.7.0 the root can move to a key of a new algorithm. The move is signed by the old root and by the new one, and your id does not change. It is an upgrade path, not a rescue: someone who has stolen the seed can do the same. Core 0.7.0 was released on 8 December 2026 and no product runs it yet, so the live sign-in cannot do this today. An identity can move its root four times. Technical detail: paper, section 5.4."
+        "text": "Yes, and that is what the line in the film is about. In core 0.7.0 the root can move to a key of a new algorithm. The move is signed by the old root and by the new one, and your id does not change. It is an upgrade path, not a rescue: someone who has stolen the seed can do the same. Core 0.7.0 was released on 8 December 2026. qID Login runs core 0.7.1 since 9 December, but it does not use 0.7 identities yet, so the live sign-in cannot do this today. An identity can move its root four times. Technical detail: paper, section 5.4."
       }
     },
     {
@@ -172,7 +172,7 @@
       "name": "What has a quantum computer to do with my login?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Passkeys and most wallets sign with elliptic curves, and a large quantum computer would break those. None exists today, and NIST plans to retire these keys by 2035. qID signs with the NIST post-quantum standards. Live today, the sign-in key is ML-DSA-44, a lattice method, under a hash-based root, and a sign-in is only as strong as the weaker of the two. Core 0.7.0 makes the sign-in hash-based too. It was released on 8 December 2026, and no product runs it yet. Some parts around it stay classic and are labelled: the passkey and its sync, the QR-code way to sign in on a computer, the connection to the page, and the Bitcoin, Solana and EVM wallets. What is live, and what 0.7 sets. Technical detail: paper, section 8.10, Table 9."
+        "text": "Passkeys and most wallets sign with elliptic curves, and a large quantum computer would break those. None exists today, and NIST plans to retire these keys by 2035. qID signs with the NIST post-quantum standards. Live today, the sign-in key is ML-DSA-44, a lattice method, under a hash-based root, and a sign-in is only as strong as the weaker of the two. Core 0.7.0, released on 8 December 2026, makes the sign-in hash-based too. qID Login runs core 0.7.1 since 9 December, but it still signs in with the same ML-DSA-44 key: the hash-based sign-in is not switched on yet. Some parts around it stay classic and are labelled: the passkey and its sync, the QR-code way to sign in on a computer, the connection to the page, and the Bitcoin, Solana and EVM wallets. What is live, and what 0.7 sets. Technical detail: paper, section 8.10, Table 9."
       }
     },
     {
@@ -212,7 +212,7 @@
       "name": "Where does qID run today?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "qID Login, the passkey sign-in, runs on login.qid.dev, and bonuz ID offers it as a sign-in, marked Beta. The core runs in PQ Wallet for BTX, in EasyBTX and in the bonuz app. qID Connect, the sign-in with a BTX wallet, runs on btc2btx, on the game Quantum Reflex, on build.qid.dev and on the qID Dashboard. No bank and no device maker is among them. qID has not been tested on device hardware, and no device runs it. The core the products run is 0.6.2. Core 0.7.0 was released on 8 December 2026 and is in no product yet. Technical detail: paper, section 9.1 and 11."
+        "text": "qID Login, the passkey sign-in, runs on login.qid.dev, and bonuz ID offers it as a sign-in, marked Beta. The core runs in PQ Wallet for BTX, in EasyBTX and in the bonuz app. qID Connect, the sign-in with a BTX wallet, runs on btc2btx, on the game Quantum Reflex, on build.qid.dev and on the qID Dashboard. No bank and no device maker is among them. qID has not been tested on device hardware, and no device runs it. qID Login runs core 0.7.1 since 9 December, with the same keys as before. qID Connect checks sign-ins with its own verifier and carries no copy of the core. Core 0.7.0 was released on 8 December 2026. Technical detail: paper, section 9.1 and 11."
       }
     },
     {
@@ -422,7 +422,7 @@ The section numbers under the answers point into it.</p>
     <article class="item" id="hot-or-cold">
       <h3>Is qID a cold wallet, a hot wallet, or something in between?</h3>
       <p>Hot in daily use, with a cold backup. When you sign in, your passkey makes the seed on your online device and the keys are built in the login page for that moment. qID stores no seed, in the browser or on any server. The 24 words can stay offline on paper. Signing in and sending money use different keys: the sign-in key can never move funds, and the BTX wallet has keys of its own from the same seed, which qID Login never builds.</p>
-      <p class="more">A seed is only cold if it was never on an online device, and a seed that comes from a synced passkey is not. Vault addresses, with hash-based keys only and no lattice key, are in core 0.7.0. It was released on 8 December 2026, and no product runs it yet. Technical detail: <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper, section 4.4, 8.2 and 10.1</a>.</p>
+      <p class="more">A seed is only cold if it was never on an online device, and a seed that comes from a synced passkey is not. Vault addresses, with hash-based keys only and no lattice key, are in core 0.7.0, released on 8 December 2026. qID Login runs core 0.7.1 since 9 December, but it builds no wallet keys, so it has no vaults. Technical detail: <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper, section 4.4, 8.2 and 10.1</a>.</p>
     </article>
     <article class="item" id="phishing">
       <h3>Does qID protect me from phishing?</h3>
@@ -441,7 +441,7 @@ The section numbers under the answers point into it.</p>
     <article class="item" id="change-algorithm">
       <h3>Can the method itself be replaced, if one breaks?</h3>
       <p>Yes, and that is what the line in the film is about. In core 0.7.0 the root can move to a key of a new algorithm. The move is signed by the old root and by the new one, and your id does not change. It is an upgrade path, not a rescue: someone who has stolen the seed can do the same.</p>
-      <p class="more">Core 0.7.0 was released on 8 December 2026 and no product runs it yet, so the live sign-in cannot do this today. An identity can move its root four times. Technical detail: <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper, section 5.4</a>.</p>
+      <p class="more">Core 0.7.0 was released on 8 December 2026. qID Login runs core 0.7.1 since 9 December, but it does not use 0.7 identities yet, so the live sign-in cannot do this today. An identity can move its root four times. Technical detail: <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper, section 5.4</a>.</p>
     </article>
     <article class="item" id="same-key">
       <h3>Does every website see the same key?</h3>
@@ -470,7 +470,7 @@ The section numbers under the answers point into it.</p>
   <div class="qa">
     <article class="item" id="quantum-login">
       <h3>What has a quantum computer to do with my login?</h3>
-      <p>Passkeys and most wallets sign with elliptic curves, and a large quantum computer would break those. None exists today, and NIST plans to retire these keys by 2035. qID signs with the NIST post-quantum standards. Live today, the sign-in key is ML-DSA-44, a lattice method, under a hash-based root, and a sign-in is only as strong as the weaker of the two. Core 0.7.0 makes the sign-in hash-based too. It was released on 8 December 2026, and no product runs it yet.</p>
+      <p>Passkeys and most wallets sign with elliptic curves, and a large quantum computer would break those. None exists today, and NIST plans to retire these keys by 2035. qID signs with the NIST post-quantum standards. Live today, the sign-in key is ML-DSA-44, a lattice method, under a hash-based root, and a sign-in is only as strong as the weaker of the two. Core 0.7.0, released on 8 December 2026, makes the sign-in hash-based too. qID Login runs core 0.7.1 since 9 December, but it still signs in with the same ML-DSA-44 key: the hash-based sign-in is not switched on yet.</p>
       <p class="more">Some parts around it stay classic and are labelled: the passkey and its sync, the QR-code way to sign in on a computer, the connection to the page, and the Bitcoin, Solana and EVM wallets. <a href="/#standards">What is live, and what 0.7 sets.</a> Technical detail: <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper, section 8.10, Table 9</a>.</p>
     </article>
     <article class="item" id="crypto-at-risk">
@@ -500,7 +500,7 @@ The section numbers under the answers point into it.</p>
     <article class="item" id="where-runs">
       <h3>Where does qID run today?</h3>
       <p>qID Login, the passkey sign-in, runs on login.qid.dev, and bonuz ID offers it as a sign-in, marked Beta. The core runs in PQ Wallet for BTX, in EasyBTX and in the bonuz app. qID Connect, the sign-in with a BTX wallet, runs on btc2btx, on the game Quantum Reflex, on build.qid.dev and on the qID Dashboard. No bank and no device maker is among them. qID has not been tested on device hardware, and no device runs it.</p>
-      <p class="more">The core the products run is 0.6.2. Core 0.7.0 was released on 8 December 2026 and is in no product yet. Technical detail: <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper, section 9.1 and 11</a>.</p>
+      <p class="more">qID Login runs core 0.7.1 since 9 December, with the same keys as before. qID Connect checks sign-ins with its own verifier and carries no copy of the core. Core 0.7.0 was released on 8 December 2026. Technical detail: <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper, section 9.1 and 11</a>.</p>
     </article>
     <article class="item" id="service">
       <h3>What does a service have to change, and what does it cost?</h3>

@@ -218,7 +218,7 @@ What changes is the signature scheme behind the keys, and what a website has to 
   <p>A site keeps only public data about you: your id, a public key and a few counters. A thief who copies that database gets nothing that can sign in. Each sign-in is a signature over a fresh question and the site&rsquo;s own address, and it works once. A proof that was recorded or phished is useless anywhere else.</p>
   <figure><img src="/24-words/img/film-fingerprint.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A phone with a fingerprint on the left and a gate with a check mark on the right, joined by a beam. Three steps: a fresh question, your key signs the answer, the service checks it." /><figcaption>From the film: the site asks a fresh question, your key signs the answer, and the site checks it. The site keeps nothing that can sign you in.</figcaption></figure>
   <p>Day to day you see none of this. You sign in with a passkey and your fingerprint. The passkey answers only to the real login domain, which the browser checks, so a look-alike page cannot use it.</p>
-  <p>The second change is the signature scheme. Passkeys and most wallets sign with elliptic curves. qID signs with the NIST post-quantum standards. Live today, the sign-in key is ML-DSA-44 (FIPS 204), a lattice method, under a hash-based root (SLH-DSA, FIPS 205), and a sign-in is only as strong as the weaker of the two. Core 0.7.0 makes the sign-in hash-based too. It was released on 8 December 2026, and no product runs it yet.</p>
+  <p>The second change is the signature scheme. Passkeys and most wallets sign with elliptic curves. qID signs with the NIST post-quantum standards. Live today, the sign-in key is ML-DSA-44 (FIPS 204), a lattice method, under a hash-based root (SLH-DSA, FIPS 205), and a sign-in is only as strong as the weaker of the two. Core 0.7.0, released on 8 December 2026, makes the sign-in hash-based too. qID Login runs core 0.7.1 since 9 December, but it still signs in with the same ML-DSA-44 key: the hash-based sign-in is not switched on yet.</p>
 </section>
 
 <section id="seed" aria-labelledby="seed-h">
@@ -240,7 +240,7 @@ What changes is the signature scheme behind the keys, and what a website has to 
   <h2 id="cold-or-hot-h">Cold or hot?</h2>
   <p>Hot in daily use, with a cold backup.</p>
   <p>When you sign in, your passkey makes the seed on your online device, and the keys are built in the login page for that moment. qID stores no seed, in the browser or on any server. The 24 words can stay offline on paper.</p>
-  <p>A seed is only cold if it was never on an online device, and a seed that comes from a synced passkey is not. For value that should stay cold, core 0.7.0 has vault addresses with hash-based keys only. No product carries them yet.</p>
+  <p>A seed is only cold if it was never on an online device, and a seed that comes from a synced passkey is not. For value that should stay cold, core 0.7.0 has vault addresses with hash-based keys only. qID Login runs core 0.7.1 since 9 December, but it builds no wallet keys, so it has no vaults.</p>
 </section>
 
 <section id="quantum" aria-labelledby="quantum-h">
