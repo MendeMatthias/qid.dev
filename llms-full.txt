@@ -184,7 +184,7 @@ loop that only waits for "done" will hang forever. The shipped widget handles al
 
 ## For AI agents
 
-There is an open-source Agent Skill that teaches a coding assistant to wire qID Connect
+There is an Agent Skill, licensed under Apache-2.0, that teaches a coding assistant to wire qID Connect
 correctly for its stack, plus a zero-dependency checker that verifies a live integration.
 Human-readable page: https://qid.dev/ai
 
