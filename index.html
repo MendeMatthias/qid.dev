@@ -443,6 +443,7 @@
       <div class="nav-dd" data-dd>
         <button class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">Try <span class="chev" aria-hidden="true">▾</span></button>
         <div class="nav-menu" role="menu">
+          <a role="menuitem" href="/videos/">Videos<span>The explainer films, every version</span></a>
           <a role="menuitem" href="https://bonuz.id/app" target="_blank" rel="noopener">qID Login on bonuz ID<span>Continue with Passkey, live</span></a>
           <a role="menuitem" href="https://build.qid.dev" target="_blank" rel="noopener">Real wallet sign-in<span>Scan with the bonuz app, live</span></a>
           <a role="menuitem" href="https://build.qid.dev/showcase" target="_blank" rel="noopener">Showcase<span>Every live integration, one page</span></a>
@@ -469,7 +470,7 @@
         standards by bonuz technology DMCC in Dubai.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#work-with-us">Work with us</a>
-          <a class="btn btn-ghost" href="#explainer">Watch the film &middot; 1:48</a>
+          <a class="btn btn-ghost" href="#explainer">Watch the film &middot; 2 min</a>
           <a class="btn btn-ghost" href="https://bonuz.id/app" target="_blank" rel="noopener">Try it on bonuz ID &rarr;</a>
           <a class="btn btn-ghost" href="/for/">Who can use it</a>
           <a class="btn btn-ghost" href="/qid-paper.pdf" target="_blank" rel="noopener">Read the paper</a>
@@ -513,25 +514,25 @@
     <div class="wrap">
       <h2>qID explained in under two minutes</h2>
       <div class="filmbox" id="filmbox">
-        <video id="film" controls playsinline preload="none" poster="/explainer/poster-wide.jpg" width="1920" height="1080"
-               aria-label="qID explainer film, 1 minute 48 seconds, with narration">
-          <source src="/explainer/qid-explainer-wide.mp4" type="video/mp4" />
+        <video id="film" controls playsinline preload="none" poster="/explainer/poster-v3-wide.jpg" width="1920" height="1080"
+               aria-label="qID explainer film, 2 minutes, with narration">
+          <source src="/explainer/qid-explainer-v3-wide.mp4" type="video/mp4" />
           <a href="/explainer/">Watch the film</a>
         </video>
       </div>
-      <p class="filmlink">Share it: <a href="/explainer/">qid.dev/explainer</a></p>
+      <p class="filmlink">Share it: <a href="/explainer/">qid.dev/explainer</a> &middot; <a href="/videos/">All videos</a></p>
       <p class="filmlink">Questions after the film? <a href="/faq/">Is it safer than what exists? Read the answers</a></p>
     </div>
   </div>
   <dialog class="filmpop" id="filmpop" aria-labelledby="filmpop-title">
     <div class="filmpop-head">
-      <b id="filmpop-title">Watch the explainer &middot; 1:48</b>
+      <b id="filmpop-title">Watch the explainer &middot; 2 min</b>
       <button type="button" id="filmpop-x" aria-label="Close">&times;</button>
     </div>
     <div class="filmbox" id="popbox">
-      <video id="popfilm" controls playsinline preload="none" poster="/explainer/poster-wide.jpg" width="1920" height="1080"
-             aria-label="qID explainer film, 1 minute 48 seconds, with narration">
-        <source src="/explainer/qid-explainer-wide.mp4" type="video/mp4" />
+      <video id="popfilm" controls playsinline preload="none" poster="/explainer/poster-v3-wide.jpg" width="1920" height="1080"
+             aria-label="qID explainer film, 2 minutes, with narration">
+        <source src="/explainer/qid-explainer-v3-wide.mp4" type="video/mp4" />
       </video>
     </div>
     <div class="filmpop-foot"><button type="button" id="filmpop-later">Not now, it stays on the page</button></div>
@@ -544,9 +545,9 @@
       if (!tall) return;
       var v = document.getElementById(videoId);
       document.getElementById(boxId).classList.add('tall');
-      v.poster = '/explainer/poster-tall.jpg';
+      v.poster = '/explainer/poster-v3-tall.jpg';
       v.width = 1080; v.height = 1920;
-      v.querySelector('source').src = '/explainer/qid-explainer-tall.mp4';
+      v.querySelector('source').src = '/explainer/qid-explainer-v3-tall.mp4';
       v.load();
     }
     pick('film', 'filmbox'); pick('popfilm', 'popbox');
@@ -1094,6 +1095,7 @@
       <a href="#work-with-us">Work with us</a>
       <a href="/for/">Who can use it</a>
       <a href="/faq/">Questions and answers</a>
+      <a href="/videos/">Videos</a>
       <a href="https://bonuz.id/app" target="_blank" rel="noopener">bonuz ID</a>
       <a href="/connect/" target="_blank" rel="noopener">qID Connect demo</a>
       <a href="/connect/integrate/" target="_blank" rel="noopener">Integration guide</a>
