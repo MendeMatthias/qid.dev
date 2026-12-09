@@ -7,23 +7,23 @@
 <title>qID explained in under two minutes</title>
 <meta name="description" content="A short film: what if your kettle and a nuclear silo used the same login? qID is a login you prove instead of a password you tell, built on the post-quantum standards." />
 <meta property="og:title" content="Watch: qID explained in under two minutes" />
-<meta property="og:description" content="A 1:48 film. What if your kettle and a nuclear silo used the same login?" />
+<meta property="og:description" content="A two-minute film. What if your kettle and a nuclear silo used the same login?" />
 <meta property="og:type" content="video.other" />
 <meta property="og:url" content="https://qid.dev/explainer/" />
 <meta property="og:site_name" content="qID" />
-<meta property="og:image" content="https://qid.dev/og/og-explainer.jpg?v=1" />
+<meta property="og:image" content="https://qid.dev/og/og-explainer.jpg?v=2" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The qID monolith beams emerald light through a play button to a kettle and a rocket silo. Watch the explainer, 1 minute 48." />
-<meta property="og:video" content="https://qid.dev/explainer/qid-explainer-wide.mp4" />
+<meta property="og:image:alt" content="The qID monolith beams emerald light through a play button to a kettle and a rocket silo. Watch the explainer, 2 minutes." />
+<meta property="og:video" content="https://qid.dev/explainer/qid-explainer-v3-wide.mp4" />
 <meta property="og:video:type" content="video/mp4" />
 <meta property="og:video:width" content="1920" />
 <meta property="og:video:height" content="1080" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Watch: qID explained in under two minutes" />
-<meta name="twitter:description" content="A 1:48 film. What if your kettle and a nuclear silo used the same login?" />
-<meta name="twitter:image" content="https://qid.dev/og/og-explainer.jpg?v=1" />
+<meta name="twitter:description" content="A two-minute film. What if your kettle and a nuclear silo used the same login?" />
+<meta name="twitter:image" content="https://qid.dev/og/og-explainer.jpg?v=2" />
 <meta name="theme-color" content="#0a0e12" />
 <link rel="canonical" href="https://qid.dev/explainer/" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -35,9 +35,9 @@
   "name": "qID explained in under two minutes",
   "description": "What if your kettle and a nuclear silo used the same login? qID is a login you prove instead of a password you tell, built on the post-quantum standards.",
   "thumbnailUrl": "https://qid.dev/og/og-explainer.jpg",
-  "contentUrl": "https://qid.dev/explainer/qid-explainer-wide.mp4",
-  "uploadDate": "2026-12-08",
-  "duration": "PT1M48S",
+  "contentUrl": "https://qid.dev/explainer/qid-explainer-v3-wide.mp4",
+  "uploadDate": "2026-12-09",
+  "duration": "PT2M",
   "isPartOf": { "@id": "https://qid.dev/#website" }
 }
 </script>
@@ -76,16 +76,17 @@
 <main>
   <h1>qID explained in under two minutes</h1>
   <div class="film" id="film">
-    <video id="v" controls playsinline preload="none" poster="/explainer/poster-wide.jpg" width="1920" height="1080"
-           aria-label="qID explainer film, 1 minute 48 seconds, with narration">
-      <source src="/explainer/qid-explainer-wide.mp4" type="video/mp4" />
-      <a href="/explainer/qid-explainer-wide.mp4">Download the film (MP4)</a>
+    <video id="v" controls playsinline preload="none" poster="/explainer/poster-v3-wide.jpg" width="1920" height="1080"
+           aria-label="qID explainer film, 2 minutes, with narration">
+      <source src="/explainer/qid-explainer-v3-wide.mp4" type="video/mp4" />
+      <a href="/explainer/qid-explainer-v3-wide.mp4">Download the film (MP4)</a>
     </video>
   </div>
   <div class="next">
     <a class="btn btn-primary" href="/">See what qID is</a>
     <a class="btn" href="/faq/">Questions</a>
     <a class="btn" href="/for/">Who can use it</a>
+    <a class="btn" href="/videos/">All videos</a>
   </div>
 </main>
 <script>
@@ -95,9 +96,9 @@
   if (!tall) return;
   var v = document.getElementById('v');
   document.getElementById('film').classList.add('tall');
-  v.poster = '/explainer/poster-tall.jpg';
+  v.poster = '/explainer/poster-v3-tall.jpg';
   v.width = 1080; v.height = 1920;
-  v.querySelector('source').src = '/explainer/qid-explainer-tall.mp4';
+  v.querySelector('source').src = '/explainer/qid-explainer-v3-tall.mp4';
   v.load();
 })();
 </script>
