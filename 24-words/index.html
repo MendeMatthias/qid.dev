@@ -152,6 +152,12 @@
   .prose b { color: var(--text); }
   .prose p.plan { display: inline-block; margin: 0 0 12px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .03em; color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); }
   .prose p.plan + p { margin-top: 0; }
+  .film { margin: 28px 0 0; }
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0a0e12; border-radius: 12px; border: 1px solid var(--border); }
+  .film figcaption, .prose figcaption { margin-top: 8px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .prose figure { margin: 22px 0 0; }
+  .prose figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+  .prose figure + p, .prose figure + ul { margin-top: 18px; }
   .sources { margin-top: 48px; color: var(--muted); font-size: 14.5px; line-height: 1.6; max-width: 68ch; }
   .sources h2 { font-size: 17px; margin-bottom: 8px; color: var(--text); letter-spacing: 0; }
   .sources ul { padding-left: 20px; }
@@ -183,23 +189,34 @@
 <p class="summary">qID is not safer because of its 24 words. They are the same backup any wallet has.
 What changes is the signature scheme behind the keys, and what a website has to store about you.</p>
 
+<figure class="film">
+  <video controls playsinline preload="none" poster="/explainer/poster-v3-wide.jpg" width="1920" height="1080"
+         aria-label="qID explainer film, 2 minutes, with narration">
+    <source src="/explainer/qid-explainer-v3-wide.mp4" type="video/mp4" />
+    <a href="/explainer/qid-explainer-v3-wide.mp4">Download the film (MP4)</a>
+  </video>
+  <figcaption>The qID film, two minutes, with narration. The pictures further down are stills from it.</figcaption>
+</figure>
+
 <div class="prose">
 
 <section id="question" aria-labelledby="question-h">
   <h2 id="question-h">The question</h2>
-  <p>A friend who knows crypto watched our <a href="/explainer/">two-minute film about qID</a> and asked: &ldquo;I already have 24 words. Why is this safer? Because it has more words?&rdquo;</p>
-  <p>No. Twelve or 24 words say nothing about quantum safety. The 24 words in qID hold 256 bits, exactly like 24 words in any wallet. A wallet is only as safe as the signature scheme behind it. The film did not make that clear enough, so here is the longer answer, limits included.</p>
+  <p>A friend who knows crypto watched an earlier cut of <a href="/explainer/">our film about qID</a> and asked: &ldquo;I already have 24 words. Why is this safer? Because it has more words?&rdquo;</p>
+  <p>No. Twelve or 24 words say nothing about quantum safety. The 24 words in qID hold 256 bits, exactly like 24 words in any wallet. A wallet is only as safe as the signature scheme behind it. That cut did not make it clear enough. The film above now says it in two minutes, and this is the longer answer, limits included.</p>
 </section>
 
 <section id="password" aria-labelledby="password-h">
   <h2 id="password-h">What a password login gets wrong</h2>
   <p>With a password, you prove who you are by telling a secret. The website has to keep something that lets it check that secret, so every service you use holds a database worth stealing. A password can be phished on a look-alike page, and once it is out, it works for whoever has it.</p>
+  <figure><img src="/24-words/img/film-server.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A server rack with a broken door, and a stream of stolen records flowing out of it. Text: Most rest on a secret kept on a server. Servers get robbed." /><figcaption>From the film: a password login needs a server that keeps a secret, and servers get robbed.</figcaption></figure>
 </section>
 
 <section id="instead" aria-labelledby="instead-h">
   <h2 id="instead-h">What qID does instead</h2>
   <p>In qID you do not tell a secret. You prove you hold a key.</p>
   <p>A site keeps only public data about you: your id, a public key and a few counters. A thief who copies that database gets nothing that can sign in. Each sign-in is a signature over a fresh question and the site&rsquo;s own address, and it works once. A proof that was recorded or phished is useless anywhere else.</p>
+  <figure><img src="/24-words/img/film-fingerprint.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A phone with a fingerprint on the left and a gate with a check mark on the right, joined by a beam. Three steps: a fresh question, your key signs the answer, the service checks it." /><figcaption>From the film: the site asks a fresh question, your key signs the answer, and the site checks it. The site keeps nothing that can sign you in.</figcaption></figure>
   <p>Day to day you see none of this. You sign in with a passkey and your fingerprint. The passkey answers only to the real login domain, which the browser checks, so a look-alike page cannot use it.</p>
   <p>The second change is the signature scheme. Passkeys and most wallets sign with elliptic curves. qID signs with the NIST post-quantum standards. Live today, the sign-in key is ML-DSA-44 (FIPS 204), a lattice method, under a hash-based root (SLH-DSA, FIPS 205), and a sign-in is only as strong as the weaker of the two. Core 0.7.0 makes the sign-in hash-based too. It was released on 8 December 2026, and no product runs it yet.</p>
 </section>
@@ -207,6 +224,7 @@ What changes is the signature scheme behind the keys, and what a website has to 
 <section id="seed" aria-labelledby="seed-h">
   <h2 id="seed-h">What the seed still means</h2>
   <p>The seed is as serious as in any wallet, and a little more, because the same words also sign you in. Anyone who has the 24 words owns the identity and the coins, for good. Nothing rotates the words. No company can lock the thief out or give the account back.</p>
+  <figure><img src="/24-words/img/film-seed.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A sheet of paper with 24 words under a glass dome. Text: 24 words. The same backup any wallet has. Keep them on paper. The one thing you must protect." /><figcaption>From the film: the 24 words are the same backup any wallet has. They stay on paper.</figcaption></figure>
   <p>What limits the risk:</p>
   <ul>
     <li>The words are not used day to day. They stay on paper.</li>
@@ -214,6 +232,7 @@ What changes is the signature scheme behind the keys, and what a website has to 
     <li>The key that signs you in can never move funds. Signing in and sending money use different keys.</li>
     <li>If only the sign-in key leaks, the identity root, a separate key from the same seed, signs a new one and revokes the old one. Sites know you by an id made from the root, so your account stays. One limit: a site that has never seen you can still accept the old key for up to 30 days.</li>
   </ul>
+  <figure><img src="/24-words/img/film-root.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="One point of light on the left with four lines leading to four keys. One key is circled and marked as the new key. Text: A sign-in key leaks? The root signs a new one and cancels the old." /><figcaption>From the film: if a sign-in key leaks, the root signs a new one and cancels the old one. The 24 words stay the same.</figcaption></figure>
   <p>What does not limit it: a stolen seed. There are two more weak points, and we name them. One is the account behind your passkey. The passkey is kept and synced by Apple, Google or a password manager, and whoever takes over that account can make the seed too. The other is the login page itself: whoever controls it could serve a bad page that reads seeds. That is the largest risk. No third-party scripts, a strict policy and reproducible builds reduce it, and a site can host the page itself.</p>
 </section>
 
@@ -227,6 +246,7 @@ What changes is the signature scheme behind the keys, and what a website has to 
 <section id="quantum" aria-labelledby="quantum-h">
   <h2 id="quantum-h">What post-quantum does, and does not</h2>
   <p>It does not protect against most of what goes wrong today. Most losses come from hacks, malware and people being tricked into giving something away. Post-quantum cryptography stops none of those.</p>
+  <figure><img src="/24-words/img/film-threat.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A quantum computer pointing at a key inside a glass sphere, and next to it the 24 words under a glass dome with a fishing hook above. Text: Post-quantum answers one threat, a key broken by math. It does not stop malware, or a fake page that asks for your words." /><figcaption>From the film: post-quantum answers one threat, a key broken by math. It does not stop malware or a fake page that asks for your words.</figcaption></figure>
   <p>It answers one threat: a key being broken by math. A large quantum computer could work out a private key from a public key, as it could for the elliptic-curve keys of Bitcoin, Solana and Ethereum. Then coins behind a known public key can be taken, even if they have not moved for years. No such machine exists today, so your crypto is not at risk from it today. The risk is later, and NIST plans to retire these keys by 2035. Keys on the post-quantum standards survive that.</p>
   <p>The chains have to upgrade too. A wallet can be no stronger than the signature its chain checks. Of the wallets a qID carries, only the BTX wallet is post-quantum today, because BTX accepts no elliptic-curve signature. The Bitcoin, Solana and EVM wallets come from the same 24 words and they work, but they stay classic until their chains change. So does the passkey with its sync. A broken classic key does not lead back to the 24 words or to the post-quantum keys.</p>
   <p>One chain that is moving: the Solana Foundation said on 3 December 2026 that its developers target 31 March 2027 for post-quantum asset security on mainnet, through recovery keys.</p>
@@ -235,7 +255,9 @@ What changes is the signature scheme behind the keys, and what a website has to 
 <section id="kettle-to-silo" aria-labelledby="kettle-to-silo-h">
   <h2 id="kettle-to-silo-h">Why the film says &ldquo;from a kettle to a nuclear silo&rdquo;</h2>
   <p>The kettle and the silo mark the two ends of the scale of things that need a login: the cheapest device in a household and the most critical system there is. One login design can serve both, because the service checks a proof and keeps nothing secret.</p>
+  <figure><img src="/24-words/img/film-scale.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A row of floating islands rising from left to right: a kettle, a letter, a bank, a hospital, a power line and a rocket in a silo. Text: Go up the scale. Everything has a login." /><figcaption>From the film: the scale of things that have a login, from a kettle up to a silo.</figcaption></figure>
   <p>It is a picture, not a claim. qID has no national security or military certification, and it runs in no such system. It has not been tested on device hardware, and no device runs it today.</p>
+  <figure><img src="/24-words/img/film-hub.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A dark slab with the qID mark in the middle. Lines lead from it to a kettle, a camera, a door lock, a car, a phone, a bank, a hospital, a power line and a rocket. Text: From a kettle to a nuclear silo." /><figcaption>From the film: the closing picture. It shows the idea, not where qID runs today.</figcaption></figure>
 </section>
 
 <section id="planned" aria-labelledby="planned-h">
