@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try qID Connect: live demo, no wallet needed</title>
 <meta name="description" content="Experience post-quantum wallet sign-in live in your browser: click the button, approve, and you are signed in. The address is the account: no email, no password.">
-<meta name="theme-color" content="#050c08">
+<meta name="theme-color" content="#050607">
 <link rel="canonical" href="https://qid.dev/connect/">
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -18,18 +18,18 @@
 <meta property="og:title" content="qID Connect: try it live in 10 seconds">
 <meta property="og:description" content="Post-quantum wallet sign-in for BTX apps, running entirely in your browser. No wallet needed.">
 <meta property="og:url" content="https://qid.dev/connect/">
-<meta property="og:image" content="https://qid.dev/og/og-connect.png?v=4">
+<meta property="og:image" content="https://qid.dev/og/og-connect.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A phone monolith beams emerald light to a blue world, a QR constellation midway. qID Connect.">
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: qID Connect: try it live in 10 seconds. qid.dev/connect">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="qID Connect: try it live in 10 seconds">
 <meta name="twitter:description" content="Post-quantum wallet sign-in, live in your browser. No wallet needed.">
-<meta name="twitter:image" content="https://qid.dev/og/og-connect.png?v=4">
+<meta name="twitter:image" content="https://qid.dev/og/og-connect.png?v=5">
 <style>
   :root{--bg:#050c08;--panel:#0a1710;--panel2:#101613;--border:#1c3527;--fg:#e7f5ec;--muted:#7fa38e;--accent:#34d399;--mint:#6ee7b7}
   *{box-sizing:border-box;margin:0}
-  body{background:var(--bg);color:var(--fg);font:16px/1.6 ui-monospace,"SF Mono",Menlo,monospace;min-height:100vh;display:flex;flex-direction:column;padding:0}
+  body{background:var(--bg);color:var(--fg);font:16px/1.6 "Geist Mono", ui-monospace,"SF Mono",Menlo,monospace;min-height:100vh;display:flex;flex-direction:column;padding:0}
   a{color:var(--accent)}
   .site-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:2px;padding:15px 22px;border-bottom:1px solid var(--border)}
   .brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--fg);font-weight:700;font-size:17px;letter-spacing:.5px}
@@ -57,7 +57,7 @@
   .hello{font-size:18px;margin-bottom:2px}
   .since{color:var(--muted);font-size:12.5px;margin-bottom:14px}
   .addr{background:#04120c;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12.5px;word-break:break-all;color:var(--mint);margin:6px 0 16px}
-  .ghost{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:8px;font:600 13px/1 ui-monospace,monospace;padding:10px 16px;cursor:pointer}
+  .ghost{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:8px;font:600 13px/1 "Geist Mono", ui-monospace,monospace;padding:10px 16px;cursor:pointer}
   .foot{color:var(--muted);font-size:11.5px;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
   .foot a{text-decoration:none}
   .demowarn{margin:2px 0 16px;padding:11px 13px;border:1px dashed #e9b949;border-radius:9px;background:rgba(233,185,73,.08);color:#f2d489;font-size:12px;line-height:1.5}
@@ -65,11 +65,14 @@
   /* the demo-wallet control lives INSIDE the dialog so it is always reachable
      above the overlay. Injected after the dialog opens. */
   .demo-inline{display:flex;flex-direction:column;gap:6px;margin:2px 0 16px;padding:12px 14px;border:1px dashed var(--accent);border-radius:11px;background:rgba(52,211,153,.07)}
-  .demo-inline-btn{background:var(--accent);color:#04120c;border:none;border-radius:9px;padding:11px;font:700 13.5px/1 ui-monospace,monospace;cursor:pointer;transition:filter .12s}
+  .demo-inline-btn{background:var(--accent);color:#04120c;border:none;border-radius:9px;padding:11px;font:700 13.5px/1 "Geist Mono", ui-monospace,monospace;cursor:pointer;transition:filter .12s}
   .demo-inline-btn:hover{filter:brightness(1.08)}
   .demo-inline-btn:disabled{opacity:.55;cursor:default}
   .demo-inline-hint{color:var(--muted);font-size:11px;text-align:center}
 </style>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/qid.css" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,7 +90,7 @@
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="https://qid.dev"><span>qID</span></a>
+  <a class="brand" href="https://qid.dev"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
   <div id="account" style="margin-left:auto"></div>
   <a class="home" href="/connect/integrate/" style="margin-left:auto;margin-right:16px">Integrate this</a>
   <a class="home" href="https://dashboard.qid.dev" style="margin-right:16px">Dashboard</a>

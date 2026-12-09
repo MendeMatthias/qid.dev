@@ -1,0 +1,145 @@
+/* qID design, final (owner's choice, 10 December 2026).
+   One file for every page. Each page links it right after its own <style>, so the rules here
+   win where they repeat a page rule. Only the look lives here: colours, fonts, glass, buttons.
+
+   Fonts: Instrument Sans for all text. Geist Mono only for data (keys, hashes, versions, code).
+   Both are served from this site (the pages allow fonts from 'self' only), under the
+   SIL Open Font License 1.1: see assets/fonts/OFL-*.txt. */
+
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/instrument-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/instrument-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/instrument-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/instrument-sans-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/geist-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/geist-mono-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/geist-mono-latin-600-normal.woff2) format("woff2"); }
+
+/* ---------- tokens: dark (the default) ---------- */
+:root {
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* black with blue light top-left and green light top-right */
+  --bg: #050607;
+  --sky: radial-gradient(70% 38% at 12% 0%, rgba(60,140,255,.32), transparent 70%),
+         radial-gradient(75% 42% at 88% 0%, rgba(61,242,181,.3), transparent 70%);
+  --bg2: rgba(255,255,255,.022);
+  --panel: rgba(255,255,255,.045);
+  --panel2: rgba(0,0,0,.32);
+  --border: rgba(255,255,255,.1);
+  --border2: rgba(255,255,255,.17);
+  --text: #eafff7; --fg: #eafff7; --ink: #eafff7;
+  --muted: #a6c7bb;
+  --faint: #7f9a90;
+  --accent: #3df2b5; --mint: #9ff0d4;
+  --accent-dim: rgba(61,242,181,.18);
+  --accent-ink: #02140d;
+  --accent-soft: rgba(61,242,181,.12);
+  --cyan: #7cc4ff; --blue: #7cc4ff;
+  --code-bg: #090c0c;
+  --shadow: 0 30px 60px -24px rgba(0,0,0,.85);
+
+  /* see-through glass cards */
+  --glass: linear-gradient(160deg, rgba(255,255,255,.07), rgba(61,242,181,.03));
+  --glass-line: rgba(255,255,255,.14);
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 30px 60px -24px rgba(0,0,0,.85);
+  --glass-blur: blur(20px) saturate(1.5);
+  --menu-bg: rgba(12,16,16,.9);
+  --header-bg: rgba(5,6,7,.74);
+
+  /* green button with a glow */
+  --btn-bg: radial-gradient(120% 140% at 50% 0%, #d4fff0, #3df2b5 55%, #12a77b);
+  --btn-ink: #02140d;
+  --btn-glow: inset 0 1px 1px #fff, 0 0 28px -6px rgba(61,242,181,.75);
+  --btn2-bg: rgba(255,255,255,.05);
+  --btn2-line: rgba(255,255,255,.14);
+}
+
+/* ---------- tokens: light (pages with the theme switch) ---------- */
+:root[data-theme="light"] {
+  /* off-white with stronger blue and green on top, so the page is less white */
+  --bg: #f3f7f4;
+  --sky: radial-gradient(95% 62% at 8% 0%, rgba(120,200,255,.6), transparent 72%),
+         radial-gradient(100% 68% at 92% 0%, rgba(61,242,181,.6), transparent 72%);
+  --bg2: rgba(255,255,255,.3);
+  --panel: rgba(255,255,255,.55);
+  --panel2: rgba(255,255,255,.72);
+  --border: rgba(15,40,30,.12);
+  --border2: rgba(15,40,30,.2);
+  --text: #06110d; --fg: #06110d; --ink: #06110d;
+  --muted: #3d524a;
+  --faint: #4a5d55;
+  --accent: #0d6b50; --mint: #0d6b50;
+  --accent-dim: rgba(22,196,141,.22);
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(61,242,181,.14);
+  --cyan: #0b5f86; --blue: #0b5f86;
+  --warn: #7a5400;
+  --code-bg: #0b0f0e;
+  --shadow: 0 26px 50px -30px rgba(10,100,70,.42);
+
+  --glass: linear-gradient(160deg, rgba(255,255,255,.55), rgba(236,252,245,.32));
+  --glass-line: #ffffff;
+  --glass-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(22,196,141,.12), 0 26px 50px -30px rgba(10,100,70,.42);
+  --menu-bg: rgba(250,253,251,.94);
+  --header-bg: rgba(243,247,244,.8);
+
+  /* white text: the gradient stays dark enough for WCAG AA (4.5:1) under the label */
+  --btn-bg: radial-gradient(120% 150% at 50% 0%, #1a9a6e, #0a7352 40%, #065a40);
+  --btn-ink: #ffffff;
+  --btn-glow: inset 0 1px 1px rgba(255,255,255,.5), 0 10px 24px -10px rgba(15,157,116,.85), 0 0 22px -8px rgba(61,242,181,.6);
+  --btn2-bg: rgba(255,255,255,.82);
+  --btn2-line: rgba(15,40,30,.12);
+}
+
+/* ---------- page ground ---------- */
+html { background: var(--bg); }
+body { background: transparent; font-family: var(--font-sans); }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--sky);
+}
+button, input, select, textarea { font-family: inherit; }
+code, pre, kbd, samp, .mono { font-family: var(--font-mono); }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.025em; }
+
+/* ---------- the logo: glass slabs, white light turning green over "qID" ---------- */
+.qid-logo { display: block; height: 34px; width: auto; overflow: visible; color: var(--text); }
+.logo, .brand { line-height: 0; }
+.brand { display: inline-flex; align-items: center; gap: 8px; line-height: 1; }
+.brand .qid-logo { height: 28px; }
+@media (prefers-reduced-motion: reduce) { .qid-logo .sweep { display: none; } }
+
+/* ---------- header: glass bar ---------- */
+body > header, .site-header, .topnav {
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+}
+
+/* ---------- glass cards ---------- */
+.card, .user, .case, .std-wrap, .quote, .status .s, article.item, .cell, .outro, .now div, .fields,
+.panel, .stat, .step, .notice, .safe, .callout, .page main > section, .note.info, .realscan, .how {
+  background: var(--glass);
+  border-color: var(--glass-line);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+@media (min-width: 761px) {  /* on phones the menus sit open inside the nav panel */
+  .nav-menu {
+    background: var(--menu-bg);
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    border-color: var(--glass-line);
+  }
+}
+
+/* ---------- buttons: green with a glow ---------- */
+.btn-primary, .btn.primary, .copybtn, .demo-inline-btn, .nav-links a.btn-primary {
+  background: var(--btn-bg); color: var(--btn-ink); border-color: transparent;
+  box-shadow: var(--btn-glow);
+}
+.btn-primary:hover, .btn.primary:hover, .copybtn:hover, .demo-inline-btn:hover { filter: brightness(1.06); }
+.btn-ghost { background: var(--btn2-bg); border-color: var(--btn2-line); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); }
+
+/* Buttons and tabs use the text font everywhere. Geist Mono stays for data. */
+.btn, .ghost, .demo-inline-btn, .seg button, .chipbtn, .qty button, .copybtn { font-family: var(--font-sans); }

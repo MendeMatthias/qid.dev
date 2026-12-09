@@ -159,3 +159,14 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Fonts
+
+`assets/fonts/` holds the Latin subset of two fonts, as WOFF2 files from the Fontsource packages
+`@fontsource/instrument-sans` 5.3.1 and `@fontsource/geist-mono` 5.3.1. Both fonts are under the
+SIL Open Font License, Version 1.1. The full license texts are next to the files:
+
+- Instrument Sans, Copyright 2022 The Instrument Sans Project Authors
+  (https://github.com/Instrument/instrument-sans): `assets/fonts/OFL-InstrumentSans.txt`
+- Geist Mono, Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font):
+  `assets/fonts/OFL-GeistMono.txt`

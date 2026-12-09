@@ -11,16 +11,16 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://qid.dev/history/" />
 <meta property="og:site_name" content="qID" />
-<meta property="og:image" content="https://qid.dev/og/og-history.png?v=2" />
+<meta property="og:image" content="https://qid.dev/og/og-history.png?v=3" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="An obsidian qID monolith beams emerald light through a stack of translucent record plates, each one a release kept and layered behind the next, ending in a flare on a blue world. The qID timeline." />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: qID timeline. qid.dev/history" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="qID timeline" />
 <meta name="twitter:description" content="Every major step since day one, dated from the commits." />
-<meta name="twitter:image" content="https://qid.dev/og/og-history.png?v=2" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e12" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafcfd" />
+<meta name="twitter:image" content="https://qid.dev/og/og-history.png?v=3" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
 <link rel="canonical" href="https://qid.dev/history/" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script type="application/ld+json">
@@ -61,10 +61,10 @@
   * { box-sizing: border-box; margin: 0; }
   body {
     background: var(--bg); color: var(--text);
-    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 16px/1.65 "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code, .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
@@ -101,12 +101,12 @@
   .month h2 .yr { color: var(--accent); font-weight: 800; }
   .ev { display: grid; grid-template-columns: 96px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
   .ev:last-child { border-bottom: 0; }
-  .ev time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; color: var(--accent); padding-top: 4px; white-space: nowrap; }
+  .ev time { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; color: var(--accent); padding-top: 4px; white-space: nowrap; }
   .ev .t { font-weight: 700; font-size: 17px; margin-bottom: 4px; }
   .ev p { color: var(--body); font-size: 15px; line-height: 1.65; }
   .ev p a { color: var(--accent); }
-  .ev p code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: var(--muted); }
-  .tag { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--cyan); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; margin-left: 8px; vertical-align: 2px; }
+  .ev p code { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: var(--muted); }
+  .tag { display: inline-block; font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--cyan); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; margin-left: 8px; vertical-align: 2px; }
   .sec { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, var(--border)); }
   .res { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
 
@@ -126,12 +126,15 @@
     #themeToggle { margin-left: auto; flex: none; }
   }
 </style>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/qid.css" />
 </head>
 <body>
 
 <header>
   <div class="nav">
-    <a class="logo" href="/"><span><span class="q">q</span>ID</span></a>
+    <a class="logo" href="/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
     <nav class="nav-links" aria-label="Main">
       <a href="/for/">Who can use it</a>
       <a href="/connect/changelog/" target="_blank" rel="noopener">Changelog</a>

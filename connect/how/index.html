@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to connect with qID: scan, paste, or open in wallet</title>
 <meta name="description" content="Three ways to sign in with qID Connect: scan the QR with your phone wallet, copy-paste with the desktop wallet, or open your installed wallet directly. Step by step.">
-<meta name="theme-color" content="#050c08">
+<meta name="theme-color" content="#050607">
 <link rel="canonical" href="https://qid.dev/connect/how/">
 <script type="application/ld+json">
 {
@@ -33,19 +33,19 @@
 <meta property="og:title" content="How to connect with qID">
 <meta property="og:description" content="Three ways to sign in with qID Connect: scan with your phone, copy-paste with the desktop wallet, or open your installed wallet directly.">
 <meta property="og:url" content="https://qid.dev/connect/how/">
-<meta property="og:image" content="https://qid.dev/og/og-how.jpg?v=1">
+<meta property="og:image" content="https://qid.dev/og/og-how.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg" />
  content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The qID monolith beams emerald light through a QR code, a clipboard and a phone to a blue world. Three ways to sign in.">
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: How to connect with qID. qid.dev/connect/how">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to connect with qID">
 <meta name="twitter:description" content="Scan, paste, or open in wallet, step by step.">
-<meta name="twitter:image" content="https://qid.dev/og/og-how.jpg?v=1">
+<meta name="twitter:image" content="https://qid.dev/og/og-how.jpg?v=2">
 <style>
   :root{--bg:#050c08;--panel:#0a1710;--panel2:#101613;--border:#1c3527;--fg:#e7f5ec;--muted:#7fa38e;--accent:#34d399;--mint:#6ee7b7;--warn:#fbbf24}
   *{box-sizing:border-box;margin:0}
-  body{background:var(--bg);color:var(--fg);font:16px/1.7 ui-monospace,"SF Mono",Menlo,monospace;min-height:100vh;display:flex;flex-direction:column}
+  body{background:var(--bg);color:var(--fg);font:16px/1.7 "Geist Mono", ui-monospace,"SF Mono",Menlo,monospace;min-height:100vh;display:flex;flex-direction:column}
   a{color:var(--accent)}
   .site-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:2px;padding:15px 22px;border-bottom:1px solid var(--border)}
   .brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--fg);font-weight:700;font-size:17px;letter-spacing:.5px}
@@ -62,7 +62,7 @@
   .safe b{color:var(--mint)}
   section{margin:56px 0 0;padding:28px 30px;background:var(--panel);border:1px solid var(--border);border-radius:16px}
   section h2{font-size:21px;letter-spacing:.4px;margin-bottom:6px;display:flex;align-items:center;gap:.5em}
-  section h2 .tag{font:700 11px/1 ui-monospace,monospace;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 10px}
+  section h2 .tag{font:700 11px/1 "Geist Mono", ui-monospace,monospace;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 10px}
   .sub{color:var(--muted);font-size:14px;margin-bottom:22px}
   ol{list-style:none;counter-reset:s;padding:0;margin:0}
   ol li{position:relative;counter-increment:s;padding:0 0 26px 52px;min-height:36px}
@@ -82,11 +82,14 @@
   .site-footer a:hover{color:var(--accent)}
   @media (max-width:560px){h1{font-size:24px}.page{padding-top:30px}section{padding:22px 20px}}
 </style>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/qid.css" />
 </head>
 <body>
 
 <header class="site-header">
-  <a class="brand" href="https://qid.dev/">qID Connect</a>
+  <a class="brand" href="https://qid.dev/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg><span>Connect</span></a>
   <nav class="nav">
     <a href="/connect/">Live demo</a>
     <a href="/connect/integrate/">Integrate</a>
