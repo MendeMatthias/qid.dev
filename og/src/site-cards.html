@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- Source for the share cards in og/ (qID final design, light, 10 Dec 2026).
+     Each card holds its page's own words. Render one card at 1200x630 by opening this page
+     from the site with its id as the hash, for example /og/src/site-cards.html#faq -> og/og-faq.jpg.
+     The words come from each page's og:title and og:description, or from the old card. -->
+<title>qID share cards</title>
+<style>
+  @font-face { font-family: "Instrument Sans"; font-weight: 400; src: url(/assets/fonts/instrument-sans-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Instrument Sans"; font-weight: 500; src: url(/assets/fonts/instrument-sans-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Instrument Sans"; font-weight: 600; src: url(/assets/fonts/instrument-sans-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 500; src: url(/assets/fonts/geist-mono-latin-500-normal.woff2) format("woff2"); }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #f3f7f4; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; color: #06110d; -webkit-font-smoothing: antialiased; }
+  .card { position: relative; width: 1200px; height: 630px; display: flex; align-items: center; padding: 0 84px; isolation: isolate;
+    background: radial-gradient(60% 75% at 10% 0%, rgba(120,200,255,.5), transparent 72%),
+                radial-gradient(65% 85% at 92% 0%, rgba(61,242,181,.42), transparent 72%), #f3f7f4; }
+  .key { position: absolute; right: 120px; top: 50%; height: 430px; transform: translateY(-50%); z-index: -1;
+    filter: drop-shadow(0 40px 50px rgba(10,100,70,.22)); }
+  .txt { width: 640px; display: flex; flex-direction: column; align-items: flex-start; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 500; padding: 9px 18px; border-radius: 14px;
+    background: rgba(255,255,255,.82); box-shadow: inset 0 1px 0 #fff, 0 10px 24px -14px rgba(10,100,70,.45); }
+  .chip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #12a074; box-shadow: 0 0 0 3px rgba(61,242,181,.3); }
+  .lg { display: block; height: 82px; width: auto; margin: 26px 0 22px -10px; }
+  .k { font-size: 19px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #0d6b50; margin-bottom: 10px; }
+  h1 { font-size: 54px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; }
+  h1.long { font-size: 46px; }
+  .sub { margin-top: 18px; font-size: 25px; line-height: 1.38; color: #3d524a; text-wrap: pretty; }
+  .tags { display: flex; gap: 10px; margin-top: 24px; }
+  .tags span { font: 500 17px "Geist Mono", ui-monospace, monospace; color: #0d6b50; padding: 7px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.7); border: 1px solid rgba(22,196,141,.35); }
+  .card { display: none; }
+  .card:target, body:not(:has(.card:target)) #home { display: flex; }
+</style>
+</head>
+<body>
+<section class="card" id="home">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-home" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-home" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-home"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-home)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-home)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-home)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-home)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-home)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-home)"/></g></svg>
+    <div class="k">Post-quantum identity · NIST FIPS 203/204/205</div>
+    <h1 class="long">Identity that outlives the quantum computer.</h1>
+    <div class="tags"><span>ML-KEM</span><span>ML-DSA</span><span>SLH-DSA</span></div>
+  </div>
+</section>
+<section class="card" id="faq">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev/faq</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-faq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-faq" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-faq"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-faq)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-faq)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-faq)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-faq)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-faq)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-faq)"/></g></svg>
+    <div class="k">Questions and answers</div>
+    <h1>Is it safer than what exists?</h1>
+    <p class="sub">Stolen words, passkeys, wallets and quantum. Plain answers.</p>
+  </div>
+</section>
+<section class="card" id="explainer">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev/explainer</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-explainer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-explainer" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-explainer"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-explainer)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-explainer)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-explainer)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-explainer)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-explainer)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-explainer)"/></g></svg>
+    <div class="k">Watch the explainer</div>
+    <h1 class="long">From a kettle to a nuclear silo.</h1>
+    <div class="tags"><span>▶ 2 min</span></div>
+  </div>
+</section>
+<section class="card" id="challenge">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-challenge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-challenge" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-challenge"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-challenge)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-challenge)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-challenge)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-challenge)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-challenge)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-challenge)"/></g></svg>
+    <div class="k">qID Connect · security challenge</div>
+    <h1 class="long">Seven claims hold this login. Break one.</h1>
+  </div>
+</section>
+<section class="card" id="ai">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev/ai</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-ai" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-ai" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-ai"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-ai)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-ai)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-ai)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-ai)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-ai)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-ai)"/></g></svg>
+    <h1>qID for AI agents</h1>
+    <p class="sub">One prompt makes your agent a BTX app builder: skill, checker, llms.txt, pack. Free.</p>
+  </div>
+</section>
+<section class="card" id="changelog">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev/connect/changelog</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-changelog" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-changelog" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-changelog"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-changelog)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-changelog)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-changelog)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-changelog)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-changelog)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-changelog)"/></g></svg>
+    <h1>qID Connect changelog</h1>
+    <p class="sub">Every release, newest first. Current version: 1.7.2.</p>
+  </div>
+</section>
+<section class="card" id="connect">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev/connect</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-connect" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-connect" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-connect"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-connect)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-connect)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-connect)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-connect)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-connect)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-connect)"/></g></svg>
+    <h1 class="long">qID Connect: try it live in 10 seconds</h1>
+    <p class="sub">Post-quantum wallet sign-in for BTX apps, running entirely in your browser. No wallet needed.</p>
+  </div>
+</section>
+<section class="card" id="for">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev/for</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-for" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-for" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-for"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-for)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-for)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-for)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-for)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-for)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-for)"/></g></svg>
+    <h1>Who can use qID</h1>
+    <p class="sub">Websites, shops, banks, exchanges, governments and more: what each one gets from post-quantum identity, and how to apply.</p>
+  </div>
+</section>
+<section class="card" id="forge">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev/forge</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-forge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-forge" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-forge"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-forge)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-forge)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-forge)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-forge)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-forge)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-forge)"/></g></svg>
+    <h1 class="long">Relic Forge — the last mint on BTX L1</h1>
+    <p class="sub">When the fork lands, minting ends and every relic freezes to its wallet forever. Forge yours before the door closes.</p>
+  </div>
+</section>
+<section class="card" id="history">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev/history</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-history" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-history" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-history"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-history)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-history)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-history)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-history)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-history)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-history)"/></g></svg>
+    <h1>qID timeline</h1>
+    <p class="sub">Every major step since day one, dated from the commits.</p>
+  </div>
+</section>
+<section class="card" id="how">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev/connect/how</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-how" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-how" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-how"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-how)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-how)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-how)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-how)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-how)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-how)"/></g></svg>
+    <h1>How to connect with qID</h1>
+    <p class="sub">Three ways to sign in with qID Connect: scan with your phone, copy-paste with the desktop wallet, or open your installed wallet directly.</p>
+  </div>
+</section>
+<section class="card" id="integrate">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev/connect/integrate</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-integrate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-integrate" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-integrate"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-integrate)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-integrate)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-integrate)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-integrate)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-integrate)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-integrate)"/></g></svg>
+    <h1>Integrate qID Connect</h1>
+    <p class="sub">One middleware, one button: post-quantum wallet sign-in for your BTX dApp. The address is the account.</p>
+  </div>
+</section>
+<section class="card" id="mintstudio">
+  <img class="key" src="q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev/mintstudio</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-mintstudio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-mintstudio" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-mintstudio"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-mintstudio)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-mintstudio)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-mintstudio)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-mintstudio)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-mintstudio)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-mintstudio)"/></g></svg>
+    <h1>BTX Mint Lab</h1>
+    <p class="sub">Design a BTX Artifact, preview the exact on-chain payload, and prove your address with qID before you mint. Private preview.</p>
+  </div>
+</section>
+</body>
+</html>

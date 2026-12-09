@@ -1,48 +1,47 @@
 <!doctype html>
-<!-- Source for the og:image. Epic Higgsfield background (og-bg.png) + crisp branded overlay.
-     Regenerate: browse goto file://…/og-card.html && browse viewport 1200x630 && browse screenshot --viewport site/og.png -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<!-- Source for the og:image og.png (qID final design, light, 10 Dec 2026).
+     Render at 1200x630 from the site, /og-card.html, and save as og.png. -->
+<title>qID share card</title>
 <style>
+  @font-face { font-family: "Instrument Sans"; font-weight: 400; src: url(/assets/fonts/instrument-sans-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Instrument Sans"; font-weight: 500; src: url(/assets/fonts/instrument-sans-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Instrument Sans"; font-weight: 600; src: url(/assets/fonts/instrument-sans-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 500; src: url(/assets/fonts/geist-mono-latin-500-normal.woff2) format("woff2"); }
   * { margin: 0; box-sizing: border-box; }
-  html, body { width: 1200px; height: 630px; overflow: hidden; }
-  body { background: #05070a; position: relative;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-  .bg { position: absolute; inset: 0; width: 1200px; height: 630px; object-fit: cover; }
-  /* legibility scrim: heavy on the left where the text lives, fading right to reveal the art */
-  .scrim { position: absolute; inset: 0;
-    background:
-      linear-gradient(90deg, rgba(5,7,10,.92) 0%, rgba(5,7,10,.82) 34%, rgba(5,7,10,.28) 62%, rgba(5,7,10,0) 100%),
-      linear-gradient(0deg, rgba(5,7,10,.6) 0%, rgba(5,7,10,0) 40%); }
-  .inner { position: relative; height: 100%; padding: 70px 80px; display: flex; flex-direction: column; }
-  .logo { display: flex; align-items: baseline; gap: 12px; font-size: 42px; font-weight: 700; color: #e6edf3; }
-  .logo .q { color: #5eeaa0; }
-  h1 { margin-top: 76px; font-size: 82px; line-height: 1.03; letter-spacing: -0.025em; font-weight: 800; color: #f4f8fb;
-    text-shadow: 0 2px 30px rgba(0,0,0,.7); max-width: 15ch; }
-  h1 .thin { color: #9fb0bd; font-weight: 400; }
-  .sub { margin-top: 26px; font-size: 27px; color: #b8c4cf; letter-spacing: -0.01em; max-width: 30ch;
-    text-shadow: 0 1px 16px rgba(0,0,0,.8); }
-  .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
-  .badges { display: flex; gap: 13px; }
-  .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 19px; color: #5eeaa0;
-    border: 1.5px solid rgba(94,234,160,.55); border-radius: 999px; padding: 8px 20px;
-    background: rgba(5,20,14,.5); backdrop-filter: blur(4px); }
-  .url { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 25px; color: #67e8f9; font-weight: 600;
-    text-shadow: 0 0 18px rgba(103,232,249,.5); }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #f3f7f4; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; color: #06110d; -webkit-font-smoothing: antialiased; }
+  .card { position: relative; width: 1200px; height: 630px; display: flex; align-items: center; padding: 0 84px; isolation: isolate;
+    background: radial-gradient(60% 75% at 10% 0%, rgba(120,200,255,.5), transparent 72%),
+                radial-gradient(65% 85% at 92% 0%, rgba(61,242,181,.42), transparent 72%), #f3f7f4; }
+  .key { position: absolute; right: 120px; top: 50%; height: 430px; transform: translateY(-50%); z-index: -1;
+    filter: drop-shadow(0 40px 50px rgba(10,100,70,.22)); }
+  .txt { width: 640px; display: flex; flex-direction: column; align-items: flex-start; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 500; padding: 9px 18px; border-radius: 14px;
+    background: rgba(255,255,255,.82); box-shadow: inset 0 1px 0 #fff, 0 10px 24px -14px rgba(10,100,70,.45); }
+  .chip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #12a074; box-shadow: 0 0 0 3px rgba(61,242,181,.3); }
+  .lg { display: block; height: 82px; width: auto; margin: 26px 0 22px -10px; }
+  .k { font-size: 19px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #0d6b50; margin-bottom: 10px; }
+  h1 { font-size: 54px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; }
+  h1.long { font-size: 46px; }
+  .sub { margin-top: 18px; font-size: 25px; line-height: 1.38; color: #3d524a; text-wrap: pretty; }
+  .tags { display: flex; gap: 10px; margin-top: 24px; }
+  .tags span { font: 500 17px "Geist Mono", ui-monospace, monospace; color: #0d6b50; padding: 7px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.7); border: 1px solid rgba(22,196,141,.35); }
 </style>
 </head>
 <body>
-  <img class="bg" src="og-bg.png" alt="" />
-  <div class="scrim"></div>
-  <div class="inner">
-    <div class="logo"><span><span class="q">q</span>ID</span></div>
-    <h1>Identity that outlives<br /><span class="thin">the quantum computer.</span></h1>
-    <div class="sub">Keys, spends, login, recovery, encryption &mdash; from one seed.</div>
-    <div class="foot">
-      <div class="badges"><span class="badge">FIPS 203</span><span class="badge">FIPS 204</span><span class="badge">FIPS 205</span></div>
-      <div class="url">qid.dev</div>
-    </div>
+<section class="card" id="og">
+  <img class="key" src="og/src/q-key-glass.png" alt="" />
+  <div class="txt">
+    <div class="chip">qid.dev</div>
+    <svg class="lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="sgq-og" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="ctq-og"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-og)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-og)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-og)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-og)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g clip-path="url(#ctq-og)"><rect x="70" y="0" width="34" height="60" fill="url(#sgq-og)"/></g></svg>
+    <h1 class="long">Identity that outlives the quantum computer.</h1>
+    <p class="sub">Keys, spends, login, recovery, encryption — from one seed.</p>
+    <div class="tags"><span>FIPS 203</span><span>FIPS 204</span><span>FIPS 205</span></div>
   </div>
+</section>
 </body>
 </html>

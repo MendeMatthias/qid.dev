@@ -14,15 +14,15 @@
 <meta property="og:title" content="BTX Mint Lab" />
 <meta property="og:description" content="Design a BTX Artifact, preview the exact on-chain payload, and prove your address with qID before you mint. Private preview." />
 <meta property="og:url" content="https://qid.dev/mintstudio/" />
-<meta property="og:image" content="https://qid.dev/og/og-mintstudio.jpg?v=1" />
+<meta property="og:image" content="https://qid.dev/og/og-mintstudio.jpg?v=2" />
 <meta property="og:image:type" content="image/jpeg" />
  content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The qID monolith beams emerald light into a flask where a crystal artifact forms, then on to a chain of blocks." />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: BTX Mint Lab. qid.dev/mintstudio" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="BTX Mint Lab" />
 <meta name="twitter:description" content="Design a BTX Artifact, preview the on-chain payload, and prove your address with qID before you mint." />
-<meta name="twitter:image" content="https://qid.dev/og/og-mintstudio.jpg?v=1" />
+<meta name="twitter:image" content="https://qid.dev/og/og-mintstudio.jpg?v=2" />
 <style>
   :root{
     --bg:#0a0a0a; --panel:#141414; --panel-2:#181818; --bg-3:#1a1a1a;
@@ -30,7 +30,7 @@
     --border:rgba(250,250,250,.12); --border-2:rgba(250,250,250,.2);
     --accent:#2bc98a; --accent-soft:rgba(43,201,138,.14);
     --value:#f7931a; --value-soft:rgba(247,147,26,.13); --neg:#f2555a;
-    --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --mono:"IBM Plex Mono","Geist Mono", ui-monospace,"SF Mono",Menlo,Consolas,monospace;
     --radius:12px; --radius-sm:8px;
   }
   *{box-sizing:border-box}
@@ -104,6 +104,9 @@
   .lab-tag{font-size:11px;color:var(--faint);border:1px solid var(--border);border-radius:6px;padding:2px 8px;margin-left:8px}
   .foot{max-width:1120px;margin:36px auto 0;padding:20px;border-top:1px solid var(--border);color:var(--faint);font-size:12px;line-height:1.6}
 </style>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/qid.css" />
 </head>
 <body>
 
@@ -125,7 +128,7 @@
 <!-- ───────────────────────── STUDIO ───────────────────────── -->
 <main id="studio" hidden>
 <nav class="topnav">
-  <a class="brand" href="https://qid.dev"><span>qID</span><span class="lab-tag">MINT LAB</span></a>
+  <a class="brand" href="https://qid.dev"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg><span class="lab-tag">MINT LAB</span></a>
   <a class="home" href="https://qid.dev">← qid.dev</a>
 </nav>
 <div class="wrap">

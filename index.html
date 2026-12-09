@@ -13,18 +13,18 @@
 <meta property="og:url" content="https://qid.dev/" />
 <meta property="og:site_name" content="qID" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:image" content="https://qid.dev/og/og-home.jpg?v=6" />
+<meta property="og:image" content="https://qid.dev/og/og-home.jpg?v=7" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="A phone marked qID beams green light to the Earth; text: Identity that outlives the quantum computer. ML-KEM, ML-DSA, SLH-DSA. qid.dev" />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Post-quantum identity · NIST FIPS 203/204/205. Identity that outlives the quantum computer. ML-KEM, ML-DSA, SLH-DSA. qid.dev" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="qID: identity that outlives the quantum computer" />
 <meta name="twitter:description" content="Sign-in, identity, wallets and encryption from one seed, on NIST FIPS 203/204/205. qID Login runs core 0.7.1 since 9 December." />
-<meta name="twitter:image" content="https://qid.dev/og/og-home.jpg?v=6" />
-<meta name="twitter:image:alt" content="A phone marked qID beams green light to the Earth; text: Identity that outlives the quantum computer." />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e12" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafcfd" />
+<meta name="twitter:image" content="https://qid.dev/og/og-home.jpg?v=7" />
+<meta name="twitter:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Identity that outlives the quantum computer." />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
 <link rel="canonical" href="https://qid.dev/" />
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -118,10 +118,10 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
   body {
     background: var(--bg); color: var(--text);
-    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 16px/1.65 "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
-  code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code, pre, .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -212,7 +212,7 @@
   }
   .window-bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid #1c2632; }
   .window-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a3947; }
-  .window-bar span { margin-left: 8px; font-size: 12px; color: #5c6b78; font-family: ui-monospace, monospace; }
+  .window-bar span { margin-left: 8px; font-size: 12px; color: #5c6b78; font-family: "Geist Mono", ui-monospace, monospace; }
   pre { padding: 18px 20px; overflow-x: auto; font-size: 13.5px; line-height: 1.75; color: #dbe6ee; }
   .c-kw { color: #8bd2fa; } .c-fn { color: #5eeaa0; } .c-str { color: #e8c468; } .c-cm { color: #5c6b78; } .c-pr { color: #c6b3f5; }
 
@@ -284,7 +284,7 @@
 
   .sec-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin-top: 34px; }
   .sec-item { display: flex; gap: 14px; align-items: flex-start; }
-  .sec-item .n { font-family: ui-monospace, monospace; font-size: 12px; color: var(--accent); border: 1px solid var(--border2); border-radius: 7px; padding: 3px 7px; margin-top: 2px; white-space: nowrap; }
+  .sec-item .n { font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; color: var(--accent); border: 1px solid var(--border2); border-radius: 7px; padding: 3px 7px; margin-top: 2px; white-space: nowrap; }
   .sec-item h4 { font-size: 15.5px; margin-bottom: 3px; }
   .sec-item p { color: var(--muted); font-size: 14px; }
 
@@ -296,7 +296,7 @@
 
   .prov {
     margin-top: 34px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px;
-    padding: 16px 20px; font-family: ui-monospace, monospace; font-size: 12.8px; color: #8b99a6;
+    padding: 16px 20px; font-family: "Geist Mono", ui-monospace, monospace; font-size: 12.8px; color: #8b99a6;
     overflow-x: auto; white-space: pre;
   }
   .prov b { color: #5eeaa0; font-weight: 600; }
@@ -324,10 +324,10 @@
   .steps > li::before {
     content: counter(st); flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px; margin-top: 1px;
     display: inline-flex; align-items: center; justify-content: center;
-    font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); border: 1px solid var(--border2);
+    font: 600 12.5px "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); border: 1px solid var(--border2);
   }
   .steps > li b { color: var(--text); font-weight: 600; }
-  .date { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--cyan); white-space: nowrap; }
+  .date { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--cyan); white-space: nowrap; }
   .src { margin-top: 22px; font-size: 13px; color: var(--faint); max-width: 90ch; line-height: 1.7; }
   .src a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--border2); }
   .src a:hover { color: var(--accent); }
@@ -414,13 +414,35 @@
     .nav-signin { margin-top: 14px !important; text-align: center; justify-content: center; }
     #themeToggle { margin-top: 12px; align-self: flex-start; }
   }
+  /* ---- audit status: a disclosure that opens to the chips (design of 10 Dec) ---- */
+  .trust, .filmsec { background: transparent; }
+  .status-dd { margin-top: 30px; }
+  .status-dd > summary {
+    list-style: none; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; max-width: 100%;
+    cursor: pointer; padding: 11px 16px; border-radius: 14px; font-size: 14px; color: var(--muted);
+    border: 1px solid var(--glass-line, var(--border)); background: var(--glass, var(--panel)); box-shadow: var(--glass-shadow, none);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  }
+  .status-dd > summary::-webkit-details-marker { display: none; }
+  .status-dd > summary:hover { border-color: var(--accent); }
+  .status-dd > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .status-dd .dots { display: inline-flex; gap: 4px; }
+  .status-dd .dots i, .status-dd .sum > span { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .status-dd .on { background: var(--accent); } .status-dd .soon { background: var(--warn); }
+  .status-dd .sum { display: inline-flex; align-items: center; gap: 9px; }
+  .status-dd .chev { width: 8px; height: 8px; margin: -4px 2px 0 auto; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); transition: transform .18s ease; }
+  .status-dd[open] .chev { transform: translateY(4px) rotate(-135deg); }
+  .status-dd .status { margin-top: 14px; }
 </style>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/qid.css" />
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#"><span><span class="q">q</span>ID</span></a>
+    <a class="logo" href="#"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
     <nav class="nav-links" id="primary-nav" aria-label="Main">
       <a href="#one-seed">Overview</a>
@@ -428,7 +450,7 @@
       <a href="#security">Security</a>
 
       <div class="nav-dd" data-dd>
-        <button class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">Developers <span class="chev" aria-hidden="true">▾</span></button>
+        <button class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">Developers <span class="chev" aria-hidden="true"></span></button>
         <div class="nav-menu" role="menu">
           <a role="menuitem" href="#standards">Standards<span>What is live, and what 0.7 sets</span></a>
           <a role="menuitem" href="https://build.qid.dev" target="_blank" rel="noopener">Build on BTX<span>The infra is done. Bring your app</span></a>
@@ -441,7 +463,7 @@
       </div>
 
       <div class="nav-dd" data-dd>
-        <button class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">Try <span class="chev" aria-hidden="true">▾</span></button>
+        <button class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">Try <span class="chev" aria-hidden="true"></span></button>
         <div class="nav-menu" role="menu">
           <a role="menuitem" href="/videos/">Videos<span>The explainer films, every version</span></a>
           <a role="menuitem" href="/24-words/">Article<span>Your 24 words are not the point</span></a>
@@ -903,6 +925,13 @@
         <li><span><b>Until the human audit is done,</b> nobody should treat qID as audited for real money.</span></li>
         <li><span><b>So far, none of our own attack tests has broken it.</b> That is a good sign, not a proof. The independent human audit is the proof, and it has not happened yet.</span></li>
       </ol>
+      <details class="status-dd">
+        <summary>
+          <span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="soon"></i><i class="soon"></i></span>
+          <span class="sum"><span class="on"></span>0.7.1 · patch, 9 Dec, live in qID Login</span>
+          <span class="sum"><span class="soon"></span>Independent human audit · still to come</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
       <div class="status">
         <span class="s"><span class="on"></span>0.6.2 · 1 Dec findings fixed</span>
         <span class="s"><span class="on"></span>0.7 · spec frozen 2 Dec</span>
@@ -911,6 +940,7 @@
         <span class="s"><span class="soon"></span>Independent human audit · still to come</span>
         <span class="s"><span class="soon"></span>Source published · with the first public release</span>
       </div>
+      </details>
     </div>
   </section>
 

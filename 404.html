@@ -7,7 +7,7 @@
 <title>404 · qID</title>
 <meta name="description" content="That page does not exist on qID. Head back to qID, the post-quantum wallet sign-in for BTX apps.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#080b0f">
+<meta name="theme-color" content="#050607">
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -17,7 +17,7 @@
   *{box-sizing:border-box}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden;min-height:100svh;display:grid;place-items:center;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    font-family:"Geist Mono", ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   .stage{position:fixed;inset:0;overflow:hidden}
   .hero{position:absolute;inset:-5%;background:url(/404-hero.webp) center/cover no-repeat;
     animation:breathe 22s ease-in-out infinite alternate;will-change:transform,filter}
@@ -52,7 +52,16 @@
   @keyframes flick{0%,90%,100%{opacity:1}92%{opacity:.72}94%{opacity:.95}96%{opacity:.8}}
   @media (prefers-reduced-motion:reduce){.hero,.big{animation:none}}
   @media (max-width:640px){.wrap{text-align:center}.btn.ghost{margin:10px 0 0}}
+  /* qID final design (10 Dec): logo and green glow buttons */
+  .logo404{margin-bottom:26px;color:var(--ink)}
+  .logo404 .qid-logo{height:40px}
+  @media (max-width:640px){.logo404 .qid-logo{margin:0 auto}}
+  .btn{background:var(--btn-bg);color:var(--btn-ink);box-shadow:var(--btn-glow)}
+  .btn.ghost{background:var(--btn2-bg);border-color:var(--btn2-line);box-shadow:none}
 </style>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/qid.css" />
 </head>
 <body>
   <div class="stage" aria-hidden="true">
@@ -61,6 +70,7 @@
     <div class="grid"></div>
   </div>
   <main class="wrap">
+    <div class="logo404"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></div>
     <div class="bar"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><span>qid://verify</span></div>
     <div class="eyebrow">Identity · unverified</div>
     <div class="big">404</div>
