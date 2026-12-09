@@ -5,9 +5,10 @@
 > identity root, the BTX, Bitcoin, Solana and EVM wallets, and the encryption keys. It introduces
 > no new cryptography; it composes the NIST post-quantum standards ML-KEM (FIPS 203), ML-DSA
 > (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (9 Dec 2026): qID core
-> 0.6.2 is live (1 Dec 2026, every finding of the 1 December audits fixed). qID core 0.7.0 was
-> released on 8 Dec 2026 (tag v0.7.0; spec frozen on 2 Dec 2026, now revision 9) and runs in no
-> product yet; the independent human audit has not happened yet. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
+> 0.6.2 (1 Dec 2026) fixed every finding of the 1 December audits. qID core 0.7.0 was released
+> on 8 Dec 2026 (tag v0.7.0; spec frozen on 2 Dec 2026, now revision 9), and its patch 0.7.1 on
+> 9 Dec 2026 (tag v0.7.1). qID Login runs core 0.7.1 since 9 Dec 2026, with the same keys as
+> before; the independent human audit has not happened yet. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
 > login SDK) is at 1.7.2. The technical paper is 0.7.1 (draft for review, 9 Dec 2026):
 > https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
 > Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: Apache-2.0.
@@ -25,9 +26,12 @@
   fees, recovery spends, shared wallets and hash-locked contracts (HTLC) for swaps.
 - Hybrid encryption to an identity: a post-quantum lock always sits beside a classic one.
 
-## Live today vs. core 0.7.0 (released, in no product yet)
+## Live today vs. what core 0.7 sets
 
-| | Live today (core 0.6.2, qID Login) | Core 0.7.0, released |
+qID Login runs core 0.7.1 since 9 Dec 2026, with the same keys as before, so its sign-in is
+still ML-DSA-44. It does not use the 0.7 column yet.
+
+| | Live today | Set by core 0.7 (released 8 Dec 2026) |
 |---|---|---|
 | Sign-in | ML-DSA-44 (FIPS 204) | SLH-DSA-SHA2-256f (FIPS 205, hash-based, category 5) by default; SLH-DSA-SHA2-128f fallback |
 | Identity root | SLH-DSA-SHAKE-128s (category 1) | SLH-DSA-SHA2-256s (category 5), never a wallet key |
@@ -38,8 +42,8 @@
 | Bitcoin, Solana, EVM | classic keys | unchanged until those chains add post-quantum signatures |
 
 FrodoKEM is not a NIST standard; it is the conservative design on unstructured lattices, used in
-0.7 as a third lock. The 0.7 spec and its test vectors will be published on qid.dev. Products
-keep 0.6.2 until each has moved to 0.7 through its own migration check.
+0.7 as a third lock. The 0.7 spec and its test vectors will be published on qid.dev. qID Login
+moved to core 0.7.1 on 9 Dec 2026; each product moves only through its own migration check.
 
 ## Key facts (verified, with sources in the code)
 
@@ -94,7 +98,7 @@ keep 0.6.2 until each has moved to 0.7 through its own migration check.
 
 ## Audit status (9 Dec 2026)
 
-1. Live: core 0.6.2 (1 Dec 2026). It fixes every finding of two security audits on 1 December
+1. Core 0.6.2 (1 Dec 2026). It fixes every finding of two security audits on 1 December
    (AI-assisted, with our own reviewers) and of an outside developer's checks.
 2. May 2026: an independent cryptographer reviewed an early version and found no flaw in the
    cryptography itself. A signer-level issue found later (KI-1, high severity: up to 0.5 the identity root
@@ -104,8 +108,8 @@ keep 0.6.2 until each has moved to 0.7 through its own migration check.
 3. 0.7: two internal audits (the second on 5 Dec 2026), an external audit of the code (6 to 8 Dec
    2026) and several checks by an outside developer. No Critical or High finding; every Medium and
    Low finding is fixed, each with a test that failed first, and the external audit has no finding
-   open. Core 0.7.0 was released on 8 Dec 2026 (tag v0.7.0) and runs in no product yet. Core 0.7.1, a
-   patch on 0.7.0, followed on 9 Dec 2026 (tag v0.7.1). Next: the independent human audit, pending
+   open. Core 0.7.0 was released on 8 Dec 2026 (tag v0.7.0). Core 0.7.1, a patch on
+   0.7.0, followed on 9 Dec 2026 (tag v0.7.1), and qID Login runs it since that day. Next: the independent human audit, pending
    for 0.6.2 and for 0.7.
 4. Until the human audit is done, nobody should treat qID as audited for real money.
 5. None of our own attack tests has broken qID so far. That is a good sign, not a proof. The
@@ -205,7 +209,7 @@ QR poll returns status confirm before done."
 - Who can use qID, by sector, and how to apply: https://qid.dev/for/
 - Questions and answers (stolen seed, what a site stores, passkeys, wallet sign-in, key changes): https://qid.dev/faq/
 - Article, "Your 24 words are not the point" (why the signature scheme matters and not the word count; what post-quantum does and does not protect against): https://qid.dev/24-words/
-- Technical paper (PDF, 0.7.1 draft for review, 9 Dec 2026, 52 pages; describes core 0.6.2 (live), core 0.7.0 and its patch 0.7.1 (released on 8 and 9 Dec 2026, in no product yet), qID Login, applications and wallets): https://qid.dev/qid-paper.pdf
+- Technical paper (PDF, 0.7.1 draft for review, 9 Dec 2026, 52 pages; describes core 0.6.2, core 0.7.0 and its patch 0.7.1 (released on 8 and 9 Dec 2026), qID Login, applications and wallets): https://qid.dev/qid-paper.pdf
 - The same paper as plain text, after this file: https://qid.dev/llms-full.txt
 - What 0.7.1 changed: core 0.7.0 is released (tag v0.7.0, 8 Dec 2026) and the specification is at
   revision 9; the revealed-key rules follow the login key, and a login key that leaves the wallet
@@ -249,6 +253,6 @@ proof-of-work change, and the day the network halted and recovered.
 
 qID treats self-custody and self-sovereignty as human rights, and treats defending them in the
 quantum age as an engineering duty rather than a product feature. It makes honest claims: built
-on the NIST post-quantum standards; 0.6.2 live with the 1 December findings fixed; core 0.7.0 released and
-in no product yet; the independent human audit still to come. None of our own attack tests has broken
+on the NIST post-quantum standards; 0.6.2 with the 1 December findings fixed; core 0.7.0 and its patch
+0.7.1 released, and 0.7.1 live in qID Login; the independent human audit still to come. None of our own attack tests has broken
 it so far; the independent human audit is the proof. It does not claim to be "unhackable" or "the most secure".
