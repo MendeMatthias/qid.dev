@@ -205,7 +205,7 @@ QR poll returns status confirm before done."
 - Who can use qID, by sector, and how to apply: https://qid.dev/for/
 - Questions and answers (stolen seed, what a site stores, passkeys, wallet sign-in, key changes): https://qid.dev/faq/
 - Article, "Your 24 words are not the point" (why the signature scheme matters and not the word count; what post-quantum does and does not protect against): https://qid.dev/24-words/
-- Technical paper (PDF, 0.7.1 draft for review, 9 Dec 2026, 52 pages; describes core 0.6.2 (live), core 0.7.0 and its patch 0.7.1 (released on 8 and 9 Dec 2026, in no product yet), qID Login, applications and wallets): https://qid.dev/qid-paper.pdf
+- Technical paper (PDF, 0.7.1 draft for review, 9 Dec 2026, 53 pages; describes core 0.6.2 (live), core 0.7.0 and its patch 0.7.1 (released on 8 and 9 Dec 2026, in no product yet), qID Login, applications and wallets): https://qid.dev/qid-paper.pdf
 - The same paper as plain text, after this file: https://qid.dev/llms-full.txt
 - What 0.7.1 changed: core 0.7.0 is released (tag v0.7.0, 8 Dec 2026) and the specification is at
   revision 9; the revealed-key rules follow the login key, and a login key that leaves the wallet
@@ -270,6 +270,30 @@ Technical Report, 0.7.1 (draft for review) · December 2026 · *Preprint, pendin
 **New to this?** Watch the explainer film first. Type **qid.dev/explainer** into your browser:
 [qid.dev/explainer](https://qid.dev/explainer/). It takes under two minutes, needs no background,
 and saves the headache. This paper is the technical detail behind it.
+
+**Not started last week.** qID is not an answer to the news of the last weeks. The dates below
+come from public videos and from the commit history; the longer list is at
+[qid.dev/history](https://qid.dev/history/).
+
+- **19 November 2023:** the video of the author's keynote at the ABC Conclave in Dubai is
+  published. Its slide on the coming market cycle names a "Quantum War" [29].
+- **28 October 2025:** the author sits on the panel "The Cryptographic Response" at Post Quantum
+  Dawn, a side event of Blockchain Life 2025, beside a head of quantum algorithms and the
+  builders of post-quantum chains [30].
+- **26 May 2026:** the first qID code, a spike numbered 0.1.0: one seed gives the BTX keys and
+  address, a rotating login key, an encryption key and a passkey seal. It is reviewed the same
+  day (§7.6) and is in the repository since 30 May.
+- **31 May 2026:** the first wallet built on it, a BTX desktop wallet with passkey unlock.
+- **8 and 9 July 2026:** spends with the recovery key are confirmed on the BTX main chain;
+  qid.dev and the first version of this paper go public.
+- **10 to 17 July 2026:** qID Connect, and the first production sign-in with it.
+- **25 November 2026:** qID Login is live.
+- **1, 8 and 9 December 2026:** core 0.6.2, 0.7.0 and 0.7.1.
+
+The author is not a cryptographer. He builds products, has followed this subject for years and
+reads the literature, and he has cryptographers and outside reviewers check the work. That is why
+each claim here is tied to a standard, a test or a review, and why the independent human audit
+still counts as the proof.
 
 > *“Self-custody and self-sovereignty are human rights. In the quantum age, defending them is an
 > engineering duty, not a feature.”*
@@ -369,7 +393,8 @@ spend and a hash-based one for the recovery branch of every address, which has b
 FIPS 205 defines it since the migration of §4.3 (§3.2). Seeing both standards in use on a live chain was
 the starting point. A BTX address already held a lattice key and a hash-based key from one seed;
 qID asks what else that seed can be: a sign-in, an identity root, an encryption key, and the same
-thing for a device. We are not BTX core members and not affiliated with the BTX team.
+thing for a device. The first code is dated 26 May 2026; the first page has the dates since
+then. We are not BTX core members and not affiliated with the BTX team.
 
 ### 1.2 November 2026: a new attack on lattice math
 
@@ -2238,6 +2263,15 @@ D. Stebila. *Frodo: Take off the ring! Practical, Quantum-Secure Key Exchange fr
 [28] IoT Analytics. *State of IoT 2025: Number of connected IoT devices growing 14% to 21.1 billion
 globally.* 28 October 2025.
 [iot-analytics.com/number-connected-iot-devices](https://iot-analytics.com/number-connected-iot-devices/)
+
+[29] Professor Mende Show. *Narratives of the upcoming Bullrun 2025* (keynote at the ABC Conclave,
+Dubai). Video, published 19 November 2023.
+[youtube.com/watch?v=4zOk80fdD34](https://www.youtube.com/watch?v=4zOk80fdD34)
+
+[30] Cellframe Network. *Post Quantum Dawn: the first post-quantum Cellframe side event*
+(28 October 2025, at Blockchain Life 2025; discussion 2, "The Cryptographic Response"). Video,
+published 28 November 2025.
+[youtube.com/watch?v=ukyg2CC8ci4](https://www.youtube.com/watch?v=ukyg2CC8ci4)
 
 ---
 
