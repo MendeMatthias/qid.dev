@@ -18,6 +18,8 @@ Paths:
   build of qID Connect that runs the real widget, verifier, and signer in the browser, so
   anyone can try the flow with no wallet and no backend. Canonical source lives in the
   qID Connect repo at `examples/browser-demo/`.
+- `/brand/` the brand guidelines: logo, fonts, colours, parts, spinner, icons. The logo files
+  to download sit next to the page.
 - `/og/` the Open Graph cards used by the pages.
 - `/qid-paper.pdf` the technical paper.
 

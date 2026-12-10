@@ -21,6 +21,9 @@
 /ai/
   Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-c2QiUtGCYvAwESIQx/Rkat/oGvYYliFQd8Z4a8bu4Z0='; style-src 'self' 'sha256-2SScTLePociCu20I64WRj5T0N8vFBvH8Dq9o5Rhy5v0='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
+/brand/
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-c2QiUtGCYvAwESIQx/Rkat/oGvYYliFQd8Z4a8bu4Z0='; style-src 'self' 'sha256-p54c9iujZuoH9c8WL9lplfPs+g8OnfggDFkZcoWL7EA='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
 /connect/
   Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-SXbDyaydvgHTrvfRC1VkIfg/65uYW5YoVwg6TfCjvy8=' 'sha256-ZGNNcYzaKN3M0ijzMvS6EdlrZTBemQDrZBc/0/0uWCI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
