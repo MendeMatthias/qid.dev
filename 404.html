@@ -7,7 +7,8 @@
 <title>404 · qID</title>
 <meta name="description" content="That page does not exist on qID. Head back to qID, the post-quantum wallet sign-in for BTX apps.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#050607">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -58,10 +59,16 @@
   @media (max-width:640px){.logo404 .qid-logo{margin:0 auto}}
   .btn{background:var(--btn-bg);color:var(--btn-ink);box-shadow:var(--btn-glow)}
   .btn.ghost{background:var(--btn2-bg);border-color:var(--btn2-line);box-shadow:none}
-</style>
+  /* light mode: wash the picture out so the dark text stays readable */
+  :root[data-theme="light"] .veil{background:
+    radial-gradient(130% 100% at 30% 45%,rgba(243,247,244,.62) 0%,rgba(243,247,244,.88) 55%,rgba(243,247,244,.97) 100%),
+    linear-gradient(90deg,rgba(243,247,244,.92),transparent 50%)}
+  :root[data-theme="light"] .big{filter:none}
+ </style>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
 </head>
 <body>
   <div class="stage" aria-hidden="true">

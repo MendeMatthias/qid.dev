@@ -13,14 +13,15 @@
 <meta property="og:site_name" content="qID" />
 <meta property="og:image" content="https://qid.dev/og/og-forge.jpg?v=2" />
 <meta property="og:image:type" content="image/jpeg" />
- content="1200" />
+<meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Relic Forge — the last mint on BTX L1. qid.dev/forge" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Relic Forge — the last mint on BTX L1" />
 <meta name="twitter:description" content="Engrave yourself into BTX L1. Forever. And never again." />
 <meta name="twitter:image" content="https://qid.dev/og/og-forge.jpg?v=2" />
-<meta name="theme-color" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
 <link rel="canonical" href="https://qid.dev/forge/" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e12'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%235eeaa0' text-anchor='middle'%3Eq%3C/text%3E%3Ccircle cx='24' cy='8' r='2.5' fill='%23e8c468'/%3E%3C/svg%3E" />
@@ -186,10 +187,12 @@
   .summary{font-size:14px;color:var(--muted);margin-bottom:12px}
   .summary b{color:var(--warn)}
   footer{max-width:1180px;margin:40px auto 0;padding:22px;border-top:1px solid var(--border);color:var(--faint);font-size:13px;line-height:1.7}
-</style>
+  :root[data-theme="light"]{--neg:#b42318}
+ </style>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
 </head>
 <body>
 
