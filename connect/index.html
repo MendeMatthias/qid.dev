@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try qID Connect: live demo, no wallet needed</title>
 <meta name="description" content="Experience post-quantum wallet sign-in live in your browser: click the button, approve, and you are signed in. The address is the account: no email, no password.">
-<meta name="theme-color" content="#050607">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
 <link rel="canonical" href="https://qid.dev/connect/">
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -69,10 +70,13 @@
   .demo-inline-btn:hover{filter:brightness(1.08)}
   .demo-inline-btn:disabled{opacity:.55;cursor:default}
   .demo-inline-hint{color:var(--muted);font-size:11px;text-align:center}
-</style>
+  /* light mode */
+  :root[data-theme="light"] .addr{background:var(--panel2)}
+ </style>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
