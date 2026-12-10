@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>qID brand guidelines</title>
+<meta name="description" content="How qID looks: the glass-slab logo, the fonts, the colours for light and dark, the buttons and boxes, the spinner, the icons and the share images." />
+<meta property="og:title" content="qID brand guidelines" />
+<meta property="og:description" content="The logo, the fonts, the colours and the parts, for light and dark." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://qid.dev/brand/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/og/og-brand.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Brand guidelines. qid.dev/brand" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="qID brand guidelines" />
+<meta name="twitter:description" content="The logo, the fonts, the colours and the parts, for light and dark." />
+<meta name="twitter:image" content="https://qid.dev/og/og-brand.png" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
+<link rel="canonical" href="https://qid.dev/brand/" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { color: var(--text); font: 16px/1.65 var(--font-sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  code { font-family: var(--font-mono); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 960px; margin: 0 auto; }
+  .logo { display: flex; align-items: center; color: var(--text); }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a { color: var(--muted); font-size: 13.5px; padding: 8px 10px; }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+  #themeToggle { background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 13px; padding: 6px 10px; min-height: 34px; }
+  #themeToggle:hover { border-color: var(--border2); color: var(--text); }
+
+  main { padding: 48px 0 80px; }
+  .flag { display: inline-block; border: 1px solid var(--border2); border-radius: 999px; color: var(--accent); font-size: 12px; padding: 4px 13px; margin-bottom: 16px; }
+  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin-bottom: 12px; }
+  .lede { color: var(--muted); font-size: 17px; max-width: 62ch; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
+  .toc a { display: inline-block; border: 1px solid var(--border2); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--text); background: var(--btn2-bg); }
+  .toc a:hover { border-color: var(--accent); text-decoration: none; }
+
+  .part { margin-top: 72px; scroll-margin-top: 80px; }
+  .part > h2 { font-size: clamp(26px, 4.4vw, 34px); line-height: 1.15; margin-bottom: 8px; }
+  .part > .sub { color: var(--muted); max-width: 64ch; margin-bottom: 22px; }
+  .card { border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  ul.rules { margin: 18px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  ul.rules li { margin: 6px 0; }
+  ul.rules b { color: var(--text); font-weight: 600; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* the logo on fixed backgrounds */
+  .stage { position: relative; border-radius: 18px; padding: 48px 20px 40px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border); }
+  .stage .qid-logo { height: 78px; }
+  .stage .cap { position: absolute; left: 16px; top: 12px; font-size: 13px; }
+  .stage.d, .ph.m-d { background: radial-gradient(70% 38% at 12% 0%, rgba(60,140,255,.32), transparent 70%), radial-gradient(75% 42% at 88% 0%, rgba(61,242,181,.3), transparent 70%), #050607; color: #eafff7; }
+  .stage.l, .ph.m-l { background: radial-gradient(95% 62% at 8% 0%, rgba(120,200,255,.6), transparent 72%), radial-gradient(100% 68% at 92% 0%, rgba(61,242,181,.6), transparent 72%), #f3f7f4; color: #06110d; }
+  .stage.d .cap { color: #a6c7bb; } .stage.l .cap { color: #3d524a; }
+  .stage.d, .ph.m-d { border-color: rgba(255,255,255,.12); } .stage.l, .ph.m-l { border-color: rgba(15,40,30,.12); }
+
+  /* fonts */
+  .spec { display: grid; grid-template-columns: 120px 1fr; gap: 22px; align-items: start; }
+  .spec + .spec { margin-top: 16px; }
+  .spec .aa { font-size: 84px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--accent); }
+  .spec .aa.m { font-family: var(--font-mono); font-weight: 400; font-size: 70px; letter-spacing: 0; }
+  .spec .sample { font-size: clamp(20px, 3.4vw, 28px); line-height: 1.25; color: var(--text); margin: 12px 0 10px; letter-spacing: -0.02em; }
+  .spec .sample.m { font-family: var(--font-mono); font-size: clamp(14px, 2.4vw, 18px); letter-spacing: 0; overflow-wrap: anywhere; }
+  .weights { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; color: var(--text); }
+  .w4 { font-weight: 400; } .w5 { font-weight: 500; } .w6 { font-weight: 600; } .w7 { font-weight: 700; }
+  .weights.m { font-family: var(--font-mono); font-size: 14px; }
+
+  /* colours */
+  .pal h3 { font-size: 18px; margin-bottom: 12px; }
+  .pal ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .pal li { display: grid; grid-template-columns: 40px 1fr; gap: 2px 12px; align-items: center; }
+  .pal li i { grid-row: span 2; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border2); }
+  .pal li span { font-size: 15px; color: var(--text); line-height: 1.3; }
+  .pal li code { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; line-height: 1.3; }
+  .pal.d .sw-bg i { background: #050607; }
+  .pal.d .sw-blue i { background: rgba(60,140,255,.32); }
+  .pal.d .sw-green i { background: rgba(61,242,181,.3); }
+  .pal.d .sw-text i { background: #eafff7; }
+  .pal.d .sw-muted i { background: #a6c7bb; }
+  .pal.d .sw-accent i { background: #3df2b5; }
+  .pal.d .sw-link i { background: #9ff0d4; }
+  .pal.d .sw-red i { background: #ff8a70; }
+  .pal.l .sw-bg i { background: #f3f7f4; }
+  .pal.l .sw-blue i { background: rgba(120,200,255,.6); }
+  .pal.l .sw-green i { background: rgba(61,242,181,.6); }
+  .pal.l .sw-text i { background: #06110d; }
+  .pal.l .sw-muted i { background: #3d524a; }
+  .pal.l .sw-accent i { background: #12a074; }
+  .pal.l .sw-link i { background: #0d6b50; }
+  .pal.l .sw-red i { background: #c8321b; }
+
+  /* the parts, drawn in both modes */
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ph { position: relative; border-radius: 18px; border: 1px solid; padding: 44px 18px 20px; display: flex; flex-direction: column; align-items: center; }
+  .ph figcaption { position: absolute; left: 16px; top: 12px; font-size: 13px; }
+  .ph.m-d figcaption { color: #a6c7bb; } .ph.m-l figcaption { color: #3d524a; }
+  .ph .lg { height: 40px; margin-bottom: 14px; }
+  .pcard { width: 100%; max-width: 340px; padding: 18px; display: flex; flex-direction: column; gap: 10px; border-radius: 16px; -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
+  .pcard h3 { font-size: 22px; line-height: 1.15; letter-spacing: -0.025em; }
+  .pcard p { font-size: 14px; line-height: 1.5; margin: 0; }
+  .bt { font-size: 15px; font-weight: 600; min-height: 46px; display: grid; place-items: center; text-align: center; padding: 8px 12px; border-radius: 12px; }
+  .hint, .warn { font-size: 13.5px; line-height: 1.5; padding: 10px 12px; display: flex; gap: 9px; border-radius: 12px; }
+  .hint .gl { flex: none; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; font: 600 10px var(--font-mono); margin-top: 2px; background: linear-gradient(140deg, #fff, #9ff0d4); color: #0d7a58; box-shadow: 0 0 0 1px rgba(22,196,141,.3); }
+  .warn { border-top-width: 3px; }
+  .wg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .wg span { font: 11px var(--font-mono); padding: 6px 0; text-align: center; border-radius: 7px; }
+  .kl { font-size: 14px; }
+  .chip { display: inline-block; padding: 0 7px 0 5px; border-radius: 999px; font: 600 13px/1.45 var(--font-mono); letter-spacing: .04em; white-space: nowrap; border: 1px solid; }
+  .wait { display: flex; align-items: center; gap: 12px; padding: 6px 0 0; font-size: 14px; }
+
+  .m-d .pcard { background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(61,242,181,.03)); border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 30px 60px -24px rgba(0,0,0,.85); }
+  .m-d .pcard p { color: #a6c7bb; }
+  .m-d .bt.p { background: radial-gradient(120% 140% at 50% 0%, #d4fff0, #3df2b5 55%, #12a77b); color: #02140d; box-shadow: inset 0 1px 1px #fff, 0 0 28px -6px rgba(61,242,181,.75); }
+  .m-d .bt.s { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); color: #eafff7; }
+  .m-d .hint { background: rgba(61,242,181,.07); border: 1px solid rgba(61,242,181,.16); color: #bcd9cf; }
+  .m-d .warn { background: #150d0c; border: 1px solid rgba(255,138,112,.28); border-top: 3px solid #ff8a70; color: #ffc2b5; }
+  .m-d .wg span { background: #070909; border: 1px solid #1d2627; color: #dff7ee; }
+  .m-d .chip { background: rgba(61,242,181,.1); border-color: rgba(61,242,181,.35); color: #9ff0d4; }
+  .m-l .pcard { background: linear-gradient(160deg, rgba(255,255,255,.52), rgba(236,252,245,.3)); border: 1px solid #fff; box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(22,196,141,.12), 0 26px 50px -30px rgba(10,100,70,.42); }
+  .m-l .pcard p { color: #3d524a; }
+  .m-l .bt.p { background: radial-gradient(120% 150% at 50% 0%, #1a9a6e, #0a7352 40%, #065a40); color: #fff; box-shadow: inset 0 1px 1px rgba(255,255,255,.5), 0 10px 24px -10px rgba(15,157,116,.85), 0 0 22px -8px rgba(61,242,181,.6); }
+  .m-l .bt.s { background: rgba(255,255,255,.82); border: 1px solid rgba(15,40,30,.1); color: #06110d; }
+  .m-l .hint { background: rgba(61,242,181,.1); border: 1px solid rgba(22,196,141,.2); color: #2c4a40; }
+  .m-l .warn { background: #fbf1ee; border: 1px solid #f3cfc6; border-top: 3px solid #c8321b; color: #7a2414; }
+  .m-l .wg span { background: #0b0f0e; border: 1px solid #0b0f0e; color: #e3f4ee; }
+  .m-l .chip { background: rgba(61,242,181,.14); border-color: rgba(22,196,141,.4); color: #0b5c43; }
+  .bt.x { background: radial-gradient(120% 140% at 50% 0%, #ffd2c7, #ff6a48 70%); color: #2a0700; box-shadow: inset 0 1px 1px rgba(255,255,255,.7), 0 10px 22px -12px rgba(255,90,60,.8); }
+
+  /* spinners */
+  .s1 { width: 34px; height: 34px; display: grid; place-items: center; perspective: 110px; flex: none; }
+  .s1 i { grid-area: 1 / 1; width: 12px; height: 26px; border-radius: 3px; background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(61,242,181,.55)); border: 1px solid rgba(22,196,141,.55); box-shadow: 0 0 10px rgba(22,196,141,.35); animation: s1 1.8s cubic-bezier(.65,0,.35,1) infinite; animation-delay: calc(var(--i) * -.09s); }
+  .s1 i:nth-child(1) { --i: 0; } .s1 i:nth-child(2) { --i: 1; } .s1 i:nth-child(3) { --i: 2; } .s1 i:nth-child(4) { --i: 3; } .s1 i:nth-child(5) { --i: 4; }
+  @keyframes s1 { 0% { transform: rotateY(0) translateX(calc(var(--i) * 3px - 6px)); } 50% { transform: rotateY(180deg) translateX(calc(6px - var(--i) * 3px)); } 100% { transform: rotateY(360deg) translateX(calc(var(--i) * 3px - 6px)); } }
+  .s3 { display: grid; grid-template-columns: repeat(3, 6px); gap: 5px; flex: none; }
+  .s3 i { width: 6px; height: 6px; border-radius: 50%; background: #12a074; box-shadow: 0 0 8px rgba(18,160,116,.6); animation: s3 1.2s ease-in-out infinite; animation-delay: calc(var(--d) * .12s); }
+  .s3 i:nth-child(1) { --d: 0; } .s3 i:nth-child(2), .s3 i:nth-child(4) { --d: 1; } .s3 i:nth-child(3), .s3 i:nth-child(5), .s3 i:nth-child(7) { --d: 2; } .s3 i:nth-child(6), .s3 i:nth-child(8) { --d: 3; } .s3 i:nth-child(9) { --d: 4; }
+  @keyframes s3 { 0%, 100% { transform: scale(.45); opacity: .25; } 40% { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .s1 i, .s3 i { animation-duration: 5s; } }
+  .spin { display: flex; gap: 16px; }
+  .spin .stage { flex: 1; }
+  .spin .stage { padding: 50px 20px 30px; gap: 12px; }
+  .spin .stage .s1 { transform: scale(1.6); margin: 10px 0; }
+  .spin .stage .s3 { transform: scale(1.6); margin: 10px 0; }
+  .spin .stage .what { font-size: 14px; text-align: center; }
+  .spin .stage.l .what { color: #3d524a; } .spin .stage.d .what { color: #a6c7bb; }
+
+  /* icons and share image */
+  .icons { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
+  .icons figure { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .icons img { display: block; border-radius: 22%; box-shadow: var(--shadow); }
+  .icons figcaption { font-size: 13px; color: var(--muted); text-align: center; }
+  .og { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+
+  .dl { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dl a { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border2); background: var(--btn2-bg); color: var(--text); font-size: 15px; min-height: 48px; }
+  .dl a:hover { border-color: var(--accent); text-decoration: none; }
+  .dl a code { font-size: 12.5px; color: var(--muted); }
+  .note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--border); padding: 22px 24px; }
+  .foot { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: space-between; color: var(--faint); font-size: 13px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .foot-links a { color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .grid2, .phones, .dl { grid-template-columns: 1fr; }
+    .spin { flex-direction: column; }
+  }
+  @media (max-width: 560px) {
+    .nav { flex-wrap: wrap; gap: 4px; padding: 10px 16px; }
+    .nav-links { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .nav-links a { padding: 6px 7px; font-size: 13px; white-space: nowrap; }
+    #themeToggle { margin-left: auto; flex: none; }
+    .wrap { padding: 0 18px; }
+    .spec { grid-template-columns: 1fr; gap: 6px; }
+    .spec .aa { font-size: 64px; }
+    .card { padding: 18px; }
+  }
+</style>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/qid.css" />
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/for/">Who can use it</a>
+      <a href="/faq/">Questions</a>
+      <a href="/history/">Timeline</a>
+      <button id="themeToggle" aria-label="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <span class="flag">the look of qID</span>
+  <h1>Brand guidelines</h1>
+  <p class="lede">How qID looks: the logo, the fonts, the colours and the parts. The same rules hold on qid.dev, on qID Login and on the Console. Chosen on 10 December 2026.</p>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#logo">Logo</a></li>
+    <li><a href="#fonts">Fonts</a></li>
+    <li><a href="#colours">Colours</a></li>
+    <li><a href="#parts">Buttons and boxes</a></li>
+    <li><a href="#spinner">Spinner</a></li>
+    <li><a href="#icons">Icons</a></li>
+    <li><a href="#share">Share image</a></li>
+    <li><a href="#rules">Rules</a></li>
+    <li><a href="#files">Files</a></li>
+  </ul>
+
+  <section class="part" id="logo" aria-labelledby="h-logo">
+    <h2 id="h-logo">Logo</h2>
+    <p class="sub">Four glass slabs, then the word qID. A white light runs over the slabs. Over the word it turns green.</p>
+    <div class="grid2">
+      <div class="stage d"><span class="cap">On dark</span><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-d" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-d" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-d"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-d"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-d)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-d)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-d)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-d)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#eafff7" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-d)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-d)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-d)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-d)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></div>
+      <div class="stage l"><span class="cap">On light</span><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-l" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-l" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-l"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-l"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-l)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-l)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-l)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-l)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-l)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-l)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-l)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-l)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></div>
+    </div>
+    <ul class="rules">
+      <li>Always write <b>qID</b>: a small q, a capital I and a capital D.</li>
+      <li>On a web page, use the logo whose text follows the page colour.</li>
+      <li>The light stops for people who ask for less motion.</li>
+      <li>Do not stretch, recolour or turn the logo. Do not add a shadow or an outline.</li>
+      <li>Give it room. Do not crowd it with other text or shapes.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="fonts" aria-labelledby="h-fonts">
+    <h2 id="h-fonts">Fonts</h2>
+    <p class="sub">One font for words, one for data. Both are served from our own sites, and no page loads fonts from anywhere else.</p>
+    <div class="card spec">
+      <div class="aa" aria-hidden="true">Aa</div>
+      <div>
+        <h3>Instrument Sans</h3>
+        <p>For all text: titles, body, buttons and the logo. Titles use weight 600.</p>
+        <p class="sample">Identity that outlives the quantum computer.</p>
+        <div class="weights"><span class="w4">Regular 400</span><span class="w5">Medium 500</span><span class="w6">Semibold 600</span><span class="w7">Bold 700</span></div>
+      </div>
+    </div>
+    <div class="card spec">
+      <div class="aa m" aria-hidden="true">01</div>
+      <div>
+        <h3>Geist Mono</h3>
+        <p>For data only: keys, hashes, addresses, versions, codes and the 24 words.</p>
+        <p class="sample m">sha256 4f627e1a…d70e · v0.7.1 · ·20b</p>
+        <div class="weights m"><span class="w4">Regular 400</span><span class="w6">Semibold 600</span></div>
+      </div>
+    </div>
+    <p class="note">Both fonts are under the SIL Open Font License 1.1.</p>
+  </section>
+
+  <section class="part" id="colours" aria-labelledby="h-colours">
+    <h2 id="h-colours">Colours</h2>
+    <p class="sub">Dark is black with blue light on the top left and green light on the top right. Light is off-white with stronger light, so the page is not plain white. Every page follows the visitor's setting.</p>
+    <div class="grid2">
+      <div class="card pal d">
+        <h3>Dark (the default)</h3>
+        <ul>
+        <li class="sw-bg"><i></i><span>Background</span><code>#050607</code></li>
+        <li class="sw-blue"><i></i><span>Blue light, top left</span><code>rgba(60,140,255,.32)</code></li>
+        <li class="sw-green"><i></i><span>Green light, top right</span><code>rgba(61,242,181,.3)</code></li>
+        <li class="sw-text"><i></i><span>Text</span><code>#eafff7</code></li>
+        <li class="sw-muted"><i></i><span>Muted text</span><code>#a6c7bb</code></li>
+        <li class="sw-accent"><i></i><span>Green accent</span><code>#3df2b5</code></li>
+        <li class="sw-link"><i></i><span>Links</span><code>#9ff0d4</code></li>
+        <li class="sw-red"><i></i><span>Warning red</span><code>#ff8a70</code></li>
+        </ul>
+      </div>
+      <div class="card pal l">
+        <h3>Light</h3>
+        <ul>
+        <li class="sw-bg"><i></i><span>Background (off-white)</span><code>#f3f7f4</code></li>
+        <li class="sw-blue"><i></i><span>Blue light, top left</span><code>rgba(120,200,255,.6)</code></li>
+        <li class="sw-green"><i></i><span>Green light, top right</span><code>rgba(61,242,181,.6)</code></li>
+        <li class="sw-text"><i></i><span>Text</span><code>#06110d</code></li>
+        <li class="sw-muted"><i></i><span>Muted text</span><code>#3d524a</code></li>
+        <li class="sw-accent"><i></i><span>Green accent</span><code>#12a074</code></li>
+        <li class="sw-link"><i></i><span>Links</span><code>#0d6b50</code></li>
+        <li class="sw-red"><i></i><span>Warning red</span><code>#c8321b</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="parts" aria-labelledby="h-parts">
+    <h2 id="h-parts">Buttons and boxes</h2>
+    <p class="sub">Cards are see-through glass with a blur, so the coloured light shows through. Here is every part, in dark and in light.</p>
+    <div class="phones">
+      <figure class="ph m-d">
+        <figcaption>Dark</figcaption>
+        <svg class="qid-logo lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-pd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-pd" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-pd" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-pd"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-pd"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-pd)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-pd)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-pd)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-pd)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#eafff7" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-pd)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-pd)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-pd)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-pd)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg>
+        <div class="pcard">
+          <h3>Your qID</h3>
+          <p>Body text in Instrument Sans, in the muted colour.</p>
+          <p class="kl">Sign-in key <span class="chip">·20b</span></p>
+          <div class="bt p">Main button</div>
+          <div class="bt s">Second button</div>
+          <div class="bt x">Rotate now</div>
+          <div class="hint"><span class="gl" aria-hidden="true">i</span><span>Info box: a tip or a plain fact.</span></div>
+          <div class="warn"><span>Warning box: something that can go wrong.</span></div>
+          <div class="wg" aria-label="The 24 words, shown as dark tiles"><span>1 ·····</span><span>2 ·····</span><span>3 ·····</span><span>4 ·····</span><span>5 ·····</span><span>6 ·····</span><span>7 ·····</span><span>8 ·····</span></div>
+          <div class="wait"><span class="s1" role="img" aria-label="Spinner S1"><i></i><i></i><i></i><i></i><i></i></span><span>One moment</span></div>
+        </div>
+      </figure>
+      <figure class="ph m-l">
+        <figcaption>Light</figcaption>
+        <svg class="qid-logo lg" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-pl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-pl" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-pl"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-pl"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-pl)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-pl)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-pl)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-pl)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="#06110d" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-pl)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-pl)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-pl)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-pl)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg>
+        <div class="pcard">
+          <h3>Your qID</h3>
+          <p>Body text in Instrument Sans, in the muted colour.</p>
+          <p class="kl">Sign-in key <span class="chip">·20b</span></p>
+          <div class="bt p">Main button</div>
+          <div class="bt s">Second button</div>
+          <div class="bt x">Rotate now</div>
+          <div class="hint"><span class="gl" aria-hidden="true">i</span><span>Info box: a tip or a plain fact.</span></div>
+          <div class="warn"><span>Warning box: something that can go wrong.</span></div>
+          <div class="wg" aria-label="The 24 words, shown as dark tiles"><span>1 ·····</span><span>2 ·····</span><span>3 ·····</span><span>4 ·····</span><span>5 ·····</span><span>6 ·····</span><span>7 ·····</span><span>8 ·····</span></div>
+          <div class="wait"><span class="s1" role="img" aria-label="Spinner S1"><i></i><i></i><i></i><i></i><i></i></span><span>One moment</span></div>
+        </div>
+      </figure>
+    </div>
+    <ul class="rules">
+      <li><b>Main button:</b> green with a glow. In light mode the green is dark enough for white text to pass WCAG AA.</li>
+      <li><b>Second button:</b> clear glass with a thin edge.</li>
+      <li><b>Danger button:</b> red, only for a step that changes a key, like "Rotate now".</li>
+      <li><b>Info box:</b> light green, with a round "i".</li>
+      <li><b>Warning box:</b> red, with a red line on top.</li>
+      <li><b>The 24 words:</b> dark tiles in Geist Mono, in both modes.</li>
+      <li><b>Key chip:</b> a small round chip in Geist Mono, so a key tag is easy to read.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="spinner" aria-labelledby="h-spinner">
+    <h2 id="h-spinner">Spinner</h2>
+    <p class="sub">S1, the glass slabs, is the spinner wherever a page waits. It sits well next to the slab logo. The lattice, S3, may be used in other places.</p>
+    <div class="spin">
+      <div class="stage d"><span class="s1" role="img" aria-label="Spinner S1"><i></i><i></i><i></i><i></i><i></i></span><span class="what">S1, glass slabs</span></div>
+      <div class="stage l"><span class="s1" role="img" aria-label="Spinner S1"><i></i><i></i><i></i><i></i><i></i></span><span class="what">S1, glass slabs</span></div>
+      <div class="stage l"><span class="s3" role="img" aria-label="Spinner S3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="what">S3, lattice</span></div>
+    </div>
+    <ul class="rules">
+      <li>For people who ask for less motion, the spinner turns slowly instead of fast.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="icons" aria-labelledby="h-icons">
+    <h2 id="h-icons">Icons</h2>
+    <p class="sub">The tab icon is a mint tile with a q whose tail is a key. The home-screen icon is the glass q-key.</p>
+    <div class="card icons">
+      <figure><img src="/favicon.svg" width="64" height="64" alt="The tab icon: a mint tile with a q whose tail is a key" /><figcaption>Tab icon</figcaption></figure>
+      <figure><img src="/apple-touch-icon.png" width="90" height="90" alt="The home-screen icon" /><figcaption>Home screen, 180 px</figcaption></figure>
+      <figure><img src="/icon-512.png" width="128" height="128" alt="The large app icon" /><figcaption>App icon, 512 px</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="part" id="share" aria-labelledby="h-share">
+    <h2 id="h-share">Share image</h2>
+    <p class="sub">The picture a link shows on social media and in chats. Always light, 1200 × 630. On the left: the address, the logo, a short label and the title. On the right: the glass q-key.</p>
+    <img class="og" src="/og.png" width="1200" height="630" alt="The qid.dev share image: the glass-slab logo, the line Identity that outlives the quantum computer, and the glass q-key" />
+  </section>
+
+  <section class="part" id="rules" aria-labelledby="h-rules">
+    <h2 id="h-rules">Rules for every screen</h2>
+    <div class="card">
+      <ul class="rules">
+        <li>Text meets WCAG AA contrast, in light and in dark.</li>
+        <li>Nothing scrolls sideways on a 390 px phone.</li>
+        <li>Buttons are at least 44 px tall.</li>
+        <li>Pages follow the visitor's light or dark setting and their wish for less motion.</li>
+        <li>Short, plain sentences.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="part" id="files" aria-labelledby="h-files">
+    <h2 id="h-files">Files</h2>
+    <p class="sub">Download the logo, the icons and the fonts.</p>
+    <ul class="dl">
+      <li><a href="/brand/qid-logo.svg" download>Logo, follows the page colour <code>SVG</code></a></li>
+      <li><a href="/brand/qid-logo-on-dark.svg" download>Logo for dark backgrounds <code>SVG</code></a></li>
+      <li><a href="/brand/qid-logo-on-light.svg" download>Logo for light backgrounds <code>SVG</code></a></li>
+      <li><a href="/favicon.svg" download="qid-tab-icon.svg">Tab icon <code>SVG</code></a></li>
+      <li><a href="/icon-512.png" download="qid-icon-512.png">App icon <code>PNG 512</code></a></li>
+      <li><a href="/og.png" download="qid-share-image.png">Share image <code>PNG 1200 × 630</code></a></li>
+      <li><a href="/assets/fonts/instrument-sans-latin-600-normal.woff2" download>Instrument Sans 600 <code>WOFF2</code></a></li>
+      <li><a href="/assets/fonts/geist-mono-latin-400-normal.woff2" download>Geist Mono 400 <code>WOFF2</code></a></li>
+    </ul>
+    <p class="note">The site is licensed under Apache-2.0. The fonts keep their own licence: <a href="/assets/fonts/OFL-InstrumentSans.txt">Instrument Sans</a>, <a href="/assets/fonts/OFL-GeistMono.txt">Geist Mono</a>.</p>
+  </section>
+</div>
+</main>
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/faq/">Questions and answers</a>
+      <a href="/history/">Timeline</a>
+      <a href="/connect/" target="_blank" rel="noopener">Live demo</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function () {
+  const root = document.documentElement;
+  const stored = localStorage.getItem('qid.theme');
+  const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+  function apply(theme) { theme === 'light' ? root.setAttribute('data-theme', 'light') : root.removeAttribute('data-theme'); }
+  apply(stored || (systemLight.matches ? 'light' : 'dark'));
+  systemLight.addEventListener('change', (e) => { if (!localStorage.getItem('qid.theme')) apply(e.matches ? 'light' : 'dark'); });
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const next = root.hasAttribute('data-theme') ? 'dark' : 'light';
+    localStorage.setItem('qid.theme', next);
+    apply(next);
+  });
+})();
+</script>
+</body>
+</html>

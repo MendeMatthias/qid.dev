@@ -80,4 +80,10 @@
     <loc>https://qid.dev/ai/</loc>
     <lastmod>2026-08-18</lastmod>
   </url>
+  <url>
+    <loc>https://qid.dev/brand/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>
