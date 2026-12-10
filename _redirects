@@ -1,4 +1,10 @@
-# Short addresses on qid.dev that lead to the qID apps on their own subdomains.
+# Short addresses on qid.dev.
 # 302, not 301, so browsers do not keep the rule if the address is ever used for a page.
+
+# The qID apps, on their own subdomains.
 /login   https://login.qid.dev/  302
 /login/  https://login.qid.dev/  302
+
+# The paper.
+/whitepaper   /qid-paper.pdf  302
+/whitepaper/  /qid-paper.pdf  302
