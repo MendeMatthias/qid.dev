@@ -32,7 +32,7 @@
   "url": "https://qid.dev/history/",
   "description": "Every major step in qID since day one, dated from the commits.",
   "datePublished": "2026-08-18",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-20",
   "isPartOf": { "@id": "https://qid.dev/#website" }
 }
 </script>
@@ -379,9 +379,13 @@
     <div class="t">Apache-2.0</div>
     <p>qID moves to the Apache License 2.0: qID core, qID Login, qID Connect from its next version, and this website. The source will be published with the first public release.</p>
   </div></div>
+  <div class="ev"><time datetime="2026-12-06">Dec 6</time><div>
+    <div class="t">The first Mythos audit <span class="tag sec">Mythos audit</span></div>
+    <p>An outside auditor runs a Mythos audit of the 0.7 code: an AI-run audit on Anthropic&rsquo;s Claude Mythos that runs the code against hostile input instead of only reading it. A reduced pass, with one Low finding: one ML-DSA key behind two addresses of the address book, which the revealed-key rules saw as one. Fixed the next day with a test that failed first. The auditor&rsquo;s first update found nothing new, and the second re-ran every check on the fixed code.</p>
+  </div></div>
   <div class="ev"><time datetime="2026-12-08">Dec 8</time><div>
     <div class="t">Core 0.7.0 released <span class="tag">v0.7.0</span></div>
-    <p>qID core 0.7.0 is tagged, after an external audit of the 0.7 code and two more re-runs by an outside developer, with every finding fixed. The full proof passed on the release tree: 841 unit tests, all 683 deliberate faults caught, 21 node test suites with 424 checks on two BTX node versions, and the break drill. No product runs it yet. The independent human audit is still to come.</p>
+    <p>qID core 0.7.0 is tagged, after the outside Mythos audit of the 0.7 code and two more re-runs by an outside developer, with every finding fixed. The full proof passed on the release tree: 841 unit tests, all 683 deliberate faults caught, 21 node test suites with 424 checks on two BTX node versions, and the break drill. No product runs it yet. The independent human audit is still to come.</p>
   </div></div>
   <div class="ev"><time datetime="2026-12-09">Dec 9</time><div>
     <div class="t">Core 0.7.1, a patch <span class="tag">v0.7.1</span></div>
@@ -391,10 +395,38 @@
     <div class="t">qID Login moves to core 0.7.1 <span class="tag">v0.7.1</span></div>
     <p>The same day, login.qid.dev moves to core 0.7.1, and with it the Beta sign-in on bonuz ID. Its keys and addresses stay the same, checked against the old core. qID Login still signs in with ML-DSA-44; the 0.7 hash-based sign-in is not switched on yet.</p>
   </div></div>
+  <div class="ev"><time datetime="2026-12-11">Dec 11</time><div>
+    <div class="t">0.8.0 begins: wallets for groups</div>
+    <p>Work on core 0.8.0 starts from a written spec, checked by an outside reviewer: shared wallets for 2 to 8 people with a rule such as 2 of 3, a wallet file, a twelve-word setup code and a checked payment round on BTX. Every choice along the way goes into a numbered decision log; by the release it holds 103.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-14">Dec 14</time><div>
+    <div class="t">Three Fable reviewers <span class="tag sec">Fable audit</span></div>
+    <p>Three reviewers on Claude Fable, each in its own clean copy of the code, audit the 0.8.0 work. They run the code against hostile input and send proof scripts with every point. No critical and no high finding. Every point is fixed with a test that fails on the old code, or settled in the decision log.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-15">Dec 15</time><div>
+    <div class="t">SwapNet, checked on a node</div>
+    <p>qID&rsquo;s side of SwapNet consumer v1 (the consumer subroot, SwapNet&rsquo;s ML-DSA key and the signing guards) passes 62 of 62 checks against a BTX node built from SwapNet&rsquo;s own branch.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-19">Dec 15-19</time><div>
+    <div class="t">Five more Fable rounds <span class="tag sec">Fable audit</span></div>
+    <p>A second Fable audit, then checks 3, 4 and 5 and a recheck, each with fresh reviewers who have not seen the earlier rounds, and a real browser run for the passkey seal. Across all six Fable rounds: 0 critical and 0 high findings. The recheck found two ways two browser tabs could both be told their passkey seal was stored; the seal now runs under a browser Web Lock, and no timing is taken as proof.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-19">Dec 19</time><div>
+    <div class="t">The second Mythos audit: no finding <span class="tag sec">Mythos audit</span></div>
+    <p>The outside auditor&rsquo;s Mythos audit of the 0.8.0 release candidate finds nothing. Three of its observations are hardened the same day. An outside developer&rsquo;s interop checks pass 77 of 77 on a BTX 0.34.18 node.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-20">Dec 20</time><div>
+    <div class="t">The third Mythos audit, and the last fixes <span class="tag sec">Mythos audit</span></div>
+    <p>A third Mythos audit, of every change since the second, finds two Low points and one informational in the passkey seal and in how the signer reads its key list, and asks one question. All four are fixed in 0.8.0 itself before the tag, each reproduced first with the auditor&rsquo;s own scripts, which then show it gone. The proof on the final commit: 1,463 unit tests, all 65 deliberate faults in the touched code caught, 17 node test suites on BTX 0.34.18, and 0 key or address differences from 0.7.1.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-20">Dec 20</time><div>
+    <div class="t">Core 0.8.0 released <span class="tag">v0.8.0</span></div>
+    <p>qID core 0.8.0 is tagged: shared wallets, the classical wallets of a qID with NEAR as the fifth, the presigned swap claim for watchtowers, and SwapNet consumer v1. BTX seed derivation, keys, addresses and signatures of a correct 0.7.1 call are unchanged. No product runs it yet. The independent human audit is still to come.</p>
+  </div></div>
 </section>
 
 <div class="outro">
-  <b>How this page is made.</b> Curated by hand from the commit history and the release changelog. It records what shipped and when, in the same voice as everything else here. Built on the NIST post-quantum standards. Core 0.6.2 has the 1 December findings fixed, core 0.7.0 and its patch 0.7.1 are released, qID Login runs 0.7.1 since 9 December, and the independent human audit is still to come. None of our own attack tests has broken qID so far; the independent human audit is the proof. Never "unhackable". For every Connect release in detail, see the <a href="/connect/changelog/" target="_blank" rel="noopener">changelog</a>. For the research series, see <a href="https://easybtx.com/research/" target="_blank" rel="noopener">easybtx.com/research</a>.
+  <b>How this page is made.</b> Curated by hand from the commit history and the release changelog. It records what shipped and when, in the same voice as everything else here. Built on the NIST post-quantum standards. Core 0.6.2 has the 1 December findings fixed, core 0.7.0 and its patch 0.7.1 are released, qID Login runs 0.7.1 since 9 December, core 0.8.0 is released after six Fable rounds and three Mythos audits, and the independent human audit is still to come. None of our own attack tests has broken qID so far; the independent human audit is the proof. Never "unhackable". For every Connect release in detail, see the <a href="/connect/changelog/" target="_blank" rel="noopener">changelog</a>. For the research series, see <a href="https://easybtx.com/research/" target="_blank" rel="noopener">easybtx.com/research</a>.
 </div>
 
 </div>
