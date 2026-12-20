@@ -62,7 +62,7 @@
       "dateCreated": "2026-05-30",
       "author": { "@type": "Person", "name": "Mende Matthias" },
       "publisher": { "@id": "https://qid.dev/#org" },
-      "description": "Post-quantum identity library on NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA), byte-exact to the BTX chain. Version 0.8.0, released on 20 December 2026, adds shared wallets on BTX (2 to 8 people, a rule such as 2 of 3), NEAR as a fifth wallet, a presigned swap claim for watchtowers and SwapNet consumer v1, with the same keys and addresses as 0.7.1. It carries the 0.7 design: sign-in with SLH-DSA by default, category 5 SLH-DSA roots, and encryption with ML-KEM-1024, X25519 and FrodoKEM-1344 together. qID Login runs core 0.7.1 since 9 December 2026 and has not moved to 0.8.0 yet.",
+      "description": "Post-quantum identity library on NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA), byte-exact to the BTX chain. Version 0.8.0, released on 20 December 2026, adds shared wallets on BTX (2 to 8 people, a rule such as 2 of 3), NEAR as a fifth wallet, a presigned swap claim for watchtowers and SwapNet consumer v1, with the same BTX keys and addresses as 0.7.1. It carries the 0.7 design: sign-in with SLH-DSA by default, category 5 SLH-DSA roots, and encryption with ML-KEM-1024, X25519 and FrodoKEM-1344 together. qID Login runs core 0.7.1 since 9 December 2026 and has not moved to 0.8.0 yet.",
       "keywords": "post-quantum cryptography, PQC, ML-DSA, SLH-DSA, ML-KEM, FrodoKEM, FIPS 203, FIPS 204, FIPS 205, hash-based signatures, passkey, identity, BTX, crypto agility, self-custody"
     },
     {
@@ -739,7 +739,7 @@
               <td class="v07">The same, and the signature covers the object itself, not a SHA-256 digest of it.</td></tr>
             <tr><th scope="row">Other chains</th>
               <td class="live">Bitcoin, Solana, EVM: classic keys.</td>
-              <td class="v07">The same addresses, now under one rule, and <b>NEAR</b> as the fifth wallet. Still classic keys: they follow when those chains add post-quantum signatures.</td></tr>
+              <td class="v07">One derivation rule for all of them, and <b>NEAR</b> as the fifth wallet. The EVM wallet of a qID is the one any wallet shows for the 24 words. Still classic keys: they follow when those chains add post-quantum signatures.</td></tr>
           </tbody>
         </table>
       </div>
@@ -756,8 +756,8 @@
       <h2>Built for the day a method breaks.</h2>
       <p class="lede">Core 0.8.0, released on 20 December, is how qID is built now. It stands on the 0.7 design,
       whose spec was frozen on 2 December and is at revision 9, and adds shared wallets on BTX, NEAR as a
-      fifth wallet, a presigned swap claim for watchtowers and SwapNet consumer v1. Keys and addresses
-      are the same as in 0.7.1. The spec and its test vectors come to qid.dev.
+      fifth wallet, a presigned swap claim for watchtowers and SwapNet consumer v1. BTX keys and
+      addresses are the same as in 0.7.1. The spec and its test vectors come to qid.dev.
       qID Login runs core 0.7.1 since 9 December. Each product moves to 0.8.0 only through its own
       migration check.</p>
       <div class="sec-list">
@@ -944,8 +944,8 @@
         <li><span><b>0.7:</b> two internal audits (the second on 5 December), an external audit of the code (6 to 8 December) and several checks by an outside developer. No Critical or High finding. Every Medium and Low finding is fixed, each with a test that failed first, and the external audit has no finding open.</span></li>
         <li><span><b>8 December: core 0.7.0 released,</b> after those audits and with the full proof run again.</span></li>
         <li><span><b>9 December: core 0.7.1,</b> a patch on 0.7.0. It adds two functions for a seed that held a 0.6 identity and a clearer refusal. Keys, addresses and test vectors are unchanged. No reviewer has read the two new functions yet. Since the same day, qID Login runs 0.7.1 with the same keys as before. It does not use the two new functions.</span></li>
-        <li><span><b>11 to 20 December: the 0.8.0 audits.</b> Six audit rounds by reviewers on Claude Fable, each in a clean copy of the code, with 0 Critical and 0 High findings. Two Mythos audits by Lucasan: the first found nothing; the second found two Low points and one informational, all fixed in 0.8.0 before the tag, and Lucasan&rsquo;s rerun confirms each fix. An outside developer&rsquo;s interop checks pass 77 of 77 on the release candidate, on a BTX v0.34.18 node; a rerun on the tag follows.</span></li>
-        <li><span><b>20 December: core 0.8.0 released,</b> with the full proof run on the tag: 1,463 tests pass and 0 fail, 17 of 17 node test suites on BTX v0.34.18, and 0 key or address differences from 0.7.1. Not run yet: real passkeys on real devices, and Safari. qID Login still runs 0.7.1.</span></li>
+        <li><span><b>14 to 20 December: the 0.8.0 audits.</b> Six audit rounds by reviewers on Claude Fable, 14 to 19 December, each in a clean copy of the code. No Critical finding; one High, in the first round, fixed in 0.8.0. Two Mythos audits by Lucasan: the first found nothing; the second found two Low points and one informational, all fixed in 0.8.0 before the tag, and Lucasan&rsquo;s rerun confirms each fix. An outside developer&rsquo;s interop checks pass 77 of 77 on the release candidate, on a BTX v0.34.18 node; a rerun on the tag follows.</span></li>
+        <li><span><b>20 December: core 0.8.0 released,</b> with the full proof run on the tag: 1,463 tests pass and 0 fail, 17 of 17 node test suites on BTX v0.34.18, and 0 key or address differences from 0.7.1. Not run yet: real passkeys on real devices, Safari, and a background tab during a seal. qID Login still runs 0.7.1.</span></li>
         <li><span><b>Next: the independent human audit.</b> It is pending for 0.6.2, 0.7 and 0.8.0. Until then the proof is machine proof, AI-run audits and our own review.</span></li>
         <li><span><b>Until the human audit is done,</b> nobody should treat qID as audited for real money.</span></li>
         <li><span><b>So far, none of our own attack tests has broken it.</b> That is a good sign, not a proof. The independent human audit is the proof, and it has not happened yet.</span></li>

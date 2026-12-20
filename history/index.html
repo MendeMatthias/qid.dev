@@ -401,7 +401,7 @@
   </div></div>
   <div class="ev"><time datetime="2026-12-14">Dec 14</time><div>
     <div class="t">Three Fable reviewers <span class="tag sec">Fable audit</span></div>
-    <p>Three reviewers on Claude Fable, each in its own clean copy of the code, audit the 0.8.0 work. They run the code against hostile input and send proof scripts with every point. No critical and no high finding. Every point is fixed with a test that fails on the old code, or settled in the decision log.</p>
+    <p>Three reviewers on Claude Fable, each in its own clean copy of the code, audit the 0.8.0 work. They run the code against hostile input and send proof scripts with every point. No critical finding. One finding the reviewer rated high: a presigned claim could pass the switch-off check on an inherited chain state, in an app whose base object is polluted. It is fixed in 0.8.0. Every point is fixed with a test that fails on the old code, or settled in the decision log.</p>
   </div></div>
   <div class="ev"><time datetime="2026-12-15">Dec 15</time><div>
     <div class="t">SwapNet, checked on a node</div>
@@ -409,7 +409,7 @@
   </div></div>
   <div class="ev"><time datetime="2026-12-19">Dec 15-19</time><div>
     <div class="t">Five more Fable rounds <span class="tag sec">Fable audit</span></div>
-    <p>A second Fable audit, then checks 3, 4 and 5 and a recheck, each with fresh reviewers who have not seen the earlier rounds, and a real browser run for the passkey seal. Across all six Fable rounds: 0 critical and 0 high findings. The recheck found two ways two browser tabs could both be told their passkey seal was stored; the seal now runs under a browser Web Lock, and no timing is taken as proof.</p>
+    <p>A second Fable audit, then checks 3, 4 and 5 and a recheck, each with fresh reviewers who have not seen the earlier rounds, and a real browser run for the passkey seal. Across all six Fable rounds: no critical finding, and one high, in the first round, fixed in 0.8.0. The recheck found two ways two browser tabs could both be told their passkey seal was stored; the seal now runs under a browser Web Lock, and no timing is taken as proof.</p>
   </div></div>
   <div class="ev"><time datetime="2026-12-19">Dec 19</time><div>
     <div class="t">The second Mythos audit: no finding <span class="tag sec">Mythos audit</span></div>

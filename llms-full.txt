@@ -7,8 +7,8 @@
 > (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (20 Dec 2026): the
 > current release is qID core 0.8.0, released on 20 Dec 2026 (tag v0.8.0, commit 8a664b3). It adds
 > shared wallets on BTX (2 to 8 people, a rule such as 2 of 3), NEAR as the fifth wallet of a qID,
-> a presigned swap claim for watchtowers and SwapNet consumer v1, with the same keys and addresses
-> as 0.7.1. It stands on the 0.7 design (spec frozen on 2 Dec 2026, now revision 9; core 0.7.0 on
+> a presigned swap claim for watchtowers and SwapNet consumer v1, with the same BTX keys and
+> addresses as 0.7.1. It stands on the 0.7 design (spec frozen on 2 Dec 2026, now revision 9; core 0.7.0 on
 > 8 Dec 2026, its patch 0.7.1 on 9 Dec 2026). qID Login runs core 0.7.1 since 9 Dec 2026 and has
 > not moved to 0.8.0; no product runs 0.8.0 yet. The independent human audit has not happened yet.
 > qID Login is live on bonuz ID since 25 Nov 2026.
@@ -43,7 +43,7 @@ still ML-DSA-44. It does not use the 0.8.0 column yet.
 | Vaults | none | SLH-DSA-only addresses (daily key and recovery key) |
 | Shared wallets | none | 2 to 8 people, a rule such as 2 of 3: key files, a wallet file, a twelve-word setup code, a checked payment round, fee raise and cancel |
 | Swaps (HTLC) | ML-DSA or SLH-DSA keys | SLH-DSA keys by default; BTX's own lock (ML-DSA-44) too, refused near the switch-off; a presigned claim a watchtower finishes with the secret; SwapNet consumer v1 |
-| Bitcoin, Solana, EVM, NEAR | classic keys (no NEAR) | the same addresses under one rule, NEAR as the fifth; classic until those chains add post-quantum signatures |
+| Bitcoin, Solana, EVM, NEAR | classic keys (no NEAR) | one derivation rule for all four, NEAR as the fifth wallet (the EVM address of a 32-byte seed is now `deriveQidEvmAddress`, the one any wallet shows for the 24 words); classic until those chains add post-quantum signatures |
 
 FrodoKEM is not a NIST standard; it is the conservative design on unstructured lattices, used
 since 0.7 as a third lock. The 0.7 spec and its test vectors will be published on qid.dev. qID Login
@@ -66,17 +66,20 @@ through its own migration check.
   the secret.
 - SwapNet consumer v1 (BTX release-0.34.18): the consumer subroot, SwapNet's ML-DSA key, and the
   claim cutoff and presign guards.
-- Passkey sealing in the browser runs under a Web Lock, so two tabs can no longer both be told
-  sealed while one seed is lost.
+- Passkey sealing in the browser runs under a Web Lock. In the tests (in Chromium, and with
+  Lucasan's scripts in Chrome, Edge and Firefox), no run told two tabs both sealed while one seed
+  was lost. A real tab in the background during a seal is not tested yet.
 - Same keys: BTX seed derivation, keys, addresses, scripts, sighashes and signatures of a correct
   0.7.1 call are unchanged (compare-cores against v0.7.1: 0 differences). A few wrong inputs that
-  0.7.1 let through are refused now.
+  0.7.1 let through are refused now. One break, for the EVM wallet only: `deriveEvmAddress` on a
+  32-byte seed is refused; the EVM wallet of a qID is `deriveQidEvmAddress`.
 - Proof on the tag: the full suite, 1,463 pass and 0 fail; 17 of 17 node test suites on btxd
-  v0.34.18; six audit rounds by reviewers on Claude Fable (0 Critical, 0 High); Lucasan's two Mythos
+  v0.34.18; six audit rounds by reviewers on Claude Fable (no Critical finding; one High, in the first
+  round, fixed in 0.8.0); Lucasan's two Mythos
   audits of the 0.8.0 code (the first no finding; the second two Low and one informational, all
   fixed in 0.8.0, confirmed by Lucasan's rerun); an outside developer's interop checks 77 of 77 on
   the release candidate, with a rerun on the tag to follow. Not run yet: real passkeys on real
-  devices, and Safari. This is machine proof, AI-run audits and internal review, not the
+  devices, Safari, and a background tab during a seal. This is machine proof, AI-run audits and internal review, not the
   independent human audit.
 
 ## Key facts (verified, with sources in the code)
@@ -144,12 +147,12 @@ through its own migration check.
    Low finding is fixed, each with a test that failed first, and the external audit has no finding
    open. Core 0.7.0 was released on 8 Dec 2026 (tag v0.7.0). Core 0.7.1, a patch on
    0.7.0, followed on 9 Dec 2026 (tag v0.7.1), and qID Login runs it since that day.
-4. 0.8.0: six audit rounds by reviewers on Claude Fable (11 to 20 Dec 2026, 0 Critical and 0 High
-   findings), and Lucasan's two Mythos audits of the 0.8.0 code: the first found nothing; the
+4. 0.8.0: six audit rounds by reviewers on Claude Fable (14 to 19 Dec 2026; no Critical finding;
+   one High, in the first round, fixed in 0.8.0), and Lucasan's two Mythos audits of the 0.8.0 code: the first found nothing; the
    second found two Low points and one informational, all fixed in 0.8.0 before the tag, and
    Lucasan's rerun confirms each fix. Core 0.8.0 was released on 20 Dec 2026 (tag v0.8.0), with
    1,463 tests passing and 17 of 17 node test suites on btxd v0.34.18. Real passkeys on real
-   devices and Safari are not run yet. Next: the independent human audit, pending for 0.6.2, 0.7
+   devices, Safari, and a background tab during a seal are not run yet. Next: the independent human audit, pending for 0.6.2, 0.7
    and 0.8.0.
 5. Until the human audit is done, nobody should treat qID as audited for real money.
 6. None of our own attack tests has broken qID so far. That is a good sign, not a proof. The
