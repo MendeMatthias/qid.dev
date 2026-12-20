@@ -5,10 +5,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>qID: post-quantum identity, one seed for every key</title>
-<meta name="description" content="Post-quantum identity on the NIST standards. One seed, from a passkey or 24 words, makes your sign-in, wallets and encryption keys. qID Login runs core 0.7.1 since 9 December." />
+<meta name="description" content="Post-quantum identity on the NIST standards. One seed, from a passkey or 24 words, makes your sign-in, wallets and encryption keys. Core 0.8.0, released on 20 December, adds shared wallets on BTX." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta property="og:title" content="qID: identity that outlives the quantum computer" />
-<meta property="og:description" content="One seed, from a passkey or 24 words, makes every key: sign-in, identity, wallets and encryption, on NIST FIPS 203/204/205. qID Login runs core 0.7.1 since 9 December. Core 0.7 brings hash-based sign-in, three-lock encryption and a tested switch-off plan." />
+<meta property="og:description" content="One seed, from a passkey or 24 words, makes every key: sign-in, identity, wallets and encryption, on NIST FIPS 203/204/205. Core 0.8.0, released on 20 December, brings shared wallets on BTX, with hash-based sign-in, three-lock encryption and a tested switch-off plan." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://qid.dev/" />
 <meta property="og:site_name" content="qID" />
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Post-quantum identity · NIST FIPS 203/204/205. Identity that outlives the quantum computer. ML-KEM, ML-DSA, SLH-DSA. qid.dev" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="qID: identity that outlives the quantum computer" />
-<meta name="twitter:description" content="Sign-in, identity, wallets and encryption from one seed, on NIST FIPS 203/204/205. qID Login runs core 0.7.1 since 9 December." />
+<meta name="twitter:description" content="Sign-in, identity, wallets and encryption from one seed, on NIST FIPS 203/204/205. Core 0.8.0, released on 20 December, adds shared wallets on BTX." />
 <meta name="twitter:image" content="https://qid.dev/og/og-home.jpg?v=7" />
 <meta name="twitter:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Identity that outlives the quantum computer." />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
@@ -57,11 +57,12 @@
       "url": "https://qid.dev/",
       "programmingLanguage": "JavaScript",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
+      "dateModified": "2026-12-20",
       "dateCreated": "2026-05-30",
       "author": { "@type": "Person", "name": "Mende Matthias" },
       "publisher": { "@id": "https://qid.dev/#org" },
-      "description": "Post-quantum identity library on NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA), byte-exact to the BTX chain. Version 0.7.1 runs in qID Login since 9 December 2026, with the same keys as before. New in 0.7, and not yet used by qID Login: sign-in with SLH-DSA by default, category 5 SLH-DSA roots, and encryption with ML-KEM-1024, X25519 and FrodoKEM-1344 together.",
+      "description": "Post-quantum identity library on NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA), byte-exact to the BTX chain. Version 0.8.0, released on 20 December 2026, adds shared wallets on BTX (2 to 8 people, a rule such as 2 of 3), NEAR as a fifth wallet, a presigned swap claim for watchtowers and SwapNet consumer v1, with the same BTX keys and addresses as 0.7.1. It carries the 0.7 design: sign-in with SLH-DSA by default, category 5 SLH-DSA roots, and encryption with ML-KEM-1024, X25519 and FrodoKEM-1344 together. qID Login runs core 0.7.1 since 9 December 2026 and has not moved to 0.8.0 yet.",
       "keywords": "post-quantum cryptography, PQC, ML-DSA, SLH-DSA, ML-KEM, FrodoKEM, FIPS 203, FIPS 204, FIPS 205, hash-based signatures, passkey, identity, BTX, crypto agility, self-custody"
     },
     {
@@ -385,7 +386,7 @@
     table.std td { margin-top: 8px; }
     table.std td::before { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 650; margin-bottom: 2px; }
     table.std td.live::before { content: "Live today"; color: var(--muted); }
-    table.std td.v07::before { content: "Set by core 0.7"; color: var(--accent); }
+    table.std td.v07::before { content: "Set by core 0.8.0"; color: var(--accent); }
     .hero-code pre { font-size: 11.5px; padding: 16px 14px; }
   }
   @media (max-width: 880px) {
@@ -452,7 +453,7 @@
       <div class="nav-dd" data-dd>
         <button class="nav-dd-btn" aria-expanded="false" aria-haspopup="true">Developers <span class="chev" aria-hidden="true"></span></button>
         <div class="nav-menu" role="menu">
-          <a role="menuitem" href="#standards">Standards<span>What is live, and what 0.7 sets</span></a>
+          <a role="menuitem" href="#standards">Standards<span>What is live, and what 0.8.0 sets</span></a>
           <a role="menuitem" href="https://build.qid.dev" target="_blank" rel="noopener">Build on BTX<span>The infra is done. Bring your app</span></a>
           <a role="menuitem" href="/connect/integrate/" target="_blank" rel="noopener">Integrate qID Connect<span>BTX wallet sign-in in 15 to 30 minutes</span></a>
           <a role="menuitem" href="https://dashboard.qid.dev" target="_blank" rel="noopener">Dashboard<span>Register &amp; manage your integration</span></a>
@@ -497,7 +498,7 @@
           <a class="btn btn-ghost" href="https://bonuz.id/app" target="_blank" rel="noopener">Try it on bonuz ID &rarr;</a>
           <a class="btn btn-ghost" href="/for/">Who can use it</a>
           <a class="btn btn-ghost" href="/qid-paper.pdf" target="_blank" rel="noopener">Read the paper</a>
-          <span class="tag">live today &middot; core 0.7.1 in qID Login</span>
+          <span class="tag">core 0.8.0 &middot; released 20 December</span>
         </div>
       </div>
       <div class="hero-code">
@@ -510,12 +511,13 @@
      ├─ <span class="c-pr">sign-in key</span>    SLH-DSA-SHA2-256f
      ├─ <span class="c-pr">identity root</span>  SLH-DSA-SHA2-256s
      ├─ <span class="c-pr">BTX wallet</span>     ML-DSA-44 + SLH-DSA
+     ├─ <span class="c-pr">shared wallet</span>  m of n, post-quantum
      ├─ <span class="c-pr">vaults</span>         SLH-DSA only
      ├─ <span class="c-pr">encryption</span>     ML-KEM-1024 + X25519
      │                 + FrodoKEM-1344
-     └─ <span class="c-pr">BTC·SOL·EVM</span>    <span class="c-kw">classic keys, labelled</span>
+     └─ <span class="c-pr">classic keys</span>   <span class="c-kw">BTC·SOL·EVM·NEAR</span>
 
-<span class="c-cm">// Set by core 0.7. Live today (qID Login,</span>
+<span class="c-cm">// Set by core 0.8.0. Live today (qID Login,</span>
 <span class="c-cm">// core 0.7.1): ML-DSA-44 sign-in, SLH-DSA-</span>
 <span class="c-cm">// SHAKE-128s root, ML-KEM-768 + X25519.</span>
 </code></pre>
@@ -529,7 +531,7 @@
       <span class="trust-item"><span class="tick">✓</span><b>Live since 25 Nov</b>&nbsp;qID Login on bonuz ID</span>
       <span class="trust-item"><span class="tick">✓</span><b>30 / 30</b>&nbsp;break-drill checks, 0 ML-DSA signatures</span>
       <span class="trust-item"><span class="tick">✓</span><b>200 / 200</b>&nbsp;official FrodoKEM test vectors</span>
-      <span class="trust-item"><span class="tick">✓</span><b>Live since 9 Dec</b>&nbsp;core 0.7.1 in qID Login, human audit to come</span>
+      <span class="trust-item"><span class="tick">✓</span><b>Released 20 Dec</b>&nbsp;core 0.8.0, 1,463 tests pass, human audit to come</span>
     </div>
   </div>
 
@@ -670,7 +672,7 @@
         <div class="card">
           <h3>BTX wallet <span class="pill pill-pq">post-quantum</span></h3>
           <p>Byte for byte what the BTX node makes. Each address has an ML-DSA branch for daily use and
-          an SLH-DSA branch as a hash-based backup.</p>
+          an SLH-DSA branch as a hash-based backup. New in 0.8.0: shared wallets for 2 to 8 people.</p>
         </div>
         <div class="card">
           <h3>Vaults and swaps <span class="pill pill-07">0.7</span></h3>
@@ -684,13 +686,13 @@
         </div>
         <div class="card">
           <h3>Other chains <span class="pill pill-classic">classic</span></h3>
-          <p>Bitcoin, Solana and EVM wallets from the same 24 words. Only as quantum-safe as those
-          chains, and labelled that way.</p>
+          <p>Bitcoin, Solana, EVM and, new in 0.8.0, NEAR wallets from the same 24 words. Only as
+          quantum-safe as those chains, and labelled that way.</p>
         </div>
       </div>
       <figure class="fig fig-center">
-        <img class="dk" src="/diagrams/one-seed-dark.webp" width="864" height="1080" loading="lazy" decoding="async" alt="One seed, every key. One 32-byte seed, made by your passkey (PRF) or written down as 24 words, gives the sign-in key, the hash-based identity root, the BTX wallet, keys for private messages, and Bitcoin, Solana and EVM wallets with classic keys that are not quantum-safe until those chains upgrade.">
-        <img class="lt" src="/diagrams/one-seed-light.webp" width="864" height="1080" loading="lazy" decoding="async" alt="One seed, every key. One 32-byte seed, made by your passkey (PRF) or written down as 24 words, gives the sign-in key, the hash-based identity root, the BTX wallet, keys for private messages, and Bitcoin, Solana and EVM wallets with classic keys that are not quantum-safe until those chains upgrade.">
+        <img class="dk" src="/diagrams/one-seed-dark.webp" width="864" height="1080" loading="lazy" decoding="async" alt="One seed, every key. One 32-byte seed, made by your passkey (PRF) or written down as 24 words, gives the sign-in key, the hash-based identity root, the BTX wallet, alone or shared such as 2 of 3, keys for private messages, and Bitcoin, Solana, EVM and NEAR wallets with classic keys that are not quantum-safe until those chains upgrade.">
+        <img class="lt" src="/diagrams/one-seed-light.webp" width="864" height="1080" loading="lazy" decoding="async" alt="One seed, every key. One 32-byte seed, made by your passkey (PRF) or written down as 24 words, gives the sign-in key, the hash-based identity root, the BTX wallet, alone or shared such as 2 of 3, keys for private messages, and Bitcoin, Solana, EVM and NEAR wallets with classic keys that are not quantum-safe until those chains upgrade.">
         <figcaption>The same in one picture. The person holds the seed; no company does.</figcaption>
       </figure>
     </div>
@@ -699,14 +701,14 @@
   <section id="standards">
     <div class="wrap">
       <div class="kicker">The standards</div>
-      <h2>What is live today, and what 0.7 sets.</h2>
+      <h2>What is live today, and what 0.8.0 sets.</h2>
       <p class="lede">Live today is qID Login. It runs core 0.7.1 since 9 December, with the same keys as
-      before, so its sign-in is still ML-DSA-44. The right column is what core 0.7 sets: released on
-      8 December, spec frozen on 2 December, and not yet used by qID Login. The independent human
-      audit is still to come.</p>
+      before, so its sign-in is still ML-DSA-44. The right column is what core 0.8.0 sets: released on
+      20 December, built on the 0.7 design (spec frozen on 2 December), and not yet used by qID Login.
+      The independent human audit is still to come.</p>
       <div class="std-wrap">
         <table class="std">
-          <thead><tr><th scope="col">Part</th><th scope="col">Live today</th><th scope="col" class="c07">Set by core 0.7</th></tr></thead>
+          <thead><tr><th scope="col">Part</th><th scope="col">Live today</th><th scope="col" class="c07">Set by core 0.8.0</th></tr></thead>
           <tbody>
             <tr><th scope="row">Sign-in</th>
               <td class="live"><b>ML-DSA-44</b> (FIPS 204, lattice). A site can switch ML-DSA off with one setting, and then it fails closed.</td>
@@ -726,20 +728,23 @@
             <tr><th scope="row">Vaults</th>
               <td class="live">None.</td>
               <td class="v07"><b>SLH-DSA-only</b> addresses: a daily key and a recovery key, with an optional watch-only view.</td></tr>
+            <tr><th scope="row">Shared wallets</th>
+              <td class="live">None.</td>
+              <td class="v07"><b>2 to 8 people</b>, a rule such as 2 of 3: key files, a wallet file, a twelve-word setup code everyone compares, a checked payment round, and fee raise and cancel.</td></tr>
             <tr><th scope="row">Swaps (HTLC)</th>
               <td class="live">ML-DSA or SLH-DSA keys.</td>
-              <td class="v07"><b>SLH-DSA keys</b> by default, so a swap can still be claimed or refunded after an ML-DSA switch-off. BTX&rsquo;s own swap lock (ML-DSA-44 keys) works too; a new one is refused once the switch-off window is near.</td></tr>
+              <td class="v07"><b>SLH-DSA keys</b> by default, so a swap can still be claimed or refunded after an ML-DSA switch-off. BTX&rsquo;s own swap lock (ML-DSA-44 keys) works too; a new one is refused once the switch-off window is near. New: a claim signed in advance that a watchtower finishes with the secret, and SwapNet consumer v1.</td></tr>
             <tr><th scope="row">Signed objects</th>
               <td class="live">Each kind signed under its own FIPS 204/205 context (core, since 0.6.0).</td>
               <td class="v07">The same, and the signature covers the object itself, not a SHA-256 digest of it.</td></tr>
             <tr><th scope="row">Other chains</th>
               <td class="live">Bitcoin, Solana, EVM: classic keys.</td>
-              <td class="v07">Unchanged. They follow when those chains add post-quantum signatures.</td></tr>
+              <td class="v07">One derivation rule for all of them, and <b>NEAR</b> as the fifth wallet. The EVM wallet of a qID is the one any wallet shows for the 24 words. Still classic keys: they follow when those chains add post-quantum signatures.</td></tr>
           </tbody>
         </table>
       </div>
       <p class="std-foot">FIPS 203 is ML-KEM, FIPS 204 is ML-DSA, FIPS 205 is SLH-DSA. FrodoKEM is not a NIST
-      standard: it is the reference design on unstructured lattices, used in 0.7 as a third lock beside two
+      standard: it is the reference design on unstructured lattices, used since 0.7 as a third lock beside two
       others. The rest is AES-256 and the SHA-2 and SHA-3 hash families. Our tests include the official
       NIST test vectors for every NIST suite qID uses.</p>
     </div>
@@ -747,13 +752,14 @@
 
   <section id="v07">
     <div class="wrap">
-      <div class="kicker">qID 0.7 &middot; the current design</div>
+      <div class="kicker">qID 0.8.0 &middot; the current release</div>
       <h2>Built for the day a method breaks.</h2>
-      <p class="lede">0.7 is how qID is built now. Its spec was frozen on 2 December and is at revision 9. Core 0.7.0
-      was released on 8 December, built to revision 8; revision 9 changes text only. The spec and its
-      test vectors come to qid.dev.
-      qID Login moved to core 0.7.1 on 9 December, with the same keys as before. Each product moves
-      only through its own migration check.</p>
+      <p class="lede">Core 0.8.0, released on 20 December, is how qID is built now. It stands on the 0.7 design,
+      whose spec was frozen on 2 December and is at revision 9, and adds shared wallets on BTX, NEAR as a
+      fifth wallet, a presigned swap claim for watchtowers and SwapNet consumer v1. BTX keys and
+      addresses are the same as in 0.7.1. The spec and its test vectors come to qid.dev.
+      qID Login runs core 0.7.1 since 9 December. Each product moves to 0.8.0 only through its own
+      migration check.</p>
       <div class="sec-list">
         <div class="sec-item"><span class="n">01</span><div>
           <h4>Hash-based sign-in by default</h4>
@@ -778,6 +784,14 @@
         <div class="sec-item"><span class="n">06</span><div>
           <h4>The break drill: 30 of 30</h4>
           <p>A test node ran past its ML-DSA switch-off, with every ML-DSA signer in qID made to fail. Sign-in, key rotation, a root move, payments, a vault spend and a swap all worked through hash-based keys. 0 ML-DSA signatures were attempted.</p>
+        </div></div>
+        <div class="sec-item"><span class="n">07</span><div>
+          <h4>Shared wallets on BTX <span class="pill pill-07">0.8.0</span></h4>
+          <p>2 to 8 people and a rule such as 2 of 3. Each person brings a key file, everyone checks the same wallet file and compares a twelve-word setup code, and every payment is checked before anyone signs. A fee can be raised, and a payment cancelled.</p>
+        </div></div>
+        <div class="sec-item"><span class="n">08</span><div>
+          <h4>Watchtowers and SwapNet <span class="pill pill-07">0.8.0</span></h4>
+          <p>A swap claim can be signed in advance and finished later by a watchtower with the secret. SwapNet consumer v1 adds its keys and the guards that refuse a claim too close to the refund, checked on a BTX v0.34.18 node.</p>
         </div></div>
       </div>
       <div class="quote">
@@ -810,7 +824,7 @@
           <ul>
             <li>The passkey and its cloud sync (Apple, Google or a password manager) use classic cryptography.</li>
             <li>Whoever controls the login page could serve a bad page. That is the largest risk. No third-party scripts, a strict CSP and reproducible builds reduce it, and a site can host the page itself.</li>
-            <li>Live sign-in is ML-DSA-44 under an SLH-DSA-SHAKE-128s root, NIST category 1. 0.7 brings hash-based sign-in and category 5 roots.</li>
+            <li>Live sign-in is ML-DSA-44 under an SLH-DSA-SHAKE-128s root, NIST category 1. Core 0.8.0 has hash-based sign-in and category 5 roots; qID Login has not moved to it yet.</li>
             <li>Anyone with the 24 words owns the account and the coins. Nobody will ever ask you to type them anywhere new.</li>
           </ul>
         </div>
@@ -840,9 +854,17 @@
           <h3>EVM <span class="pill pill-classic">classic</span></h3>
           <p>Ethereum and its networks: the address any wallet shows for the 24 words, proven once at sign-up on a site that asks for it. Every sign-in stays post-quantum.</p>
         </div>
+        <div class="card">
+          <h3>Shared BTX wallets <span class="pill pill-07">0.8.0</span></h3>
+          <p>One BTX wallet for 2 to 8 people, with a rule such as 2 of 3. Its address has an ML-DSA path for daily use and an SLH-DSA path for an emergency. New in core 0.8.0, in no product yet.</p>
+        </div>
+        <div class="card">
+          <h3>NEAR <span class="pill pill-classic">classic</span></h3>
+          <p>The NEAR account of the same 24 words, the NEAR standard and the bonuz app&rsquo;s way. New in core 0.8.0, the fifth wallet of a qID, in no product yet.</p>
+        </div>
       </div>
       <div class="quote">
-        <b>The caveat:</b> Bitcoin, Solana and Ethereum still use classic keys, so these wallets are only as
+        <b>The caveat:</b> Bitcoin, Solana, Ethereum and NEAR still use classic keys, so these wallets are only as
         quantum-safe as those chains. The chains must upgrade themselves. qID labels them clearly, and is
         ready to use their post-quantum signatures when they add them.
       </div>
@@ -866,7 +888,7 @@
         <div class="case"><h4>ML-DSA breaks</h4><p>BTX switches ML-DSA spends off after a set block. Coins move through the hash-based branch of the same address. Sign-in moves to hash-based keys; the account stays. Limit: on BTX mainnet this needs a new BTX release, the BTX team's decision. We agree the procedure with them in advance.</p></div>
         <div class="case"><h4>ML-KEM breaks</h4><p>The other locks still protect messages. A new encryption version follows.</p></div>
         <div class="case"><h4>Hash functions weaken</h4><p>Very unlikely. Roots move to a new method, signed by the old and the new key.</p></div>
-        <div class="case"><h4>Elliptic curves break</h4><p>The post-quantum core is not affected. The Bitcoin, Solana and EVM wallets are, which is why they carry a label.</p></div>
+        <div class="case"><h4>Elliptic curves break</h4><p>The post-quantum core is not affected. The Bitcoin, Solana, EVM and NEAR wallets are, which is why they carry a label.</p></div>
         <div class="case"><h4>A bug in our own code</h4><p>The most likely case. Private fix, new release, then a public report.</p></div>
       </div>
     </div>
@@ -889,7 +911,7 @@
         </div></div>
         <div class="sec-item"><span class="n">03</span><div>
           <h4>The node is the judge</h4>
-          <p>Spends, vaults, swaps and the ML-DSA switch-off run against a real BTX v0.34.16 node on a test chain, not against our own idea of it.</p>
+          <p>Spends, vaults, swaps and the ML-DSA switch-off run against a real BTX node on a test chain (v0.34.16, and v0.34.18 for 0.8.0), not against our own idea of it.</p>
         </div></div>
         <div class="sec-item"><span class="n">04</span><div>
           <h4>Fail-closed everywhere</h4>
@@ -907,28 +929,31 @@
       <div class="prov"><b>$</b> shasum -a 256 dist/qid.bundle.js
 <b>4f627e1a7253a1bee839d573a4b94db69a4bf151c1e25309616bcdb68049d70e</b>  v0.6.2 (1 December)
 <b>a8d096da34396ba18c98ebc8d9bc8a95e5f2fdf4bd4627519484ef2241b02f32</b>  v0.7.0 (8 December)
-<b>4f9c93083df4261a5d5394327c91c31e50a1c143d8b619cdb94b237b93b248ee</b>  v0.7.1 (9 December, patch on 0.7.0, live in qID Login)</div>
+<b>4f9c93083df4261a5d5394327c91c31e50a1c143d8b619cdb94b237b93b248ee</b>  v0.7.1 (9 December, patch on 0.7.0, live in qID Login)
+<b>d2e777336ed5907f7d84af565a9af7a648e283d61cb97ae6b8b687f3f4954867</b>  v0.8.0 (20 December, tag 8a664b3, current release)</div>
     </div>
   </section>
 
   <section id="audit">
     <div class="wrap">
       <div class="kicker">Audit status</div>
-      <h2>Honestly, as of 9 December.</h2>
+      <h2>Honestly, as of 20 December.</h2>
       <ol class="steps">
         <li><span><b>Core 0.6.2</b> (1 December). It fixes every finding of two security audits on 1 December (AI-assisted, with our own reviewers) and of an outside developer's checks.</span></li>
         <li><span><b>May 2026:</b> an independent cryptographer reviewed an early version and found no flaw in the cryptography itself. A signer-level issue found later was fixed in 0.6.0.</span></li>
         <li><span><b>0.7:</b> two internal audits (the second on 5 December), an external audit of the code (6 to 8 December) and several checks by an outside developer. No Critical or High finding. Every Medium and Low finding is fixed, each with a test that failed first, and the external audit has no finding open.</span></li>
         <li><span><b>8 December: core 0.7.0 released,</b> after those audits and with the full proof run again.</span></li>
         <li><span><b>9 December: core 0.7.1,</b> a patch on 0.7.0. It adds two functions for a seed that held a 0.6 identity and a clearer refusal. Keys, addresses and test vectors are unchanged. No reviewer has read the two new functions yet. Since the same day, qID Login runs 0.7.1 with the same keys as before. It does not use the two new functions.</span></li>
-        <li><span><b>Next: the independent human audit.</b> It is pending for 0.6.2 and for 0.7.</span></li>
+        <li><span><b>14 to 20 December: the 0.8.0 audits.</b> Six audit rounds by reviewers on Claude Fable, 14 to 19 December, each in a clean copy of the code. No Critical finding; one High, in the first round, fixed in 0.8.0. Two Mythos audits by Lucasan: the first found nothing; the second found two Low points and one informational, all fixed in 0.8.0 before the tag, and Lucasan&rsquo;s rerun confirms each fix. An outside developer&rsquo;s interop checks pass 77 of 77 on the release candidate, on a BTX v0.34.18 node; a rerun on the tag follows.</span></li>
+        <li><span><b>20 December: core 0.8.0 released,</b> with the full proof run on the tag: 1,463 tests pass and 0 fail, 17 of 17 node test suites on BTX v0.34.18, and 0 key or address differences from 0.7.1. Not run yet: real passkeys on real devices, Safari, and a background tab during a seal. qID Login still runs 0.7.1.</span></li>
+        <li><span><b>Next: the independent human audit.</b> It is pending for 0.6.2, 0.7 and 0.8.0. Until then the proof is machine proof, AI-run audits and our own review.</span></li>
         <li><span><b>Until the human audit is done,</b> nobody should treat qID as audited for real money.</span></li>
         <li><span><b>So far, none of our own attack tests has broken it.</b> That is a good sign, not a proof. The independent human audit is the proof, and it has not happened yet.</span></li>
       </ol>
       <details class="status-dd">
         <summary>
-          <span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="soon"></i><i class="soon"></i></span>
-          <span class="sum"><span class="on"></span>0.7.1 · patch, 9 Dec, live in qID Login</span>
+          <span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="soon"></i><i class="soon"></i></span>
+          <span class="sum"><span class="on"></span>0.8.0 · released 20 Dec, the current release</span>
           <span class="sum"><span class="soon"></span>Independent human audit · still to come</span>
           <span class="chev" aria-hidden="true"></span>
         </summary>
@@ -937,6 +962,7 @@
         <span class="s"><span class="on"></span>0.7 · spec frozen 2 Dec</span>
         <span class="s"><span class="on"></span>0.7.0 · released 8 Dec</span>
         <span class="s"><span class="on"></span>0.7.1 · patch, 9 Dec, live in qID Login</span>
+        <span class="s"><span class="on"></span>0.8.0 · released 20 Dec, shared wallets</span>
         <span class="s"><span class="soon"></span>Independent human audit · still to come</span>
         <span class="s"><span class="soon"></span>Source published · with the first public release</span>
       </div>
@@ -967,7 +993,7 @@
           <h3>The written spec</h3>
           <p>The 0.7 spec, frozen and now at revision 9: a suite registry pinned by hash, every signed layout,
           and the website's rules and state. It comes to qid.dev with its vectors. Today: the
-          <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper</a> (0.7.1 draft: core 0.6.2, core 0.7.0 and 0.7.1, qID Login, applications and wallets).</p>
+          <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper</a> (0.7.1 draft: core 0.6.2, core 0.7.0 and 0.7.1, qID Login, applications and wallets). It does not cover 0.8.0 yet; the <a href="/history/">history</a> has what 0.8.0 adds.</p>
         </div>
       </div>
     </div>
@@ -998,7 +1024,7 @@
         </div>
         <div class="user">
           <div class="name">Coins on every chain</div>
-          <p>BTX, Bitcoin, Solana and EVM wallets from the same 24 words. The classic chains are clearly labelled.</p>
+          <p>BTX, Bitcoin, Solana, EVM and NEAR wallets from the same 24 words, and BTX wallets shared by 2 to 8 people. The classic chains are clearly labelled.</p>
         </div>
       </div>
 
@@ -1010,7 +1036,7 @@
         </div>
         <div class="user">
           <div class="name">Exchanges and custodians</div>
-          <p>Cold storage and vaults on hash-based keys (SLH-DSA only in 0.7), and a switch-off of the lattice signatures that was tested on a real BTX test chain.</p>
+          <p>Cold storage and vaults on hash-based keys (SLH-DSA only, since 0.7), shared wallets with a rule such as 2 of 3 (0.8.0), and a switch-off of the lattice signatures that was tested on a real BTX test chain.</p>
         </div>
         <div class="user">
           <div class="name">Blockchains and wallets</div>
@@ -1047,7 +1073,7 @@
     <div class="wrap">
       <div class="kicker">Pilots and samples</div>
       <h2>Running today.</h2>
-      <p class="lede">Every place qID runs now. Since 9 December, qID Login runs core 0.7.1, with the same keys as before. Each product moves to a new core only through its own migration check.</p>
+      <p class="lede">Every place qID runs now. Since 9 December, qID Login runs core 0.7.1, with the same keys as before. Core 0.8.0, released on 20 December, is in no product yet: each product moves to a new core only through its own migration check.</p>
       <div class="grid3 pilots">
         <a class="user pilot" href="https://bonuz.id/app" target="_blank" rel="noopener">
           <div class="name">bonuz ID</div>

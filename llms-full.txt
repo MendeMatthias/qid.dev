@@ -2,15 +2,18 @@
 
 > qID is a self-custodial, post-quantum identity construction. One 32-byte seed, from a passkey
 > (WebAuthn PRF) or from 24 words, deterministically derives every key: the sign-in key, the
-> identity root, the BTX, Bitcoin, Solana and EVM wallets, and the encryption keys. It introduces
+> identity root, the BTX, Bitcoin, Solana, EVM and NEAR wallets, and the encryption keys. It introduces
 > no new cryptography; it composes the NIST post-quantum standards ML-KEM (FIPS 203), ML-DSA
-> (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (9 Dec 2026): qID core
-> 0.6.2 (1 Dec 2026) fixed every finding of the 1 December audits. qID core 0.7.0 was released
-> on 8 Dec 2026 (tag v0.7.0; spec frozen on 2 Dec 2026, now revision 9), and its patch 0.7.1 on
-> 9 Dec 2026 (tag v0.7.1). qID Login runs core 0.7.1 since 9 Dec 2026, with the same keys as
-> before; the independent human audit has not happened yet. qID Login is live on bonuz ID since 25 Nov 2026. qID Connect (the app-facing
-> login SDK) is at 1.7.2. The technical paper is 0.7.1 (draft for review, 9 Dec 2026):
-> https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
+> (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (20 Dec 2026): the
+> current release is qID core 0.8.0, released on 20 Dec 2026 (tag v0.8.0, commit 8a664b3). It adds
+> shared wallets on BTX (2 to 8 people, a rule such as 2 of 3), NEAR as the fifth wallet of a qID,
+> a presigned swap claim for watchtowers and SwapNet consumer v1, with the same BTX keys and
+> addresses as 0.7.1. It stands on the 0.7 design (spec frozen on 2 Dec 2026, now revision 9; core 0.7.0 on
+> 8 Dec 2026, its patch 0.7.1 on 9 Dec 2026). qID Login runs core 0.7.1 since 9 Dec 2026 and has
+> not moved to 0.8.0; no product runs 0.8.0 yet. The independent human audit has not happened yet.
+> qID Login is live on bonuz ID since 25 Nov 2026.
+> qID Connect (the app-facing login SDK) is at 1.7.2. The technical paper is still the 0.7.1 draft
+> (for review, 9 Dec 2026) and does not cover 0.8.0 yet: https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
 > Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: Apache-2.0.
 
 ## What qID is
@@ -26,24 +29,58 @@
   fees, recovery spends, shared wallets and hash-locked contracts (HTLC) for swaps.
 - Hybrid encryption to an identity: a post-quantum lock always sits beside a classic one.
 
-## Live today vs. what core 0.7 sets
+## Live today vs. what core 0.8.0 sets
 
 qID Login runs core 0.7.1 since 9 Dec 2026, with the same keys as before, so its sign-in is
-still ML-DSA-44. It does not use the 0.7 column yet.
+still ML-DSA-44. It does not use the 0.8.0 column yet.
 
-| | Live today | Set by core 0.7 (released 8 Dec 2026) |
+| | Live today | Set by core 0.8.0 (released 20 Dec 2026, on the 0.7 design) |
 |---|---|---|
 | Sign-in | ML-DSA-44 (FIPS 204) | SLH-DSA-SHA2-256f (FIPS 205, hash-based, category 5) by default; SLH-DSA-SHA2-128f fallback |
 | Identity root | SLH-DSA-SHAKE-128s (category 1) | SLH-DSA-SHA2-256s (category 5), never a wallet key |
 | Website policy | ML-DSA sign-ins accepted | A new deployment accepts hash-based sign-ins only (allow_families HASH) |
 | Encryption | ML-KEM-768 + X25519 | ML-KEM-1024 + X25519 + FrodoKEM-1344, combined with SHA3-256 into one key, then AES-256-GCM |
 | Vaults | none | SLH-DSA-only addresses (daily key and recovery key) |
-| Swaps (HTLC) | ML-DSA or SLH-DSA keys | SLH-DSA keys by default; BTX's own lock (ML-DSA-44) too, refused near the switch-off |
-| Bitcoin, Solana, EVM | classic keys | unchanged until those chains add post-quantum signatures |
+| Shared wallets | none | 2 to 8 people, a rule such as 2 of 3: key files, a wallet file, a twelve-word setup code, a checked payment round, fee raise and cancel |
+| Swaps (HTLC) | ML-DSA or SLH-DSA keys | SLH-DSA keys by default; BTX's own lock (ML-DSA-44) too, refused near the switch-off; a presigned claim a watchtower finishes with the secret; SwapNet consumer v1 |
+| Bitcoin, Solana, EVM, NEAR | classic keys (no NEAR) | one derivation rule for all four, NEAR as the fifth wallet (the EVM address of a 32-byte seed is now `deriveQidEvmAddress`, the one any wallet shows for the 24 words); classic until those chains add post-quantum signatures |
 
-FrodoKEM is not a NIST standard; it is the conservative design on unstructured lattices, used in
-0.7 as a third lock. The 0.7 spec and its test vectors will be published on qid.dev. qID Login
-moved to core 0.7.1 on 9 Dec 2026; each product moves only through its own migration check.
+FrodoKEM is not a NIST standard; it is the conservative design on unstructured lattices, used
+since 0.7 as a third lock. The 0.7 spec and its test vectors will be published on qid.dev. qID Login
+moved to core 0.7.1 on 9 Dec 2026; core 0.8.0 is in no product yet; each product moves only
+through its own migration check.
+
+## Core 0.8.0 (20 Dec 2026)
+
+- Tag v0.8.0, commit 8a664b3b1bfe8832515678e2a1be425a5d17d12d. dist/qid.bundle.js sha256
+  d2e777336ed5907f7d84af565a9af7a648e283d61cb97ae6b8b687f3f4954867.
+- Shared wallets on BTX: 2 to 8 people, a rule such as 2 of 3 (1 of n is refused). Each person
+  makes a key file (two public keys, ML-DSA-44 and SLH-DSA, both signing the file); the creator
+  makes one wallet file that every app checks and rebuilds; every app shows the same twelve-word
+  setup code, and the people compare all twelve words. Payments are checked rounds on the BTX
+  payment file, with fee raise and cancel. Each wallet has one address, with an ML-DSA path for
+  daily use and an SLH-DSA path for an emergency.
+- The classical wallets of a qID under one derivation rule: EVM, Bitcoin, Solana and NEAR (new, the
+  fifth wallet). They are NOT quantum-safe.
+- A presigned HTLC claim for watchtowers (opt in): signed now, finished later by a watchtower with
+  the secret.
+- SwapNet consumer v1 (BTX release-0.34.18): the consumer subroot, SwapNet's ML-DSA key, and the
+  claim cutoff and presign guards.
+- Passkey sealing in the browser runs under a Web Lock. In the tests (in Chromium, and with
+  Lucasan's scripts in Chrome, Edge and Firefox), no run told two tabs both sealed while one seed
+  was lost. A real tab in the background during a seal is not tested yet.
+- Same keys: BTX seed derivation, keys, addresses, scripts, sighashes and signatures of a correct
+  0.7.1 call are unchanged (compare-cores against v0.7.1: 0 differences). A few wrong inputs that
+  0.7.1 let through are refused now. One break, for the EVM wallet only: `deriveEvmAddress` on a
+  32-byte seed is refused; the EVM wallet of a qID is `deriveQidEvmAddress`.
+- Proof on the tag: the full suite, 1,463 pass and 0 fail; 17 of 17 node test suites on btxd
+  v0.34.18; six audit rounds by reviewers on Claude Fable (no Critical finding; one High, in the first
+  round, fixed in 0.8.0); Lucasan's two Mythos
+  audits of the 0.8.0 code (the first no finding; the second two Low and one informational, all
+  fixed in 0.8.0, confirmed by Lucasan's rerun); an outside developer's interop checks 77 of 77 on
+  the release candidate, with a rerun on the tag to follow. Not run yet: real passkeys on real
+  devices, Safari, and a background tab during a seal. This is machine proof, AI-run audits and internal review, not the
+  independent human audit.
 
 ## Key facts (verified, with sources in the code)
 
@@ -96,7 +133,7 @@ moved to core 0.7.1 on 9 Dec 2026; each product moves only through its own migra
 - 2 Dec 2026: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle support
   moving to the NIST post-quantum standards "as soon as possible".
 
-## Audit status (9 Dec 2026)
+## Audit status (20 Dec 2026)
 
 1. Core 0.6.2 (1 Dec 2026). It fixes every finding of two security audits on 1 December
    (AI-assisted, with our own reviewers) and of an outside developer's checks.
@@ -109,10 +146,16 @@ moved to core 0.7.1 on 9 Dec 2026; each product moves only through its own migra
    2026) and several checks by an outside developer. No Critical or High finding; every Medium and
    Low finding is fixed, each with a test that failed first, and the external audit has no finding
    open. Core 0.7.0 was released on 8 Dec 2026 (tag v0.7.0). Core 0.7.1, a patch on
-   0.7.0, followed on 9 Dec 2026 (tag v0.7.1), and qID Login runs it since that day. Next: the independent human audit, pending
-   for 0.6.2 and for 0.7.
-4. Until the human audit is done, nobody should treat qID as audited for real money.
-5. None of our own attack tests has broken qID so far. That is a good sign, not a proof. The
+   0.7.0, followed on 9 Dec 2026 (tag v0.7.1), and qID Login runs it since that day.
+4. 0.8.0: six audit rounds by reviewers on Claude Fable (14 to 19 Dec 2026; no Critical finding;
+   one High, in the first round, fixed in 0.8.0), and Lucasan's two Mythos audits of the 0.8.0 code: the first found nothing; the
+   second found two Low points and one informational, all fixed in 0.8.0 before the tag, and
+   Lucasan's rerun confirms each fix. Core 0.8.0 was released on 20 Dec 2026 (tag v0.8.0), with
+   1,463 tests passing and 17 of 17 node test suites on btxd v0.34.18. Real passkeys on real
+   devices, Safari, and a background tab during a seal are not run yet. Next: the independent human audit, pending for 0.6.2, 0.7
+   and 0.8.0.
+5. Until the human audit is done, nobody should treat qID as audited for real money.
+6. None of our own attack tests has broken qID so far. That is a good sign, not a proof. The
    independent human audit is the proof, and it has not happened yet.
 
 ## qID Login (passkey sign-in)
@@ -130,9 +173,13 @@ moved to core 0.7.1 on 9 Dec 2026; each product moves only through its own migra
 
 - BTX: post-quantum today. Pay-to-Merkle-root addresses (btx1z...) with an ML-DSA-44 branch and
   an SLH-DSA backup branch. Used by PQ Wallet for BTX, EasyBTX and the bonuz app.
+- Shared BTX wallets (core 0.8.0, 20 Dec 2026, in no product yet): one wallet for 2 to 8 people
+  with a rule such as 2 of 3, an ML-DSA path for daily use and an SLH-DSA path for an emergency.
 - Bitcoin (bc1q..., BIP-84), Solana, and EVM (Ethereum and its networks): from the same 24 words.
   Bitcoin and Solana are in beta, live for bonuz ID only since 27 Nov 2026.
-- Caveat: Bitcoin, Solana and Ethereum still use classic keys, so these wallets are only as
+- NEAR (core 0.8.0, the fifth wallet of a qID, in no product yet): the NEAR account of the same 24
+  words, by the NEAR standard and the bonuz app's formula.
+- Caveat: Bitcoin, Solana, Ethereum and NEAR still use classic keys, so these wallets are only as
   quantum-safe as those chains. qID labels them clearly and will use their post-quantum
   signatures when the chains add them.
 
@@ -144,7 +191,7 @@ will ever ask a user to type their 24 words anywhere new; every decision logged.
 BTX switches ML-DSA spends off at a set block and coins move through the hash-based branch of the
 same address (on BTX mainnet this needs a BTX release, the BTX team's decision). ML-KEM breaks:
 the other locks still protect messages. Elliptic curves break: the post-quantum core is not
-affected; the Bitcoin, Solana and EVM wallets are, which is why they carry a label.
+affected; the Bitcoin, Solana, EVM and NEAR wallets are, which is why they carry a label.
 
 ## Who it is for, and contact
 
@@ -209,7 +256,7 @@ QR poll returns status confirm before done."
 - Who can use qID, by sector, and how to apply: https://qid.dev/for/
 - Questions and answers (stolen seed, what a site stores, passkeys, wallet sign-in, key changes): https://qid.dev/faq/
 - Article, "Your 24 words are not the point" (why the signature scheme matters and not the word count; what post-quantum does and does not protect against): https://qid.dev/24-words/
-- Technical paper (PDF, 0.7.1 draft for review, 9 Dec 2026, 52 pages; describes core 0.6.2, core 0.7.0 and its patch 0.7.1 (released on 8 and 9 Dec 2026), qID Login, applications and wallets): https://qid.dev/qid-paper.pdf
+- Technical paper (PDF, 0.7.1 draft for review, 9 Dec 2026, 52 pages; describes core 0.6.2, core 0.7.0 and its patch 0.7.1 (released on 8 and 9 Dec 2026), qID Login, applications and wallets; it does not cover core 0.8.0 yet, and no newer paper exists): https://qid.dev/qid-paper.pdf
 - The same paper as plain text, after this file: https://qid.dev/llms-full.txt
 - What 0.7.1 changed: core 0.7.0 is released (tag v0.7.0, 8 Dec 2026) and the specification is at
   revision 9; the revealed-key rules follow the login key, and a login key that leaves the wallet
@@ -253,8 +300,8 @@ proof-of-work change, and the day the network halted and recovered.
 
 qID treats self-custody and self-sovereignty as human rights, and treats defending them in the
 quantum age as an engineering duty rather than a product feature. It makes honest claims: built
-on the NIST post-quantum standards; 0.6.2 with the 1 December findings fixed; core 0.7.0 and its patch
-0.7.1 released, and 0.7.1 live in qID Login; the independent human audit still to come. None of our own attack tests has broken
+on the NIST post-quantum standards; core 0.8.0 released on 20 December, after six Fable audit
+rounds and Lucasan's Mythos audits; 0.7.1 live in qID Login; the independent human audit still to come. None of our own attack tests has broken
 it so far; the independent human audit is the proof. It does not claim to be "unhackable" or "the most secure".
 
 ---
@@ -262,6 +309,11 @@ it so far; the independent human audit is the proof. It does not claim to be "un
 # Full text: qID technical paper 0.7.1 (draft for review, 9 December 2026)
 
 The PDF of the same text: https://qid.dev/qid-paper.pdf
+
+Note (20 December 2026): this paper predates core 0.8.0, the current release (tag v0.8.0, bundle
+sha256 d2e777336ed5907f7d84af565a9af7a648e283d61cb97ae6b8b687f3f4954867). No newer paper exists
+yet. What 0.8.0 adds is in the "Core 0.8.0" section above and on https://qid.dev/history. The text
+below is the 0.7.1 draft as it stands, including its "live" and "released" labels of 9 December.
 
 # qID: A Post-Quantum Identity Construction
 
