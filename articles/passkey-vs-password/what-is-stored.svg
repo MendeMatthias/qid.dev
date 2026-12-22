@@ -1,29 +1,38 @@
-<svg viewBox="0 0 440 262" xmlns="http://www.w3.org/2000/svg">
-  <text class="d-note" x="70" y="22" text-anchor="middle">You</text>
-  <text class="d-note" x="220" y="22" text-anchor="middle">The site</text>
-  <text class="d-note" x="370" y="22" text-anchor="middle">A thief</text>
-  <text class="d-text" x="10" y="58">Password</text>
-  <rect class="d-box" x="10" y="70" width="120" height="56" rx="10" />
-  <text class="d-note" x="70" y="94" text-anchor="middle">type the</text>
-  <text class="d-note" x="70" y="113" text-anchor="middle">secret</text>
-  <path class="d-line" d="M134 98H154M147 92l7 6-7 6" />
-  <rect class="d-box" x="160" y="70" width="120" height="56" rx="10" />
-  <text class="d-note" x="220" y="94" text-anchor="middle">stores</text>
-  <text class="d-note" x="220" y="113" text-anchor="middle">a hash</text>
-  <path class="d-line" d="M284 98H304M297 92l7 6-7 6" />
-  <rect class="d-box-bad" x="310" y="70" width="120" height="56" rx="10" />
-  <text class="d-bad" x="370" y="94" text-anchor="middle">guesses until</text>
-  <text class="d-bad" x="370" y="113" text-anchor="middle">one fits</text>
-  <text class="d-text" x="10" y="172">Passkey</text>
-  <rect class="d-box" x="10" y="184" width="120" height="56" rx="10" />
-  <text class="d-note" x="70" y="208" text-anchor="middle">sign on</text>
-  <text class="d-note" x="70" y="227" text-anchor="middle">your device</text>
-  <path class="d-line" d="M134 212H154M147 206l7 6-7 6" />
-  <rect class="d-box" x="160" y="184" width="120" height="56" rx="10" />
-  <text class="d-note" x="220" y="208" text-anchor="middle">stores a</text>
-  <text class="d-note" x="220" y="227" text-anchor="middle">public key</text>
-  <path class="d-line" d="M284 212H304M297 206l7 6-7 6" />
-  <rect class="d-box-good" x="310" y="184" width="120" height="56" rx="10" />
-  <text class="d-good" x="370" y="208" text-anchor="middle">gets nothing</text>
-  <text class="d-good" x="370" y="227" text-anchor="middle">that signs in</text>
+<svg viewBox="0 0 400 206" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">Password</text>
+    <rect class="d-box" x="5" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="52.5" text-anchor="middle">You type</text>
+    <text class="d-note" x="65" y="71.5" text-anchor="middle">the secret</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M127 57H138M132 52l6 5-6 5" />
+    <rect class="d-box" x="140" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="52.5" text-anchor="middle">The site stores</text>
+    <text class="d-note" x="200" y="71.5" text-anchor="middle">a hash of it</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M262 57H273M267 52l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="30" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="52.5" text-anchor="middle">A thief guesses</text>
+    <text class="d-bad" x="335" y="71.5" text-anchor="middle">until one fits</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="128">Passkey</text>
+    <rect class="d-box" x="5" y="140" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="162.5" text-anchor="middle">Your device</text>
+    <text class="d-note" x="65" y="181.5" text-anchor="middle">signs</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M127 167H138M132 162l6 5-6 5" />
+    <rect class="d-box" x="140" y="140" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="162.5" text-anchor="middle">The site stores</text>
+    <text class="d-note" x="200" y="181.5" text-anchor="middle">a public key</text>
+  </g>
+  <g class="m-from-left t7">
+    <path class="d-line" d="M262 167H273M267 162l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="140" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="162.5" text-anchor="middle">A thief gets no</text>
+    <text class="d-good" x="335" y="181.5" text-anchor="middle">way to sign in</text>
+  </g>
 </svg>

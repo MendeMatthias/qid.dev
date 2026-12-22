@@ -1,0 +1,16 @@
+<svg viewBox="0 0 400 182" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-text" x="5" y="18">Public key, in bytes</text>
+  <text class="d-note" x="5" y="44">ES256</text>
+  <path class="d-bar-old m-grow t1" d="M98 30h2.5q4 0 4 4v10q0 4-4 4h-2.5z" />
+  <text class="d-text m-in t2" x="112.47933884297521" y="45">64</text>
+  <text class="d-note" x="5" y="70">ML-DSA-44</text>
+  <path class="d-bar m-grow t2" d="M98 56h128.8q4 0 4 4v10q0 4-4 4h-128.8z" />
+  <text class="d-text m-in t3" x="238.82644628099172" y="71">1 312</text>
+  <text class="d-text" x="5" y="114">Signature, in bytes</text>
+  <text class="d-note" x="5" y="140">ES256</text>
+  <path class="d-bar-old m-grow t4" d="M98 126h2.5q4 0 4 4v10q0 4-4 4h-2.5z" />
+  <text class="d-text m-in t5" x="112.47933884297521" y="141">64</text>
+  <text class="d-note" x="5" y="166">ML-DSA-44</text>
+  <path class="d-bar m-grow t5" d="M98 152h241.0q4 0 4 4v10q0 4-4 4h-241.0z" />
+  <text class="d-text m-in t6" x="351" y="167">2 420</text>
+</svg>

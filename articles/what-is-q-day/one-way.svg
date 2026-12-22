@@ -1,0 +1,47 @@
+<svg viewBox="0 0 400 228" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">One way: easy</text>
+    <rect class="d-box" x="5" y="30" width="120" height="48" rx="10" />
+    <text class="d-text" x="65" y="59" text-anchor="middle">53 × 61</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M131 54H269M263 49l6 5-6 5" />
+    <text class="d-good" x="200" y="45" text-anchor="middle">one step</text>
+    <rect class="d-box-good" x="275" y="30" width="120" height="48" rx="10" />
+    <text class="d-text" x="335" y="59" text-anchor="middle">3 233</text>
+  </g>
+  <g class="m-in t4">
+    <text class="d-text" x="5" y="122">The way back: try, and try again</text>
+    <rect class="d-box" x="275" y="134" width="120" height="48" rx="10" />
+    <text class="d-text" x="335" y="163" text-anchor="middle">3 233</text>
+  </g>
+  <g class="m-from-right t5">
+    <path class="d-line" d="M269 158H131M137 153l-6 5 6 5" />
+    <text class="d-bad" x="200" y="149" text-anchor="middle">which two?</text>
+    <rect class="d-box-bad" x="5" y="134" width="120" height="48" rx="10" />
+    <text class="d-text" x="65" y="163" text-anchor="middle">? × ?</text>
+  </g>
+  <g class="m-in t6">
+    <text class="d-note" x="14" y="216">7</text>
+    <path class="d-mark" d="M30 207l8 8M38 207l-8 8" />
+  </g>
+  <g class="m-in t7">
+    <text class="d-note" x="80" y="216">11</text>
+    <path class="d-mark" d="M104 207l8 8M112 207l-8 8" />
+  </g>
+  <g class="m-in t8">
+    <text class="d-note" x="146" y="216">13</text>
+    <path class="d-mark" d="M170 207l8 8M178 207l-8 8" />
+  </g>
+  <g class="m-in t9">
+    <text class="d-note" x="212" y="216">17</text>
+    <path class="d-mark" d="M236 207l8 8M244 207l-8 8" />
+  </g>
+  <g class="m-in t10">
+    <text class="d-note" x="278" y="216">...</text>
+  </g>
+  <g class="m-in t11">
+    <text class="d-good" x="344" y="216">53</text>
+    <path class="d-tick" d="M368 211l4 5 8-10" />
+  </g>
+</svg>
