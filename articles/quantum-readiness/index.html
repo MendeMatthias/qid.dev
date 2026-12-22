@@ -1,0 +1,487 @@
+<!doctype html>
+<!-- Made by articles/build.mjs from the article.md files. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quantum readiness: Q-Day and your company's login | qID</title>
+<meta name="description" content="What quantum readiness means for a company's login: which key signs in all your customers, what Q-Day does to it, and what to do first. With real numbers." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://qid.dev/articles/quantum-readiness/" />
+<link rel="alternate" type="application/rss+xml" title="qID articles" href="/articles/feed.xml" />
+<meta property="og:title" content="Quantum readiness: what Q-Day does to a company's login, and what to do first" />
+<meta property="og:description" content="What quantum readiness means for a company's login: which key signs in all your customers, what Q-Day does to it, and what to do first. With real numbers." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://qid.dev/articles/quantum-readiness/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/articles/quantum-readiness/card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Is your login ready for Q-Day? What it means for a company, and what to do first. qid.dev/articles" />
+<meta property="article:published_time" content="2026-12-24" />
+<meta property="article:modified_time" content="2026-12-24" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Quantum readiness: what Q-Day does to a company's login, and what to do first" />
+<meta name="twitter:description" content="What quantum readiness means for a company's login: which key signs in all your customers, what Q-Day does to it, and what to do first. With real numbers." />
+<meta name="twitter:image" content="https://qid.dev/articles/quantum-readiness/card.jpg" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://qid.dev/articles/quantum-readiness/",
+      "headline": "Quantum readiness: what Q-Day does to a company's login, and what to do first",
+      "description": "What quantum readiness means for a company's login: which key signs in all your customers, what Q-Day does to it, and what to do first. With real numbers.",
+      "url": "https://qid.dev/articles/quantum-readiness/",
+      "mainEntityOfPage": "https://qid.dev/articles/quantum-readiness/",
+      "image": "https://qid.dev/articles/quantum-readiness/card.jpg",
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "wordCount": 2412,
+      "author": {
+        "@type": "Organization",
+        "name": "qID",
+        "url": "https://qid.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://qid.dev/#org",
+        "name": "bonuz technology DMCC",
+        "url": "https://qid.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://qid.dev/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": {
+        "@id": "https://qid.dev/#website"
+      },
+      "citation": [
+        "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
+        "https://appleid.apple.com/auth/keys",
+        "https://www.googleapis.com/oauth2/v3/certs",
+        "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+        "https://openid.net/specs/openid-connect-core-1_0.html",
+        "https://csrc.nist.gov/pubs/ir/8547/final",
+        "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+        "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+        "https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/",
+        "https://www.rfc-editor.org/rfc/rfc9964.html",
+        "https://appwrite.io/blog/post/announcing-post-quantum-passkeys",
+        "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+        "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+        "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "qID",
+          "item": "https://qid.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://qid.dev/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Quantum readiness: what Q-Day does to a company's login, and what to do first",
+          "item": "https://qid.dev/articles/quantum-readiness/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/articles/article.css" />
+<link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/articles/">Articles</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#security">Security</a>
+      <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Quantum readiness</li></ol></nav>
+<p class="kicker"><time datetime="2026-12-24">24 December 2026</time> · 12 minute read</p>
+<h1>Quantum readiness: what <span class="nb">Q-Day</span> does to a company's login, and what to do first</h1>
+<p class="summary">A company is quantum ready when <span class="nb">Q-Day</span> is no threat to it, because nothing important rests on RSA and elliptic curves any more. For a login, look first at the key that signs in all your customers at once. The slowest part is the customers themselves, because each of them has to come by once.</p>
+<p class="answer"><b>What qID does about it.</b> With qID your customers sign in with a signature that is not built on RSA or elliptic curves, and no key in the middle signs for all of them. <a href="#what-qid-does-for-your-brand">What it does for a company, and what it does not</a></p>
+
+<details class="toc"><summary>In this article</summary>
+<ul>
+  <li><a href="#what-does-quantum-readiness-mean">What does quantum readiness mean?</a></li>
+  <li><a href="#one-key-for-everybody">One key for everybody</a></li>
+  <li><a href="#forge-a-login-with-school-numbers">Forge a login with school numbers</a></li>
+  <li><a href="#what-that-looks-like-for-a-brand">What that looks like for a brand</a></li>
+  <li><a href="#the-slow-part-is-your-customers">The slow part is your customers</a></li>
+  <li><a href="#what-to-do-first">What to do first</a></li>
+  <li><a href="#the-dates-others-have-set">The dates others have set</a></li>
+  <li><a href="#what-qid-does-for-your-brand">What qID does for your brand</a></li>
+</ul>
+</details>
+
+<div class="prose">
+
+<section id="what-does-quantum-readiness-mean" aria-labelledby="what-does-quantum-readiness-mean-h">
+<h2 id="what-does-quantum-readiness-mean-h">What does quantum readiness mean?</h2>
+<p><a href="/articles/what-is-q-day/"><span class="nb">Q-Day</span></a> is the day a quantum computer can break RSA and elliptic curves. The US agencies CISA, NSA and NIST call an organisation quantum ready when such a machine is no threat to it.</p>
+<p>That is a big goal for a whole company. This article takes the part your customers touch every day, the login, and follows one of them through it.</p>
+<p>Anna buys coffee at shop.example, an invented shop with <span class="nb">100 000</span> customers. She presses &quot;Continue with&quot; and the name of a big service, and she is in. She never made a password for the shop.</p>
+</section>
+
+<section id="one-key-for-everybody" aria-labelledby="one-key-for-everybody-h">
+<h2 id="one-key-for-everybody-h">One key for everybody</h2>
+<p>This is what happened behind the button. The big service wrote a short note, &quot;this is customer 1234&quot;, and signed it with its private key. The shop checked the signature with the public key of the service and let her in. The note is called a login token, or ID token.</p>
+<p>The public key has to be public, or no shop could check anything. So we downloaded the keys that three big services publish for this:</p>
+<figure class="sample"><figcaption>Public keys for &quot;Sign in with&quot;, downloaded on 23 December 2026</figcaption><pre tabindex="0"><code>service     keys   kind   size
+Apple       3      RSA    617 digits
+Google      2      RSA    617 digits
+Microsoft   7      RSA    617 digits</code></pre></figure>
+<p>Twelve keys, all RSA. That is normal and safe today, and the standard behind these buttons asks for RSA support. The services also swap their keys from time to time. But each of these keys, on its own, can sign for every customer of the service.</p>
+<figure class="moves"><svg role="img" aria-label="Two rows. Login token: one key is broken, and all 36 customers in the picture are open. Passkeys: one key is broken, and one customer of 36 is open." viewBox="0 0 400 226" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">Login token: one key for everybody</text>
+    <rect class="d-box-bad" x="5" y="32" width="120" height="58" rx="10" />
+    <text class="d-bad" x="65" y="56.5" text-anchor="middle">1 key</text>
+    <text class="d-bad" x="65" y="75.5" text-anchor="middle">is broken</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M129 61H151M145 56l6 5-6 5" />
+  </g>
+  <g class="m-in t4">
+    <path class="d-mark" d="M163 36l10 10M173 36l-10 10M183 36l10 10M193 36l-10 10M203 36l10 10M213 36l-10 10M223 36l10 10M233 36l-10 10M243 36l10 10M253 36l-10 10M263 36l10 10M273 36l-10 10M283 36l10 10M293 36l-10 10M303 36l10 10M313 36l-10 10M323 36l10 10M333 36l-10 10M343 36l10 10M353 36l-10 10M363 36l10 10M373 36l-10 10M383 36l10 10M393 36l-10 10M163 56l10 10M173 56l-10 10M183 56l10 10M193 56l-10 10M203 56l10 10M213 56l-10 10M223 56l10 10M233 56l-10 10M243 56l10 10M253 56l-10 10M263 56l10 10M273 56l-10 10M283 56l10 10M293 56l-10 10M303 56l10 10M313 56l-10 10M323 56l10 10M333 56l-10 10M343 56l10 10M353 56l-10 10M363 56l10 10M373 56l-10 10M383 56l10 10M393 56l-10 10M163 76l10 10M173 76l-10 10M183 76l10 10M193 76l-10 10M203 76l10 10M213 76l-10 10M223 76l10 10M233 76l-10 10M243 76l10 10M253 76l-10 10M263 76l10 10M273 76l-10 10M283 76l10 10M293 76l-10 10M303 76l10 10M313 76l-10 10M323 76l10 10M333 76l-10 10M343 76l10 10M353 76l-10 10M363 76l10 10M373 76l-10 10M383 76l10 10M393 76l-10 10" />
+  </g>
+  <g class="m-in t6">
+    <text class="d-text" x="5" y="134">Passkeys: one key per customer</text>
+    <rect class="d-box-bad" x="5" y="148" width="120" height="58" rx="10" />
+    <text class="d-bad" x="65" y="172.5" text-anchor="middle">1 key</text>
+    <text class="d-bad" x="65" y="191.5" text-anchor="middle">is broken</text>
+  </g>
+  <g class="m-from-left t8">
+    <path class="d-line" d="M129 177H151M145 172l6 5-6 5" />
+  </g>
+  <g class="m-in t9">
+    <path class="d-bar" d="M163 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M183 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M203 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M223 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M243 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M263 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M283 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M303 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M323 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M343 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M363 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M383 157a5 5 0 1 0 10 0a5 5 0 1 0-10 0M163 177a5 5 0 1 0 10 0a5 5 0 1 0-10 0M183 177a5 5 0 1 0 10 0a5 5 0 1 0-10 0M203 177a5 5 0 1 0 10 0a5 5 0 1 0-10 0M223 177a5 5 0 1 0 10 0a5 5 0 1 0-10 0M243 177a5 5 0 1 0 10 0a5 5 0 1 0-10 0M283 177a5 5 0 1 0 10 0a5 5 0 1 0-10 0M303 177a5 5 0 1 0 10 0a5 5 0 1 0-10 0M323 177a5 5 0 1 0 10 0a5 5 0 1 0-10 0M343 177a5 5 0 1 0 10 0a5 5 0 1 0-10 0M363 177a5 5 0 1 0 10 0a5 5 0 1 0-10 0M383 177a5 5 0 1 0 10 0a5 5 0 1 0-10 0M163 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0M183 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0M203 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0M223 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0M243 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0M263 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0M283 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0M303 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0M323 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0M343 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0M363 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0M383 197a5 5 0 1 0 10 0a5 5 0 1 0-10 0" />
+    <path class="d-mark" d="M263 172l10 10M273 172l-10 10" />
+  </g>
+</svg><figcaption>A cross is a customer somebody else can sign in as.</figcaption></figure>
+<p>With <a href="/articles/passkey-vs-password/">passkeys</a>, every customer has a key of their own. Whoever breaks one gets one customer. With a login token, whoever breaks the one key can write a note for anybody.</p>
+<div class="table" role="region" aria-label="Table: What lets people in, Who hangs on one key, Who can change it" tabindex="0"><table>
+<thead><tr><th scope="col">What lets people in</th><th scope="col">Who hangs on one key</th><th scope="col">Who can change it</th></tr></thead>
+<tbody>
+<tr><th scope="row">Login tokens, &quot;Continue with&quot;</th><td>All customers who use it</td><td>The service, and no customer notices</td></tr>
+<tr><th scope="row">Sign-on for your staff</th><td>All staff, admins too</td><td>Your provider or your IT</td></tr>
+<tr><th scope="row">Certificate of your website</th><td>Every visitor</td><td>Your host</td></tr>
+<tr><th scope="row">Passkeys</th><td>One customer</td><td>That customer, on the next visit</td></tr>
+<tr><th scope="row">Passwords</th><td>No signature in it</td><td><span class="nb">Q-Day</span> changes little, thieves do not need it</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="forge-a-login-with-school-numbers" aria-labelledby="forge-a-login-with-school-numbers-h">
+<h2 id="forge-a-login-with-school-numbers-h">Forge a login with school numbers</h2>
+<p>In <a href="/articles/what-is-q-day/#try-the-lock-yourself">What is <span class="nb">Q-Day</span>?</a> you found the two numbers behind <span class="nb">3 233</span>. They are 53 and 61. Here is what they open.</p>
+<figure class="sample"><figcaption>A sign-in service with a very small RSA key</figcaption><pre tabindex="0"><code>public     3233, 17  known to everybody
+private    2753      kept by the service
+note       1234      the customer number
+signature  1512      1234^2753 mod 3233
+check      1234      1512^17 mod 3233</code></pre></figure>
+<p>1234^2753 means 1234 × 1234 × 1234 and so on, until 1234 stands there 2753 times. &quot;mod 3233&quot; means: divide by 3233 and keep only the rest.</p>
+<p>The shop does the last line. It gets 1234, the same number as in the note, so the note is real.</p>
+<p>Now the thief. From 53 and 61 comes 52 × 60 = <span class="nb">3 120</span>. The private number is the one that, multiplied by 17, leaves a rest of 1 when you divide by <span class="nb">3 120</span>. That is <span class="nb">2 753</span>, because 17 × <span class="nb">2 753</span> = <span class="nb">46 801</span>. The thief has the private key.</p>
+<figure class="moves"><svg role="img" aria-label="Two rows. The real service signs customer 1234 and gets 1512, the shop checks and gets 1234, Anna is in. The thief after Q-Day signs customer 1234 and also gets 1512, the shop checks and gets 1234, the thief is in as Anna." viewBox="0 0 400 206" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">The real service</text>
+    <rect class="d-box" x="5" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="52.5" text-anchor="middle">Customer 1234</text>
+    <text class="d-note" x="65" y="71.5" text-anchor="middle">signature 1512</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M127 57H138M132 52l6 5-6 5" />
+    <rect class="d-box" x="140" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="52.5" text-anchor="middle">The shop checks</text>
+    <text class="d-note" x="200" y="71.5" text-anchor="middle">and gets 1234</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M262 57H273M267 52l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="30" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="52.5" text-anchor="middle">Anna</text>
+    <text class="d-good" x="335" y="71.5" text-anchor="middle">is in</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="128">A thief, after Q-Day</text>
+    <rect class="d-box-bad" x="5" y="140" width="120" height="54" rx="10" />
+    <text class="d-bad" x="65" y="162.5" text-anchor="middle">Customer 1234</text>
+    <text class="d-bad" x="65" y="181.5" text-anchor="middle">signature 1512</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M127 167H138M132 162l6 5-6 5" />
+    <rect class="d-box" x="140" y="140" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="162.5" text-anchor="middle">The shop checks</text>
+    <text class="d-note" x="200" y="181.5" text-anchor="middle">and gets 1234</text>
+  </g>
+  <g class="m-from-left t7">
+    <path class="d-line" d="M262 167H273M267 162l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="140" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="162.5" text-anchor="middle">The thief is in</text>
+    <text class="d-bad" x="335" y="181.5" text-anchor="middle">as Anna</text>
+  </g>
+</svg><figcaption>The same number, the same check, the same answer.</figcaption></figure>
+<p>You can repeat it in Python: <code>pow(1234, 2753, 3233)</code> gives 1512, and <code>pow(1512, 17, 3233)</code> gives 1234. A real key has 617 digits and the note is packed first, but the steps are the same.</p>
+<p class="remember">A forged signature is not a bad copy. It is a correct signature, and no check at the shop can tell.</p>
+</section>
+
+<section id="what-that-looks-like-for-a-brand" aria-labelledby="what-that-looks-like-for-a-brand-h">
+<h2 id="what-that-looks-like-for-a-brand-h">What that looks like for a brand</h2>
+<p>No password was stolen and no list was copied. The log shows a normal sign-in by a customer. Other signs, such as a new country or a strange order, may still give the thief away. The login itself does not.</p>
+<p>From that moment there is one safe move: stop accepting the old signatures. NIST says the same in its report. A login may stay on the old math until such a machine exists, and then it has to switch immediately.</p>
+<p>If nothing is prepared, this locks out everybody at once. Take the shop with its <span class="nb">100 000</span> customers. Say every tenth one needs help from a person, for 10 minutes. That is <span class="nb">1 667</span> hours, or 42 weeks for one person with a 40 hour week. These are our assumptions. Put in your own.</p>
+<p>And it is your name on the page. A customer who finds a stranger's order will not ask which supplier held the key.</p>
+</section>
+
+<section id="the-slow-part-is-your-customers" aria-labelledby="the-slow-part-is-your-customers-h">
+<h2 id="the-slow-part-is-your-customers-h">The slow part is your customers</h2>
+<p>A service can swap its one key without anybody noticing. Passkeys are different. A passkey keeps <a href="/articles/are-passkeys-quantum-safe/#how-to-tell-what-you-have">the way of signing it was made with</a>, so for now every customer has to come by and make a new one.</p>
+<p>How long does that take? A simple sum: each month, the same share of those who still have the old key come by and switch.</p>
+<figure class="moves"><svg role="img" aria-label="Bars. If 30 of 100 come by each month, it takes 9 months until 95 of 100 have switched. If 10 of 100 come by, 29 months. If 3 of 100 come by, 99 months, which is past the end of 2030." viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-note" x="5" y="16">Come by each month</text>
+  <text class="d-text" x="5" y="45">30 of 100</text>
+  <path class="d-bar m-grow t1" d="M84 30h16.3q4 0 4 4v12q0 4-4 4h-16.3z" />
+  <text class="d-text m-in t2" x="111.25" y="46">9 months</text>
+  <text class="d-text" x="5" y="81">10 of 100</text>
+  <path class="d-bar m-grow t3" d="M84 66h61.3q4 0 4 4v12q0 4-4 4h-61.3z" />
+  <text class="d-text m-in t4" x="156.25" y="82">29 months</text>
+  <text class="d-text" x="5" y="117">3 of 100</text>
+  <path class="d-bar-old m-grow t5" d="M84 102h218.8q4 0 4 4v12q0 4-4 4h-218.8z" />
+  <text class="d-text m-in t6" x="313.75" y="118">99 months</text>
+  <path class="d-line" d="M84 146H309" />
+  <path class="d-line" d="M84 146v5M111 146v5M138 146v5M165 146v5M219 146v5M246 146v5M273 146v5M300 146v5" />
+  <g class="m-in t8">
+    <path class="d-mark" d="M192 96V158" />
+    <text class="d-bad" x="192" y="177" text-anchor="middle">End of 2030</text>
+  </g>
+  <text class="d-note" x="84" y="170" text-anchor="middle">Today</text>
+  <g class="m-in t9">
+    <text class="d-note" x="5" y="206">Each mark on the line is one year.</text>
+  </g>
+</svg><figcaption>Months until 95 of 100 customers have switched, starting today.</figcaption></figure>
+<div class="table" role="region" aria-label="Table: Come by each month, Still on the old key after 1 year, After 4 years" tabindex="0"><table>
+<thead><tr><th scope="col">Come by each month</th><th scope="col">Still on the old key after 1 year</th><th scope="col">After 4 years</th></tr></thead>
+<tbody>
+<tr><th scope="row">30 of 100</th><td><span class="nb">1 384</span></td><td>0</td></tr>
+<tr><th scope="row">10 of 100</th><td><span class="nb">28 243</span></td><td>636</td></tr>
+<tr><th scope="row">3 of 100</th><td><span class="nb">69 384</span></td><td><span class="nb">23 176</span></td></tr>
+</tbody>
+</table></div>
+<p>The numbers are for <span class="nb">100 000</span> customers. In the first row a customer comes by about every 3 months, in the last row about every 3 years, as at a shop for beds. Four years from now is the end of 2030, and after that NIST wants the old signatures phased out.</p>
+<p class="remember">You can change a server in a weekend. You cannot make <span class="nb">100 000</span> people come by in a weekend.</p>
+</section>
+
+<section id="what-to-do-first" aria-labelledby="what-to-do-first-h">
+<h2 id="what-to-do-first-h">What to do first</h2>
+<h3>1. Write the list, and give it to one person</h3>
+<p>Which keys let somebody in? The table above is a start. CISA, NSA and NIST put these two things first: a small team, and a list of where the old math is used.</p>
+<h3>2. Look at your certificate before 15 March 2027</h3>
+<p>This date has nothing to do with a quantum computer, and it is close. From that day Chrome plans to stop trusting certificate authorities whose own key is on the elliptic curve <span class="nb">P-256</span>. Visitors of a site with such a certificate will see a full-page warning. We looked at our own:</p>
+<figure class="sample"><figcaption>Who signed the certificate of qid.dev? Read on 23 December 2026</figcaption><pre tabindex="0"><code>qid.dev      P-256  ends on 9 March 2027
+WE1          P-256  signed the line above
+GTS Root R4  P-384  signed the line above</code></pre></figure>
+<p>WE1 is an authority, and its key is of the kind that Chrome names. Our certificate runs out six days before the date, so the next one has to come from another authority. Many hosts renew by themselves. Look at yours anyway.</p>
+<h3>3. Turn on the new key exchange</h3>
+<p>It protects what your customers send. Somebody can record that today and <a href="https://postquantum.wiki/harvest-now-decrypt-later" target="_blank" rel="noopener">open it later</a>, so this part cannot wait for <span class="nb">Q-Day</span>. At many hosts it is one switch, or on already. To check, with OpenSSL 3.5 or newer:</p>
+<figure class="sample"><figcaption>openssl s_client -connect qid.dev:443</figcaption><pre tabindex="0"><code>Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768</code></pre></figure>
+<p>These are two lines from the answer for our site. The second one, with MLKEM in it, is new and holds. The first is the certificate, and it is still old. New kinds of certificates for the open web are only being prepared, so for now this half is everybody's open task.</p>
+<h3>4. Ask your sign-in service three questions</h3>
+<ul>
+  <li>When will you sign login tokens with <span class="nb">ML-DSA</span>? The way to write this down is an internet standard since May 2026 (RFC 9964).</li>
+  <li>Can our passkey sign-in ask for a post-quantum passkey first and take a classic one if the device cannot?</li>
+  <li>If your signing key has to go tomorrow, what do we have to do, and how long does it take?</li>
+</ul>
+<p>If your shop runs on standard software, this may be most of your work. The British cyber security centre NCSC expects that small companies get the change through updates from their suppliers.</p>
+<h3>5. Let the login take two kinds of keys</h3>
+<p>Store with every key which kind it is. Ask for the new kind first, keep accepting the old one, and count once a month how many are left. <a href="/articles/are-passkeys-quantum-safe/#what-a-post-quantum-passkey-looks-like">Appwrite does this</a> for the apps on its cloud since 9 December 2026.</p>
+<p>It costs little. A public key grows from 64 to <span class="nb">1 312</span> bytes, so <span class="nb">100 000</span> customers need 131 megabytes in place of 6. In our test one Node.js process on a current Mac checked more than <span class="nb">4 000</span> <span class="nb">ML-DSA-44</span> signatures a second.</p>
+<h3>6. Set an end date, and practise it</h3>
+<p>Decide when the old kind stops. Then switch it off in a test system for a day and write down what breaks. Look at the way back in as well. If a lost login is reset by a simple email, that is your real front door.</p>
+</section>
+
+<section id="the-dates-others-have-set" aria-labelledby="the-dates-others-have-set-h">
+<h2 id="the-dates-others-have-set-h">The dates others have set</h2>
+<div class="table" role="region" aria-label="Table: When, Who, What" tabindex="0"><table>
+<thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What</th></tr></thead>
+<tbody>
+<tr><th scope="row">End of 2026</th><td>EU</td><td>Every member state should have started</td></tr>
+<tr><th scope="row">15 March 2027</th><td>Chrome</td><td>Plans to stop trusting <span class="nb">P-256</span> authorities</td></tr>
+<tr><th scope="row">2028</th><td>UK, NCSC</td><td>Know what you have, have a first plan</td></tr>
+<tr><th scope="row">2029</th><td>Google</td><td>Wants to be done, with sign-in services first</td></tr>
+<tr><th scope="row">End of 2030</th><td>EU</td><td>Uses with a high risk have moved</td></tr>
+<tr><th scope="row">After 2030</th><td>NIST</td><td>RSA and elliptic curves are phased out</td></tr>
+<tr><th scope="row">After 2035</th><td>NIST</td><td>They are no longer allowed</td></tr>
+</tbody>
+</table></div>
+<p>Most of these are written for governments and large operators. They are not a law for a coffee shop, but they are good dates to plan with. They may also move closer: on 3 December 2026 NIST told organisations to speed up, and said that a faster timeline comes soon.</p>
+</section>
+
+<section id="what-qid-does-for-your-brand" aria-labelledby="what-qid-does-for-your-brand-h">
+<h2 id="what-qid-does-for-your-brand-h">What qID does for your brand</h2>
+<p>qID is a sign-in built for this. It puts one more button next to your old login.</p>
+<figure class="moves"><svg role="img" aria-label="Two rows. A login token: Anna shows who she is, one service key signs for all customers, your shop checks it. qID: Anna's own key signs with ML-DSA-44, your server checks it, Anna is in, with no key between." viewBox="0 0 400 206" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">A login token</text>
+    <rect class="d-box" x="5" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="52.5" text-anchor="middle">Anna shows</text>
+    <text class="d-note" x="65" y="71.5" text-anchor="middle">who she is</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M127 57H138M132 52l6 5-6 5" />
+    <rect class="d-box-bad" x="140" y="30" width="120" height="54" rx="10" />
+    <text class="d-bad" x="200" y="52.5" text-anchor="middle">One service key</text>
+    <text class="d-bad" x="200" y="71.5" text-anchor="middle">signs for all</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M262 57H273M267 52l6 5-6 5" />
+    <rect class="d-box" x="275" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="335" y="52.5" text-anchor="middle">Your shop</text>
+    <text class="d-note" x="335" y="71.5" text-anchor="middle">checks it</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="128">A qID sign-in</text>
+    <rect class="d-box-good" x="5" y="140" width="120" height="54" rx="10" />
+    <text class="d-good" x="65" y="162.5" text-anchor="middle">Anna's own key</text>
+    <text class="d-good" x="65" y="181.5" text-anchor="middle">signs (ML-DSA)</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M127 167H138M132 162l6 5-6 5" />
+    <rect class="d-box" x="140" y="140" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="162.5" text-anchor="middle">Your server</text>
+    <text class="d-note" x="200" y="181.5" text-anchor="middle">checks it</text>
+  </g>
+  <g class="m-from-left t7">
+    <path class="d-line" d="M262 167H273M267 162l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="140" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="162.5" text-anchor="middle">Anna is in,</text>
+    <text class="d-good" x="335" y="181.5" text-anchor="middle">no key between</text>
+  </g>
+</svg><figcaption>With qID every customer signs with a key of their own, and you check it yourself.</figcaption></figure>
+<ol>
+  <li><b>The sign-in is not built on what breaks.</b> Your customer signs with <span class="nb">ML-DSA-44</span>, a NIST post-quantum standard. This is live today.</li>
+  <li><b>No key in the middle.</b> Every customer has their own key, and your own server checks the signature. There is no key of ours that signs in all your customers.</li>
+  <li><b>No sign-in to steal from you.</b> Your site keeps an id, a public key and a few counters for the login. No passwords, so no password list and no reset emails.</li>
+  <li><b>A key can go, and the customer stays.</b> Behind the daily key stands a root key on a second kind of math, hash functions. It can sign a new daily key, and the customer keeps the same id at your shop. One limit: a site that has not seen the change can accept the old key for up to 30 days.</li>
+  <li><b>You can start before you must.</b> Nobody is locked out, and customers move when they come by. So the clock from the drawing above starts running now.</li>
+</ol>
+<p class="remember">When the old keys fall, a qID sign-in does not fall with them. Every customer who has moved by then is one you do not have to lock out.</p>
+<p>To be fair: if your sign-in service offers <span class="nb">ML-DSA</span> for its tokens and passkeys, take that first. It is less work, and for the login it may be all you need.</p>
+<p>This is what qID does not do:</p>
+<ul>
+  <li>It covers the sign-in of your customers and nothing else. Your certificate, your connection, the sign-on of your staff, other &quot;Continue with&quot; buttons and the data you keep are still your job.</li>
+  <li>All your customers pass one place of ours, the login page. It is the largest risk. Whoever controlled it could serve a bad page that reads seeds.</li>
+  <li>An ordinary passkey opens a qID. Whoever takes over the account that syncs it can make the seed.</li>
+  <li>If a customer loses the passkey and the 24 words, neither you nor we can bring that qID back. Keep a second way in, and make it a strong one.</li>
+  <li>It is not for US national security systems. Their list, CNSA 2.0, asks for <span class="nb">ML-DSA-87</span> and ML-KEM-1024. The live qID sign-in is <span class="nb">ML-DSA-44</span>, and the encryption in qID's core is in no live product yet.</li>
+  <li>The independent human audit has not happened yet. Start with a small group of customers, not with all of them.</li>
+</ul>
+<p><a href="/for/">Who can use qID, and how to start</a></p>
+</section>
+
+</div>
+
+<div class="related">
+<h2>Read next</h2>
+<ul>
+  <li><a href="/articles/what-is-q-day/">What is <span class="nb">Q-Day</span>? What breaks, what does not, and when</a></li>
+  <li><a href="/articles/are-passkeys-quantum-safe/">Are passkeys quantum safe? Which ones are, and what is left</a></li>
+  <li><a href="/connect/integrate/">Add qID to a site</a>, the guide for developers</li>
+  <li><a href="https://postquantum.wiki/crypto-inventory" target="_blank" rel="noopener">Cryptographic inventory on postquantum.wiki</a>, more on the list in step 1</li>
+</ul>
+</div>
+
+<div class="sources">
+<h2>Sources</h2>
+<p>Opened and read on 23 December 2026.</p>
+<ul>
+  <li>CISA, NSA and NIST, Quantum-Readiness: Migration to Post-Quantum Cryptography, August 2023: <a href="https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography" target="_blank" rel="noopener">cisa.gov</a></li>
+  <li>The published keys: <a href="https://appleid.apple.com/auth/keys" target="_blank" rel="noopener">Apple</a>, <a href="https://www.googleapis.com/oauth2/v3/certs" target="_blank" rel="noopener">Google</a>, <a href="https://login.microsoftonline.com/common/discovery/v2.0/keys" target="_blank" rel="noopener">Microsoft</a>. They change from time to time</li>
+  <li>OpenID Connect Core 1.0, on signing ID tokens with RSA and on changing keys (sections 10.1.1 and 15.1): <a href="https://openid.net/specs/openid-connect-core-1_0.html" target="_blank" rel="noopener">openid.net</a></li>
+  <li>NIST IR 8547, Transition to Post-Quantum Cryptography Standards, October 2026, on logins (section 3.1.2) and on dates (section 4.1): <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">csrc.nist.gov/pubs/ir/8547/final</a></li>
+  <li>NIST, on moving faster, 3 December 2026: <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener">nist.gov</a></li>
+  <li>Google, Keeping HTTPS connections safe in Chrome, December 2026: <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener">blog.google</a></li>
+  <li>Google, timeline for its own move to 2029: <a href="https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/" target="_blank" rel="noopener">blog.google</a></li>
+  <li>IETF RFC 9964, <span class="nb">ML-DSA</span> for JOSE and COSE: <a href="https://www.rfc-editor.org/rfc/rfc9964.html" target="_blank" rel="noopener">rfc-editor.org</a></li>
+  <li>Appwrite, Announcing post-quantum passkeys, December 2026: <a href="https://appwrite.io/blog/post/announcing-post-quantum-passkeys" target="_blank" rel="noopener">appwrite.io</a></li>
+  <li>EU, Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography: <a href="https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography" target="_blank" rel="noopener">digital-strategy.ec.europa.eu</a></li>
+  <li>UK NCSC, Timelines for migration to post-quantum cryptography: <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" target="_blank" rel="noopener">ncsc.gov.uk</a></li>
+  <li>NSA, CNSA 2.0 questions and answers, version 2.2, October 2026: <a href="https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF" target="_blank" rel="noopener">media.defense.gov (PDF)</a></li>
+  <li>What a site stores with qID, how a key is changed, and what is not done yet: <a href="/faq/">qid.dev/faq</a></li>
+</ul>
+</div>
+</article>
+
+<div class="cta">
+  <a class="btn btn-primary" href="/explainer/">Watch the film, 2 min</a>
+  <a class="btn btn-ghost" href="/articles/">All articles</a>
+  <a class="btn btn-ghost" href="/faq/">Questions and answers</a>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/articles/">Articles</a>
+      <a href="/articles/feed.xml">RSS</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#work-with-us">Work with us</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
+      <a href="/history/">Timeline</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/articles/article.js"></script>
+</body>
+</html>

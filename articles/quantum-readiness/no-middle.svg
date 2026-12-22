@@ -1,0 +1,38 @@
+<svg viewBox="0 0 400 206" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">A login token</text>
+    <rect class="d-box" x="5" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="52.5" text-anchor="middle">Anna shows</text>
+    <text class="d-note" x="65" y="71.5" text-anchor="middle">who she is</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M127 57H138M132 52l6 5-6 5" />
+    <rect class="d-box-bad" x="140" y="30" width="120" height="54" rx="10" />
+    <text class="d-bad" x="200" y="52.5" text-anchor="middle">One service key</text>
+    <text class="d-bad" x="200" y="71.5" text-anchor="middle">signs for all</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M262 57H273M267 52l6 5-6 5" />
+    <rect class="d-box" x="275" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="335" y="52.5" text-anchor="middle">Your shop</text>
+    <text class="d-note" x="335" y="71.5" text-anchor="middle">checks it</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="128">A qID sign-in</text>
+    <rect class="d-box-good" x="5" y="140" width="120" height="54" rx="10" />
+    <text class="d-good" x="65" y="162.5" text-anchor="middle">Anna's own key</text>
+    <text class="d-good" x="65" y="181.5" text-anchor="middle">signs (ML-DSA)</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M127 167H138M132 162l6 5-6 5" />
+    <rect class="d-box" x="140" y="140" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="162.5" text-anchor="middle">Your server</text>
+    <text class="d-note" x="200" y="181.5" text-anchor="middle">checks it</text>
+  </g>
+  <g class="m-from-left t7">
+    <path class="d-line" d="M262 167H273M267 162l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="140" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="162.5" text-anchor="middle">Anna is in,</text>
+    <text class="d-good" x="335" y="181.5" text-anchor="middle">no key between</text>
+  </g>
+</svg>

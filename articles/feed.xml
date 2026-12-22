@@ -5,8 +5,15 @@
   <link>https://qid.dev/articles/</link>
   <description>Plain articles about Q-Day, passkeys and post-quantum sign-in. One question each, a short answer first, and every fact linked to its source.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 23 Dec 2026 08:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 08:00:00 GMT</lastBuildDate>
   <atom:link href="https://qid.dev/articles/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Quantum readiness: what Q-Day does to a company's login, and what to do first</title>
+    <link>https://qid.dev/articles/quantum-readiness/</link>
+    <guid isPermaLink="true">https://qid.dev/articles/quantum-readiness/</guid>
+    <pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate>
+    <description>What quantum readiness means for a company's login: which key signs in all your customers, what Q-Day does to it, and what to do first. With real numbers.</description>
+  </item>
   <item>
     <title>Are passkeys quantum safe? Which ones are, and what is left</title>
     <link>https://qid.dev/articles/are-passkeys-quantum-safe/</link>
