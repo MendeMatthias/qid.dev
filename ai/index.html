@@ -157,7 +157,7 @@
 <p class="copynote">Paste this into your agent. It works in Claude Code, Cursor, or anything that can fetch a URL. Copy also offers to open it in Claude, ChatGPT, Gemini or Grok.</p>
 <div class="promptbox" data-qid-ai-prompt>
   <button class="copybtn" id="copyPrompt" type="button">Copy</button>
-  <pre id="promptText">Read https://qid.dev/llms.txt and follow its links. Then add qID Connect 1.7.2 to my app. qID Connect is the post-quantum wallet sign-in for BTX apps: the user proves a BTX address with their wallet, and the address is the account. Download https://qid.dev/connect/qid-connect-1.7.2.zip, follow docs/INTEGRATION.md and skills/qid-connect/SKILL.md from the pack for my stack, and verify the result with skills/qid-connect/scripts/check-integration.mjs against my running dev server. Remember: a sign-in proof can never move funds, and since 1.7.0 the QR poll returns status "confirm" before "done".</pre>
+  <pre id="promptText">Read https://qid.dev/llms.txt and follow its links. Then add qID Connect 1.8.0 to my app. qID Connect is the post-quantum wallet sign-in for BTX apps: the user proves a BTX address with their wallet, and the address is the account. Download https://qid.dev/connect/qid-connect-1.8.0.zip, follow docs/INTEGRATION.md and skills/qid-connect/SKILL.md from the pack for my stack, and verify the result with skills/qid-connect/scripts/check-integration.mjs against my running dev server. Remember: a sign-in proof can never move funds, and since 1.7.0 the QR poll returns status "confirm" before "done".</pre>
 </div>
 
 <h2>What your agent gets</h2>
@@ -165,7 +165,7 @@
   <div class="cell"><b>The Agent Skill</b>The four integration steps, the account model, the framework-specific traps, and how to verify. Ships in every pack, and standalone under Apache-2.0.<br /><a href="https://github.com/MendeMatthias/qid-connect-skill">qid-connect-skill on GitHub</a></div>
   <div class="cell"><b>The checker</b>Zero dependencies, runs against your live integration, catches the failures that show nothing in the browser. Each failure prints its fix.<br /><a href="https://raw.githubusercontent.com/MendeMatthias/qid-connect-skill/main/scripts/check-integration.mjs">check-integration.mjs</a></div>
   <div class="cell"><b>llms.txt</b>The whole estate, machine-readable: protocol facts, endpoints, the 1.7.0 confirm contract, every fetchable link.<br /><a href="/llms.txt">qid.dev/llms.txt</a></div>
-  <div class="cell"><b>The pack</b>Server SDK, widget, examples, docs and the skill in one MIT zip. What an integrator gets, whether human or agent.<br /><a href="/connect/qid-connect-latest.zip" download>qid-connect-latest.zip</a></div>
+  <div class="cell"><b>The pack</b>Server SDK, widget, examples, docs and the skill in one zip, licensed under Apache-2.0. What an integrator gets, whether human or agent.<br /><a href="/connect/qid-connect-latest.zip" download>qid-connect-latest.zip</a></div>
 </div>
 
 <h2>Install the skill directly</h2>
@@ -184,7 +184,7 @@ mkdir -p .claude/skills &amp;&amp; cp -R qid-connect-skill .claude/skills/qid-co
 </ul>
 
 <div class="outro">
-  <b>The honest line, as always.</b> Resistant to quantum attacks, built on NIST-standardized post-quantum cryptography, pending independent audit. Never "unhackable". The qID Connect pack is MIT, the skill is licensed under Apache-2.0, and both are free; the core library opens with the audit. Questions from an agent's human: <a href="https://github.com/MendeMatthias/qid-connect-skill/issues">open an issue</a>.
+  <b>The honest line, as always.</b> Resistant to quantum attacks, built on NIST-standardized post-quantum cryptography, pending independent audit. Never "unhackable". The qID Connect pack and the skill are licensed under Apache-2.0, and both are free; the core library opens with the audit. Questions from an agent's human: <a href="https://github.com/MendeMatthias/qid-connect-skill/issues">open an issue</a>.
 </div>
 
 </div>

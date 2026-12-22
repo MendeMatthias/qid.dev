@@ -14,7 +14,7 @@
 > ML-DSA-44 under an SLH-DSA-SHAKE-128s root: hash-based sign-in, category 5 roots, three-lock encryption, vaults
 > and shared wallets are in the core and in no live product yet. The independent human audit has not happened yet.
 > qID Login is live on bonuz ID since 25 Nov 2026.
-> qID Connect (the app-facing login SDK) is at 1.7.2. The technical paper is still the 0.7.1 draft
+> qID Connect (the app-facing login SDK) is at 1.8.0. The technical paper is still the 0.7.1 draft
 > (for review, 9 Dec 2026) and does not cover 0.8.0 yet: https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
 > Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: Apache-2.0.
 
@@ -294,8 +294,8 @@ QR poll returns status confirm before done."
 - Source: qID is licensed under the Apache License 2.0. The source will be published with the first public release.
   This covers qID core, qID Login and this website. The core and Login repositories stay private
   until then.
-- qID Connect source pack (server SDK + widget + examples + skill, MIT): https://qid.dev/connect/qid-connect-latest.zip
-- Version-pinned packs: https://qid.dev/connect/qid-connect-<version>.zip (current: 1.7.2)
+- qID Connect source pack (server SDK + widget + examples + skill, Apache-2.0; versions up to 1.7.2 are MIT): https://qid.dev/connect/qid-connect-latest.zip
+- Version-pinned packs: https://qid.dev/connect/qid-connect-<version>.zip (current: 1.8.0)
 - Hosted widget (one-line import, auto-updating UI; version-pinned copies at widget-<version>.js): https://qid.dev/connect/widget.js
 
 ## Articles

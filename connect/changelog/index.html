@@ -5,21 +5,21 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>qID Connect changelog: post-quantum sign-in, every release</title>
-<meta name="description" content="Every qID Connect release, newest first. Current version: 1.7.2. The same changelog ships inside the release pack.">
+<meta name="description" content="Every qID Connect release, newest first. Current version: 1.8.0. The same changelog ships inside the release pack.">
 <link rel="canonical" href="https://qid.dev/connect/changelog/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="qID Connect">
 <meta property="og:title" content="qID Connect changelog">
-<meta property="og:description" content="Every release, newest first. Current version: 1.7.2.">
+<meta property="og:description" content="Every release, newest first. Current version: 1.8.0.">
 <meta property="og:url" content="https://qid.dev/connect/changelog/">
-<meta property="og:image" content="https://qid.dev/og/og-changelog.png?v=3">
+<meta property="og:image" content="https://qid.dev/og/og-changelog.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: qID Connect changelog. qid.dev/connect/changelog">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="qID Connect changelog">
-<meta name="twitter:description" content="Every release, newest first. Current version: 1.7.2.">
-<meta name="twitter:image" content="https://qid.dev/og/og-changelog.png?v=3">
+<meta name="twitter:description" content="Every release, newest first. Current version: 1.8.0.">
+<meta name="twitter:image" content="https://qid.dev/og/og-changelog.png?v=4">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">
 {
@@ -28,7 +28,7 @@
   "@id": "https://qid.dev/connect/changelog/",
   "name": "qID Connect changelog",
   "url": "https://qid.dev/connect/changelog/",
-  "description": "Every qID Connect release, newest first. Current version: 1.7.2.",
+  "description": "Every qID Connect release, newest first. Current version: 1.8.0.",
   "isPartOf": { "@id": "https://qid.dev/#website" }
 }
 </script>
@@ -87,8 +87,35 @@
 </header>
 <div class="page"><main>
 <h1>qID Connect <span class="q">changelog</span></h1>
-<p class="current">Current version: <b>1.7.2</b> · <a href="/connect/qid-connect-latest.zip" download>download</a> · pinned: <code>/connect/qid-connect-1.7.2.zip</code>. This page is generated from the CHANGELOG.md that ships inside every pack.</p>
+<p class="current">Current version: <b>1.8.0</b> · <a href="/connect/qid-connect-latest.zip" download>download</a> · pinned: <code>/connect/qid-connect-1.8.0.zip</code>. This page is generated from the CHANGELOG.md that ships inside every pack.</p>
 <p>All notable changes to the qID Connect integration surface. Versions apply to <code>@qid/connect-server</code> and <code>@qid/connect-widget</code> together.</p>
+<h2 id="v1-8-0">1.8.0 · 2026-12-23</h2>
+<p>A security release, made before the independent audit, and the first version under Apache-2.0. Nothing that gets signed has changed: the challenge, the proof, the session token, the verifier and the test vectors are the same as in 1.7.2. People who are signed in stay signed in.</p>
+<p><b>Check this before you update.</b> The server now refuses to start when <code>sessionSecret</code> is a placeholder, meaning fewer than 6 different characters (<code>"xxxx…"</code>, <code>"abab…"</code>). A random secret passes. To make one: <code>openssl rand -hex 32</code>. A new secret signs everyone out once.</p>
+<p><b>It works with 1.7.x.</b> A 1.7.x widget works with a 1.8.0 server, and the other way round. If your site runs on several server instances, replace all of them in one go: with the 1.8.0 widget, a QR code can say "expired" while 1.7.x and 1.8.0 instances answer side by side.</p>
+<ul>
+<li><b>The licence is now Apache-2.0.</b> It was MIT. Versions up to 1.7.2 stay MIT. The frozen v1 verifier and the QR library keep their own MIT licence. See <code>LICENSE</code>, <code>NOTICE</code> and <code>THIRD-PARTY-NOTICES.md</code>.</li>
+<li><b>The poll secret stays out of your logs.</b> The widget sends it to <code>GET /poll</code> in the <code>X-Qid-Poll-Secret</code> header, not in the address. It does so only when the server says that it reads the header. <code>?secret=</code> still works for older widgets and for your own poll loops.</li>
+<li><b>A proxy that drops the header does not break sign-in.</b> The server answers <code>secret_missing</code>, the widget uses <code>?secret=</code> for that one request and writes a warning to the browser console. Let your proxy forward the header.</li>
+<li><b>Your own routes keep working as they are.</b> Only the Express and Next.js adapters announce the header. If you call <code>createQidConnect</code> from your own routes, INTEGRATION.md shows the two lines that switch it on.</li>
+<li><b>A session token has exactly one valid spelling.</b> Tokens written in any other way are refused. Every token this server ever made passes.</li>
+<li><b>Poll secrets are compared in constant time in every store</b>, and never inside the database. <code>secretsEqual()</code> is exported for your own store.</li>
+<li><b>The 64 KB limit on request bodies always holds</b>, also when a body parser ran first. Use <code>express.json({ limit: "64kb" })</code> to match it.</li>
+<li><b>A body that is not a JSON object gets a clear 400</b> (<code>bad_request_body</code>) from <code>/verify</code> and <code>/proof</code>, the same in Express and Next.js.</li>
+<li><b>The Express example uses current packages.</b> It now asks for Express 4.22.3 or newer, and the lock file moves <code>body-parser</code>, <code>proxy-addr</code> and <code>qs</code> to versions without known security problems. The server and the widget never used them. If you started from the example, run <code>npm update express body-parser proxy-addr qs</code> in your copy.</li>
+</ul>
+<p><b>The new look.</b> The button, the dialog, the account chip and the examples now wear the qID design: the glass logo, a green main button, a dark and a light version. The dialog is calmer: the title names your site, the QR code comes first and the list of wallets moved to the end. The sign-in itself works as before.</p>
+<ul>
+<li><b>Your own colours keep working.</b> Every <code>--qidc-*</code> variable has the same name and still wins over the defaults. They now also count for visitors with a light system, where the widget used to ignore all but the accent.</li>
+<li><b>The widget matches your page.</b> It is dark on a dark page and light on a light one. Before, it followed the visitor's system, and the button and the account chip were always dark.</li>
+<li><b>The address check is easier to see.</b> The warning is a red box with a red mark, the address stands in four even rows, and the rest of the dialog steps aside.</li>
+<li><b>The account menu no longer hides behind your page.</b> In a header that blurs or clips its content, the rest of the page could cover the menu.</li>
+<li><b>Nothing shines through.</b> The dialog is 98% solid, on any page.</li>
+<li><b>An expired QR code looks expired.</b> It fades out, with one button for a new one.</li>
+<li><b>Easier to read and to tap.</b> Text meets WCAG AA in the default colours, buttons are at least 44 px high, and nothing scrolls sideways on a 320 px screen.</li>
+<li><b>Still nothing from outside.</b> No font, no picture, no request to another host. Your content rules stay as they are.</li>
+<li>If you styled the inside of the dialog with your own CSS, look at it once: all class names stay, sizes and spacing changed, and <code>.qidc-matrix</code> is gone.</li>
+</ul>
 <h2 id="v1-7-2">1.7.2 · 2026-08-18</h2>
 <p>A copy pass. The protocol, the wire formats and every signed byte are untouched, so a 1.7.x server and a 1.7.x widget interoperate in any combination.</p>
 <ul>

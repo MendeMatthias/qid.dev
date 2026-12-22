@@ -142,9 +142,9 @@
   <a class="btn btn-ghost" href="/connect/">Try it live first</a>
 </div>
 <p class="muted" style="margin:-32px 0 44px">
-  Current version: <b style="color:var(--mint)">1.7.2</b> ·
+  Current version: <b style="color:var(--mint)">1.8.0</b> ·
   <a href="/connect/changelog/">what changed</a> ·
-  pin it: <code>/connect/qid-connect-1.7.2.zip</code>
+  pin it: <code>/connect/qid-connect-1.8.0.zip</code>
 </p>
 <div class="card" style="margin-bottom:44px">
   <p style="margin:0 0 12px">
@@ -200,7 +200,7 @@ bun test packages          <span class="c"># pins, frozen v1 vectors, e2e, QR + 
 bun examples/express-demo/server.js
 open http://localhost:8788 <span class="c"># a complete working login site, running on your machine</span></code></pre>
 <p class="muted">
-  Everything is MIT. Two pieces matter: <code>packages/server</code>
+  Everything is licensed under Apache-2.0. Two pieces matter: <code>packages/server</code>
   (@qid/connect-server: challenge, verify, accounts, sessions, SQLite stores)
   and <code>packages/widget</code> (@qid/connect-widget: the button, dialog,
   and account chip, two files, zero external dependencies). Vendor them or
@@ -375,7 +375,7 @@ bun skills/qid-connect/scripts/check-integration.mjs https://yourapp.com --api /
   new versions verified alongside v1, so a login you ship today keeps working
   forever. Phase 1 is deliberately login-only: no transaction requests, no
   permissions, no persistent connections. That is what makes it safe to adopt
-  now (later phases are gated behind an independent audit). The code is MIT;
+  now (later phases are gated behind an independent audit). The code is licensed under Apache-2.0;
   the qID name and mark are not; forks take their own name. Keep the button
   and dialog stock (<code>docs/DESIGN.md</code>) so "Sign in with qID" looks
   the same on every BTX app, and never proxy or rewrite the challenge.
