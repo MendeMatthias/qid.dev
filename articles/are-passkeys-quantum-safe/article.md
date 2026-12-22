@@ -4,7 +4,7 @@ seo_title: Are passkeys quantum safe? Which ones are today | qID
 description: Most passkeys use the elliptic curve P-256, which a large quantum computer could break. Who offers post-quantum passkeys, and what they leave open.
 summary: Most passkeys are not quantum safe yet. They are safe today, because no known quantum computer can break them, but they are signed with an elliptic curve that a large one could break. Post-quantum passkeys exist too, but they work only where both your password manager and the website support them.
 date: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 qid: qID gives you a post-quantum sign-in today, even if your device can only make a classic passkey. You open it with the passkey you have, and qID signs with the new math. [How it does that, and what it does not cover](#how-qid-gets-you-there-without-waiting)
 checked: 2026-12-22
 card_title: Are passkeys quantum safe?

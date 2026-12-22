@@ -4,7 +4,7 @@ seo_title: Passkey vs password: what a thief really gets | qID
 description: A password leaves a copy with every website. A passkey leaves only a public key. What a site stores, what a thief gets, and where passkeys are weak.
 summary: A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until Q-Day, and this article says what changes then.
 date: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 qid: With qID there is no password to steal, nothing at the website that can sign in as you, and no elliptic curve in the signature for Q-Day to break. [Attack by attack, with what stays open](#which-doors-qid-closes)
 checked: 2026-12-22
 card_title: Passkey vs password
