@@ -3,8 +3,8 @@ title: What is Q-Day? What breaks, what does not, and when
 seo_title: What is Q-Day? What breaks, what does not, and when | qID
 description: Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for.
 summary: Q-Day is the day a quantum computer becomes strong enough to break RSA and elliptic curves, the math behind most sign-ins and signatures today. From that day, sign-ins built on them can be forged. No such machine is known to exist, and nobody knows the date.
-date: 2026-12-24
-updated: 2026-12-24
+date: 2026-12-22
+updated: 2026-12-22
 checked: 2026-12-22
 card_title: What is Q-Day?
 card_text: What breaks, what does not, and when.

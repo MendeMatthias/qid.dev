@@ -5,27 +5,27 @@
   <link>https://qid.dev/articles/</link>
   <description>Plain articles about Q-Day, passkeys and post-quantum sign-in. One question each, a short answer first, and every fact linked to its source.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 28 Dec 2026 08:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 08:00:00 GMT</lastBuildDate>
   <atom:link href="https://qid.dev/articles/feed.xml" rel="self" type="application/rss+xml" />
   <item>
     <title>Are passkeys quantum safe? Which ones are, and what is left</title>
     <link>https://qid.dev/articles/are-passkeys-quantum-safe/</link>
     <guid isPermaLink="true">https://qid.dev/articles/are-passkeys-quantum-safe/</guid>
-    <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+    <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
     <description>Most passkeys use the elliptic curve P-256, which a large quantum computer could break. Who offers post-quantum passkeys, and what they leave open.</description>
   </item>
   <item>
     <title>Passkey vs password: what a site stores, and what a thief gets</title>
     <link>https://qid.dev/articles/passkey-vs-password/</link>
     <guid isPermaLink="true">https://qid.dev/articles/passkey-vs-password/</guid>
-    <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
+    <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
     <description>A password leaves a copy with every website. A passkey leaves only a public key. What a site stores, what a thief gets, and where passkeys are weak.</description>
   </item>
   <item>
     <title>What is Q-Day? What breaks, what does not, and when</title>
     <link>https://qid.dev/articles/what-is-q-day/</link>
     <guid isPermaLink="true">https://qid.dev/articles/what-is-q-day/</guid>
-    <pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate>
+    <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
     <description>Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for.</description>
   </item>
   <item>
