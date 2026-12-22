@@ -25,3 +25,13 @@ jobs:
         with:
           node-version: 22
       - run: node tools/build-headers.mjs --check
+  # Fails when an article page, the list, the feed, or the article entries in sitemap.xml and
+  # llms.txt do not match the article.md files. Fix: node articles/build.mjs
+  articles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node articles/build.mjs --check
