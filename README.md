@@ -25,6 +25,7 @@ Paths:
 
 Response headers: `_headers` is read by Cloudflare (see `wrangler.jsonc`) and sets HSTS, nosniff, frame and
 referrer rules, and a Content-Security-Policy per page that lists that page's inline
-scripts, inline styles and style attributes by hash. It is generated: after changing any of
+scripts, inline styles and style attributes by hash. The pages under `/articles/` have none and
+share one rule. It is generated: after changing any of
 those on a page, run `node tools/build-headers.mjs` and commit `_headers`. The `headers`
 check fails the push otherwise.
