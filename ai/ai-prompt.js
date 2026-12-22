@@ -11,7 +11,7 @@
   "use strict";
 
   // The one place the prompt lives. Keep it on one line: tools/check-ai-prompt.mjs reads it.
-  const PROMPT = "Read https://qid.dev/llms.txt and follow its links. Then add qID Connect 1.7.2 to my app. qID Connect is the post-quantum wallet sign-in for BTX apps: the user proves a BTX address with their wallet, and the address is the account. Download https://qid.dev/connect/qid-connect-1.7.2.zip, follow docs/INTEGRATION.md and skills/qid-connect/SKILL.md from the pack for my stack, and verify the result with skills/qid-connect/scripts/check-integration.mjs against my running dev server. Remember: a sign-in proof can never move funds, and since 1.7.0 the QR poll returns status \"confirm\" before \"done\".";
+  const PROMPT = "Read https://qid.dev/llms.txt and follow its links. Then add qID Connect 1.8.0 to my app. qID Connect is the post-quantum wallet sign-in for BTX apps: the user proves a BTX address with their wallet, and the address is the account. Download https://qid.dev/connect/qid-connect-1.8.0.zip, follow docs/INTEGRATION.md and skills/qid-connect/SKILL.md from the pack for my stack, and verify the result with skills/qid-connect/scripts/check-integration.mjs against my running dev server. Remember: a sign-in proof can never move funds, and since 1.7.0 the QR poll returns status \"confirm\" before \"done\".";
 
   // Longer than this, an address can be cut by a browser, a server or a proxy. Then every button
   // copies the prompt and opens the AI empty, and says so.
