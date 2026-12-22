@@ -1,0 +1,21 @@
+<svg viewBox="0 0 440 262" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-note" x="10" y="22">Today</text>
+  <text class="d-text" x="262" y="22" text-anchor="middle">Q-Day</text>
+  <text class="d-note" x="430" y="22" text-anchor="end">Later</text>
+  <path class="d-mark" d="M262 34V252" />
+  <text class="d-text" x="10" y="62">Reading</text>
+  <rect class="d-box" x="10" y="74" width="170" height="54" rx="10" />
+  <text class="d-note" x="95" y="97" text-anchor="middle">Traffic is recorded</text>
+  <text class="d-note" x="95" y="116" text-anchor="middle">and kept</text>
+  <path class="d-line" d="M186 101H282M274 95l8 6-8 6" />
+  <rect class="d-box-bad" x="290" y="74" width="140" height="54" rx="10" />
+  <text class="d-bad" x="360" y="97" text-anchor="middle">It is opened</text>
+  <text class="d-bad" x="360" y="116" text-anchor="middle">and read</text>
+  <text class="d-text" x="10" y="170">Forging</text>
+  <rect class="d-box-good" x="10" y="182" width="224" height="54" rx="10" />
+  <text class="d-good" x="122" y="205" text-anchor="middle">A sign-in made now</text>
+  <text class="d-good" x="122" y="224" text-anchor="middle">cannot be forged later</text>
+  <rect class="d-box-bad" x="290" y="182" width="140" height="54" rx="10" />
+  <text class="d-bad" x="360" y="205" text-anchor="middle">New sign-ins</text>
+  <text class="d-bad" x="360" y="224" text-anchor="middle">can be forged</text>
+</svg>

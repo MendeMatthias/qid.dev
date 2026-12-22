@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>qID articles</title>
+  <link>https://qid.dev/articles/</link>
+  <description>Plain articles about Q-Day, passkeys and post-quantum sign-in. One question each, a short answer first, and every fact linked to its source.</description>
+  <language>en</language>
+  <lastBuildDate>Mon, 28 Dec 2026 08:00:00 GMT</lastBuildDate>
+  <atom:link href="https://qid.dev/articles/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Are passkeys quantum safe? Which ones are, and what is left</title>
+    <link>https://qid.dev/articles/are-passkeys-quantum-safe/</link>
+    <guid isPermaLink="true">https://qid.dev/articles/are-passkeys-quantum-safe/</guid>
+    <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+    <description>Most passkeys use the elliptic curve P-256, which a large quantum computer could break. Who offers post-quantum passkeys, and what they leave open.</description>
+  </item>
+  <item>
+    <title>Passkey vs password: what a site stores, and what a thief gets</title>
+    <link>https://qid.dev/articles/passkey-vs-password/</link>
+    <guid isPermaLink="true">https://qid.dev/articles/passkey-vs-password/</guid>
+    <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
+    <description>A password leaves a copy with every website. A passkey leaves only a public key. What a site stores, what a thief gets, and where passkeys are weak.</description>
+  </item>
+  <item>
+    <title>What is Q-Day? What breaks, what does not, and when</title>
+    <link>https://qid.dev/articles/what-is-q-day/</link>
+    <guid isPermaLink="true">https://qid.dev/articles/what-is-q-day/</guid>
+    <pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate>
+    <description>Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for.</description>
+  </item>
+  <item>
+    <title>Your 24 words are not the point</title>
+    <link>https://qid.dev/24-words/</link>
+    <guid isPermaLink="true">https://qid.dev/24-words/</guid>
+    <pubDate>Wed, 09 Dec 2026 08:00:00 GMT</pubDate>
+    <description>A wallet is only as safe as its signature scheme. What qID changes, what the seed still means, and what post-quantum does not protect against.</description>
+  </item>
+</channel>
+</rss>

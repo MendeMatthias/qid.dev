@@ -1,0 +1,326 @@
+<!doctype html>
+<!-- Made by articles/build.mjs from the article.md files. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What is Q-Day? What breaks, what does not, and when | qID</title>
+<meta name="description" content="Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://qid.dev/articles/what-is-q-day/" />
+<link rel="alternate" type="application/rss+xml" title="qID articles" href="/articles/feed.xml" />
+<meta property="og:title" content="What is Q-Day? What breaks, what does not, and when" />
+<meta property="og:description" content="Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://qid.dev/articles/what-is-q-day/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/articles/what-is-q-day/card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: What is Q-Day? What breaks, what does not, and when. qid.dev/articles" />
+<meta property="article:published_time" content="2026-12-24" />
+<meta property="article:modified_time" content="2026-12-24" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="What is Q-Day? What breaks, what does not, and when" />
+<meta name="twitter:description" content="Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for." />
+<meta name="twitter:image" content="https://qid.dev/articles/what-is-q-day/card.jpg" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://qid.dev/articles/what-is-q-day/",
+      "headline": "What is Q-Day? What breaks, what does not, and when",
+      "description": "Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for.",
+      "url": "https://qid.dev/articles/what-is-q-day/",
+      "mainEntityOfPage": "https://qid.dev/articles/what-is-q-day/",
+      "image": "https://qid.dev/articles/what-is-q-day/card.jpg",
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "wordCount": 1322,
+      "author": {
+        "@type": "Organization",
+        "name": "qID",
+        "url": "https://qid.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://qid.dev/#org",
+        "name": "bonuz technology DMCC",
+        "url": "https://qid.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://qid.dev/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": {
+        "@id": "https://qid.dev/#website"
+      },
+      "citation": [
+        "https://csrc.nist.gov/pubs/ir/8547/final",
+        "https://csrc.nist.gov/pubs/fips/203/final",
+        "https://csrc.nist.gov/pubs/fips/204/final",
+        "https://csrc.nist.gov/pubs/fips/205/final",
+        "https://arxiv.org/abs/quant-ph/9508027",
+        "https://arxiv.org/abs/2505.15917",
+        "https://eprint.iacr.org/2026/625",
+        "https://eprint.iacr.org/2026/1916",
+        "https://ionq.com/blog/the-first-full-stack-blueprint-for-breaking-256-bit-elliptic-curve-signatures",
+        "https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+        "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+        "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+        "https://www.dashlane.com/blog/passkey-updates"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "qID",
+          "item": "https://qid.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://qid.dev/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What is Q-Day? What breaks, what does not, and when",
+          "item": "https://qid.dev/articles/what-is-q-day/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/articles/article.css" />
+<link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/articles/">Articles</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#security">Security</a>
+      <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">What is Q-Day?</li></ol></nav>
+<p class="kicker"><time datetime="2026-12-24">24 December 2026</time> · 7 minute read</p>
+<h1>What is Q-Day? What breaks, what does not, and when</h1>
+<p class="summary"><span class="nb">Q-Day</span> is the day a quantum computer becomes strong enough to break RSA and elliptic curves, the math behind most sign-ins and signatures today. From that day, sign-ins built on them can be forged. No such machine is known to exist, and nobody knows the date.</p>
+
+<div class="prose">
+
+<section id="what-does-q-day-mean" aria-labelledby="what-does-q-day-mean-h">
+<h2 id="what-does-q-day-mean-h">What does <span class="nb">Q-Day</span> mean?</h2>
+<p>The Q stands for quantum. <span class="nb">Q-Day</span> is not a date in a calendar. It is the name for the first day a quantum computer is strong enough to break the keys we use now.</p>
+<p>Most security online works with pairs of keys. One key is public, and anyone may see it. The other is private, and only its owner has it. The private key signs, and the public key checks the signature. All of this rests on one fact: an ordinary computer cannot work out the private key from the public one in any useful time.</p>
+<p>A large quantum computer could. The method was published in 1994 and is called <a href="https://postquantum.wiki/shors-algorithm" target="_blank" rel="noopener">Shor's algorithm</a>. The method is ready. The machine is not.</p>
+</section>
+
+<section id="what-breaks-on-q-day" aria-labelledby="what-breaks-on-q-day-h">
+<h2 id="what-breaks-on-q-day-h">What breaks on <span class="nb">Q-Day</span></h2>
+<div class="table" role="region" aria-label="Table: What, What it rests on, What could happen" tabindex="0"><table>
+<thead><tr><th scope="col">What</th><th scope="col">What it rests on</th><th scope="col">What could happen</th></tr></thead>
+<tbody>
+<tr><th scope="row">Passkeys</th><td>Mostly the elliptic curve <span class="nb">P-256</span></td><td>The private key is worked out from the public key. Sign-ins can be forged.</td></tr>
+<tr><th scope="row">Bitcoin and many other coins</th><td>Elliptic curves</td><td>Coins behind a known public key can be taken.</td></tr>
+<tr><th scope="row">Website certificates</th><td>RSA or elliptic curves</td><td>A false site could prove that it is the real one.</td></tr>
+<tr><th scope="row">Software and device updates</th><td>Signatures, mostly RSA or elliptic curves</td><td>A false update could look genuine.</td></tr>
+<tr><th scope="row">Encrypted traffic recorded earlier</th><td>Keys agreed with RSA or elliptic curves</td><td>Old recordings can be opened and read.</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="read-later-forge-later" aria-labelledby="read-later-forge-later-h">
+<h2 id="read-later-forge-later-h">Read later, forge later</h2>
+<p><span class="nb">Q-Day</span> does two kinds of damage, and they do not start at the same time.</p>
+<figure><svg role="img" aria-label="Two rows. Top row, reading: data recorded today can be opened after Q-Day. Bottom row, forging: a sign-in today is safe, a sign-in after Q-Day can be forged." viewBox="0 0 440 262" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-note" x="10" y="22">Today</text>
+  <text class="d-text" x="262" y="22" text-anchor="middle">Q-Day</text>
+  <text class="d-note" x="430" y="22" text-anchor="end">Later</text>
+  <path class="d-mark" d="M262 34V252" />
+  <text class="d-text" x="10" y="62">Reading</text>
+  <rect class="d-box" x="10" y="74" width="170" height="54" rx="10" />
+  <text class="d-note" x="95" y="97" text-anchor="middle">Traffic is recorded</text>
+  <text class="d-note" x="95" y="116" text-anchor="middle">and kept</text>
+  <path class="d-line" d="M186 101H282M274 95l8 6-8 6" />
+  <rect class="d-box-bad" x="290" y="74" width="140" height="54" rx="10" />
+  <text class="d-bad" x="360" y="97" text-anchor="middle">It is opened</text>
+  <text class="d-bad" x="360" y="116" text-anchor="middle">and read</text>
+  <text class="d-text" x="10" y="170">Forging</text>
+  <rect class="d-box-good" x="10" y="182" width="224" height="54" rx="10" />
+  <text class="d-good" x="122" y="205" text-anchor="middle">A sign-in made now</text>
+  <text class="d-good" x="122" y="224" text-anchor="middle">cannot be forged later</text>
+  <rect class="d-box-bad" x="290" y="182" width="140" height="54" rx="10" />
+  <text class="d-bad" x="360" y="205" text-anchor="middle">New sign-ins</text>
+  <text class="d-bad" x="360" y="224" text-anchor="middle">can be forged</text>
+</svg><figcaption>Reading reaches back to data recorded today. Forging starts on <span class="nb">Q-Day</span> itself.</figcaption></figure>
+<p><b>Reading</b> starts today. Someone can record encrypted traffic now, keep it, and open it once the machine exists. Data that must stay secret for ten years is already at risk. The wiki explains this under <a href="https://postquantum.wiki/harvest-now-decrypt-later" target="_blank" rel="noopener">harvest now, decrypt later</a>.</p>
+<p><b>Forging</b> starts on <span class="nb">Q-Day</span>. A sign-in is checked in the moment you make it, so nobody can go back and forge the one you made this morning. NIST, the US standards office, says the same: a login system stays secure as long as its math is secure at the moment of the login.</p>
+<p>That sounds like good news, and it has a catch. NIST also says that once such a machine exists, logins on the old math have to switch at once. A switch needs new software on both sides, the site and your device, and sometimes new hardware. That takes years, so it has to be done before the day comes.</p>
+</section>
+
+<section id="what-does-not-break" aria-labelledby="what-does-not-break-h">
+<h2 id="what-does-not-break-h">What does not break</h2>
+<ul>
+  <li><b>Hash functions and AES.</b> These are the other half of modern security. NIST calls them far less exposed to the known quantum attacks and keeps them in use.</li>
+  <li><b>Stored password hashes.</b> They are not built on RSA or elliptic curves. Weak passwords are guessed from them with ordinary computers, today and later.</li>
+  <li><b>The new signature and encryption standards.</b> NIST published ML-KEM, <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> in August 2024. They are built to hold against quantum computers. Nobody can prove that any method holds forever, which is why it helps to be able to change it.</li>
+</ul>
+<p><span class="nb">Q-Day</span> also changes nothing about phishing and malware. They work without any quantum computer.</p>
+</section>
+
+<section id="when-is-q-day" aria-labelledby="when-is-q-day-h">
+<h2 id="when-is-q-day-h">When is <span class="nb">Q-Day</span>?</h2>
+<p>Nobody knows. What researchers can work out is how big the machine would have to be, and that number keeps falling.</p>
+<div class="table" role="region" aria-label="Table: Published, Target, Machine needed, Time needed" tabindex="0"><table>
+<thead><tr><th scope="col">Published</th><th scope="col">Target</th><th scope="col">Machine needed</th><th scope="col">Time needed</th></tr></thead>
+<tbody>
+<tr><th scope="row">2019</th><td>RSA with 2048 bits</td><td>20 million qubits</td><td>8 hours</td></tr>
+<tr><th scope="row">May 2025</th><td>RSA with 2048 bits</td><td>Under 1 million qubits</td><td>Under a week</td></tr>
+<tr><th scope="row">March 2026</th><td>Elliptic curve with 256 bits</td><td>Under 500 000 qubits</td><td>Minutes</td></tr>
+<tr><th scope="row">September 2026</th><td>Elliptic curve with 256 bits</td><td>19 397 qubits</td><td>About 26 days per try</td></tr>
+</tbody>
+</table></div>
+<p>The first three come from Google researchers, the last one from IonQ. Read them with care. They are calculations for machines that nobody has built, as far as is known, and they assume different kinds of hardware, so they do not form one straight line. Both companies build quantum computers. IonQ says in the same announcement that no machine able to run this exists today. For what experts expect, year by year, see the <a href="https://postquantum.wiki/q-day" target="_blank" rel="noopener"><span class="nb">Q-Day</span> entry on postquantum.wiki</a>.</p>
+<p>While the date is open, the deadlines are not:</p>
+<ul>
+  <li><b>NIST</b> wants signatures on RSA and elliptic curves phased out after 2030 and no longer allowed after 2035. That report has been final since October 2026.</li>
+  <li><b>The most sensitive US government systems</b> have to sign with post-quantum methods by the end of 2031.</li>
+  <li><b>Google</b> wants to finish its own move by 2029 and has put sign-in services at the front of the line.</li>
+</ul>
+<p>These dates say when to be done. They are not forecasts of <span class="nb">Q-Day</span>.</p>
+</section>
+
+<section id="what-changed-in-december-2026" aria-labelledby="what-changed-in-december-2026-h">
+<h2 id="what-changed-in-december-2026-h">What changed in December 2026</h2>
+<p>On 2 December 2026 the NSA told the owners of US national security systems to speed up their move at once. It named quantum computers, and it named something new: AI companies had reported discoveries that affect the security of some cryptography in use today. On the same day the NSA, CISA and the White House cyber office said that these discoveries are not an immediate and widespread threat. The details are not public.</p>
+<p>One day later Google said that Chrome plans to stop trusting public certificate authorities with keys on the elliptic curve <span class="nb">P-256</span>, from 15 March 2027.</p>
+<p>Our reading: <span class="nb">Q-Day</span> is no longer the only reason to leave the old curves. It is a reason to move with a plan, not a reason to panic.</p>
+</section>
+
+<section id="what-to-do-now" aria-labelledby="what-to-do-now-h">
+<h2 id="what-to-do-now-h">What to do now</h2>
+<p><b>For yourself</b></p>
+<ul>
+  <li>Keep your phone, browser and apps up to date. The new standards reach you through updates.</li>
+  <li>Use passkeys where a site offers them. They are safe today, and they are much harder to steal than passwords. <a href="/articles/passkey-vs-password/">Here is why</a>.</li>
+  <li>Do not move coins or delete passkeys in a hurry. A message that says you must act today because of <span class="nb">Q-Day</span> is more likely a scam than a warning.</li>
+</ul>
+<p><b>If you run a site or an app</b></p>
+<ul>
+  <li>List where you use RSA and elliptic curves. The NSA puts this step first.</li>
+  <li>Turn on post-quantum key exchange (X25519MLKEM768) for your connections. Google recommends it to every website.</li>
+  <li>Let your login accept post-quantum signatures next to the old ones, so that people can move over time.</li>
+</ul>
+</section>
+
+<section id="where-qid-fits" aria-labelledby="where-qid-fits-h">
+<h2 id="where-qid-fits-h">Where qID fits</h2>
+<p>On <span class="nb">Q-Day</span>, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. It is signed with <span class="nb">ML-DSA-44</span>, and the identity behind it is signed with <span class="nb">SLH-DSA</span>. Both are NIST post-quantum standards, and they rest on two different kinds of math.</p>
+<p>What qID does not do:</p>
+<ul>
+  <li>It does not protect the connection to a site, the passkey that opens your qID, or the cloud account that syncs this passkey. Those are outside qID and still mostly classic. Whoever takes over that account can make your seed.</li>
+  <li>The sign-in that is live today uses <span class="nb">ML-DSA-44</span>, the smallest of the three strengths in that standard. A hash-based sign-in is built, but not switched on.</li>
+  <li>The Bitcoin, Solana and Ethereum wallets of a qID stay on elliptic curves until those chains change.</li>
+  <li>The independent human audit has not happened yet. Our own tests and AI-run audits are a good sign, not a proof.</li>
+</ul>
+</section>
+
+</div>
+
+<div class="related">
+<h2>Read next</h2>
+<ul>
+  <li><a href="/articles/passkey-vs-password/">Passkey vs password: what a site stores, and what a thief gets</a></li>
+  <li><a href="/articles/are-passkeys-quantum-safe/">Are passkeys quantum safe? Which ones are, and what is left</a></li>
+  <li><a href="/24-words/">Your 24 words are not the point</a>, on what post-quantum does and does not protect</li>
+  <li><a href="https://postquantum.wiki/post-quantum-tls" target="_blank" rel="noopener">Post-quantum TLS on postquantum.wiki</a>, on how the connection to a site is changing</li>
+</ul>
+</div>
+
+<div class="sources">
+<h2>Sources</h2>
+<p>Opened and read on 22 December 2026.</p>
+<ul>
+  <li>NIST IR 8547, Transition to Post-Quantum Cryptography Standards, final, October 2026 (sections 3.1.2, 4 and 4.1): <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">csrc.nist.gov/pubs/ir/8547/final</a></li>
+  <li>NIST FIPS 203, 204 and 205, August 2024: <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">ML-KEM</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener"><span class="nb">ML-DSA</span></a>, <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener"><span class="nb">SLH-DSA</span></a></li>
+  <li>Peter Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms: <a href="https://arxiv.org/abs/quant-ph/9508027" target="_blank" rel="noopener">arxiv.org/abs/quant-ph/9508027</a></li>
+  <li>Craig Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits, May 2025 (also gives the 2019 figure): <a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">arxiv.org/abs/2505.15917</a></li>
+  <li>Google Quantum AI and others, Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities, March 2026: <a href="https://eprint.iacr.org/2026/625" target="_blank" rel="noopener">eprint.iacr.org/2026/625</a></li>
+  <li>IonQ, Computing 256-bit elliptic curve discrete logarithms in 26 days, September 2026: <a href="https://eprint.iacr.org/2026/1916" target="_blank" rel="noopener">eprint.iacr.org/2026/1916</a> and the <a href="https://ionq.com/blog/the-first-full-stack-blueprint-for-breaking-256-bit-elliptic-curve-signatures" target="_blank" rel="noopener">announcement</a></li>
+  <li>Google, timeline for its own move to 2029: <a href="https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/" target="_blank" rel="noopener">blog.google</a></li>
+  <li>NSA, 2 December 2026: <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">press release</a>, <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" target="_blank" rel="noopener">advisory (PDF)</a> and the <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/" target="_blank" rel="noopener">joint statement with ONCD and CISA</a></li>
+  <li>Google, Keeping HTTPS connections safe in Chrome, 3 December 2026: <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener">blog.google</a></li>
+  <li>Dashlane, on the curve most passkeys use, 9 December 2026: <a href="https://www.dashlane.com/blog/passkey-updates" target="_blank" rel="noopener">dashlane.com</a></li>
+  <li>What a qID signs with, and what is not done yet: <a href="/faq/">qid.dev/faq</a> and <a href="/24-words/">qid.dev/24-words</a></li>
+</ul>
+</div>
+</article>
+
+<div class="cta">
+  <a class="btn btn-primary" href="/explainer/">Watch the film, 2 min</a>
+  <a class="btn btn-ghost" href="/articles/">All articles</a>
+  <a class="btn btn-ghost" href="/faq/">Questions and answers</a>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/articles/">Articles</a>
+      <a href="/articles/feed.xml">RSS</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#work-with-us">Work with us</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
+      <a href="/history/">Timeline</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/articles/article.js"></script>
+</body>
+</html>
