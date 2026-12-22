@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Who can use qID: sign-in, wallets and encryption, by sector</title>
-<meta name="description" content="Who qID is for: any website with a login, online shops, games, banks, exchanges, wallets, governments, defense, healthcare and more. What each one gets, what is live today, and how to apply." />
+<title>Who can use qID: post-quantum identity, sector by sector</title>
+<meta name="description" content="Who qID is for: websites, shops, games, banks, exchanges, wallets, governments, defense and healthcare. What each one gets, what is live, how to apply." />
 <meta property="og:title" content="Who can use qID" />
 <meta property="og:description" content="Websites, shops, banks, exchanges, governments and more: what each one gets from post-quantum identity, and how to apply." />
 <meta property="og:type" content="website" />
@@ -33,7 +33,7 @@
   "url": "https://qid.dev/for/",
   "description": "Who qID is for, by sector: what each one gets, what is live today, and how to apply.",
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-22",
   "isPartOf": { "@id": "https://qid.dev/#website" }
 }
 </script>
@@ -154,6 +154,16 @@
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/qid.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "qID", "item": "https://qid.dev/"},
+    {"@type": "ListItem", "position": 2, "name": "Who can use qID", "item": "https://qid.dev/for/"}
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -180,21 +190,22 @@
 from one seed that the person holds. Anyone who signs people in, holds value, or keeps records that must
 stay private or provable for years can build on it.</p>
 <p class="lede">Data taken today can be stored and opened later, once a large quantum computer exists.
-NIST plans to retire today&rsquo;s RSA and elliptic-curve keys by 2035, and the NSA has told national
-security systems to move now.</p>
+NIST plans to retire today&rsquo;s RSA and elliptic-curve keys by 2035 and has said a faster timeline is
+coming, and the NSA has told national security systems to move now.</p>
 
 <div class="now">
   <div><b>Live today</b>qID Login, a passkey sign-in, live on bonuz ID since 25 November. qID Connect,
-  sign-in with a BTX wallet, on sites such as btc2btx and build.qid.dev. qID Login runs core 0.7.1 since
-  9 December, with the same keys as before. qID Connect carries no copy of the core.</div>
-  <div><b>Released, not yet used by qID Login</b>qID core 0.8.0 (20 December): shared wallets on BTX and a NEAR wallet, with the hash-based sign-in, three-lock encryption and vaults of 0.7. Until the
+  sign-in with a BTX wallet, on sites such as btc2btx and build.qid.dev. qID Login and the passkey
+  wallet of bonuz ID run core 0.8.0 since 20 December, with the same keys as before: the sign-in is still
+  ML-DSA-44 under a hash-based root. qID Connect carries no copy of the core.</div>
+  <div><b>In core 0.8.0, in no live product yet</b>Shared wallets on BTX, a NEAR wallet, hash-based sign-in, category 5 roots, encryption with three locks, and vaults. Core 0.8.0 was released on 20 December. Until the
   independent human audit is done, nobody should treat qID as audited for real money.</div>
 </div>
 
 <div class="legend" aria-label="What the labels mean">
   <span><span class="tag t-live">live today</span>&ensp;you can use it now</span>
   <span><span class="tag t-pilot">pilot</span>&ensp;we build it with you</span>
-  <span><span class="tag t-audit">in core 0.8.0</span>&ensp;released on 20 December, not yet used by qID Login</span>
+  <span><span class="tag t-audit">in core 0.8.0</span>&ensp;released on 20 December, in no live product yet</span>
 </div>
 
 <section id="web" aria-labelledby="web-h">
@@ -307,7 +318,7 @@ security systems to move now.</p>
         <li>Three independent locks on every message.</li>
         <li>Keys that can change method without a new identity.</li>
       </ul>
-      <div class="eg">qID has no national security certification today. That work would be done with a partner.</div>
+      <div class="eg">qID is not a CNSA&nbsp;2.0 product. That is the NSA&rsquo;s list for US national security systems. It asks for ML-DSA-87 signatures and does not include SLH-DSA, while qID signs in with ML-DSA-44 today and builds its roots on SLH-DSA. qID has no national security certification either. That work would be done with a partner. Source: <a href="https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF" target="_blank" rel="noopener">NSA, CNSA&nbsp;2.0 questions and answers</a>, version 2.2, October 2026.</div>
     </div>
     <div class="card">
       <h3>Healthcare and insurance <span class="tag t-pilot">pilot</span></h3>
@@ -350,7 +361,7 @@ security systems to move now.</p>
   <div class="kicker">How to start</div>
   <h2 id="apply-h">Try it, build it, or apply.</h2>
   <ol class="steps">
-    <li><span><b>Try it yourself.</b> Sign in with a passkey on <a href="https://bonuz.id/app" target="_blank" rel="noopener">bonuz ID</a>, or run the whole sign-in in the <a href="/connect/" target="_blank" rel="noopener">browser demo</a>, with no wallet needed.</span></li>
+    <li><span><b>Try it yourself.</b> Sign in with a passkey on <a href="https://bonuz.id/app" target="_blank" rel="noopener">bonuz ID</a>, or run the whole sign-in in the <a href="/connect/" target="_blank" rel="noopener">browser demo</a>, with no wallet needed. With a BTX wallet, <a href="/connect/how/" target="_blank" rel="noopener">here is how to connect</a>.</span></li>
     <li><span><b>Developers: build it in.</b> Follow the <a href="/connect/integrate/" target="_blank" rel="noopener">integration guide</a> and register your app on the <a href="https://dashboard.qid.dev" target="_blank" rel="noopener">dashboard</a>.</span></li>
     <li><span><b>Businesses and institutions: apply.</b> For a pilot, an integration, a license or support, write to <a href="mailto:hello@bonuz.tech?subject=qID%20application">hello@bonuz.tech</a> with &ldquo;qID&rdquo; in the subject. The button below fills in the questions.</span></li>
   </ol>
@@ -383,8 +394,11 @@ security systems to move now.</p>
     <div>© 2026 qID · Apache-2.0 license</div>
     <nav class="foot-links" aria-label="Footer">
       <a href="/">qid.dev</a>
+      <a href="/faq/">Questions</a>
+      <a href="/24-words/">24 words, explained</a>
       <a href="/#work-with-us">Work with us</a>
       <a href="/connect/" target="_blank" rel="noopener">Live demo</a>
+      <a href="/connect/how/" target="_blank" rel="noopener">How to connect</a>
       <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
       <a href="/history/">Timeline</a>
       <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>

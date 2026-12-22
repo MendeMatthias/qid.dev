@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Try qID Connect: live demo, no wallet needed</title>
-<meta name="description" content="Experience post-quantum wallet sign-in live in your browser: click the button, approve, and you are signed in. The address is the account: no email, no password.">
+<title>Try qID Connect: post-quantum wallet sign-in, live demo</title>
+<meta name="description" content="Try post-quantum wallet sign-in live in your browser: click, approve, and you are signed in. The address is the account. No email, no password, no wallet.">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
 <link rel="canonical" href="https://qid.dev/connect/">
@@ -83,12 +83,22 @@
   "@type": "WebApplication",
   "@id": "https://qid.dev/connect#app",
   "name": "qID Connect (live demo)",
-  "url": "https://qid.dev/connect",
+  "url": "https://qid.dev/connect/",
   "applicationCategory": "SecurityApplication",
   "operatingSystem": "Any (web browser)",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "description": "Post-quantum wallet sign-in for BTX apps, running entirely in the browser: the real widget, verifier, and reference signer. No wallet needed to try it.",
   "isPartOf": { "@id": "https://qid.dev/#website" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "qID", "item": "https://qid.dev/"},
+    {"@type": "ListItem", "position": 2, "name": "qID Connect", "item": "https://qid.dev/connect/"}
+  ]
 }
 </script>
 </head>
@@ -119,7 +129,8 @@
 
       <div id="signin"></div>
       <p class="hint">No wallet? Click the button, then use the <b>demo wallet</b> that
-        appears at the top of the dialog. It signs for you like a real phone would.</p>
+        appears at the top of the dialog. It signs for you like a real phone would. Have a wallet?
+        <a href="/connect/how/">How to connect, step by step</a>.</p>
 
       <div class="realscan">
         <b>Have the bonuz app? Do it for real.</b> This page is a browser demo with no

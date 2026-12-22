@@ -4,13 +4,15 @@
 > (WebAuthn PRF) or from 24 words, deterministically derives every key: the sign-in key, the
 > identity root, the BTX, Bitcoin, Solana, EVM and NEAR wallets, and the encryption keys. It introduces
 > no new cryptography; it composes the NIST post-quantum standards ML-KEM (FIPS 203), ML-DSA
-> (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (20 Dec 2026): the
+> (FIPS 204) and SLH-DSA (FIPS 205), byte-exact to the BTX chain. Status (22 Dec 2026): the
 > current release is qID core 0.8.0, released on 20 Dec 2026 (tag v0.8.0, commit 8a664b3). It adds
 > shared wallets on BTX (2 to 8 people, a rule such as 2 of 3), NEAR as the fifth wallet of a qID,
 > a presigned swap claim for watchtowers and SwapNet consumer v1, with the same BTX keys and
 > addresses as 0.7.1. It stands on the 0.7 design (spec frozen on 2 Dec 2026, now revision 9; core 0.7.0 on
-> 8 Dec 2026, its patch 0.7.1 on 9 Dec 2026). qID Login runs core 0.7.1 since 9 Dec 2026 and has
-> not moved to 0.8.0; no product runs 0.8.0 yet. The independent human audit has not happened yet.
+> 8 Dec 2026, its patch 0.7.1 on 9 Dec 2026). qID Login and the passkey wallet of
+> bonuz ID run core 0.8.0 since 20 Dec 2026, with the same keys as before. The live sign-in is still
+> ML-DSA-44 under an SLH-DSA-SHAKE-128s root: hash-based sign-in, category 5 roots, three-lock encryption, vaults
+> and shared wallets are in the core and in no live product yet. The independent human audit has not happened yet.
 > qID Login is live on bonuz ID since 25 Nov 2026.
 > qID Connect (the app-facing login SDK) is at 1.7.2. The technical paper is still the 0.7.1 draft
 > (for review, 9 Dec 2026) and does not cover 0.8.0 yet: https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
@@ -27,19 +29,20 @@
 - A money core, byte-exact to the BTX chain: P2MR pay-to-Merkle-root addresses with an ML-DSA-44
   branch and an SLH-DSA backup branch, a multi-input spend builder with node-exact post-quantum
   fees, recovery spends, shared wallets and hash-locked contracts (HTLC) for swaps.
-- Hybrid encryption to an identity: a post-quantum lock always sits beside a classic one.
+- Hybrid encryption to an identity: a post-quantum lock always sits beside a classic one. In the
+  core, in no live product yet.
 
-## Live today vs. what core 0.8.0 sets
+## Live today vs. what core 0.8.0 can do
 
-qID Login runs core 0.7.1 since 9 Dec 2026, with the same keys as before, so its sign-in is
-still ML-DSA-44. It does not use the 0.8.0 column yet.
+qID Login runs core 0.8.0 since 20 Dec 2026, with the same keys as before, so its sign-in is
+still ML-DSA-44 under an SLH-DSA-SHAKE-128s root. The update does not switch on the right column.
 
-| | Live today | Set by core 0.8.0 (released 20 Dec 2026, on the 0.7 design) |
+| | Live today | In core 0.8.0 (released 20 Dec 2026, on the 0.7 design) |
 |---|---|---|
 | Sign-in | ML-DSA-44 (FIPS 204) | SLH-DSA-SHA2-256f (FIPS 205, hash-based, category 5) by default; SLH-DSA-SHA2-128f fallback |
 | Identity root | SLH-DSA-SHAKE-128s (category 1) | SLH-DSA-SHA2-256s (category 5), never a wallet key |
 | Website policy | ML-DSA sign-ins accepted | A new deployment accepts hash-based sign-ins only (allow_families HASH) |
-| Encryption | ML-KEM-768 + X25519 | ML-KEM-1024 + X25519 + FrodoKEM-1344, combined with SHA3-256 into one key, then AES-256-GCM |
+| Encryption | none (ML-KEM-768 + X25519 has been in the core since before 0.7; no live product encrypts with it yet) | ML-KEM-1024 + X25519 + FrodoKEM-1344, combined with SHA3-256 into one key, then AES-256-GCM |
 | Vaults | none | SLH-DSA-only addresses (daily key and recovery key) |
 | Shared wallets | none | 2 to 8 people, a rule such as 2 of 3: key files, a wallet file, a twelve-word setup code, a checked payment round, fee raise and cancel |
 | Swaps (HTLC) | ML-DSA or SLH-DSA keys | SLH-DSA keys by default; BTX's own lock (ML-DSA-44) too, refused near the switch-off; a presigned claim a watchtower finishes with the secret; SwapNet consumer v1 |
@@ -47,8 +50,9 @@ still ML-DSA-44. It does not use the 0.8.0 column yet.
 
 FrodoKEM is not a NIST standard; it is the conservative design on unstructured lattices, used
 since 0.7 as a third lock. The 0.7 spec and its test vectors will be published on qid.dev. qID Login
-moved to core 0.7.1 on 9 Dec 2026; core 0.8.0 is in no product yet; each product moves only
-through its own migration check.
+ran core 0.7.1 from 9 to 20 Dec 2026 and runs 0.8.0 since then, as does the passkey wallet of bonuz ID.
+The released PQ Wallet (2.0.0) and the bonuz app run core 0.7.1. Each product moves only through its own
+migration check.
 
 ## Core 0.8.0 (20 Dec 2026)
 
@@ -68,7 +72,11 @@ through its own migration check.
   claim cutoff and presign guards.
 - Passkey sealing in the browser runs under a Web Lock. In the tests (in Chromium, and with
   Lucasan's scripts in Chrome, Edge and Firefox), no run told two tabs both sealed while one seed
-  was lost. A real tab in the background during a seal is not tested yet.
+  was lost. Two tabs at once, and a tab in the background after the last prompt, are checked by automated
+  runs in Chromium and WebKit, not yet by hand on a real device.
+- Real passkeys on real devices (20 and 21 Dec 2026, on the tag): sealing, opening again after a reload and
+  refusing a second seal pass on an iPhone 11 (Safari), an Android 13 phone (Chrome) and a Mac (Brave). Two
+  messages to the user are worded wrongly. Not run: Safari and Firefox on a Mac, Windows.
 - Same keys: BTX seed derivation, keys, addresses, scripts, sighashes and signatures of a correct
   0.7.1 call are unchanged (compare-cores against v0.7.1: 0 differences). A few wrong inputs that
   0.7.1 let through are refused now. One break, for the EVM wallet only: `deriveEvmAddress` on a
@@ -78,8 +86,7 @@ through its own migration check.
   round, fixed in 0.8.0); Lucasan's two Mythos
   audits of the 0.8.0 code (the first no finding; the second two Low and one informational, all
   fixed in 0.8.0, confirmed by Lucasan's rerun); an outside developer's interop checks 77 of 77 on
-  the release candidate, with a rerun on the tag to follow. Not run yet: real passkeys on real
-  devices, Safari, and a background tab during a seal. This is machine proof, AI-run audits and internal review, not the
+  the release candidate, with a rerun on the tag to follow. This is machine proof, AI-run audits and internal review, not the
   independent human audit.
 
 ## Key facts (verified, with sources in the code)
@@ -113,7 +120,7 @@ through its own migration check.
   that fail the build on any byte of drift, mutation tests, and regtest suites run against a real
   BTX node. Dependencies are few and pinned exactly (noble, scure).
 
-## This week in post-quantum (checked 3 to 4 Dec 2026 on primary sources)
+## Post-quantum news, December 2026 (a dated record, read on primary sources, last read 22 Dec 2026)
 
 - 30 Nov 2026: Anthropic published four lattice papers with machine-checked proofs (132 main
   theorems in Lean; github.com/anthropics/formal-math, folder lattices). The main result is a
@@ -130,10 +137,25 @@ through its own migration check.
 - qID's answer (0.7 design, frozen 2 Dec 2026): hash-based signatures wherever qID decides, at the
   highest level it can afford; three different locks for encryption (structured lattice, unstructured
   lattice, elliptic curve); and a tested plan to switch ML-DSA off (the break drill, 3 Dec 2026).
-- 2 Dec 2026: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle support
+- 2 Dec 2026: Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle support
   moving to the NIST post-quantum standards "as soon as possible".
+- 3 Dec 2026: NIST "remains confident in the security of our post-quantum cryptography standards" and
+  will soon publish a faster timeline for retiring the old methods
+  (nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security).
+- 5 Dec 2026: OpenAI and Anthropic said that each found weaknesses in some of the cryptography that protects
+  the internet, without naming it. They say the findings "do not affect NIST's post-quantum standards", are no
+  immediate threat to the public, and are unrelated to the lattice papers
+  (anthropic.com/news/joint-statement-cryptography).
+- 9 Dec 2026: Appwrite Cloud offers post-quantum passkeys (ML-DSA) in every region
+  (appwrite.io/blog/post/announcing-post-quantum-passkeys). 1Password has supported them since October 2026, on sites that
+  accept them (1password.com/blog/post-quantum-passkeys). Most passkeys in use are still classic. How qID
+  differs: one seed for sign-in, wallets and encryption keys; 24 words the person holds instead of a provider; a hash-based
+  root above the daily key. The passkey that opens a qID seed is itself still classic. See https://qid.dev/faq/#passkey
+- CNSA 2.0: qID is not a CNSA 2.0 product. The NSA's list for US national security systems asks for ML-DSA-87 and
+  ML-KEM-1024 and does not include SLH-DSA (NSA questions and answers, version 2.2, October 2026). qID signs in with ML-DSA-44 today and
+  builds its roots on SLH-DSA. qID has no national security certification.
 
-## Audit status (20 Dec 2026)
+## Audit status (22 Dec 2026)
 
 1. Core 0.6.2 (1 Dec 2026). It fixes every finding of two security audits on 1 December
    (AI-assisted, with our own reviewers) and of an outside developer's checks.
@@ -146,13 +168,14 @@ through its own migration check.
    2026) and several checks by an outside developer. No Critical or High finding; every Medium and
    Low finding is fixed, each with a test that failed first, and the external audit has no finding
    open. Core 0.7.0 was released on 8 Dec 2026 (tag v0.7.0). Core 0.7.1, a patch on
-   0.7.0, followed on 9 Dec 2026 (tag v0.7.1), and qID Login runs it since that day.
+   0.7.0, followed on 9 Dec 2026 (tag v0.7.1); qID Login ran it from that day to 20 Dec 2026.
 4. 0.8.0: six audit rounds by reviewers on Claude Fable (14 to 19 Dec 2026; no Critical finding;
    one High, in the first round, fixed in 0.8.0), and Lucasan's two Mythos audits of the 0.8.0 code: the first found nothing; the
    second found two Low points and one informational, all fixed in 0.8.0 before the tag, and
    Lucasan's rerun confirms each fix. Core 0.8.0 was released on 20 Dec 2026 (tag v0.8.0), with
-   1,463 tests passing and 17 of 17 node test suites on btxd v0.34.18. Real passkeys on real
-   devices, Safari, and a background tab during a seal are not run yet. Next: the independent human audit, pending for 0.6.2, 0.7
+   1,463 tests passing and 17 of 17 node test suites on btxd v0.34.18. qID Login and the
+   passkey wallet of bonuz ID run it since the same evening. Real passkeys on real devices passed on three
+   set-ups on 20 and 21 Dec 2026 (see "Core 0.8.0" above). Next: the independent human audit, pending for 0.6.2, 0.7
    and 0.8.0.
 5. Until the human audit is done, nobody should treat qID as audited for real money.
 6. None of our own attack tests has broken qID so far. That is a good sign, not a proof. The
@@ -201,7 +224,7 @@ wallet and a tested plan for the day a signature scheme breaks), and banks, exch
 custodians (post-quantum identity, signing and encryption on the NIST standards).
 
 - Builder: bonuz technology DMCC, Dubai Multi Commodities Centre, United Arab Emirates.
-- Origin: built for about six months; the first commit was on 30 May 2026. It started when the team
+- Origin: the first commit was on 30 May 2026. It started when the team
   discovered BTX, a chain with post-quantum signatures from its first block, and began building
   infrastructure for it. Licensed under the Apache License 2.0; the source will be published with
   the first public release.
@@ -226,18 +249,18 @@ calls again with &confirm=1 (the user explicitly accepts the address first; this
 session-fixation class). Statuses: pending -> confirm -> done, or expired. A hand-rolled poll
 loop that only waits for "done" will hang forever. The shipped widget handles all of this.
 
-- Live demo (no wallet needed): https://qid.dev/connect
-- How to connect (user help): https://qid.dev/connect/how
-- Integration guide: https://qid.dev/connect/integrate
-- Changelog (every release, dated): https://qid.dev/connect/changelog
-- Project timeline (every milestone since day one, dated): https://qid.dev/history
+- Live demo (no wallet needed): https://qid.dev/connect/
+- How to connect (user help): https://qid.dev/connect/how/
+- Integration guide: https://qid.dev/connect/integrate/
+- Changelog (every release, dated): https://qid.dev/connect/changelog/
+- Project timeline (every milestone since day one, dated): https://qid.dev/history/
 - Source repository: https://github.com/MendeMatthias/qid-connect (private preview; ask via https://github.com/MendeMatthias/qid-connect-skill/issues). Public skill + checker: https://github.com/MendeMatthias/qid-connect-skill
 
 ## For AI agents
 
 There is an Agent Skill, licensed under Apache-2.0, that teaches a coding assistant to wire qID Connect
 correctly for its stack, plus a zero-dependency checker that verifies a live integration.
-Human-readable page: https://qid.dev/ai
+Human-readable page: https://qid.dev/ai/
 
 - Skill repository (Apache-2.0, standalone install): https://github.com/MendeMatthias/qid-connect-skill
 - Skill entry point (fetchable): https://raw.githubusercontent.com/MendeMatthias/qid-connect-skill/main/SKILL.md
@@ -277,11 +300,11 @@ QR poll returns status confirm before done."
 
 ## Live properties
 
-- https://qid.dev/connect: browser-only demo of qID Connect; no wallet needed, nothing leaves the page.
-- https://qid.dev/connect/integrate: the integration guide (one middleware + one widget, 15 to 30 minutes).
-- https://qid.dev/connect/changelog: every release, newest first; states the current pack version.
-- https://qid.dev/history: the full project timeline, dated from the commits.
-- https://qid.dev/ai: qID for AI agents (skill, checker, bootstrap prompt).
+- https://qid.dev/connect/: browser-only demo of qID Connect; no wallet needed, nothing leaves the page.
+- https://qid.dev/connect/integrate/: the integration guide (one middleware + one widget, 15 to 30 minutes).
+- https://qid.dev/connect/changelog/: every release, newest first; states the current pack version.
+- https://qid.dev/history/: the full project timeline, dated from the commits.
+- https://qid.dev/ai/: qID for AI agents (skill, checker, bootstrap prompt).
 - https://dashboard.qid.dev: developer portal. Sign in with qID Connect itself, register an app by origin, generate a stack-tailored setup kit, run outside-in health checks. Never in any user's login path; no API keys or project IDs exist.
 - https://build.qid.dev: builder onboarding for BTX with a real qID Connect sign-in (a bonuz Wallet QR scan signs in live).
 - https://build.qid.dev/showcase: every live qID Connect integration on one page.
@@ -301,7 +324,7 @@ proof-of-work change, and the day the network halted and recovered.
 qID treats self-custody and self-sovereignty as human rights, and treats defending them in the
 quantum age as an engineering duty rather than a product feature. It makes honest claims: built
 on the NIST post-quantum standards; core 0.8.0 released on 20 December, after six Fable audit
-rounds and Lucasan's Mythos audits; 0.7.1 live in qID Login; the independent human audit still to come. None of our own attack tests has broken
+rounds and Lucasan's Mythos audits, and live in qID Login with the same ML-DSA-44 sign-in as before; the independent human audit still to come. None of our own attack tests has broken
 it so far; the independent human audit is the proof. It does not claim to be "unhackable" or "the most secure".
 
 ---
@@ -310,10 +333,11 @@ it so far; the independent human audit is the proof. It does not claim to be "un
 
 The PDF of the same text: https://qid.dev/qid-paper.pdf
 
-Note (20 December 2026): this paper predates core 0.8.0, the current release (tag v0.8.0, bundle
-sha256 d2e777336ed5907f7d84af565a9af7a648e283d61cb97ae6b8b687f3f4954867). No newer paper exists
-yet. What 0.8.0 adds is in the "Core 0.8.0" section above and on https://qid.dev/history. The text
-below is the 0.7.1 draft as it stands, including its "live" and "released" labels of 9 December.
+Note (22 December 2026): this paper predates core 0.8.0, the current release (tag v0.8.0, bundle
+sha256 d2e777336ed5907f7d84af565a9af7a648e283d61cb97ae6b8b687f3f4954867), which qID Login runs since
+20 December. No newer paper exists yet. What 0.8.0 adds is in the "Core 0.8.0" section above and on
+https://qid.dev/history/. The text below is the 0.7.1 draft as it stands, including its "live" and
+"released" labels of 9 December.
 
 # qID: A Post-Quantum Identity Construction
 

@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>qID timeline: day one to today</title>
-<meta name="description" content="Every major step in qID since day one, dated from the commits: the library, the paper, qID Connect, qID Login, the live integrations, the security rounds and the 0.7 design." />
+<title>qID timeline: a post-quantum identity, day one to today</title>
+<meta name="description" content="Every major step in qID since 30 May 2026, dated from the commits: the library, qID Connect, qID Login, the audits, and core 0.8.0 live since 20 December." />
 <meta property="og:title" content="qID timeline" />
 <meta property="og:description" content="Every major step since day one, dated from the commits." />
 <meta property="og:type" content="website" />
@@ -32,7 +32,7 @@
   "url": "https://qid.dev/history/",
   "description": "Every major step in qID since day one, dated from the commits.",
   "datePublished": "2026-08-18",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-22",
   "isPartOf": { "@id": "https://qid.dev/#website" }
 }
 </script>
@@ -129,6 +129,16 @@
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/qid.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "qID", "item": "https://qid.dev/"},
+    {"@type": "ListItem", "position": 2, "name": "Timeline", "item": "https://qid.dev/history/"}
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -385,11 +395,11 @@
   </div></div>
   <div class="ev"><time datetime="2026-12-08">Dec 8</time><div>
     <div class="t">Core 0.7.0 released <span class="tag">v0.7.0</span></div>
-    <p>qID core 0.7.0 is tagged, after Lucasan&rsquo;s Mythos audit of the 0.7 code and two more re-runs by an outside developer, with every finding fixed. The full proof passed on the release tree: 841 unit tests, all 683 deliberate faults caught, 21 node test suites with 424 checks on two BTX node versions, and the break drill. No product runs it yet. The independent human audit is still to come.</p>
+    <p>qID core 0.7.0 is tagged, after Lucasan&rsquo;s Mythos audit of the 0.7 code and two more re-runs by an outside developer, with every finding fixed. The full proof passed on the release tree: 841 unit tests, all 683 deliberate faults caught, 21 node test suites with 424 checks on two BTX node versions, and the break drill. On its release day no product runs it. The independent human audit is still to come.</p>
   </div></div>
   <div class="ev"><time datetime="2026-12-09">Dec 9</time><div>
     <div class="t">Core 0.7.1, a patch <span class="tag">v0.7.1</span></div>
-    <p>qID core 0.7.1 is tagged, a patch on 0.7.0. It adds two functions for a seed that held a 0.6 identity, and one refusal now names the way out for a swap lock&rsquo;s script. Seed derivation, keys, addresses and every pinned test vector are unchanged, and a product on 0.7.0 has to change nothing. No reviewer has read the two new functions yet. No product runs it yet.</p>
+    <p>qID core 0.7.1 is tagged, a patch on 0.7.0. It adds two functions for a seed that held a 0.6 identity, and one refusal now names the way out for a swap lock&rsquo;s script. Seed derivation, keys, addresses and every pinned test vector are unchanged, and a product on 0.7.0 has to change nothing. No reviewer has read the two new functions at the release.</p>
   </div></div>
   <div class="ev"><time datetime="2026-12-09">Dec 9</time><div>
     <div class="t">qID Login moves to core 0.7.1 <span class="tag">v0.7.1</span></div>
@@ -421,12 +431,20 @@
   </div></div>
   <div class="ev"><time datetime="2026-12-20">Dec 20</time><div>
     <div class="t">Core 0.8.0 released <span class="tag">v0.8.0</span></div>
-    <p>qID core 0.8.0 is tagged: shared wallets, the classical wallets of a qID with NEAR as the fifth, the presigned swap claim for watchtowers, and SwapNet consumer v1. BTX seed derivation, keys, addresses and signatures of a correct 0.7.1 call are unchanged. Tag commit <code>8a664b3</code>, bundle sha256 <code>d2e77733…4867</code>. No product runs it yet. The independent human audit is still to come.</p>
+    <p>qID core 0.8.0 is tagged: shared wallets, the classical wallets of a qID with NEAR as the fifth, the presigned swap claim for watchtowers, and SwapNet consumer v1. BTX seed derivation, keys, addresses and signatures of a correct 0.7.1 call are unchanged. Tag commit <code>8a664b3</code>, bundle sha256 <code>d2e77733…4867</code>. The independent human audit is still to come.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-20">Dec 20</time><div>
+    <div class="t">qID Login and bonuz ID move to core 0.8.0 <span class="tag">v0.8.0</span></div>
+    <p>The same evening, login.qid.dev and the passkey wallet of bonuz ID move to core 0.8.0, the first live products on it. Ids, keys, passkeys and 24 words stay the same, checked against the old core. qID Login still signs in with ML-DSA-44 under an SLH-DSA-SHAKE-128s root; the hash-based sign-in is not switched on yet.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-21">Dec 20-21</time><div>
+    <div class="t">Real passkeys on real devices</div>
+    <p>The passkey seal of core 0.8.0, on the release tag, is tried by hand with real passkeys: an iPhone 11 with Safari, an Android 13 phone with Chrome, and a Mac with Brave. Sealing a seed, opening it again after a reload and refusing a second seal pass on all three. Two messages to the user are worded wrongly. Not run: Safari and Firefox on a Mac, Windows, and two tabs at once on a real device.</p>
   </div></div>
 </section>
 
 <div class="outro">
-  <b>How this page is made.</b> Curated by hand from the commit history and the release changelog. It records what shipped and when, in the same voice as everything else here. Built on the NIST post-quantum standards. Core 0.6.2 has the 1 December findings fixed, core 0.7.0 and its patch 0.7.1 are released, qID Login runs 0.7.1 since 9 December, core 0.8.0 is released after six Fable rounds and three Mythos audits, and the independent human audit is still to come. None of our own attack tests has broken qID so far; the independent human audit is the proof. Never "unhackable". For every Connect release in detail, see the <a href="/connect/changelog/" target="_blank" rel="noopener">changelog</a>. For the research series, see <a href="https://easybtx.com/research/" target="_blank" rel="noopener">easybtx.com/research</a>.
+  <b>How this page is made.</b> Curated by hand from the commit history and the release changelog. It records what shipped and when, in the same voice as everything else here. Built on the NIST post-quantum standards. Core 0.6.2 has the 1 December findings fixed, core 0.7.0 and its patch 0.7.1 are released, core 0.8.0 is released after six Fable rounds and three Mythos audits, qID Login and the passkey wallet of bonuz ID run it since 20 December, and the independent human audit is still to come. None of our own attack tests has broken qID so far; the independent human audit is the proof. Never "unhackable". For every Connect release in detail, see the <a href="/connect/changelog/" target="_blank" rel="noopener">changelog</a>. For the research series, see <a href="https://easybtx.com/research/" target="_blank" rel="noopener">easybtx.com/research</a>.
 </div>
 
 </div>
@@ -437,7 +455,10 @@
     <div>© 2026 qID · Apache-2.0 license</div>
     <nav class="foot-links" aria-label="Footer">
       <a href="/" target="_blank" rel="noopener">qid.dev</a>
+      <a href="/faq/">Questions</a>
+      <a href="/24-words/">24 words, explained</a>
       <a href="/connect/" target="_blank" rel="noopener">Live demo</a>
+      <a href="/connect/how/" target="_blank" rel="noopener">How to connect</a>
       <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
       <a href="/connect/changelog/" target="_blank" rel="noopener">Changelog</a>
       <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
