@@ -1,0 +1,304 @@
+<!doctype html>
+<!-- Made by articles/build.mjs from the article.md files. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Passkey vs password: what a thief really gets | qID</title>
+<meta name="description" content="A password leaves a copy with every website. A passkey leaves only a public key. What a site stores, what a thief gets, and where passkeys are weak." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://qid.dev/articles/passkey-vs-password/" />
+<link rel="alternate" type="application/rss+xml" title="qID articles" href="/articles/feed.xml" />
+<meta property="og:title" content="Passkey vs password: what a site stores, and what a thief gets" />
+<meta property="og:description" content="A password leaves a copy with every website. A passkey leaves only a public key. What a site stores, what a thief gets, and where passkeys are weak." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://qid.dev/articles/passkey-vs-password/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/articles/passkey-vs-password/card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Passkey vs password What a site stores, and what a thief gets. qid.dev/articles" />
+<meta property="article:published_time" content="2026-12-22" />
+<meta property="article:modified_time" content="2026-12-22" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Passkey vs password: what a site stores, and what a thief gets" />
+<meta name="twitter:description" content="A password leaves a copy with every website. A passkey leaves only a public key. What a site stores, what a thief gets, and where passkeys are weak." />
+<meta name="twitter:image" content="https://qid.dev/articles/passkey-vs-password/card.jpg" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://qid.dev/articles/passkey-vs-password/",
+      "headline": "Passkey vs password: what a site stores, and what a thief gets",
+      "description": "A password leaves a copy with every website. A passkey leaves only a public key. What a site stores, what a thief gets, and where passkeys are weak.",
+      "url": "https://qid.dev/articles/passkey-vs-password/",
+      "mainEntityOfPage": "https://qid.dev/articles/passkey-vs-password/",
+      "image": "https://qid.dev/articles/passkey-vs-password/card.jpg",
+      "inLanguage": "en",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "wordCount": 1216,
+      "author": {
+        "@type": "Organization",
+        "name": "qID",
+        "url": "https://qid.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://qid.dev/#org",
+        "name": "bonuz technology DMCC",
+        "url": "https://qid.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://qid.dev/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": {
+        "@id": "https://qid.dev/#website"
+      },
+      "citation": [
+        "https://pages.nist.gov/800-63-4/sp800-63b.html",
+        "https://www.dashlane.com/blog/passkey-updates",
+        "https://www.w3.org/TR/webauthn-3/",
+        "https://support.apple.com/en-us/102195",
+        "https://developers.google.com/identity/passkeys/supported-environments",
+        "https://appwrite.io/blog/post/announcing-post-quantum-passkeys",
+        "https://csrc.nist.gov/pubs/ir/8547/final"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "qID",
+          "item": "https://qid.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://qid.dev/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Passkey vs password: what a site stores, and what a thief gets",
+          "item": "https://qid.dev/articles/passkey-vs-password/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/articles/article.css" />
+<link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/articles/">Articles</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#security">Security</a>
+      <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Passkey vs password</li></ol></nav>
+<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 6 minute read</p>
+<h1>Passkey vs password: what a site stores, and what a thief gets</h1>
+<p class="summary">A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until <span class="nb">Q-Day</span>, and this article says what changes then.</p>
+
+<div class="prose">
+
+<section id="the-difference-in-one-table" aria-labelledby="the-difference-in-one-table-h">
+<h2 id="the-difference-in-one-table-h">The difference in one table</h2>
+<div class="table" role="region" aria-label="Table: Password, Passkey" tabindex="0"><table>
+<thead><tr><th scope="col"></th><th scope="col">Password</th><th scope="col">Passkey</th></tr></thead>
+<tbody>
+<tr><th scope="row">What you do</th><td>Type a secret</td><td>Use your fingerprint, face or device PIN</td></tr>
+<tr><th scope="row">What the site stores</th><td>A scrambled copy of the secret, called a hash</td><td>A public key, which is not a secret</td></tr>
+<tr><th scope="row">What leaves your device</th><td>The password itself</td><td>A signature over a question that is used once</td></tr>
+<tr><th scope="row">What a thief gets from the site</th><td>Hashes to guess against, in peace</td><td>Public keys that sign in nowhere</td></tr>
+<tr><th scope="row">What a fake page gets</th><td>The password, if you type it</td><td>Nothing. The passkey answers only to the real address</td></tr>
+<tr><th scope="row">One for many sites</th><td>Often, and that is the problem</td><td>Never. Every site gets its own key</td></tr>
+<tr><th scope="row">What <span class="nb">Q-Day</span> changes</th><td>Little for the hash</td><td>Most passkeys of today could be forged</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="what-a-site-stores" aria-labelledby="what-a-site-stores-h">
+<h2 id="what-a-site-stores-h">What a site stores</h2>
+<p><b>With a password</b>, the site has to check a secret, so it has to keep something made from that secret. The rules of NIST, the US standards office, say what a careful site does: mix in a random value, run the password through a slow one-way function, and store only the result. That result is the hash. The slow function makes every guess cost time. Not every site is careful, and you cannot see from the outside which ones are.</p>
+<p><b>With a passkey</b>, your device makes a pair of keys for that one site. The private key stays with you, on the device or in your password manager. The site gets the public key. When you sign in, the site sends a fresh question, your device signs it, and the site checks the signature with the public key. The standard behind this, W3C Web Authentication, notes that the site does not have to store any extra secret. Apple says plainly that the public key is not a secret and that the server does not need to protect it.</p>
+<figure><svg role="img" aria-label="Two rows. With a password, you type the secret, the site stores a hash, and a thief guesses until one fits. With a passkey, your device signs, the site stores a public key, and a thief gets nothing that signs in." viewBox="0 0 440 262" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-note" x="70" y="22" text-anchor="middle">You</text>
+  <text class="d-note" x="220" y="22" text-anchor="middle">The site</text>
+  <text class="d-note" x="370" y="22" text-anchor="middle">A thief</text>
+  <text class="d-text" x="10" y="58">Password</text>
+  <rect class="d-box" x="10" y="70" width="120" height="56" rx="10" />
+  <text class="d-note" x="70" y="94" text-anchor="middle">type the</text>
+  <text class="d-note" x="70" y="113" text-anchor="middle">secret</text>
+  <path class="d-line" d="M134 98H154M147 92l7 6-7 6" />
+  <rect class="d-box" x="160" y="70" width="120" height="56" rx="10" />
+  <text class="d-note" x="220" y="94" text-anchor="middle">stores</text>
+  <text class="d-note" x="220" y="113" text-anchor="middle">a hash</text>
+  <path class="d-line" d="M284 98H304M297 92l7 6-7 6" />
+  <rect class="d-box-bad" x="310" y="70" width="120" height="56" rx="10" />
+  <text class="d-bad" x="370" y="94" text-anchor="middle">guesses until</text>
+  <text class="d-bad" x="370" y="113" text-anchor="middle">one fits</text>
+  <text class="d-text" x="10" y="172">Passkey</text>
+  <rect class="d-box" x="10" y="184" width="120" height="56" rx="10" />
+  <text class="d-note" x="70" y="208" text-anchor="middle">sign on</text>
+  <text class="d-note" x="70" y="227" text-anchor="middle">your device</text>
+  <path class="d-line" d="M134 212H154M147 206l7 6-7 6" />
+  <rect class="d-box" x="160" y="184" width="120" height="56" rx="10" />
+  <text class="d-note" x="220" y="208" text-anchor="middle">stores a</text>
+  <text class="d-note" x="220" y="227" text-anchor="middle">public key</text>
+  <path class="d-line" d="M284 212H304M297 206l7 6-7 6" />
+  <rect class="d-box-good" x="310" y="184" width="120" height="56" rx="10" />
+  <text class="d-good" x="370" y="208" text-anchor="middle">gets nothing</text>
+  <text class="d-good" x="370" y="227" text-anchor="middle">that signs in</text>
+</svg><figcaption>The same theft, two results. The passkey row holds until <span class="nb">Q-Day</span>.</figcaption></figure>
+</section>
+
+<section id="what-a-thief-gets" aria-labelledby="what-a-thief-gets-h">
+<h2 id="what-a-thief-gets-h">What a thief gets</h2>
+<p>Say someone copies the whole user database.</p>
+<p><b>Passwords.</b> The thief takes the hashes home and starts guessing, with no limit on tries and nobody watching. Common words, old leaked passwords and small changes such as &quot;Password1!&quot; go first, because people pick them. A long random password survives this. Many do not look like that. A password that falls can then be tried on other sites, and it works wherever it was used twice.</p>
+<p><b>Passkeys.</b> The thief has a list of public keys. They cannot sign anything. They also do not help anywhere else, because each one belongs to one site.</p>
+<p>One thing stays the same in both cases. The rest of the database, such as names, addresses and orders, is gone either way. A passkey protects the sign-in. It does not protect what the site knows about you.</p>
+</section>
+
+<section id="what-a-fake-page-gets" aria-labelledby="what-a-fake-page-gets-h">
+<h2 id="what-a-fake-page-gets-h">What a fake page gets</h2>
+<p>This is where most people meet the difference. A copy of your bank's page can take a password, and it can take a six-digit code too. NIST does not count passwords or one-time codes as resistant to phishing.</p>
+<p>A passkey is tied to the address of the site, and the browser checks that address, not you. On a false page there is nothing to type and nothing to hand over. US government agencies have to use this kind of sign-in for their own staff.</p>
+</section>
+
+<section id="where-passkeys-are-still-weak" aria-labelledby="where-passkeys-are-still-weak-h">
+<h2 id="where-passkeys-are-still-weak-h">Where passkeys are still weak</h2>
+<ul>
+  <li><b>The account that syncs them.</b> Many passkeys are kept and synced by Apple, Google or a password manager. Whoever takes over that account gets close to all of them, so it needs your best protection. Apple, for example, asks for two-factor sign-in before it syncs passkeys.</li>
+  <li><b>The way back in.</b> Many sites still let you reset access by email. Then the email account is the real key. A password that stays active next to the passkey is an open side door too.</li>
+  <li><b>The strictest use.</b> NIST does not accept synced passkeys at its highest level, because the private key can leave the device. For that level you need a key that stays in hardware.</li>
+  <li><b>The unlocked device.</b> Someone who has your phone and your PIN can use your passkeys.</li>
+</ul>
+<p>None of this makes passwords the better choice. It shows where to put your care once you have passkeys.</p>
+</section>
+
+<section id="what-changes-on-q-day" aria-labelledby="what-changes-on-q-day-h">
+<h2 id="what-changes-on-q-day-h">What changes on <span class="nb">Q-Day</span></h2>
+<p>Here the table turns around. A password hash is not built on elliptic curves, so <a href="/articles/what-is-q-day/"><span class="nb">Q-Day</span></a> changes little for it. A public key is different. It is exactly what a large quantum computer would start from to work out the private key.</p>
+<p>So the advice that a site does not need to protect public keys is right today and will not be right forever. After <span class="nb">Q-Day</span>, an old list of public keys is a list of accounts that can be forged, for as long as those passkeys are still accepted.</p>
+<p>No machine can do this today. The answer is also not to go back to passwords. It is a passkey, or another sign-in, that uses a post-quantum signature. <a href="/articles/are-passkeys-quantum-safe/">Some exist already</a>.</p>
+</section>
+
+<section id="so-which-one-should-you-use" aria-labelledby="so-which-one-should-you-use-h">
+<h2 id="so-which-one-should-you-use-h">So which one should you use?</h2>
+<ol>
+  <li>Take the passkey wherever a site offers it.</li>
+  <li>For all other sites, let a password manager make a long random password, a new one for every site.</li>
+  <li>Protect the account that syncs your passkeys, and the email account that can reset everything else.</li>
+  <li>Have a second way in that you control, such as a passkey on a second device.</li>
+</ol>
+</section>
+
+<section id="where-qid-fits" aria-labelledby="where-qid-fits-h">
+<h2 id="where-qid-fits-h">Where qID fits</h2>
+<p>A site that uses qID stores your id, a public key and a few counters. As with a passkey, a thief finds nothing there that can sign in. Two things are different. The sign-in is signed with <span class="nb">ML-DSA-44</span>, a NIST post-quantum standard, and not with an elliptic curve. And 24 words that you keep on paper bring your identity back, without asking a provider.</p>
+<p>What it costs, and what qID does not do:</p>
+<ul>
+  <li>One seed stands behind everything. Whoever gets your 24 words owns the identity for good. If you lose the words and the passkey, nobody can let you back in.</li>
+  <li>You open your qID with an ordinary passkey. That passkey and the account that syncs it are outside qID, and whoever takes over that account can make your seed.</li>
+  <li>The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.</li>
+  <li>qID does not protect the connection to a site or the data the site keeps about you.</li>
+  <li>The independent human audit has not happened yet.</li>
+</ul>
+</section>
+
+</div>
+
+<div class="related">
+<h2>Read next</h2>
+<ul>
+  <li><a href="/articles/are-passkeys-quantum-safe/">Are passkeys quantum safe? Which ones are, and what is left</a></li>
+  <li><a href="/articles/what-is-q-day/">What is <span class="nb">Q-Day</span>? What breaks, what does not, and when</a></li>
+  <li><a href="/faq/">Questions and answers</a>, with the weak points of qID named one by one</li>
+  <li><a href="https://postquantum.wiki/digital-signature" target="_blank" rel="noopener">Digital signature on postquantum.wiki</a>, a short definition</li>
+</ul>
+</div>
+
+<div class="sources">
+<h2>Sources</h2>
+<p>Opened and read on 22 December 2026.</p>
+<ul>
+  <li>NIST SP 800-63B-4, Digital Identity Guidelines: storing passwords (section 3.1.1.2), phishing resistance (2.2.2 and 3.2.5), synced keys (appendix B): <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">pages.nist.gov/800-63-4/sp800-63b.html</a></li>
+  <li>Dashlane, on the curve most passkeys use, 9 December 2026: <a href="https://www.dashlane.com/blog/passkey-updates" target="_blank" rel="noopener">dashlane.com</a></li>
+  <li>W3C, Web Authentication Level 3, Recommendation of 25 August 2026 (what the server stores, how a key is tied to one site, section 13.5.1): <a href="https://www.w3.org/TR/webauthn-3/" target="_blank" rel="noopener">w3.org/TR/webauthn-3</a></li>
+  <li>Apple, About the security of passkeys: <a href="https://support.apple.com/en-us/102195" target="_blank" rel="noopener">support.apple.com/102195</a></li>
+  <li>Google, where Chrome and Android keep passkeys: <a href="https://developers.google.com/identity/passkeys/supported-environments" target="_blank" rel="noopener">developers.google.com</a></li>
+  <li>Appwrite, on what a quantum computer could do with a stored public key, 14 December 2026: <a href="https://appwrite.io/blog/post/announcing-post-quantum-passkeys" target="_blank" rel="noopener">appwrite.io</a></li>
+  <li>NIST IR 8547, on hash functions and on logins, October 2026: <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">csrc.nist.gov/pubs/ir/8547/final</a></li>
+  <li>What a site stores with qID, and what can still be stolen: <a href="/faq/">qid.dev/faq</a></li>
+</ul>
+</div>
+</article>
+
+<div class="cta">
+  <a class="btn btn-primary" href="/explainer/">Watch the film, 2 min</a>
+  <a class="btn btn-ghost" href="/articles/">All articles</a>
+  <a class="btn btn-ghost" href="/faq/">Questions and answers</a>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/articles/">Articles</a>
+      <a href="/articles/feed.xml">RSS</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#work-with-us">Work with us</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
+      <a href="/history/">Timeline</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/articles/article.js"></script>
+</body>
+</html>

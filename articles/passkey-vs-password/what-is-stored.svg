@@ -1,0 +1,29 @@
+<svg viewBox="0 0 440 262" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-note" x="70" y="22" text-anchor="middle">You</text>
+  <text class="d-note" x="220" y="22" text-anchor="middle">The site</text>
+  <text class="d-note" x="370" y="22" text-anchor="middle">A thief</text>
+  <text class="d-text" x="10" y="58">Password</text>
+  <rect class="d-box" x="10" y="70" width="120" height="56" rx="10" />
+  <text class="d-note" x="70" y="94" text-anchor="middle">type the</text>
+  <text class="d-note" x="70" y="113" text-anchor="middle">secret</text>
+  <path class="d-line" d="M134 98H154M147 92l7 6-7 6" />
+  <rect class="d-box" x="160" y="70" width="120" height="56" rx="10" />
+  <text class="d-note" x="220" y="94" text-anchor="middle">stores</text>
+  <text class="d-note" x="220" y="113" text-anchor="middle">a hash</text>
+  <path class="d-line" d="M284 98H304M297 92l7 6-7 6" />
+  <rect class="d-box-bad" x="310" y="70" width="120" height="56" rx="10" />
+  <text class="d-bad" x="370" y="94" text-anchor="middle">guesses until</text>
+  <text class="d-bad" x="370" y="113" text-anchor="middle">one fits</text>
+  <text class="d-text" x="10" y="172">Passkey</text>
+  <rect class="d-box" x="10" y="184" width="120" height="56" rx="10" />
+  <text class="d-note" x="70" y="208" text-anchor="middle">sign on</text>
+  <text class="d-note" x="70" y="227" text-anchor="middle">your device</text>
+  <path class="d-line" d="M134 212H154M147 206l7 6-7 6" />
+  <rect class="d-box" x="160" y="184" width="120" height="56" rx="10" />
+  <text class="d-note" x="220" y="208" text-anchor="middle">stores a</text>
+  <text class="d-note" x="220" y="227" text-anchor="middle">public key</text>
+  <path class="d-line" d="M284 212H304M297 206l7 6-7 6" />
+  <rect class="d-box-good" x="310" y="184" width="120" height="56" rx="10" />
+  <text class="d-good" x="370" y="208" text-anchor="middle">gets nothing</text>
+  <text class="d-good" x="370" y="227" text-anchor="middle">that signs in</text>
+</svg>

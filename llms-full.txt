@@ -298,6 +298,18 @@ QR poll returns status confirm before done."
 - Version-pinned packs: https://qid.dev/connect/qid-connect-<version>.zip (current: 1.7.2)
 - Hosted widget (one-line import, auto-updating UI; version-pinned copies at widget-<version>.js): https://qid.dev/connect/widget.js
 
+## Articles
+
+Plain articles on Q-Day, passkeys and post-quantum sign-in, each with its sources and with what qID
+does not do. List: https://qid.dev/articles/ (RSS: https://qid.dev/articles/feed.xml)
+
+- Are passkeys quantum safe? Which ones are, and what is left (2026-12-22): https://qid.dev/articles/are-passkeys-quantum-safe/
+  Most passkeys are not quantum safe yet. They are safe today, because no known quantum computer can break them, but they are signed with an elliptic curve that a large one could break. Post-quantum passkeys exist too, but they work only where both your password manager and the website support them.
+- Passkey vs password: what a site stores, and what a thief gets (2026-12-22): https://qid.dev/articles/passkey-vs-password/
+  A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until Q-Day, and this article says what changes then.
+- What is Q-Day? What breaks, what does not, and when (2026-12-22): https://qid.dev/articles/what-is-q-day/
+  Q-Day is the day a quantum computer becomes strong enough to break RSA and elliptic curves, the math behind most sign-ins and signatures today. From that day, sign-ins built on them can be forged. No such machine is known to exist, and nobody knows the date.
+
 ## Live properties
 
 - https://qid.dev/connect/: browser-only demo of qID Connect; no wallet needed, nothing leaves the page.

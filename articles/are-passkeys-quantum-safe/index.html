@@ -1,0 +1,331 @@
+<!doctype html>
+<!-- Made by articles/build.mjs from the article.md files. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Are passkeys quantum safe? Which ones are today | qID</title>
+<meta name="description" content="Most passkeys use the elliptic curve P-256, which a large quantum computer could break. Who offers post-quantum passkeys, and what they leave open." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://qid.dev/articles/are-passkeys-quantum-safe/" />
+<link rel="alternate" type="application/rss+xml" title="qID articles" href="/articles/feed.xml" />
+<meta property="og:title" content="Are passkeys quantum safe? Which ones are, and what is left" />
+<meta property="og:description" content="Most passkeys use the elliptic curve P-256, which a large quantum computer could break. Who offers post-quantum passkeys, and what they leave open." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://qid.dev/articles/are-passkeys-quantum-safe/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/articles/are-passkeys-quantum-safe/card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Are passkeys quantum safe? Which ones are, and what is left. qid.dev/articles" />
+<meta property="article:published_time" content="2026-12-22" />
+<meta property="article:modified_time" content="2026-12-22" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Are passkeys quantum safe? Which ones are, and what is left" />
+<meta name="twitter:description" content="Most passkeys use the elliptic curve P-256, which a large quantum computer could break. Who offers post-quantum passkeys, and what they leave open." />
+<meta name="twitter:image" content="https://qid.dev/articles/are-passkeys-quantum-safe/card.jpg" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://qid.dev/articles/are-passkeys-quantum-safe/",
+      "headline": "Are passkeys quantum safe? Which ones are, and what is left",
+      "description": "Most passkeys use the elliptic curve P-256, which a large quantum computer could break. Who offers post-quantum passkeys, and what they leave open.",
+      "url": "https://qid.dev/articles/are-passkeys-quantum-safe/",
+      "mainEntityOfPage": "https://qid.dev/articles/are-passkeys-quantum-safe/",
+      "image": "https://qid.dev/articles/are-passkeys-quantum-safe/card.jpg",
+      "inLanguage": "en",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "wordCount": 1427,
+      "author": {
+        "@type": "Organization",
+        "name": "qID",
+        "url": "https://qid.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://qid.dev/#org",
+        "name": "bonuz technology DMCC",
+        "url": "https://qid.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://qid.dev/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": {
+        "@id": "https://qid.dev/#website"
+      },
+      "citation": [
+        "https://passkeys.dev/docs/reference/credential-managers/alg-support/",
+        "https://1password.com/blog/post-quantum-passkeys",
+        "https://1password.com/blog/what-nsas-post-quantum-guidance-means-for-1password-customers",
+        "https://www.dashlane.com/blog/passkey-updates",
+        "https://github.com/Kunzisoft/KeePassDX/releases/tag/4.5.4",
+        "https://appwrite.io/blog/post/announcing-post-quantum-passkeys",
+        "https://www.yubico.com/pqc-beta-program/",
+        "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html",
+        "https://www.w3.org/TR/webauthn-3/",
+        "https://csrc.nist.gov/pubs/fips/204/final",
+        "https://csrc.nist.gov/pubs/fips/205/final",
+        "https://www.rfc-editor.org/rfc/rfc9964.html",
+        "https://support.apple.com/guide/security/secb-keychain-syncing-sec0a319b35f/web",
+        "https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+        "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+        "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "qID",
+          "item": "https://qid.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://qid.dev/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Are passkeys quantum safe? Which ones are, and what is left",
+          "item": "https://qid.dev/articles/are-passkeys-quantum-safe/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/articles/article.css" />
+<link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/articles/">Articles</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#security">Security</a>
+      <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Are passkeys quantum safe?</li></ol></nav>
+<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 7 minute read</p>
+<h1>Are passkeys quantum safe? Which ones are, and what is left</h1>
+<p class="summary">Most passkeys are not quantum safe yet. They are safe today, because no known quantum computer can break them, but they are signed with an elliptic curve that a large one could break. Post-quantum passkeys exist too, but they work only where both your password manager and the website support them.</p>
+
+<div class="prose">
+
+<section id="are-passkeys-safe-today" aria-labelledby="are-passkeys-safe-today-h">
+<h2 id="are-passkeys-safe-today-h">Are passkeys safe today?</h2>
+<p>Yes. A passkey is one of the best ways to sign in that most people can get. There is no password to steal, and a fake page gets nothing. <a href="/articles/passkey-vs-password/">We compared the two here</a>.</p>
+<p>The quantum question is a different one. It asks what happens to the same passkey on <a href="/articles/what-is-q-day/"><span class="nb">Q-Day</span></a>, when a machine exists that can break elliptic curves. For most passkeys the answer is that their sign-ins can be forged.</p>
+</section>
+
+<section id="why-most-passkeys-are-not-quantum-safe" aria-labelledby="why-most-passkeys-are-not-quantum-safe-h">
+<h2 id="why-most-passkeys-are-not-quantum-safe-h">Why most passkeys are not quantum safe</h2>
+<p>A passkey is a pair of keys and a way to sign. The way to sign has a name, and for most passkeys it is ES256. That means the elliptic curve <span class="nb">P-256</span>. Dashlane, a password manager, says that most passkeys use this curve today. In the public support table of the passkey community, every manager on the list supports ES256.</p>
+<p>A large quantum computer could work out the private key from the public key on that curve. The website holds the public key. So after <span class="nb">Q-Day</span>, whoever has the public key could sign in as you.</p>
+<p>This is a weakness of the curve, not of the passkey idea. The passkey standard does not prescribe one way to sign. A new one can be plugged in, and that has started.</p>
+</section>
+
+<section id="which-passkeys-are-quantum-safe" aria-labelledby="which-passkeys-are-quantum-safe-h">
+<h2 id="which-passkeys-are-quantum-safe-h">Which passkeys are quantum safe?</h2>
+<p>Those signed with <span class="nb">ML-DSA</span>, the signature standard NIST published in August 2024. Since May 2026 there is an internet standard (RFC 9964) for how <span class="nb">ML-DSA</span> keys are written down, which passkeys need. This is what we found on 22 December 2026.</p>
+<div class="table" role="region" aria-label="Table: Who, Post-quantum passkeys, What to know" tabindex="0"><table>
+<thead><tr><th scope="col">Who</th><th scope="col">Post-quantum passkeys</th><th scope="col">What to know</th></tr></thead>
+<tbody>
+<tr><th scope="row">1Password</th><td>Yes, from 8.12.44</td><td>Listed as beta. At launch they worked everywhere, but could not be made on iOS or with the built-in autofill of macOS</td></tr>
+<tr><th scope="row">Dashlane</th><td>Yes, from 6.2649.1</td><td>Announced on 9 December 2026</td></tr>
+<tr><th scope="row">KeePassDX (Android)</th><td>Yes, from 4.5.4</td><td>Free and open source, since September 2026</td></tr>
+<tr><th scope="row">Google Password Manager</th><td>Planned</td><td>No date given</td></tr>
+<tr><th scope="row">Bitwarden</th><td>Planned</td><td>No date given</td></tr>
+<tr><th scope="row">Apple Passwords</th><td>No</td><td>Only ES256 listed</td></tr>
+<tr><th scope="row">Samsung Pass</th><td>No</td><td>Only ES256 listed</td></tr>
+<tr><th scope="row">YubiKey</th><td>In a test program</td><td>The software on a YubiKey cannot be updated, so it will take a new key</td></tr>
+</tbody>
+</table></div>
+<p>Your password manager is only half of it. The website has to accept <span class="nb">ML-DSA</span> too. Appwrite, a platform that developers build apps on, turned this on for all apps in its cloud on 9 December 2026. It asks for a post-quantum passkey first and takes a classic one if your device cannot make it. That is a good way to do it, because nobody is locked out.</p>
+</section>
+
+<section id="how-to-tell-what-you-have" aria-labelledby="how-to-tell-what-you-have-h">
+<h2 id="how-to-tell-what-you-have-h">How to tell what you have</h2>
+<p>Most apps do not show it. Two rules help.</p>
+<ol>
+  <li><b>A passkey keeps the way of signing it was made with.</b> An update of your password manager does not change your old passkeys. For now it takes a new one. 1Password says it is working with the W3C and the FIDO Alliance on a way to update them without any work for you.</li>
+  <li><b>Both sides have to support it.</b> If the website does not ask for <span class="nb">ML-DSA</span>, you get a classic passkey, even from a manager that can do more.</li>
+</ol>
+<p>To test your own setup, 1Password points to <a href="https://webauthn.io" target="_blank" rel="noopener">webauthn.io</a>, a test page where you can choose <span class="nb">ML-DSA</span> in the advanced settings.</p>
+</section>
+
+<section id="what-is-left-even-with-a-post-quantum-passkey" aria-labelledby="what-is-left-even-with-a-post-quantum-passkey-h">
+<h2 id="what-is-left-even-with-a-post-quantum-passkey-h">What is left, even with a post-quantum passkey</h2>
+<p>The passkey is one part of the way between you and a website. The other parts do not change with it.</p>
+<figure><svg role="img" aria-label="A chain of five links. The account that syncs the passkey: classic at Apple. The passkey: post-quantum. The connection: ready where it is turned on. The certificate of the site: classic. The way back in: often just an email." viewBox="0 0 440 306" xmlns="http://www.w3.org/2000/svg">
+  <rect class="d-box-bad" x="10" y="6" width="420" height="46" rx="10" />
+  <text class="d-text" x="26" y="35">The account that syncs it</text>
+  <text class="d-bad" x="414" y="35" text-anchor="end">classic at Apple</text>
+  <path class="d-line" d="M220 52v14" />
+  <rect class="d-box-good" x="10" y="66" width="420" height="46" rx="10" />
+  <text class="d-text" x="26" y="95">The passkey</text>
+  <text class="d-good" x="414" y="95" text-anchor="end">post-quantum</text>
+  <path class="d-line" d="M220 112v14" />
+  <rect class="d-box" x="10" y="126" width="420" height="46" rx="10" />
+  <text class="d-text" x="26" y="155">The connection</text>
+  <text class="d-note" x="414" y="155" text-anchor="end">ready where it is turned on</text>
+  <path class="d-line" d="M220 172v14" />
+  <rect class="d-box-bad" x="10" y="186" width="420" height="46" rx="10" />
+  <text class="d-text" x="26" y="215">The site's certificate</text>
+  <text class="d-bad" x="414" y="215" text-anchor="end">classic</text>
+  <path class="d-line" d="M220 232v14" />
+  <rect class="d-box-bad" x="10" y="246" width="420" height="46" rx="10" />
+  <text class="d-text" x="26" y="275">The way back in</text>
+  <text class="d-bad" x="414" y="275" text-anchor="end">often just an email</text>
+</svg><figcaption>A new passkey changes one link. The others need their own care.</figcaption></figure>
+<ul>
+  <li><b>Your old passkeys.</b> Every classic passkey that a site still accepts is still a way in. The new one helps fully only when the old one is gone.</li>
+  <li><b>The account that syncs them.</b> Passkeys travel between your devices through a cloud account. Apple's published guide describes elliptic curve keys for the sync of its keychain, and the keychain is not on Apple's list of features that are already quantum-secure. The contents are end-to-end encrypted.</li>
+  <li><b>The certificate of the website.</b> Your browser checks the site with a certificate signed with RSA or an elliptic curve. 1Password points out that public post-quantum certificates for the web are not available yet. Chrome says it will support them and is working on it with the authorities. The connection itself can use post-quantum keys already, where the site has turned them on.</li>
+  <li><b>The way back in.</b> If a site lets you reset your access by email, the email account decides, whatever your passkey is signed with.</li>
+</ul>
+<p>None of these is a reason to wait. They show that a post-quantum passkey is one step, and a good one.</p>
+</section>
+
+<section id="what-changed-in-december-2026" aria-labelledby="what-changed-in-december-2026-h">
+<h2 id="what-changed-in-december-2026-h">What changed in December 2026</h2>
+<p>On 2 December the NSA told the owners of US national security systems to move faster, and said that AI companies had reported discoveries that affect some cryptography in use. Its advisory tells them to look for elliptic curves other than <span class="nb">P-384</span> and <span class="nb">P-521</span>, so <span class="nb">P-256</span> is on that list. A day later Google said that Chrome plans to stop trusting public certificate authorities with <span class="nb">P-256</span> keys from 15 March 2027.</p>
+<p>That is about certificates and government systems, not about your passkeys. Dashlane writes that nobody has published an attack on <span class="nb">P-256</span>. The NSA, CISA and the White House cyber office say the new discoveries are not an immediate and widespread threat. Still, <span class="nb">P-256</span> is the curve under most passkeys, and the direction is clear.</p>
+</section>
+
+<section id="what-to-do-now" aria-labelledby="what-to-do-now-h">
+<h2 id="what-to-do-now-h">What to do now</h2>
+<p><b>For yourself</b></p>
+<ul>
+  <li>Keep your passkeys. 1Password and Dashlane both say there is no need to replace them now. Do not go back to passwords.</li>
+  <li>Keep your password manager up to date. When it offers post-quantum passkeys and a site accepts them, you can make a new one there. Check that it works, then delete the old one.</li>
+  <li>Start with the accounts that open other accounts, such as email.</li>
+</ul>
+<p><b>If you run a site</b></p>
+<ul>
+  <li>Offer <span class="nb">ML-DSA</span> first and keep ES256 as the second choice, as Appwrite does.</li>
+  <li>Store which kind each passkey is, so that you can ask people to renew the old ones later.</li>
+  <li>Allow more than one passkey per person. Moving over is then easy.</li>
+</ul>
+</section>
+
+<section id="where-qid-fits" aria-labelledby="where-qid-fits-h">
+<h2 id="where-qid-fits-h">Where qID fits</h2>
+<p>If your password manager and the website both support <span class="nb">ML-DSA</span> passkeys, you have a post-quantum sign-in without qID. For that one job you do not need us. qID uses the same standard, <span class="nb">ML-DSA-44</span>, for its sign-in.</p>
+<p>What is different:</p>
+<ul>
+  <li><b>It does not wait for your password manager.</b> You open qID with the passkey you have, and qID signs with <span class="nb">ML-DSA</span> itself. A site that adds qID gets a post-quantum signature from people whose devices only make classic passkeys.</li>
+  <li><b>There is a second kind of math behind it.</b> The daily sign-in key is signed by a root key that uses <span class="nb">SLH-DSA</span>, which rests only on hash functions. If the math behind <span class="nb">ML-DSA</span> breaks one day, the sign-in is open until it moves to a new key, but the identity under it still stands.</li>
+  <li><b>You hold the way back.</b> 24 words bring the identity back without a provider.</li>
+</ul>
+<p>What qID does not do:</p>
+<ul>
+  <li>The passkey that opens your qID is most likely a classic one, and the account that syncs it is outside qID. Whoever takes over that account can make your seed.</li>
+  <li>The live sign-in is <span class="nb">ML-DSA-44</span>. It is only as strong as the weaker of its two parts. The sign-in that rests on hashes alone is built, but not switched on.</li>
+  <li>It does not change the certificate or the connection of a website.</li>
+  <li>One seed stands behind everything. If it is stolen, the identity is gone for good.</li>
+  <li>The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.</li>
+  <li>The independent human audit has not happened yet.</li>
+</ul>
+</section>
+
+</div>
+
+<div class="related">
+<h2>Read next</h2>
+<ul>
+  <li><a href="/articles/passkey-vs-password/">Passkey vs password: what a site stores, and what a thief gets</a></li>
+  <li><a href="/articles/what-is-q-day/">What is <span class="nb">Q-Day</span>? What breaks, what does not, and when</a></li>
+  <li><a href="/24-words/">Your 24 words are not the point</a>, on where qID itself is still weak</li>
+  <li><a href="https://postquantum.wiki/ml-dsa" target="_blank" rel="noopener"><span class="nb">ML-DSA</span></a> and <a href="https://postquantum.wiki/slh-dsa" target="_blank" rel="noopener"><span class="nb">SLH-DSA</span></a> on postquantum.wiki</li>
+</ul>
+</div>
+
+<div class="sources">
+<h2>Sources</h2>
+<p>Opened and read on 22 December 2026.</p>
+<ul>
+  <li>passkeys.dev, algorithm support by credential manager, updated 8 December 2026: <a href="https://passkeys.dev/docs/reference/credential-managers/alg-support/" target="_blank" rel="noopener">passkeys.dev</a></li>
+  <li>1Password, Post-quantum passkeys, 20 October 2026, and on the NSA guidance, 4 December 2026: <a href="https://1password.com/blog/post-quantum-passkeys" target="_blank" rel="noopener">first post</a>, <a href="https://1password.com/blog/what-nsas-post-quantum-guidance-means-for-1password-customers" target="_blank" rel="noopener">second post</a></li>
+  <li>Dashlane, passkey updates, 9 December 2026: <a href="https://www.dashlane.com/blog/passkey-updates" target="_blank" rel="noopener">dashlane.com</a></li>
+  <li>KeePassDX, release 4.5.4, 10 September 2026: <a href="https://github.com/Kunzisoft/KeePassDX/releases/tag/4.5.4" target="_blank" rel="noopener">github.com</a></li>
+  <li>Appwrite, Announcing post-quantum passkeys, 14 December 2026: <a href="https://appwrite.io/blog/post/announcing-post-quantum-passkeys" target="_blank" rel="noopener">appwrite.io</a></li>
+  <li>Yubico, <a href="https://www.yubico.com/pqc-beta-program/" target="_blank" rel="noopener">post-quantum test program</a> and <a href="https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html" target="_blank" rel="noopener">why the software on a key cannot be updated</a></li>
+  <li>W3C, Web Authentication Level 3, 25 August 2026: <a href="https://www.w3.org/TR/webauthn-3/" target="_blank" rel="noopener">w3.org/TR/webauthn-3</a></li>
+  <li>NIST FIPS 204 (<span class="nb">ML-DSA</span>) and FIPS 205 (<span class="nb">SLH-DSA</span>), August 2024: <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">FIPS 204</a>, <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">FIPS 205</a></li>
+  <li>IETF RFC 9964, <span class="nb">ML-DSA</span> for JOSE and COSE, May 2026: <a href="https://www.rfc-editor.org/rfc/rfc9964.html" target="_blank" rel="noopener">rfc-editor.org</a></li>
+  <li>Apple, <a href="https://support.apple.com/guide/security/secb-keychain-syncing-sec0a319b35f/web" target="_blank" rel="noopener">how keychain syncing works</a> and <a href="https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web" target="_blank" rel="noopener">where Apple uses quantum-secure cryptography</a></li>
+  <li>NSA, 2 December 2026: <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">press release</a>, <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" target="_blank" rel="noopener">advisory (PDF)</a> and the <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/" target="_blank" rel="noopener">joint statement with ONCD and CISA</a></li>
+  <li>Google, Keeping HTTPS connections safe in Chrome, 3 December 2026: <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener">blog.google</a></li>
+  <li>How qID signs, and its weak points: <a href="/faq/">qid.dev/faq</a></li>
+</ul>
+</div>
+</article>
+
+<div class="cta">
+  <a class="btn btn-primary" href="/explainer/">Watch the film, 2 min</a>
+  <a class="btn btn-ghost" href="/articles/">All articles</a>
+  <a class="btn btn-ghost" href="/faq/">Questions and answers</a>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/articles/">Articles</a>
+      <a href="/articles/feed.xml">RSS</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#work-with-us">Work with us</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
+      <a href="/history/">Timeline</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/articles/article.js"></script>
+</body>
+</html>
