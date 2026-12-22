@@ -3,13 +3,16 @@
 The qid.dev website is licensed under the Apache License, Version 2.0 (`LICENSE`, `NOTICE`). This file
 lists what in this repository comes from others, and under which terms.
 
-## qID Connect, published under the MIT License
+## qID Connect: MIT up to 1.7.2, Apache-2.0 from 1.8.0
 
 The files in `connect/` that make up qID Connect, the packs `qid-connect-*.zip` and the widget files
-`widget*.js`, are published under the MIT License, as stated inside each of them, with the notices of
-the libraries they bundle. The live demo inlined in `connect/index.html` is the same widget code.
-Versions already published stay MIT. qID Connect moves to Apache-2.0 with its next version, which
-ships its own `LICENSE` and `NOTICE`.
+`widget*.js`, are published under the MIT License up to version 1.7.2, as stated inside each of them,
+with the notices of the libraries they bundle. These versions stay MIT.
+
+From version 1.8.0 on, qID Connect is licensed under the Apache License, Version 2.0. Each pack ships
+its own `LICENSE`, `NOTICE` and `THIRD-PARTY-NOTICES.md`; the last one holds the licence texts of the
+libraries in `widget.js`, `widget-1.8.0.js` and the live demo inlined in `connect/index.html`, which is
+the same widget code.
 
 ## Libraries bundled in the site's scripts
 
