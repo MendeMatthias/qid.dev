@@ -4,7 +4,8 @@ seo_title: Are passkeys quantum safe? Which ones are today | qID
 description: Most passkeys use the elliptic curve P-256, which a large quantum computer could break. Who offers post-quantum passkeys, and what they leave open.
 summary: Most passkeys are not quantum safe yet. They are safe today, because no known quantum computer can break them, but they are signed with an elliptic curve that a large one could break. Post-quantum passkeys exist too, but they work only where both your password manager and the website support them.
 date: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
+qid: qID gives you a post-quantum sign-in today, even if your device can only make a classic passkey. You open it with the passkey you have, and qID signs with the new math. [How it does that, and what it does not cover](#how-qid-gets-you-there-without-waiting)
 checked: 2026-12-22
 card_title: Are passkeys quantum safe?
 card_text: Which ones are, and what is left.
@@ -17,15 +18,39 @@ The quantum question is a different one. It asks what happens to the same passke
 
 ## Why most passkeys are not quantum safe
 
-A passkey is a pair of keys and a way to sign. The way to sign has a name, and for most passkeys it is ES256. That means the elliptic curve P-256. Dashlane, a password manager, says that most passkeys use this curve today. In the public support table of the passkey community, every manager on the list supports ES256.
+A passkey is a pair of keys and a way to sign. The private key signs, and only you have it. The public key checks, and the website has it.
 
-A large quantum computer could work out the private key from the public key on that curve. The website holds the public key. So after Q-Day, whoever has the public key could sign in as you.
+The way to sign has a name, and for most passkeys it is ES256. That means the elliptic curve P-256. Dashlane, a password manager, says that most passkeys use this curve today. In the public support table of the passkey community, every manager on the list supports ES256.
 
-This is a weakness of the curve, not of the passkey idea. The passkey standard does not prescribe one way to sign. A new one can be plugged in, and that has started.
+A large quantum computer could work out the private key from the public key on that curve. So after Q-Day, whoever has the public key could sign in as you. [Here is how that works, with numbers you can check](/articles/what-is-q-day/#how-a-quantum-computer-gets-through).
+
+> This is a weakness of the curve, not of the passkey idea. Change the math, and the same passkey idea holds.
+
+The passkey standard does not prescribe one way to sign. A new one can be plugged in, and that has started.
+
+## What a post-quantum passkey looks like
+
+You see no difference. You touch the sensor, and you are in. Underneath, the elliptic curve is replaced by ML-DSA, the signature standard NIST published in August 2024. Its keys rest on a puzzle with grids of numbers, called lattices, and not on a curve.
+
+The new keys and signatures are larger. That is the price.
+
+![Bars. Public key: ES256 64 bytes, ML-DSA-44 1 312 bytes. Signature: ES256 64 bytes, ML-DSA-44 2 420 bytes.](sizes.svg "Sizes drawn to scale. A signature of 2 420 bytes is still far smaller than a small photo.")
+
+If you write code, you can make such a signature yourself. This runs as it is with Node.js 24.6 or newer:
+
+```Save as try.mjs and run: node try.mjs
+import { generateKeyPairSync, sign, verify } from "node:crypto";
+const { publicKey, privateKey } = generateKeyPairSync("ml-dsa-44");
+const question = Buffer.from("bank.example, question 4711");
+const signature = sign(null, question, privateKey);
+console.log(signature.length, verify(null, question, publicKey, signature));
+```
+
+It prints `2420 true`: the length of the signature, and the result of the check. Change one letter of the question before the check, and it prints `false`.
 
 ## Which passkeys are quantum safe?
 
-Those signed with ML-DSA, the signature standard NIST published in August 2024. Since May 2026 there is an internet standard (RFC 9964) for how ML-DSA keys are written down, which passkeys need. This is what we found on 22 December 2026.
+Those signed with ML-DSA. Since May 2026 there is an internet standard (RFC 9964) for how ML-DSA keys are written down, which passkeys need. This is what we found on 22 December 2026.
 
 | Who | Post-quantum passkeys | What to know |
 |---|---|---|
@@ -38,14 +63,27 @@ Those signed with ML-DSA, the signature standard NIST published in August 2024. 
 | Samsung Pass | No | Only ES256 listed |
 | YubiKey | In a test program | The software on a YubiKey cannot be updated, so it will take a new key |
 
-Your password manager is only half of it. The website has to accept ML-DSA too. Appwrite, a platform that developers build apps on, turned this on for all apps in its cloud on 9 December 2026. It asks for a post-quantum passkey first and takes a classic one if your device cannot make it. That is a good way to do it, because nobody is locked out.
+Your password manager is only half of it. The website has to accept ML-DSA too.
+
+![Three rows. Manager and website both know ML-DSA: you get a post-quantum passkey. Only the manager knows it: you get a classic passkey. Only the website knows it: you get a classic passkey.](both-sides.svg "A new passkey needs both sides. If one is missing, you get the old kind.")
+
+Appwrite, a platform that developers build apps on, turned this on for all apps in its cloud on 9 December 2026. It asks for a post-quantum passkey first and takes a classic one if your device cannot make it. That is a good way to do it, because nobody is locked out.
+
+This is what such a request looks like. The website sends a list with its favourite first, and your device takes the best one it knows:
+
+```What a website asks for, best choice first
+"pubKeyCredParams": [
+  { "type": "public-key", "alg": -48 },  // ML-DSA-44
+  { "type": "public-key", "alg": -7 }    // ES256, classic
+]
+```
 
 ## How to tell what you have
 
 Most apps do not show it. Two rules help.
 
 1. **A passkey keeps the way of signing it was made with.** An update of your password manager does not change your old passkeys. For now it takes a new one. 1Password says it is working with the W3C and the FIDO Alliance on a way to update them without any work for you.
-2. **Both sides have to support it.** If the website does not ask for ML-DSA, you get a classic passkey, even from a manager that can do more.
+2. **Both sides have to support it.** If the website does not have ML-DSA on its list, you get a classic passkey, even from a manager that can do more.
 
 To test your own setup, 1Password points to [webauthn.io](https://webauthn.io), a test page where you can choose ML-DSA in the advanced settings.
 
@@ -62,11 +100,13 @@ The passkey is one part of the way between you and a website. The other parts do
 
 None of these is a reason to wait. They show that a post-quantum passkey is one step, and a good one.
 
-## What changed in December 2026
+## Can the new math break too?
 
-On 2 December the NSA told the owners of US national security systems to move faster, and said that AI companies had reported discoveries that affect some cryptography in use. Its advisory tells them to look for elliptic curves other than P-384 and P-521, so P-256 is on that list. A day later Google said that Chrome plans to stop trusting public certificate authorities with P-256 keys from 15 March 2027.
+Nobody can prove that it never will. In November 2026 Anthropic published a new quantum attack on the kind of lattices that ML-DSA uses. The Cryptography Incident Review Group looked at it and says that it falls far short of breaking the standard, even at its smallest size. NIST says it remains confident in its standards.
 
-That is about certificates and government systems, not about your passkeys. Dashlane writes that nobody has published an attack on P-256. The NSA, CISA and the White House cyber office say the new discoveries are not an immediate and widespread threat. Still, P-256 is the curve under most passkeys, and the direction is clear.
+What the group recommends is worth keeping in mind for any login: keep moving to the new standards, combine methods that rest on different math, and be able to replace one quickly.
+
+The old curve is the weaker place by far. The same group says that the systems of today can be broken with far fewer quantum resources than this new attack needs. On 2 December the NSA told the owners of US national security systems to move faster, and to look for elliptic curves other than P-384 and P-521. P-256 is one of those. A day later Google said that Chrome plans to stop trusting public certificate authorities with P-256 keys from 15 March 2027. That is about government systems and certificates, not about your passkeys, and Dashlane writes that nobody has published an attack on P-256. Still, it is the curve under most passkeys, and the direction is clear.
 
 ## What to do now
 
@@ -82,24 +122,29 @@ That is about certificates and government systems, not about your passkeys. Dash
 - Store which kind each passkey is, so that you can ask people to renew the old ones later.
 - Allow more than one passkey per person. Moving over is then easy.
 
-## Where qID fits
+## How qID gets you there without waiting
 
-If your password manager and the website both support ML-DSA passkeys, you have a post-quantum sign-in without qID. For that one job you do not need us. qID uses the same standard, ML-DSA-44, for its sign-in.
+A post-quantum passkey needs a password manager that can make one and a website that accepts it. With qID, only the website has to change.
 
-What is different:
+1. **You use the passkey you have.** A classic one is enough. It needs one extra feature, called PRF, which qID uses to make your seed.
+2. **qID signs with the new math.** The website gets a signature made with ML-DSA-44. For the website your sign-in is post-quantum, whatever your device can do.
+3. **A second kind of math stands behind it.** The daily key is signed by a root key that uses SLH-DSA, which rests only on hash functions. If lattices break one day, the root still stands, it signs a new daily key, and your account stays.
+4. **You hold the way back.** 24 words bring the identity back without a provider.
 
-- **It does not wait for your password manager.** You open qID with the passkey you have, and qID signs with ML-DSA itself. A site that adds qID gets a post-quantum signature from people whose devices only make classic passkeys.
-- **There is a second kind of math behind it.** The daily sign-in key is signed by a root key that uses SLH-DSA, which rests only on hash functions. If the math behind ML-DSA breaks one day, the sign-in is open until it moves to a new key, but the identity under it still stands.
-- **You hold the way back.** 24 words bring the identity back without a provider.
+![From top to bottom. Your passkey or your 24 words make one seed. The seed makes a root key, SLH-DSA, which rests on hash functions. The root signs the daily key, ML-DSA-44, which rests on lattices, and can sign the next one if the first must go. The daily key signs you in to the websites you use. They know you by the root, so your account stays.](two-maths.svg "Two kinds of math, and a daily key that can be replaced.")
+
+> Your device may still be waiting for Q-Day updates. Your qID sign-in is not.
+
+To be fair: if your password manager and the website both support ML-DSA passkeys, you have a post-quantum sign-in without qID. For that one job you do not need us.
 
 What qID does not do:
 
 - The passkey that opens your qID is most likely a classic one, and the account that syncs it is outside qID. Whoever takes over that account can make your seed.
-- The live sign-in is ML-DSA-44. It is only as strong as the weaker of its two parts. The sign-in that rests on hashes alone is built, but not switched on.
+- The live sign-in is ML-DSA-44. If lattices break, the sign-in is open until it moves to a new key. A sign-in that rests on hashes alone is built, but not switched on.
 - It does not change the certificate or the connection of a website.
 - One seed stands behind everything. If it is stolen, the identity is gone for good.
 - The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.
-- The independent human audit has not happened yet.
+- The independent human audit has not happened yet. Nobody can promise a login that is never hacked.
 
 ## Read next
 
@@ -117,9 +162,11 @@ What qID does not do:
 - Appwrite, Announcing post-quantum passkeys, 14 December 2026: [appwrite.io](https://appwrite.io/blog/post/announcing-post-quantum-passkeys)
 - Yubico, [post-quantum test program](https://www.yubico.com/pqc-beta-program/) and [why the software on a key cannot be updated](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html)
 - W3C, Web Authentication Level 3, 25 August 2026: [w3.org/TR/webauthn-3](https://www.w3.org/TR/webauthn-3/)
+- Cryptography Incident Review Group, on the new lattice results, 30 November 2026: [cirg.org](https://cirg.org/statements/1), the [papers](https://github.com/anthropics/formal-math/tree/main/lattices), and NIST, 3 December 2026: [nist.gov](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)
 - NIST FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA), August 2024: [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)
-- IETF RFC 9964, ML-DSA for JOSE and COSE, May 2026: [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc9964.html)
+- Node.js, crypto documentation, ML-DSA since version 24.6: [nodejs.org](https://nodejs.org/docs/latest-v24.x/api/crypto.html)
+- IETF RFC 9964, ML-DSA for JOSE and COSE, with the numbers a website asks for, May 2026: [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc9964.html)
 - Apple, [how keychain syncing works](https://support.apple.com/guide/security/secb-keychain-syncing-sec0a319b35f/web) and [where Apple uses quantum-secure cryptography](https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web)
-- NSA, 2 December 2026: [press release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/), [advisory (PDF)](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) and the [joint statement with ONCD and CISA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/)
+- NSA, 2 December 2026: [press release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) and [advisory (PDF)](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)
 - Google, Keeping HTTPS connections safe in Chrome, 3 December 2026: [blog.google](https://blog.google/security/keeping-https-connections-safe-in-chrome/)
 - How qID signs, and its weak points: [qid.dev/faq](/faq/)

@@ -4,7 +4,8 @@ seo_title: Passkey vs password: what a thief really gets | qID
 description: A password leaves a copy with every website. A passkey leaves only a public key. What a site stores, what a thief gets, and where passkeys are weak.
 summary: A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until Q-Day, and this article says what changes then.
 date: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
+qid: With qID there is no password to steal, nothing at the website that can sign in as you, and no elliptic curve in the signature for Q-Day to break. [Attack by attack, with what stays open](#which-doors-qid-closes)
 checked: 2026-12-22
 card_title: Passkey vs password
 card_text: What a site stores, and what a thief gets.
@@ -23,27 +24,63 @@ card_text: What a site stores, and what a thief gets.
 
 ## What a site stores
 
-**With a password**, the site has to check a secret, so it has to keep something made from that secret. The rules of NIST, the US standards office, say what a careful site does: mix in a random value, run the password through a slow one-way function, and store only the result. That result is the hash. The slow function makes every guess cost time. Not every site is careful, and you cannot see from the outside which ones are.
+Anna opens an account at a website. This is what the website keeps about her sign-in, once with a password and once with a passkey. Anna is invented, the values are real: we made them for this article.
 
-**With a passkey**, your device makes a pair of keys for that one site. The private key stays with you, on the device or in your password manager. The site gets the public key. When you sign in, the site sends a fresh question, your device signs it, and the site checks the signature with the public key. The standard behind this, W3C Web Authentication, notes that the site does not have to store any extra secret. Apple says plainly that the public key is not a secret and that the server does not need to protect it.
+```With the password Summer2026! the site keeps a hash
+name   anna
+salt   eea4c0199cfbf313fd8d059e69fcaa86
+hash   1d5b33c54f1c0fcad4d48065ce57ee71
+       7ba8daeef2461e8ccdafbd7d5b440ddf
+```
 
-![Two rows. With a password, you type the secret, the site stores a hash, and a thief guesses until one fits. With a passkey, your device signs, the site stores a public key, and a thief gets nothing that signs in.](what-is-stored.svg "The same theft, two results. The passkey row holds until Q-Day.")
+**With a password**, the site has to check a secret, so it has to keep something made from that secret. The rules of NIST, the US standards office, say what a careful site does: mix in a random value (the salt), run the password through a slow one-way function, and store only the result. That result is the hash. The slow function makes every guess cost time. Not every site is careful, and you cannot see from the outside which ones are.
+
+```With a passkey the site keeps a public key
+name   anna
+public key
+npODkBBsjSMObNwtqVYoRNrur1eFtF_X2dKVaRgJxs8
+7AWDtd6RhQSRHPz-8ood55zS0mb4FNLgMj5kyj6DpcA
+```
+
+**With a passkey**, Anna's device makes a pair of keys for that one site. The private key stays with her, on the device or in her password manager. The site gets the public key. At every sign-in the site sends a fresh question, the device signs it, and the site checks the signature with the public key. Apple says plainly that the public key is not a secret and that the server does not need to protect it.
+
+![Two rows. With a password, you type the secret, the site stores a hash of it, and a thief guesses until one fits. With a passkey, your device signs, the site stores a public key, and a thief gets no way to sign in.](what-is-stored.svg "The same theft, two results. The passkey row holds until Q-Day.")
 
 ## What a thief gets
 
-Say someone copies the whole user database.
+Say someone copies the whole user database, with both of Anna's entries in it.
 
-**Passwords.** The thief takes the hashes home and starts guessing, with no limit on tries and nobody watching. Common words, old leaked passwords and small changes such as "Password1!" go first, because people pick them. A long random password survives this. Many do not look like that. A password that falls can then be tried on other sites, and it works wherever it was used twice.
+**The password falls at home.** The thief has no limit on tries, and nobody is watching. The thief takes a guess, runs it through the same function with the same salt, and compares. Common words and small changes go first, because people pick them.
 
-**Passkeys.** The thief has a list of public keys. They cannot sign anything. They also do not help anywhere else, because each one belongs to one site.
+![A stolen hash that starts with 1d5b33c5. Four guesses: password, summer2026 and Summer2026 give other values. Summer2026! gives 1d5b33c5, so it fits.](guessing.svg "Real values, four guesses. A thief lets a computer do this day and night.")
+
+A long random password survives this. Summer2026! does not, even with its capital letter, its number and its exclamation mark. And once it is known, the thief can try it on other sites. It works wherever Anna used it twice.
+
+You can repeat this. The function is scrypt with N 16384, r 8, p 1 and 32 bytes, over the password and the salt above.
+
+**The passkey gives the thief nothing to do.** There is no secret in the entry, so there is nothing to guess. A public key cannot sign, and it does not help anywhere else, because each one belongs to one site.
 
 One thing stays the same in both cases. The rest of the database, such as names, addresses and orders, is gone either way. A passkey protects the sign-in. It does not protect what the site knows about you.
 
 ## What a fake page gets
 
-This is where most people meet the difference. A copy of your bank's page can take a password, and it can take a six-digit code too. NIST does not count passwords or one-time codes as resistant to phishing.
+This is where most people meet the difference. Anna gets a message, "Your account is locked", with a link to a perfect copy of her bank's page.
 
-A passkey is tied to the address of the site, and the browser checks that address, not you. On a false page there is nothing to type and nothing to hand over. US government agencies have to use this kind of sign-in for their own staff.
+![Anna is on the fake page bank-login.example. With a password: she types Summer2026!, the fake page keeps it, and the thief signs in. With a passkey: she touches the sensor, the browser spots a wrong address, and nothing is sent.](fake-page.svg "The password depends on Anna noticing. The passkey does not.")
+
+A copy of the page can take her password, and it can take a six-digit code too. NIST does not count passwords or one-time codes as resistant to phishing.
+
+A passkey is tied to the address of the site, and the browser checks that address, not Anna. The address is also part of what gets signed. This is what her device signs over when she is on the real page:
+
+```The question of the site and its address, both under the signature
+{
+  "type": "webauthn.get",
+  "challenge": "82SjvakaHVF6VybnwPeGcb0kdBBNDAGYpCit3C0EBDs",
+  "origin": "https://bank.example"
+}
+```
+
+We tried it: change one part of the address and the signature no longer checks. The question is new every time, so an old answer is worth nothing either. US government agencies have to use this kind of sign-in for their own staff.
 
 ## Where passkeys are still weak
 
@@ -69,11 +106,26 @@ No machine can do this today. The answer is also not to go back to passwords. It
 3. Protect the account that syncs your passkeys, and the email account that can reset everything else.
 4. Have a second way in that you control, such as a passkey on a second device.
 
-## Where qID fits
+## Which doors qID closes
 
-A site that uses qID stores your id, a public key and a few counters. As with a passkey, a thief finds nothing there that can sign in. Two things are different. The sign-in is signed with ML-DSA-44, a NIST post-quantum standard, and not with an elliptic curve. And 24 words that you keep on paper bring your identity back, without asking a provider.
+Go through the ways a sign-in is stolen, one by one. This is where qID stands next to the other two.
 
-What it costs, and what qID does not do:
+| The attack | Password | Passkey of today | qID |
+|---|---|---|---|
+| Copy the database and guess | Often works | Nothing to guess | Nothing to guess |
+| Use it again on another site | Works if you did | No | No |
+| Build a fake page | Works | Gets nothing | Gets nothing, unless you type your 24 words into it |
+| Forge the signature after Q-Day | There is none | Possible for most | Not signed with the math that breaks |
+| Take over the account that syncs | Depends on you | Gets close to all of them | Can make your seed |
+| Get in through a virus on your device | Works | Can do harm | Can do harm |
+
+The first four rows are what qID is made for. No password that can leak, no list of sign-ins worth stealing, no proof that works on a second site, and a signature on ML-DSA-44, a NIST post-quantum standard, in place of an elliptic curve. A passkey of today closes three of these doors. qID closes the fourth too. So does a post-quantum passkey, [where your device and the website both support it](/articles/are-passkeys-quantum-safe/).
+
+And you hold the way back yourself: 24 words on paper bring your identity back, without asking a provider.
+
+> No password to steal. Nothing at the site that signs in. No elliptic curve in the signature for Q-Day to break.
+
+The last two rows stay open, with qID as with everything else. Nobody can honestly sell you a login that is never hacked. This is what to know before you use it:
 
 - One seed stands behind everything. Whoever gets your 24 words owns the identity for good. If you lose the words and the passkey, nobody can let you back in.
 - You open your qID with an ordinary passkey. That passkey and the account that syncs it are outside qID, and whoever takes over that account can make your seed.
@@ -92,7 +144,7 @@ What it costs, and what qID does not do:
 
 - NIST SP 800-63B-4, Digital Identity Guidelines: storing passwords (section 3.1.1.2), phishing resistance (2.2.2 and 3.2.5), synced keys (appendix B): [pages.nist.gov/800-63-4/sp800-63b.html](https://pages.nist.gov/800-63-4/sp800-63b.html)
 - Dashlane, on the curve most passkeys use, 9 December 2026: [dashlane.com](https://www.dashlane.com/blog/passkey-updates)
-- W3C, Web Authentication Level 3, Recommendation of 25 August 2026 (what the server stores, how a key is tied to one site, section 13.5.1): [w3.org/TR/webauthn-3](https://www.w3.org/TR/webauthn-3/)
+- W3C, Web Authentication Level 3, Recommendation of 25 August 2026 (what the server stores, what the device signs, how a key is tied to one site, section 13.5.1): [w3.org/TR/webauthn-3](https://www.w3.org/TR/webauthn-3/)
 - Apple, About the security of passkeys: [support.apple.com/102195](https://support.apple.com/en-us/102195)
 - Google, where Chrome and Android keep passkeys: [developers.google.com](https://developers.google.com/identity/passkeys/supported-environments)
 - Appwrite, on what a quantum computer could do with a stored public key, 14 December 2026: [appwrite.io](https://appwrite.io/blog/post/announcing-post-quantum-passkeys)

@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: What is Q-Day? What breaks, what does not, and when. qid.dev/articles" />
 <meta property="article:published_time" content="2026-12-22" />
-<meta property="article:modified_time" content="2026-12-22" />
+<meta property="article:modified_time" content="2026-12-23" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="What is Q-Day? What breaks, what does not, and when" />
 <meta name="twitter:description" content="Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for." />
@@ -46,8 +46,8 @@
       "image": "https://qid.dev/articles/what-is-q-day/card.jpg",
       "inLanguage": "en",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
-      "wordCount": 1322,
+      "dateModified": "2026-12-23",
+      "wordCount": 2069,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -73,6 +73,7 @@
         "https://csrc.nist.gov/pubs/fips/203/final",
         "https://csrc.nist.gov/pubs/fips/204/final",
         "https://csrc.nist.gov/pubs/fips/205/final",
+        "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
         "https://arxiv.org/abs/quant-ph/9508027",
         "https://arxiv.org/abs/2505.15917",
         "https://eprint.iacr.org/2026/625",
@@ -140,17 +141,199 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">What is Q-Day?</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 7 minute read</p>
+<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 10 minute read · updated <time datetime="2026-12-23">23 December 2026</time></p>
 <h1>What is Q-Day? What breaks, what does not, and when</h1>
 <p class="summary"><span class="nb">Q-Day</span> is the day a quantum computer becomes strong enough to break RSA and elliptic curves, the math behind most sign-ins and signatures today. From that day, sign-ins built on them can be forged. No such machine is known to exist, and nobody knows the date.</p>
+<p class="answer"><b>What qID does about it.</b> qID is a sign-in built for this day. When RSA and elliptic curves fall, a qID sign-in does not fall with them, because it is not signed with them. <a href="#how-qid-gets-your-sign-in-through-q-day">How it gets you through <span class="nb">Q-Day</span>, and what it does not cover</a></p>
+
+<details class="toc"><summary>In this article</summary>
+<ul>
+  <li><a href="#what-does-q-day-mean">What does <span class="nb">Q-Day</span> mean?</a></li>
+  <li><a href="#try-the-lock-yourself">Try the lock yourself</a></li>
+  <li><a href="#how-a-quantum-computer-gets-through">How a quantum computer gets through</a></li>
+  <li><a href="#what-breaks-on-q-day">What breaks on <span class="nb">Q-Day</span></a></li>
+  <li><a href="#read-later-forge-later">Read later, forge later</a></li>
+  <li><a href="#what-does-not-break">What does not break</a></li>
+  <li><a href="#when-is-q-day">When is <span class="nb">Q-Day</span>?</a></li>
+  <li><a href="#what-changed-in-december-2026">What changed in December 2026</a></li>
+  <li><a href="#what-to-do-now">What to do now</a></li>
+  <li><a href="#how-qid-gets-your-sign-in-through-q-day">How qID gets your sign-in through <span class="nb">Q-Day</span></a></li>
+</ul>
+</details>
 
 <div class="prose">
 
 <section id="what-does-q-day-mean" aria-labelledby="what-does-q-day-mean-h">
 <h2 id="what-does-q-day-mean-h">What does <span class="nb">Q-Day</span> mean?</h2>
-<p>The Q stands for quantum. <span class="nb">Q-Day</span> is not a date in a calendar. It is the name for the first day a quantum computer is strong enough to break the keys we use now.</p>
-<p>Most security online works with pairs of keys. One key is public, and anyone may see it. The other is private, and only its owner has it. The private key signs, and the public key checks the signature. All of this rests on one fact: an ordinary computer cannot work out the private key from the public one in any useful time.</p>
-<p>A large quantum computer could. The method was published in 1994 and is called <a href="https://postquantum.wiki/shors-algorithm" target="_blank" rel="noopener">Shor's algorithm</a>. The method is ready. The machine is not.</p>
+<p>The Q stands for quantum. <span class="nb">Q-Day</span> is the name for the first day a quantum computer is strong enough to break the keys we use now. It is not in any calendar.</p>
+<p>One login shows what that means. Anna opens the website of her bank and touches the fingerprint sensor. Behind that touch are two keys that belong together:</p>
+<ul>
+  <li>The <b>private key</b> signs. Only Anna has it.</li>
+  <li>The <b>public key</b> checks the signature. The bank has it, and it is not a secret.</li>
+</ul>
+<p>This works because of one fact: nobody can work out the private key from the public key in any useful time. On <span class="nb">Q-Day</span> that stops being true for the keys most logins use today.</p>
+<figure class="moves"><svg role="img" aria-label="Three rows. A passkey today: a thief has the public key, finds no way back in time and stays out. The same passkey after Q-Day: the thief works out the private key and signs in as Anna. A qID sign-in after Q-Day: the thief has the public key, the old trick does not fit, and the thief stays out." viewBox="0 0 400 296" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">A passkey, today</text>
+    <rect class="d-box" x="5" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="52.5" text-anchor="middle">A thief has the</text>
+    <text class="d-note" x="65" y="71.5" text-anchor="middle">public key</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M127 57H138M132 52l6 5-6 5" />
+    <rect class="d-box" x="140" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="52.5" text-anchor="middle">finds no way</text>
+    <text class="d-note" x="200" y="71.5" text-anchor="middle">back in time</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M262 57H273M267 52l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="30" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="52.5" text-anchor="middle">The thief</text>
+    <text class="d-good" x="335" y="71.5" text-anchor="middle">stays out</text>
+  </g>
+  <g class="m-in t4">
+    <text class="d-text" x="5" y="116">The same passkey, after Q-Day</text>
+    <rect class="d-box" x="5" y="128" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="150.5" text-anchor="middle">A thief has the</text>
+    <text class="d-note" x="65" y="169.5" text-anchor="middle">public key</text>
+  </g>
+  <g class="m-from-left t5">
+    <path class="d-line" d="M127 155H138M132 150l6 5-6 5" />
+    <rect class="d-box-bad" x="140" y="128" width="120" height="54" rx="10" />
+    <text class="d-bad" x="200" y="150.5" text-anchor="middle">works out the</text>
+    <text class="d-bad" x="200" y="169.5" text-anchor="middle">private key</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M262 155H273M267 150l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="128" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="150.5" text-anchor="middle">The thief signs</text>
+    <text class="d-bad" x="335" y="169.5" text-anchor="middle">in as Anna</text>
+  </g>
+  <g class="m-in t7">
+    <text class="d-text" x="5" y="214">A qID sign-in, after Q-Day</text>
+    <rect class="d-box" x="5" y="226" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="248.5" text-anchor="middle">A thief has the</text>
+    <text class="d-note" x="65" y="267.5" text-anchor="middle">public key</text>
+  </g>
+  <g class="m-from-left t8">
+    <path class="d-line" d="M127 253H138M132 248l6 5-6 5" />
+    <rect class="d-box" x="140" y="226" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="248.5" text-anchor="middle">the old trick</text>
+    <text class="d-note" x="200" y="267.5" text-anchor="middle">does not fit</text>
+  </g>
+  <g class="m-from-left t9">
+    <path class="d-line" d="M262 253H273M267 248l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="226" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="248.5" text-anchor="middle">The thief</text>
+    <text class="d-good" x="335" y="267.5" text-anchor="middle">stays out</text>
+  </g>
+</svg><figcaption>The same theft, three times. First the date changes, then the math behind the key.</figcaption></figure>
+</section>
+
+<section id="try-the-lock-yourself" aria-labelledby="try-the-lock-yourself-h">
+<h2 id="try-the-lock-yourself-h">Try the lock yourself</h2>
+<p>Multiply 53 by 61. That is one step, and the answer is <span class="nb">3 233</span>.</p>
+<p>Now go the other way. Which two numbers, multiplied, give <span class="nb">3 233</span>? There is no button for that. You try 7, then 11, then 13, and so on, until 53 fits.</p>
+<figure class="moves"><svg role="img" aria-label="Two rows. One way: 53 times 61 gives 3 233 in one step. The way back: from 3 233 you try 7, 11, 13, 17 and more, until 53 fits." viewBox="0 0 400 228" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">One way: easy</text>
+    <rect class="d-box" x="5" y="30" width="120" height="48" rx="10" />
+    <text class="d-text" x="65" y="59" text-anchor="middle">53 × 61</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M131 54H269M263 49l6 5-6 5" />
+    <text class="d-good" x="200" y="45" text-anchor="middle">one step</text>
+    <rect class="d-box-good" x="275" y="30" width="120" height="48" rx="10" />
+    <text class="d-text" x="335" y="59" text-anchor="middle">3 233</text>
+  </g>
+  <g class="m-in t4">
+    <text class="d-text" x="5" y="122">The way back: try, and try again</text>
+    <rect class="d-box" x="275" y="134" width="120" height="48" rx="10" />
+    <text class="d-text" x="335" y="163" text-anchor="middle">3 233</text>
+  </g>
+  <g class="m-from-right t5">
+    <path class="d-line" d="M269 158H131M137 153l-6 5 6 5" />
+    <text class="d-bad" x="200" y="149" text-anchor="middle">which two?</text>
+    <rect class="d-box-bad" x="5" y="134" width="120" height="48" rx="10" />
+    <text class="d-text" x="65" y="163" text-anchor="middle">? × ?</text>
+  </g>
+  <g class="m-in t6">
+    <text class="d-note" x="14" y="216">7</text>
+    <path class="d-mark" d="M30 207l8 8M38 207l-8 8" />
+  </g>
+  <g class="m-in t7">
+    <text class="d-note" x="80" y="216">11</text>
+    <path class="d-mark" d="M104 207l8 8M112 207l-8 8" />
+  </g>
+  <g class="m-in t8">
+    <text class="d-note" x="146" y="216">13</text>
+    <path class="d-mark" d="M170 207l8 8M178 207l-8 8" />
+  </g>
+  <g class="m-in t9">
+    <text class="d-note" x="212" y="216">17</text>
+    <path class="d-mark" d="M236 207l8 8M244 207l-8 8" />
+  </g>
+  <g class="m-in t10">
+    <text class="d-note" x="278" y="216">...</text>
+  </g>
+  <g class="m-in t11">
+    <text class="d-good" x="344" y="216">53</text>
+    <path class="d-tick" d="M368 211l4 5 8-10" />
+  </g>
+</svg><figcaption>Easy in one direction, slow in the other. That is the whole idea of RSA.</figcaption></figure>
+<p>RSA is this puzzle with bigger numbers. The large number is public, the two numbers behind it are private. In a common RSA key the large number has 617 digits, and no ordinary computer finds the way back in any useful time.</p>
+<p>Passkeys and Bitcoin use elliptic curves. The puzzle is a different one, the idea is the same: one way is easy, the way back is out of reach.</p>
+</section>
+
+<section id="how-a-quantum-computer-gets-through" aria-labelledby="how-a-quantum-computer-gets-through-h">
+<h2 id="how-a-quantum-computer-gets-through-h">How a quantum computer gets through</h2>
+<p>It does not try faster. It looks for a rhythm.</p>
+<p>Here is the trick with the small number 15. Start with 2 and keep doubling. Whenever you get past 15, divide by 15 and keep only the rest. You get 2, 4, 8, 1, and then the same again.</p>
+<figure class="moves"><svg role="img" aria-label="Eight columns with the values 2, 4, 8, 1, 2, 4, 8, 1. The pattern repeats after 4 steps. Half of 4 is 2. Two squared minus one is 3, two squared plus one is 5, and 3 times 5 is 15." viewBox="0 0 400 236" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-note" x="5" y="16">Keep doubling. Above 15, keep only the rest.</text>
+  </g>
+  <path class="d-line" d="M8 138H392" />
+  <path class="d-bar m-rise t1" d="M18 138v-18q0-4 4-4h16q4 0 4 4v18z" />
+  <text class="d-text m-in t1" x="30" y="109" text-anchor="middle">2</text>
+  <path class="d-bar m-rise t2" d="M66 138v-40q0-4 4-4h16q4 0 4 4v40z" />
+  <text class="d-text m-in t2" x="78" y="87" text-anchor="middle">4</text>
+  <path class="d-bar m-rise t3" d="M114 138v-84q0-4 4-4h16q4 0 4 4v84z" />
+  <text class="d-text m-in t3" x="126" y="43" text-anchor="middle">8</text>
+  <path class="d-bar m-rise t4" d="M162 138v-7q0-4 4-4h16q4 0 4 4v7z" />
+  <text class="d-text m-in t4" x="174" y="120" text-anchor="middle">1</text>
+  <path class="d-bar m-rise t5" d="M216 138v-18q0-4 4-4h16q4 0 4 4v18z" />
+  <text class="d-text m-in t5" x="228" y="109" text-anchor="middle">2</text>
+  <path class="d-bar m-rise t6" d="M264 138v-40q0-4 4-4h16q4 0 4 4v40z" />
+  <text class="d-text m-in t6" x="276" y="87" text-anchor="middle">4</text>
+  <path class="d-bar m-rise t7" d="M312 138v-84q0-4 4-4h16q4 0 4 4v84z" />
+  <text class="d-text m-in t7" x="324" y="43" text-anchor="middle">8</text>
+  <path class="d-bar m-rise t8" d="M360 138v-7q0-4 4-4h16q4 0 4 4v7z" />
+  <text class="d-text m-in t8" x="372" y="120" text-anchor="middle">1</text>
+  <g class="m-in t9">
+    <path class="d-line" d="M12 148v8H192v-8" />
+    <text class="d-note" x="102" y="175" text-anchor="middle">4 steps</text>
+  </g>
+  <g class="m-in t10">
+    <path class="d-line" d="M210 148v8H390v-8" />
+    <text class="d-note" x="300" y="175" text-anchor="middle">the same 4 again</text>
+  </g>
+  <g class="m-in t11">
+    <text class="d-note" x="5" y="216">Half of 4 is 2:</text>
+  </g>
+  <g class="m-in t11">
+    <text class="d-text" x="112" y="216">2² − 1 = 3</text>
+  </g>
+  <g class="m-in t12">
+    <text class="d-text" x="208" y="216">2² + 1 = 5</text>
+  </g>
+  <g class="m-in t12">
+    <text class="d-good" x="395" y="216" text-anchor="end">3 × 5 = 15</text>
+  </g>
+</svg><figcaption>The rhythm gives away the two hidden numbers. With other numbers it takes one more step of school math.</figcaption></figure>
+<p>The rhythm is 4 steps long, and from it you get 3 and 5, the two numbers behind 15. With 15 you can see the rhythm. In a number with 617 digits it is far too long for any ordinary computer to find.</p>
+<p>A large quantum computer could find it. Peter Shor published the method in 1994, for RSA and for the puzzle behind elliptic curves. <a href="https://postquantum.wiki/shors-algorithm" target="_blank" rel="noopener">More on Shor's algorithm</a>.</p>
+<p class="remember">The method is ready. The machine is not. <span class="nb">Q-Day</span> is the day the machine arrives.</p>
 </section>
 
 <section id="what-breaks-on-q-day" aria-labelledby="what-breaks-on-q-day-h">
@@ -170,30 +353,48 @@
 <section id="read-later-forge-later" aria-labelledby="read-later-forge-later-h">
 <h2 id="read-later-forge-later-h">Read later, forge later</h2>
 <p><span class="nb">Q-Day</span> does two kinds of damage, and they do not start at the same time.</p>
-<figure><svg role="img" aria-label="Two rows. Top row, reading: data recorded today can be opened after Q-Day. Bottom row, forging: a sign-in today is safe, a sign-in after Q-Day can be forged." viewBox="0 0 440 262" xmlns="http://www.w3.org/2000/svg">
-  <text class="d-note" x="10" y="22">Today</text>
-  <text class="d-text" x="262" y="22" text-anchor="middle">Q-Day</text>
-  <text class="d-note" x="430" y="22" text-anchor="end">Later</text>
-  <path class="d-mark" d="M262 34V252" />
-  <text class="d-text" x="10" y="62">Reading</text>
-  <rect class="d-box" x="10" y="74" width="170" height="54" rx="10" />
-  <text class="d-note" x="95" y="97" text-anchor="middle">Traffic is recorded</text>
-  <text class="d-note" x="95" y="116" text-anchor="middle">and kept</text>
-  <path class="d-line" d="M186 101H282M274 95l8 6-8 6" />
-  <rect class="d-box-bad" x="290" y="74" width="140" height="54" rx="10" />
-  <text class="d-bad" x="360" y="97" text-anchor="middle">It is opened</text>
-  <text class="d-bad" x="360" y="116" text-anchor="middle">and read</text>
-  <text class="d-text" x="10" y="170">Forging</text>
-  <rect class="d-box-good" x="10" y="182" width="224" height="54" rx="10" />
-  <text class="d-good" x="122" y="205" text-anchor="middle">A sign-in made now</text>
-  <text class="d-good" x="122" y="224" text-anchor="middle">cannot be forged later</text>
-  <rect class="d-box-bad" x="290" y="182" width="140" height="54" rx="10" />
-  <text class="d-bad" x="360" y="205" text-anchor="middle">New sign-ins</text>
-  <text class="d-bad" x="360" y="224" text-anchor="middle">can be forged</text>
+<figure class="moves"><svg role="img" aria-label="Two rows. Top row, reading: data recorded today can be opened after Q-Day. Bottom row, forging: a sign-in today is safe, a sign-in after Q-Day can be forged." viewBox="0 0 400 246" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-note" x="5" y="18">Today</text>
+    <text class="d-text" x="238" y="18" text-anchor="middle">Q-Day</text>
+    <text class="d-note" x="395" y="18" text-anchor="end">Later</text>
+  </g>
+  <path class="d-mark" d="M238 28V240" />
+  <g class="m-from-left t2">
+    <text class="d-text" x="5" y="54">Reading</text>
+    <rect class="d-box" x="5" y="66" width="158" height="54" rx="10" />
+    <text class="d-note" x="84" y="88.5" text-anchor="middle">Traffic is recorded</text>
+    <text class="d-note" x="84" y="107.5" text-anchor="middle">and kept</text>
+  </g>
+  <g class="m-from-left t4">
+    <path class="d-line" d="M167 93H259M253 88l6 5-6 5" />
+  </g>
+  <g class="m-from-left t5">
+    <rect class="d-box-bad" x="265" y="66" width="130" height="54" rx="10" />
+    <text class="d-bad" x="330" y="88.5" text-anchor="middle">It is opened</text>
+    <text class="d-bad" x="330" y="107.5" text-anchor="middle">and read</text>
+  </g>
+  <g class="m-from-left t7">
+    <text class="d-text" x="5" y="162">Forging</text>
+    <rect class="d-box-good" x="5" y="174" width="208" height="54" rx="10" />
+    <text class="d-good" x="109" y="196.5" text-anchor="middle">A sign-in made now</text>
+    <text class="d-good" x="109" y="215.5" text-anchor="middle">cannot be forged later</text>
+  </g>
+  <g class="m-in t9">
+    <rect class="d-box-bad" x="265" y="174" width="130" height="54" rx="10" />
+    <text class="d-bad" x="330" y="196.5" text-anchor="middle">New sign-ins</text>
+    <text class="d-bad" x="330" y="215.5" text-anchor="middle">can be forged</text>
+  </g>
 </svg><figcaption>Reading reaches back to data recorded today. Forging starts on <span class="nb">Q-Day</span> itself.</figcaption></figure>
 <p><b>Reading</b> starts today. Someone can record encrypted traffic now, keep it, and open it once the machine exists. Data that must stay secret for ten years is already at risk. The wiki explains this under <a href="https://postquantum.wiki/harvest-now-decrypt-later" target="_blank" rel="noopener">harvest now, decrypt later</a>.</p>
 <p><b>Forging</b> starts on <span class="nb">Q-Day</span>. A sign-in is checked in the moment you make it, so nobody can go back and forge the one you made this morning. NIST, the US standards office, says the same: a login system stays secure as long as its math is secure at the moment of the login.</p>
-<p>That sounds like good news, and it has a catch. NIST also says that once such a machine exists, logins on the old math have to switch at once. A switch needs new software on both sides, the site and your device, and sometimes new hardware. That takes years, so it has to be done before the day comes.</p>
+<h3>An example with numbers</h3>
+<p>A clinic sends patient files that must stay secret for 10 years. Moving all its systems to new math takes 4 years.</p>
+<ul>
+  <li><b>The files.</b> The last one sent the old way leaves in year 4 and has to hold until year 14. If <span class="nb">Q-Day</span> comes before that, somebody who recorded it can read it while it still matters.</li>
+  <li><b>The logins.</b> Nobody can forge them before <span class="nb">Q-Day</span>. But the move takes 4 years, so it has to start at least 4 years before a date that nobody knows.</li>
+</ul>
+<p>NIST uses the same sum in its report: the years a secret must last, plus the years the move takes, must be less than the years until the machine. It also says that once such a machine exists, logins on the old math have to switch at once. Whoever has not moved by then is late.</p>
 </section>
 
 <section id="what-does-not-break" aria-labelledby="what-does-not-break-h">
@@ -201,7 +402,7 @@
 <ul>
   <li><b>Hash functions and AES.</b> These are the other half of modern security. NIST calls them far less exposed to the known quantum attacks and keeps them in use.</li>
   <li><b>Stored password hashes.</b> They are not built on RSA or elliptic curves. Weak passwords are guessed from them with ordinary computers, today and later.</li>
-  <li><b>The new signature and encryption standards.</b> NIST published ML-KEM, <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> in August 2024. They are built to hold against quantum computers. Nobody can prove that any method holds forever, which is why it helps to be able to change it.</li>
+  <li><b>The new signature and encryption standards.</b> NIST published ML-KEM, <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> in August 2024. They rest on other puzzles, and the trick with the rhythm does not open them. Nobody can prove that any method holds forever, which is why it helps to be able to change it.</li>
 </ul>
 <p><span class="nb">Q-Day</span> also changes nothing about phishing and malware. They work without any quantum computer.</p>
 </section>
@@ -209,13 +410,13 @@
 <section id="when-is-q-day" aria-labelledby="when-is-q-day-h">
 <h2 id="when-is-q-day-h">When is <span class="nb">Q-Day</span>?</h2>
 <p>Nobody knows. What researchers can work out is how big the machine would have to be, and that number keeps falling.</p>
-<div class="table" role="region" aria-label="Table: Published, Target, Machine needed, Time needed" tabindex="0"><table>
+<div class="table many" role="region" aria-label="Table: Published, Target, Machine needed, Time needed" tabindex="0"><table>
 <thead><tr><th scope="col">Published</th><th scope="col">Target</th><th scope="col">Machine needed</th><th scope="col">Time needed</th></tr></thead>
 <tbody>
 <tr><th scope="row">2019</th><td>RSA with 2048 bits</td><td>20 million qubits</td><td>8 hours</td></tr>
 <tr><th scope="row">May 2025</th><td>RSA with 2048 bits</td><td>Under 1 million qubits</td><td>Under a week</td></tr>
-<tr><th scope="row">March 2026</th><td>Elliptic curve with 256 bits</td><td>Under 500 000 qubits</td><td>Minutes</td></tr>
-<tr><th scope="row">September 2026</th><td>Elliptic curve with 256 bits</td><td>19 397 qubits</td><td>About 26 days per try</td></tr>
+<tr><th scope="row">March 2026</th><td>Elliptic curve with 256 bits</td><td>Under <span class="nb">500 000</span> qubits</td><td>Minutes</td></tr>
+<tr><th scope="row">September 2026</th><td>Elliptic curve with 256 bits</td><td><span class="nb">19 397</span> qubits</td><td>About 26 days per try</td></tr>
 </tbody>
 </table></div>
 <p>The first three come from Google researchers, the last one from IonQ. Read them with care. They are calculations for machines that nobody has built, as far as is known, and they assume different kinds of hardware, so they do not form one straight line. Both companies build quantum computers. IonQ says in the same announcement that no machine able to run this exists today. For what experts expect, year by year, see the <a href="https://postquantum.wiki/q-day" target="_blank" rel="noopener"><span class="nb">Q-Day</span> entry on postquantum.wiki</a>.</p>
@@ -225,7 +426,7 @@
   <li><b>The most sensitive US government systems</b> have to sign with post-quantum methods by the end of 2031.</li>
   <li><b>Google</b> wants to finish its own move by 2029 and has put sign-in services at the front of the line.</li>
 </ul>
-<p>These dates say when to be done. They are not forecasts of <span class="nb">Q-Day</span>.</p>
+<p>On 3 December 2026 NIST said that a faster timeline will come soon. These dates say when to be done. They are not forecasts of <span class="nb">Q-Day</span>.</p>
 </section>
 
 <section id="what-changed-in-december-2026" aria-labelledby="what-changed-in-december-2026-h">
@@ -251,12 +452,20 @@
 </ul>
 </section>
 
-<section id="where-qid-fits" aria-labelledby="where-qid-fits-h">
-<h2 id="where-qid-fits-h">Where qID fits</h2>
-<p>On <span class="nb">Q-Day</span>, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. It is signed with <span class="nb">ML-DSA-44</span>, and the identity behind it is signed with <span class="nb">SLH-DSA</span>. Both are NIST post-quantum standards, and they rest on two different kinds of math.</p>
-<p>What qID does not do:</p>
+<section id="how-qid-gets-your-sign-in-through-q-day" aria-labelledby="how-qid-gets-your-sign-in-through-q-day-h">
+<h2 id="how-qid-gets-your-sign-in-through-q-day-h">How qID gets your sign-in through <span class="nb">Q-Day</span></h2>
+<p>On <span class="nb">Q-Day</span>, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. That is what qID is built for.</p>
+<ol>
+  <li><b>The daily key is already on the new math.</b> You sign in with <span class="nb">ML-DSA-44</span>, a NIST post-quantum standard. This is live today, not a plan for later.</li>
+  <li><b>A second lock stands behind it.</b> The identity itself is signed with <span class="nb">SLH-DSA</span>, which rests only on hash functions. If the first math ever breaks, the root of your identity does not break with it.</li>
+  <li><b>The key can change and you stay you.</b> The root signs the next daily key and cancels the old one. Your accounts stay.</li>
+  <li><b>The site holds no sign-in worth stealing.</b> For your sign-in it keeps your id, a public key and a few counters. None of it can sign in, before <span class="nb">Q-Day</span> or after it.</li>
+</ol>
+<p class="remember">When the old keys fall, your qID sign-in does not fall with them.</p>
+<p>No sign-in can promise that you will never be hacked, and we do not promise it. This is what qID does not cover:</p>
 <ul>
   <li>It does not protect the connection to a site, the passkey that opens your qID, or the cloud account that syncs this passkey. Those are outside qID and still mostly classic. Whoever takes over that account can make your seed.</li>
+  <li>The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.</li>
   <li>The sign-in that is live today uses <span class="nb">ML-DSA-44</span>, the smallest of the three strengths in that standard. A hash-based sign-in is built, but not switched on.</li>
   <li>The Bitcoin, Solana and Ethereum wallets of a qID stay on elliptic curves until those chains change.</li>
   <li>The independent human audit has not happened yet. Our own tests and AI-run audits are a good sign, not a proof.</li>
@@ -279,8 +488,9 @@
 <h2>Sources</h2>
 <p>Opened and read on 22 December 2026.</p>
 <ul>
-  <li>NIST IR 8547, Transition to Post-Quantum Cryptography Standards, final, October 2026 (sections 3.1.2, 4 and 4.1): <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">csrc.nist.gov/pubs/ir/8547/final</a></li>
+  <li>NIST IR 8547, Transition to Post-Quantum Cryptography Standards, final, October 2026 (sections 3, 3.1.2, 4 and 4.1): <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">csrc.nist.gov/pubs/ir/8547/final</a></li>
   <li>NIST FIPS 203, 204 and 205, August 2024: <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">ML-KEM</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener"><span class="nb">ML-DSA</span></a>, <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener"><span class="nb">SLH-DSA</span></a></li>
+  <li>NIST, on recent research and a faster timeline, 3 December 2026: <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener">nist.gov</a></li>
   <li>Peter Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms: <a href="https://arxiv.org/abs/quant-ph/9508027" target="_blank" rel="noopener">arxiv.org/abs/quant-ph/9508027</a></li>
   <li>Craig Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits, May 2025 (also gives the 2019 figure): <a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">arxiv.org/abs/2505.15917</a></li>
   <li>Google Quantum AI and others, Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities, March 2026: <a href="https://eprint.iacr.org/2026/625" target="_blank" rel="noopener">eprint.iacr.org/2026/625</a></li>

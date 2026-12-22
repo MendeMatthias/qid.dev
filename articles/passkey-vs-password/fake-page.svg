@@ -1,0 +1,42 @@
+<svg viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-note" x="5" y="18">Anna is on the fake page</text>
+    <text class="d-mono" x="395" y="18" text-anchor="end">bank-login.example</text>
+  </g>
+  <g class="m-in t2">
+    <text class="d-text" x="5" y="50">With a password</text>
+    <rect class="d-box" x="5" y="62" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="84.5" text-anchor="middle">Anna types</text>
+    <text class="d-note" x="65" y="103.5" text-anchor="middle">Summer2026!</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M127 89H138M132 84l6 5-6 5" />
+    <rect class="d-box-bad" x="140" y="62" width="120" height="54" rx="10" />
+    <text class="d-bad" x="200" y="84.5" text-anchor="middle">The fake page</text>
+    <text class="d-bad" x="200" y="103.5" text-anchor="middle">keeps it</text>
+  </g>
+  <g class="m-from-left t4">
+    <path class="d-line" d="M262 89H273M267 84l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="62" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="84.5" text-anchor="middle">The thief</text>
+    <text class="d-bad" x="335" y="103.5" text-anchor="middle">signs in</text>
+  </g>
+  <g class="m-in t6">
+    <text class="d-text" x="5" y="156">With a passkey</text>
+    <rect class="d-box" x="5" y="168" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="190.5" text-anchor="middle">Anna touches</text>
+    <text class="d-note" x="65" y="209.5" text-anchor="middle">the sensor</text>
+  </g>
+  <g class="m-from-left t7">
+    <path class="d-line" d="M127 195H138M132 190l6 5-6 5" />
+    <rect class="d-box" x="140" y="168" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="190.5" text-anchor="middle">Browser spots</text>
+    <text class="d-note" x="200" y="209.5" text-anchor="middle">a wrong address</text>
+  </g>
+  <g class="m-from-left t8">
+    <path class="d-line" d="M262 195H273M267 190l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="168" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="190.5" text-anchor="middle">Nothing</text>
+    <text class="d-good" x="335" y="209.5" text-anchor="middle">is sent</text>
+  </g>
+</svg>

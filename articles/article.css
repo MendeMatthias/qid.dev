@@ -39,6 +39,14 @@ h2 { font-size: clamp(22px, 3.2vw, 28px); line-height: 1.2; margin-bottom: 14px;
 h3 { font-size: 18px; line-height: 1.35; margin-bottom: 8px; }
 .lede { color: var(--body); font-size: 17.5px; max-width: 64ch; }
 .summary { margin-top: 22px; border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; color: var(--text); font-size: 17px; line-height: 1.6; max-width: 64ch; }
+.answer { margin-top: 18px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent-soft); padding: 14px 18px; color: var(--text); font-size: 16.5px; line-height: 1.6; max-width: 64ch; }
+.answer a { text-decoration: underline; text-underline-offset: 3px; }
+
+.toc { margin-top: 22px; max-width: 64ch; color: var(--body); font-size: 15.5px; }
+.toc summary { width: fit-content; padding: 6px 0; color: var(--muted); font-weight: 600; cursor: pointer; }
+.toc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.toc ul { padding-left: 20px; }
+.toc li { margin-top: 6px; }
 
 .prose { max-width: 68ch; }
 .prose section { margin-top: 48px; }
@@ -51,6 +59,13 @@ h3 { font-size: 18px; line-height: 1.35; margin-bottom: 8px; }
 .prose section > h3 + * { margin-top: 8px; }
 .prose b { color: var(--text); font-weight: 600; }
 .prose code { font-size: .92em; }
+.prose .remember { color: var(--text); font-size: 18px; font-weight: 600; line-height: 1.5; border-left: 3px solid var(--accent); padding-left: 16px; }
+
+/* A sample: real values or code, with its title above. */
+.sample figcaption { margin: 0 0 8px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.sample pre { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); padding: 14px 16px; }
+.sample pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sample code { color: var(--text); font: 400 13px/1.7 var(--font-mono); }
 
 /* Tables scroll sideways inside their own box on a phone, never the page. */
 .table { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
@@ -60,19 +75,51 @@ th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-top: 
 thead th { border-top: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
 tbody th { color: var(--text); font-weight: 600; }
 
-.prose figure svg { display: block; width: 100%; max-width: 520px; height: auto; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+.prose figure svg { display: block; width: 100%; max-width: 480px; height: auto; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
 .prose figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
 .prose figcaption { margin-top: 8px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.prose .sample figcaption { margin: 0 0 8px; }
+.replay { margin-top: 8px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--border2); border-radius: 8px; background: none; color: var(--muted); font: 600 13px var(--font-sans); cursor: pointer; }
+.replay:hover { border-color: var(--accent); color: var(--text); }
+.replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* The parts a drawing (*.svg next to an article) may use, so it follows light and dark. */
-.d-text { fill: var(--text); font: 600 17px var(--font-sans); }
-.d-note { fill: var(--muted); font: 400 15px var(--font-sans); }
-.d-good { fill: var(--accent); font: 600 15px var(--font-sans); }
-.d-bad { fill: var(--warn); font: 600 15px var(--font-sans); }
+.d-text { fill: var(--text); font: 600 16px var(--font-sans); }
+.d-note { fill: var(--muted); font: 400 14.5px var(--font-sans); }
+.d-good { fill: var(--accent); font: 600 14.5px var(--font-sans); }
+.d-bad { fill: var(--warn); font: 600 14.5px var(--font-sans); }
+.d-mono { fill: var(--text); font: 400 14px var(--font-mono); }
 .d-box { fill: var(--bg2); stroke: var(--border2); }
 .d-box-good { fill: var(--accent-soft); stroke: var(--accent); }
 .d-box-bad { fill: none; stroke: var(--warn); stroke-dasharray: 5 4; }
+.d-box-new { fill: none; stroke: var(--accent); stroke-dasharray: 5 4; }
 .d-line { stroke: var(--muted); fill: none; stroke-width: 1.5; }
 .d-mark { stroke: var(--warn); fill: none; stroke-width: 2; }
+.d-tick { stroke: var(--accent); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.d-bar { fill: var(--accent); }
+.d-bar-old { fill: var(--faint); }
+
+/* Motion. Every drawing is complete without it: with no script, on paper, and for people who
+   turn motion off, it simply stands there. article.js adds "run" when the drawing is reached.
+   A part gets one m-* class for how it comes and one t* class for when, half a second apart. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .run .m-in { animation: m-in .4s ease-out both; }
+  .run .m-from-left { animation: m-from-left .6s ease-out both; }
+  .run .m-from-right { animation: m-from-right .6s ease-out both; }
+  .run .m-down { animation: m-down .4s ease-out both; }
+  .run .m-grow { animation: m-grow .8s ease-out both; transform-box: fill-box; transform-origin: left; }
+  .run .m-rise { animation: m-rise .4s ease-out both; transform-box: fill-box; transform-origin: bottom; }
+  .run .t1 { animation-delay: .2s; } .run .t2 { animation-delay: .7s; } .run .t3 { animation-delay: 1.2s; }
+  .run .t4 { animation-delay: 1.7s; } .run .t5 { animation-delay: 2.2s; } .run .t6 { animation-delay: 2.7s; }
+  .run .t7 { animation-delay: 3.2s; } .run .t8 { animation-delay: 3.7s; } .run .t9 { animation-delay: 4.2s; }
+  .run .t10 { animation-delay: 4.7s; } .run .t11 { animation-delay: 5.2s; } .run .t12 { animation-delay: 5.7s; }
+  .hold * { animation-play-state: paused !important; }
+}
+@keyframes m-in { from { opacity: 0; } }
+@keyframes m-from-left { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes m-from-right { from { opacity: 0; transform: translateX(28px); } }
+@keyframes m-down { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes m-grow { from { transform: scaleX(0); } }
+@keyframes m-rise { from { transform: scaleY(0); } }
 
 .related { margin-top: 48px; max-width: 68ch; }
 .related h2, .sources h2 { font-size: 17px; margin-bottom: 8px; letter-spacing: 0; }
@@ -114,9 +161,16 @@ footer { border-top: 1px solid var(--border); padding: 22px 24px; }
   .lede { font-size: 16px; }
   main { padding-top: 26px; }
   .prose section { margin-top: 40px; }
+  .prose figure svg { padding: 8px; }
+  .sample pre { padding: 12px; }
+  .sample code { font-size: 12px; }
   .list article { padding: 18px; }
   table { font-size: 14px; }
   th, td { padding: 10px; min-width: 104px; }
+  /* Four columns fit a phone when the cells are small. */
+  .many table { font-size: 12.5px; line-height: 1.4; }
+  .many th, .many td { padding: 9px 6px; min-width: 76px; }
+  .many thead th { font-size: 12px; }
 }
 
 .nb { white-space: nowrap; }

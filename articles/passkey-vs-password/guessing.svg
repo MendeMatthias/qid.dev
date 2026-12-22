@@ -1,0 +1,32 @@
+<svg viewBox="0 0 400 254" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <rect class="d-box" x="5" y="6" width="390" height="44" rx="10" />
+    <text class="d-note" x="20" y="33">Stolen from the site</text>
+    <text class="d-mono" x="380" y="33" text-anchor="end">1d5b33c5...</text>
+  </g>
+  <g class="m-in t2">
+    <text class="d-note" x="20" y="80">The thief tries</text>
+    <text class="d-note" x="190" y="80">It turns into</text>
+  </g>
+  <g class="m-in t3">
+    <text class="d-mono" x="20" y="114">password</text>
+    <text class="d-mono" x="190" y="114">0cb1a903</text>
+    <text class="d-note" x="380" y="114" text-anchor="end">no</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-mono" x="20" y="152">summer2026</text>
+    <text class="d-mono" x="190" y="152">4bb27729</text>
+    <text class="d-note" x="380" y="152" text-anchor="end">no</text>
+  </g>
+  <g class="m-in t7">
+    <text class="d-mono" x="20" y="190">Summer2026</text>
+    <text class="d-mono" x="190" y="190">c4eb649c</text>
+    <text class="d-note" x="380" y="190" text-anchor="end">no</text>
+  </g>
+  <g class="m-in t9">
+    <rect class="d-box-bad" x="5" y="206" width="390" height="34" rx="8" />
+    <text class="d-mono" x="20" y="228">Summer2026!</text>
+    <text class="d-mono" x="190" y="228">1d5b33c5</text>
+    <text class="d-bad" x="380" y="228" text-anchor="end">It fits</text>
+  </g>
+</svg>
