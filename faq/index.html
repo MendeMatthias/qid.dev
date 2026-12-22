@@ -180,7 +180,7 @@
       "name": "Is my crypto at risk from quantum computers today?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not today. No quantum computer exists that can do it. The risk is later: once one can work out a private key from a public key, as it could for the elliptic-curve keys of Bitcoin, Solana and Ethereum, coins behind a known public key can be taken, even if they have not moved for years. Keys on the post-quantum standards survive that. The chains have to upgrade too: of the wallets a qID carries, only the BTX wallet is post-quantum today. A broken classic key does not lead back to the 24 words or to the post-quantum keys. One example of a chain that is moving: the Solana Foundation said on 3 December 2026 that its developers target 31 March 2027 for post-quantum asset security on mainnet, through recovery keys. Source. Technical detail: paper, section 10.2 and 10.3."
+        "text": "Not today. No quantum computer exists that can do it. The risk is later: once one can work out a private key from a public key, as it could for the elliptic-curve keys of Bitcoin, Solana and Ethereum, coins behind a known public key can be taken, even if they have not moved for years. Keys on the post-quantum standards survive that. The chains have to upgrade too: of the wallets a qID carries, only the BTX wallet is post-quantum today. A broken classic key does not lead back to the 24 words or to the post-quantum keys. One example of a chain that is moving: the Solana Foundation said on 17 December 2026 that its developers now target February 2027, not 31 March, for post-quantum signatures on mainnet, starting with ML-DSA-44. Source. Technical detail: paper, section 10.2 and 10.3."
       }
     },
     {
@@ -493,7 +493,7 @@ The section numbers under the answers point into it.</p>
     <article class="item" id="crypto-at-risk">
       <h3>Is my crypto at risk from quantum computers today?</h3>
       <p>Not today. No quantum computer exists that can do it. The risk is later: once one can work out a private key from a public key, as it could for the elliptic-curve keys of Bitcoin, Solana and Ethereum, coins behind a known public key can be taken, even if they have not moved for years. Keys on the post-quantum standards survive that. The chains have to upgrade too: of the wallets a qID carries, only the BTX wallet is post-quantum today.</p>
-      <p class="more">A broken classic key does not lead back to the 24 words or to the post-quantum keys. One example of a chain that is moving: the Solana Foundation said on 3 December 2026 that its developers target 31 March 2027 for post-quantum asset security on mainnet, through recovery keys. <a href="https://solana.com/news/solana-is-going-post-quantum" target="_blank" rel="noopener">Source</a>. Technical detail: <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper, section 10.2 and 10.3</a>.</p>
+      <p class="more">A broken classic key does not lead back to the 24 words or to the post-quantum keys. One example of a chain that is moving: the Solana Foundation said on 17 December 2026 that its developers now target February 2027, not 31 March, for post-quantum signatures on mainnet, starting with ML-DSA-44. <a href="https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus" target="_blank" rel="noopener">Source</a>. Technical detail: <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper, section 10.2 and 10.3</a>.</p>
     </article>
     <article class="item" id="which-wallets">
       <h3>Which wallets of a qID are post-quantum today?</h3>
@@ -544,7 +544,7 @@ The section numbers under the answers point into it.</p>
   </div>
 </section>
 
-<p class="honest"><b>The honest claim:</b> none of our own attack tests has broken qID so far, and an
+<p class="honest"><b>The honest claim:</b> our own attack tests found real faults in earlier versions, and those are fixed. None has broken the released core 0.8.0 so far, and an
 external audit of the 0.7 code and Lucasan&rsquo;s Mythos audits of the 0.8.0 code have no finding open. That is a good sign, not a proof. The independent
 human audit is the proof, and it has not happened yet. We never say &ldquo;unbreakable&rdquo;.</p>
 

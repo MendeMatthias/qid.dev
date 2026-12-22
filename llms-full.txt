@@ -178,7 +178,8 @@ migration check.
    set-ups on 20 and 21 Dec 2026 (see "Core 0.8.0" above). Next: the independent human audit, pending for 0.6.2, 0.7
    and 0.8.0.
 5. Until the human audit is done, nobody should treat qID as audited for real money.
-6. None of our own attack tests has broken qID so far. That is a good sign, not a proof. The
+6. Our own attack tests found real faults in earlier versions, and those are fixed. None has broken the
+   released core 0.8.0 so far. That is a good sign, not a proof. The
    independent human audit is the proof, and it has not happened yet.
 
 ## qID Login (passkey sign-in)
@@ -340,8 +341,8 @@ proof-of-work change, and the day the network halted and recovered.
 qID treats self-custody and self-sovereignty as human rights, and treats defending them in the
 quantum age as an engineering duty rather than a product feature. It makes honest claims: built
 on the NIST post-quantum standards; core 0.8.0 released on 20 December, after six Fable audit
-rounds and Lucasan's Mythos audits, and live in qID Login with the same ML-DSA-44 sign-in as before; the independent human audit still to come. None of our own attack tests has broken
-it so far; the independent human audit is the proof. It does not claim to be "unhackable" or "the most secure".
+rounds and Lucasan's Mythos audits, and live in qID Login with the same ML-DSA-44 sign-in as before; the independent human audit still to come. Our own attack tests found real faults in
+earlier versions, and those are fixed. None has broken the released core 0.8.0 so far; the independent human audit is the proof. It does not claim to be "unhackable" or "the most secure".
 
 ---
 
