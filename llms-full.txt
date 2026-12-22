@@ -2573,7 +2573,7 @@ built from.
 | **PQ Wallet for BTX 2.0.0** | 0.7.1, since 10 December | 0.8.0 | Shared wallets are being built, on a branch of their own |
 | **bonuz app 4.7.0** | 0.7.1, since 17 December | 0.8.0, since 22 December | |
 | **EasyBTX 0.32.2** (Mac), **0.32.3** (Linux, Windows) | A copy of 2 June 2026, older than release 0.4.1 | 0.8.0, since 22 December | |
-| **qID Connect 1.7.2** | None | None | It has its own small verifier for the `login-v1` format (§5.1). Version 1.8.0 is on the main branch since 22 December and not published yet |
+| **qID Connect 1.7.2** | None | None | It has its own small verifier for the `login-v1` format (§5.1). Version 1.8.0 was merged into its main branch on 22 December |
 
 Before each move the old and the new core are compared on test seeds. No key and no address changed in
 any of the moves to 0.8.0.
