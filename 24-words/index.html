@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Your 24 words are not the point | qID</title>
-<meta name="description" content="Why qID is not safer because of its 24 words: what a password login gets wrong, what a site stores instead, what a stolen seed still means, and what post-quantum signatures do and do not protect against." />
+<title>Your 24 words are not the point: post-quantum login | qID</title>
+<meta name="description" content="qID is not safer because of its 24 words. What changes is the signature behind your keys, what a website stores, and what a stolen seed still means." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta property="og:title" content="Your 24 words are not the point" />
 <meta property="og:description" content="A wallet is only as safe as its signature scheme. What qID changes, what the seed still means, and what post-quantum does not protect against." />
@@ -34,12 +34,20 @@
   "description": "Why qID is not safer because of its 24 words: what a password login gets wrong, what a site stores instead, what a stolen seed still means, and what post-quantum signatures do and do not protect against.",
   "url": "https://qid.dev/24-words/",
   "inLanguage": "en",
+  "image": ["https://qid.dev/24-words/img/film-seed.jpg", "https://qid.dev/og/og-faq.jpg"],
   "datePublished": "2026-12-09",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-22",
+  "mainEntityOfPage": "https://qid.dev/24-words/",
   "author": {
     "@type": "Organization",
     "name": "qID",
     "url": "https://qid.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "qID",
+    "url": "https://qid.dev/",
+    "logo": { "@type": "ImageObject", "url": "https://qid.dev/icon-512.png", "width": 512, "height": 512 }
   },
   "isPartOf": {
     "@id": "https://qid.dev/#website"
@@ -167,6 +175,16 @@
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/qid.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "qID", "item": "https://qid.dev/"},
+    {"@type": "ListItem", "position": 2, "name": "Your 24 words are not the point", "item": "https://qid.dev/24-words/"}
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -187,7 +205,7 @@
 <main>
 <div class="wrap">
 
-<p class="kicker">9 December 2026 · 6 minute read</p>
+<p class="kicker">9 December 2026, updated 22 December · 6 minute read</p>
 <h1>Your 24 words are not the point</h1>
 <p class="summary">qID is not safer because of its 24 words. They are the same backup any wallet has.
 What changes is the signature scheme behind the keys, and what a website has to store about you.</p>
@@ -221,7 +239,7 @@ What changes is the signature scheme behind the keys, and what a website has to 
   <p>A site keeps only public data about you: your id, a public key and a few counters. A thief who copies that database gets nothing that can sign in. Each sign-in is a signature over a fresh question and the site&rsquo;s own address, and it works once. A proof that was recorded or phished is useless anywhere else.</p>
   <figure><img src="/24-words/img/film-fingerprint.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A phone with a fingerprint on the left and a gate with a check mark on the right, joined by a beam. Three steps: a fresh question, your key signs the answer, the service checks it." /><figcaption>From the film: the site asks a fresh question, your key signs the answer, and the site checks it. The site keeps nothing that can sign you in.</figcaption></figure>
   <p>Day to day you see none of this. You sign in with a passkey and your fingerprint. The passkey answers only to the real login domain, which the browser checks, so a look-alike page cannot use it.</p>
-  <p>The second change is the signature scheme. Passkeys and most wallets sign with elliptic curves. qID signs with the NIST post-quantum standards. Live today, the sign-in key is ML-DSA-44 (FIPS 204), a lattice method, under a hash-based root (SLH-DSA, FIPS 205), and a sign-in is only as strong as the weaker of the two. Core 0.7.0, released on 8 December 2026, makes the sign-in hash-based too, and so does core 0.8.0, the current release since 20 December. qID Login runs core 0.7.1 since 9 December, but it still signs in with the same ML-DSA-44 key: the hash-based sign-in is not switched on yet.</p>
+  <p>The second change is the signature scheme. Most passkeys and most wallets sign with elliptic curves. Post-quantum passkeys now exist too, and <a href="/faq/#passkey">the questions page</a> says how qID differs from them. qID signs with the NIST post-quantum standards. Live today, the sign-in key is ML-DSA-44 (FIPS 204), a lattice method, under a hash-based root (SLH-DSA, FIPS 205), and a sign-in is only as strong as the weaker of the two. Core 0.8.0, the current release since 20 December 2026, can make the sign-in hash-based too, as core 0.7.0 could. qID Login runs core 0.8.0 since the same day, but it still signs in with the same ML-DSA-44 key: the hash-based sign-in is not switched on yet.</p>
 </section>
 
 <section id="seed" aria-labelledby="seed-h">
@@ -243,7 +261,7 @@ What changes is the signature scheme behind the keys, and what a website has to 
   <h2 id="cold-or-hot-h">Cold or hot?</h2>
   <p>Hot in daily use, with a cold backup.</p>
   <p>When you sign in, your passkey makes the seed on your online device, and the keys are built in the login page for that moment. qID stores no seed, in the browser or on any server. The 24 words can stay offline on paper.</p>
-  <p>A seed is only cold if it was never on an online device, and a seed that comes from a synced passkey is not. For value that should stay cold, core 0.7.0 and core 0.8.0 have vault addresses with hash-based keys only, and 0.8.0 adds shared wallets that need, for example, 2 of 3 people to agree. qID Login runs core 0.7.1 since 9 December, but it builds no wallet keys, so it has no vaults.</p>
+  <p>A seed is only cold if it was never on an online device, and a seed that comes from a synced passkey is not. For value that should stay cold, core 0.7.0 and core 0.8.0 have vault addresses with hash-based keys only, and 0.8.0 adds shared wallets that need, for example, 2 of 3 people to agree. Both are in the core and in no live product yet. qID Login runs core 0.8.0 since 20 December, but it builds no wallet keys, so it has no vaults.</p>
 </section>
 
 <section id="quantum" aria-labelledby="quantum-h">
@@ -307,6 +325,7 @@ What changes is the signature scheme behind the keys, and what a website has to 
       <a href="/faq/">Questions</a>
       <a href="/for/">Who can use it</a>
       <a href="/#work-with-us">Work with us</a>
+      <a href="/connect/how/" target="_blank" rel="noopener">How to connect</a>
       <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
       <a href="/history/">Timeline</a>
       <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
