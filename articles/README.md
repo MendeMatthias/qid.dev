@@ -13,12 +13,14 @@ Do not edit an `index.html` in here by hand: the next run writes over it.
    macOS for the last step. Look at the picture.
 4. `node articles/build.mjs` writes the page and everything around it. It stops and says what is
    wrong if something is missing.
-5. `node tools/build-headers.mjs` adds the page to the security headers. The `check` run fails
-   without it.
-6. Open a pull request. A merge to `main` is live in about a minute, so merge on the day in `date:`.
+5. Open a pull request. A merge to `main` is live in about a minute, so merge on the day in `date:`.
 
 To change an article, edit `article.md`, set `updated:` (and `checked:` if you read the sources
-again), then do steps 4 and 5. `node articles/build.mjs --check` tells you if a page is out of date.
+again), then do step 4. `node articles/build.mjs --check` tells you if a page is out of date, and the
+`check` run fails if one is.
+
+The security headers need no step: everything under `/articles/` shares one rule in `_headers`. That
+rule allows no inline script or style here, so scripts go in `article.js` and styles in `article.css`.
 
 ## The settings at the top
 

@@ -7,7 +7,6 @@
 //                                         article entries in sitemap.xml and llms.txt
 //   node articles/build.mjs --check       change nothing, fail if any of those is out of date
 //
-// After a new page: node tools/build-headers.mjs
 // No dependencies. Needs Node 18 or newer.
 
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -537,7 +536,6 @@ function build(checkOnly) {
   console.log(old.length || leftover.length ? `Written: ${[...old, ...leftover].join(", ")}` : "Nothing changed.");
   const today = new Date().toISOString().slice(0, 10);
   for (const a of own) if (a.date > today) console.log(`Note: ${a.slug} is dated ${a.date}. Do not merge it before that day, or change the date.`);
-  if (old.some((p) => p.endsWith(".html"))) console.log("Next: node tools/build-headers.mjs");
 }
 
 function start(slug) {

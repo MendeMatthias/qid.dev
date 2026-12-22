@@ -10,6 +10,9 @@
 // or the browser will refuse the edited block. The check in .github/workflows/check.yml fails
 // the push if you forget.
 //
+// Pages in a folder listed in ONE_RULE share one policy instead. They may hold no inline code,
+// and a new page there changes nothing in _headers.
+//
 // No dependencies. Needs Node 18 or newer.
 
 import { createHash } from "node:crypto";
@@ -72,6 +75,15 @@ const EXTRA = {
   "/connect/": { "style-src": ["'self'", "'unsafe-inline'"] },
 };
 
+// Folders whose pages, and everything else in them, share one rule. The articles grow by a page
+// every other day, and with a rule each they would use up MAX_RULES. The key is the rule and the
+// value says how to repair a page with inline code, which stops this tool.
+// Cloudflare joins the headers of all rules that match an address, and a browser then holds the
+// page to every policy it gets. So nothing below such a folder may have a rule of its own.
+const ONE_RULE = {
+  "/articles/*": "Article pages are made by articles/build.mjs: put scripts in articles/article.js and styles in articles/article.css.",
+};
+
 const sha = (text) => "'sha256-" + createHash("sha256").update(text, "utf8").digest("base64") + "'";
 
 // The HTML parser turns CRLF into LF before a browser hashes a block, so do the same.
@@ -97,7 +109,7 @@ function urlOf(file) {
   return rel.slice(0, -".html".length);
 }
 
-function inlineHashes(html) {
+function inlineHashes(url, html) {
   const scripts = new Set(), styles = new Set(), attrs = new Set();
   for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     const tag = m[1];
@@ -112,14 +124,19 @@ function inlineHashes(html) {
   const markup = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
   for (const m of markup.matchAll(/\sstyle\s*=\s*"([^"]*)"/gi)) attrs.add(sha(decodeAttr(m[1])));
   for (const m of markup.matchAll(/\sstyle\s*=\s*'([^']*)'/gi)) attrs.add(sha(decodeAttr(m[1])));
-  if (/\son[a-z]+\s*=\s*["']/i.test(markup)) throw new Error("inline event handler (onclick=...) found: move it into a script");
+  if (/\son[a-z]+\s*=\s*["']/i.test(markup)) throw new Error(`${url} has an inline event handler (onclick=...): move it into a script`);
   return { scripts: [...scripts].sort(), styles: [...styles].sort(), attrs: [...attrs].sort() };
 }
 
-function policyFor(url, html) {
+// What a page has inline, in words, or "" for a page without inline code.
+function inlineCode({ scripts, styles, attrs }) {
+  return [[scripts, "<script>"], [styles, "<style>"], [attrs, 'style=""']]
+    .filter(([found]) => found.length).map(([, name]) => name).join(", ");
+}
+
+function policyFor(url, { scripts, styles, attrs }) {
   const p = structuredClone(BASE);
   Object.assign(p, structuredClone(EXTRA[url] || {}));
-  const { scripts, styles, attrs } = inlineHashes(html);
   p["script-src"].push(...scripts);
   if (!p["style-src"].includes("'unsafe-inline'")) {
     p["style-src"].push(...styles);
@@ -129,11 +146,15 @@ function policyFor(url, html) {
 }
 
 function build() {
-  const pages = htmlFiles(ROOT).map((file) => ({ url: urlOf(file), html: lf(readFileSync(file, "utf8")) }));
+  const pages = htmlFiles(ROOT).map((file) => {
+    const url = urlOf(file);
+    return { url, inline: inlineHashes(url, lf(readFileSync(file, "utf8"))) };
+  });
   // Each page carries its own policy and the catch-all rule carries none. Cloudflare applies
   // the rules in alphabetical order, not file order, so "/" runs before "/*": a policy on "/*"
   // could not be taken off the front page again and the page would be held to both.
-  // So the not-found page, PDFs and other files are sent without a policy.
+  // So PDFs and other files outside the ONE_RULE folders are sent without a policy, and so is the
+  // not-found page, unless the unknown address is in such a folder.
   const lines = [
     "# Made by tools/build-headers.mjs. Do not edit by hand: run that tool after changing",
     "# an inline script, an inline style or a style attribute on any page.",
@@ -145,9 +166,21 @@ function build() {
   for (const [path, headers] of Object.entries(SHARED)) {
     lines.push(path, ...headers.map(([k, v]) => `  ${k}: ${v}`), "");
   }
-  for (const { url, html } of pages.sort((a, b) => (a.url < b.url ? -1 : 1))) {
-    if (url === "/404") continue; // served for unknown addresses, which no rule can list
-    lines.push(url, `  Content-Security-Policy: ${policyFor(url, html)}`, "");
+  // A rule goes by the address asked for, so /articles/* is also sent with the not-found page when
+  // an article address is mistyped. That page has an inline style: the shared policy lists it.
+  const notFound = pages.find((p) => p.url === "/404");
+  if (!notFound) throw new Error("404.html is missing: wrangler.jsonc serves it for unknown addresses");
+  const folderOf = (url) => Object.keys(ONE_RULE).find((rule) => url.startsWith(rule.slice(0, -1)));
+  const wrong = pages.filter((p) => folderOf(p.url) && inlineCode(p.inline));
+  if (wrong.length) {
+    throw new Error(wrong.map((p) => `${p.url} has inline code (${inlineCode(p.inline)}), but all pages under ${folderOf(p.url)} share one policy that allows none. ${ONE_RULE[folderOf(p.url)]}`).join("\n"));
+  }
+  const rulesWithPolicy = [
+    ...pages.filter((p) => p.url !== "/404" && !folderOf(p.url)), // no rule can list the unknown addresses
+    ...Object.keys(ONE_RULE).map((rule) => ({ url: rule, inline: notFound.inline })),
+  ];
+  for (const { url, inline } of rulesWithPolicy.sort((a, b) => (a.url < b.url ? -1 : 1))) {
+    lines.push(url, `  Content-Security-Policy: ${policyFor(url, inline)}`, "");
   }
   const tooLong = lines.filter((l) => l.length > MAX_LINE);
   if (tooLong.length) throw new Error(`a line is over ${MAX_LINE} characters, which Cloudflare refuses: ${tooLong[0].slice(0, 80)}...`);
@@ -156,7 +189,13 @@ function build() {
   return lines.join("\n");
 }
 
-const text = build();
+let text;
+try {
+  text = build();
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}
 if (process.argv.includes("--check")) {
   const have = existsSync(OUT) ? lf(readFileSync(OUT, "utf8")) : "";
   if (have !== text) {
