@@ -34,8 +34,9 @@ const longDate = (iso) =>
 // ---------- the text of an article ----------
 
 // A small part of Markdown, on purpose: headings, paragraphs, lists, tables, one picture per
-// line, **bold**, `code` and [links](address). Anything else stops the build with a message,
-// so a typing mistake cannot reach the site as broken text.
+// line, samples between ``` lines, "> " for the one thing to remember, **bold**, `code` and
+// [links](address). Anything else stops the build with a message, so a typing mistake cannot
+// reach the site as broken text.
 function inline(text) {
   return esc(text)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
@@ -45,8 +46,9 @@ function inline(text) {
       const away = href.startsWith("https://") || href.endsWith(".pdf");
       return `<a href="${href}"${away ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
     })
-    // Names with a hyphen stay on one line. Tags are skipped, so an address is never touched.
-    .replace(/<[^>]+>|\b(?:P-\d{3}|Q-Day|ML-DSA(?:-\d\d)?|SLH-DSA)\b/g, (m) => (m.startsWith("<") ? m : `<span class="nb">${m}</span>`));
+    // Names with a hyphen and numbers such as 500 000 stay on one line. Tags are skipped, so an
+    // address is never touched.
+    .replace(/<[^>]+>|\b(?:P-\d{3}|Q-Day|ML-DSA(?:-\d\d)?|SLH-DSA|\d{1,3}(?: \d{3})+)\b/g, (m) => (m.startsWith("<") ? m : `<span class="nb">${m}</span>`));
 }
 
 function jpegSize(buf, name) {
@@ -71,7 +73,9 @@ function picture(slug, alt, file, caption) {
     const { width, height } = jpegSize(readFileSync(path), file);
     html = `<img src="/articles/${slug}/${file}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(alt)}" />`;
   } else throw new Error(`pictures are .svg or .jpg: ${file}`);
-  return `<figure>${html}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+  // m-* classes move, see "Motion" in article.css. article.js starts them when they are in view.
+  const moves = /class="[^"]*\bm-/.test(html) ? ' class="moves"' : "";
+  return `<figure${moves}>${html}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
 }
 
 function block(slug, lines) {
@@ -83,6 +87,13 @@ function block(slug, lines) {
     if (!m || lines.length > 1) throw new Error(`a picture is written ![description](file.svg "caption"): ${first}`);
     return picture(slug, m[1], m[2], m[3]);
   }
+  if (first.startsWith("```")) {
+    const label = first.slice(3).trim();
+    if (!label || lines.length < 3 || lines.at(-1) !== "```") throw new Error(`a sample is \`\`\` and its title, the lines without an empty one, and \`\`\`: ${first}`);
+    // tabindex: long lines scroll inside the box, so it must be reachable with the keyboard.
+    return `<figure class="sample"><figcaption>${inline(label)}</figcaption><pre tabindex="0"><code>${esc(lines.slice(1, -1).join("\n"))}</code></pre></figure>`;
+  }
+  if (all(/^> /)) return `<p class="remember">${inline(lines.map((l) => l.slice(2)).join(" "))}</p>`;
   if (all(/^- /)) return `<ul>\n${lines.map((l) => `  <li>${inline(l.slice(2))}</li>`).join("\n")}\n</ul>`;
   if (all(/^\d+\. /)) return `<ol>\n${lines.map((l) => `  <li>${inline(l.replace(/^\d+\. /, ""))}</li>`).join("\n")}\n</ol>`;
   if (all(/^\|.*\|$/)) {
@@ -92,7 +103,7 @@ function block(slug, lines) {
     const head = rows[0].map((c) => `<th scope="col">${inline(c)}</th>`).join("");
     const body = rows.slice(2).map((r) => `<tr><th scope="row">${inline(r[0])}</th>${r.slice(1).map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`);
     // tabindex: a box that scrolls sideways must be reachable with the keyboard.
-    return `<div class="table" role="region" aria-label="Table: ${esc(rows[0].filter(Boolean).join(", "))}" tabindex="0"><table>\n<thead><tr>${head}</tr></thead>\n<tbody>\n${body.join("\n")}\n</tbody>\n</table></div>`;
+    return `<div class="table${rows[0].length > 3 ? " many" : ""}" role="region" aria-label="Table: ${esc(rows[0].filter(Boolean).join(", "))}" tabindex="0"><table>\n<thead><tr>${head}</tr></thead>\n<tbody>\n${body.join("\n")}\n</tbody>\n</table></div>`;
   }
   if (/^(#|>|\||!|- |\* |\d+\. |```|<)/.test(first)) throw new Error(`not understood: ${first}`);
   return `<p>${inline(lines.join(" "))}</p>`;
@@ -126,7 +137,7 @@ function parse(slug) {
   a.related = take("Read next");
   a.sources = take("Sources");
 
-  const words = [a.summary, ...a.sections.flatMap((s) => [s.heading, ...s.blocks.flat()])].join(" ").split(/\s+/).length;
+  const words = [a.summary, a.qid, ...a.sections.flatMap((s) => [s.heading, ...s.blocks.flat()])].join(" ").split(/\s+/).length;
   a.words = words;
   a.minutes = Math.max(1, Math.round(words / 200));
   check(a, source);
@@ -137,7 +148,7 @@ function parse(slug) {
 
 function check(a, source) {
   const wrong = [];
-  for (const name of ["title", "seo_title", "description", "summary", "date", "updated", "checked", "card_title", "card_text"])
+  for (const name of ["title", "seo_title", "description", "summary", "qid", "date", "updated", "checked", "card_title", "card_text"])
     if (!a[name]) wrong.push(`the setting ${name}: is missing`);
   if (wrong.length === 0) {
     if (a.seo_title.length > 60) wrong.push(`seo_title is ${a.seo_title.length} characters, search results cut it after 60`);
@@ -151,6 +162,7 @@ function check(a, source) {
   if (a.sources.some((s) => !/\]\((https:\/\/|\/)/.test(s))) wrong.push("every source needs a link");
   const ids = a.sections.map((s) => s.id);
   if (new Set(ids).size !== ids.length) wrong.push("two sections have the same heading");
+  for (const [, id] of source.matchAll(/\]\(#([^)\s]+)\)/g)) if (!ids.includes(id)) wrong.push(`there is no part #${id} on the page`);
   // The honest limits are part of every article: what qID does not do, and the missing audit.
   if (!/independent human audit/i.test(source)) wrong.push('the sentence about the independent human audit is missing');
   const card = join(HERE, a.slug, "card.jpg");
@@ -293,6 +305,13 @@ ${crumbs(a.title.split("?")[0].split(":")[0] + (a.title.includes("?") ? "?" : ""
 <p class="kicker"><time datetime="${a.date}">${longDate(a.date)}</time> · ${a.minutes} minute read${changed}</p>
 <h1>${esc(a.title)}</h1>
 <p class="summary">${inline(a.summary)}</p>
+<p class="answer"><b>What qID does about it.</b> ${inline(a.qid)}</p>
+
+<details class="toc"><summary>In this article</summary>
+<ul>
+${a.sections.map((s) => `  <li><a href="#${s.id}">${inline(s.heading)}</a></li>`).join("\n")}
+</ul>
+</details>
 
 <div class="prose">
 
@@ -531,6 +550,7 @@ title: TODO the question, as people search for it
 seo_title: TODO at most 60 characters | qID
 description: TODO 70 to 160 characters, for search results and share cards.
 summary: TODO the answer in two or three sentences. It stands alone at the top of the page.
+qid: TODO what qID does about it, as strong as it is true. [How it works, and what it does not cover](#how-qid-helps)
 date: ${today}
 updated: ${today}
 checked: ${today}
@@ -541,7 +561,7 @@ card_text: TODO one line under it.
 
 TODO text.
 
-## Where qID fits
+## How qID helps
 
 TODO what qID does here, and what it does not do. The independent human audit has not happened yet.
 

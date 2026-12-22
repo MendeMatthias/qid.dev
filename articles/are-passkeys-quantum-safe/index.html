@@ -47,7 +47,7 @@
       "inLanguage": "en",
       "datePublished": "2026-12-22",
       "dateModified": "2026-12-22",
-      "wordCount": 1427,
+      "wordCount": 1998,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -78,14 +78,17 @@
         "https://www.yubico.com/pqc-beta-program/",
         "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html",
         "https://www.w3.org/TR/webauthn-3/",
+        "https://cirg.org/statements/1",
+        "https://github.com/anthropics/formal-math/tree/main/lattices",
+        "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
         "https://csrc.nist.gov/pubs/fips/204/final",
         "https://csrc.nist.gov/pubs/fips/205/final",
+        "https://nodejs.org/docs/latest-v24.x/api/crypto.html",
         "https://www.rfc-editor.org/rfc/rfc9964.html",
         "https://support.apple.com/guide/security/secb-keychain-syncing-sec0a319b35f/web",
         "https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web",
         "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
         "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
-        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
         "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
       ]
     },
@@ -143,9 +146,24 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Are passkeys quantum safe?</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 7 minute read</p>
+<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 10 minute read</p>
 <h1>Are passkeys quantum safe? Which ones are, and what is left</h1>
 <p class="summary">Most passkeys are not quantum safe yet. They are safe today, because no known quantum computer can break them, but they are signed with an elliptic curve that a large one could break. Post-quantum passkeys exist too, but they work only where both your password manager and the website support them.</p>
+<p class="answer"><b>What qID does about it.</b> qID gives you a post-quantum sign-in today, even if your device can only make a classic passkey. You open it with the passkey you have, and qID signs with the new math. <a href="#how-qid-gets-you-there-without-waiting">How it does that, and what it does not cover</a></p>
+
+<details class="toc"><summary>In this article</summary>
+<ul>
+  <li><a href="#are-passkeys-safe-today">Are passkeys safe today?</a></li>
+  <li><a href="#why-most-passkeys-are-not-quantum-safe">Why most passkeys are not quantum safe</a></li>
+  <li><a href="#what-a-post-quantum-passkey-looks-like">What a post-quantum passkey looks like</a></li>
+  <li><a href="#which-passkeys-are-quantum-safe">Which passkeys are quantum safe?</a></li>
+  <li><a href="#how-to-tell-what-you-have">How to tell what you have</a></li>
+  <li><a href="#what-is-left-even-with-a-post-quantum-passkey">What is left, even with a post-quantum passkey</a></li>
+  <li><a href="#can-the-new-math-break-too">Can the new math break too?</a></li>
+  <li><a href="#what-to-do-now">What to do now</a></li>
+  <li><a href="#how-qid-gets-you-there-without-waiting">How qID gets you there without waiting</a></li>
+</ul>
+</details>
 
 <div class="prose">
 
@@ -157,14 +175,45 @@
 
 <section id="why-most-passkeys-are-not-quantum-safe" aria-labelledby="why-most-passkeys-are-not-quantum-safe-h">
 <h2 id="why-most-passkeys-are-not-quantum-safe-h">Why most passkeys are not quantum safe</h2>
-<p>A passkey is a pair of keys and a way to sign. The way to sign has a name, and for most passkeys it is ES256. That means the elliptic curve <span class="nb">P-256</span>. Dashlane, a password manager, says that most passkeys use this curve today. In the public support table of the passkey community, every manager on the list supports ES256.</p>
-<p>A large quantum computer could work out the private key from the public key on that curve. The website holds the public key. So after <span class="nb">Q-Day</span>, whoever has the public key could sign in as you.</p>
-<p>This is a weakness of the curve, not of the passkey idea. The passkey standard does not prescribe one way to sign. A new one can be plugged in, and that has started.</p>
+<p>A passkey is a pair of keys and a way to sign. The private key signs, and only you have it. The public key checks, and the website has it.</p>
+<p>The way to sign has a name, and for most passkeys it is ES256. That means the elliptic curve <span class="nb">P-256</span>. Dashlane, a password manager, says that most passkeys use this curve today. In the public support table of the passkey community, every manager on the list supports ES256.</p>
+<p>A large quantum computer could work out the private key from the public key on that curve. So after <span class="nb">Q-Day</span>, whoever has the public key could sign in as you. <a href="/articles/what-is-q-day/#how-a-quantum-computer-gets-through">Here is how that works, with numbers you can check</a>.</p>
+<p class="remember">This is a weakness of the curve, not of the passkey idea. Change the math, and the same passkey idea holds.</p>
+<p>The passkey standard does not prescribe one way to sign. A new one can be plugged in, and that has started.</p>
+</section>
+
+<section id="what-a-post-quantum-passkey-looks-like" aria-labelledby="what-a-post-quantum-passkey-looks-like-h">
+<h2 id="what-a-post-quantum-passkey-looks-like-h">What a post-quantum passkey looks like</h2>
+<p>You see no difference. You touch the sensor, and you are in. Underneath, the elliptic curve is replaced by <span class="nb">ML-DSA</span>, the signature standard NIST published in August 2024. Its keys rest on a puzzle with grids of numbers, called lattices, and not on a curve.</p>
+<p>The new keys and signatures are larger. That is the price.</p>
+<figure class="moves"><svg role="img" aria-label="Bars. Public key: ES256 64 bytes, ML-DSA-44 1 312 bytes. Signature: ES256 64 bytes, ML-DSA-44 2 420 bytes." viewBox="0 0 400 182" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-text" x="5" y="18">Public key, in bytes</text>
+  <text class="d-note" x="5" y="44">ES256</text>
+  <path class="d-bar-old m-grow t1" d="M98 30h2.5q4 0 4 4v10q0 4-4 4h-2.5z" />
+  <text class="d-text m-in t2" x="112.47933884297521" y="45">64</text>
+  <text class="d-note" x="5" y="70">ML-DSA-44</text>
+  <path class="d-bar m-grow t2" d="M98 56h128.8q4 0 4 4v10q0 4-4 4h-128.8z" />
+  <text class="d-text m-in t3" x="238.82644628099172" y="71">1 312</text>
+  <text class="d-text" x="5" y="114">Signature, in bytes</text>
+  <text class="d-note" x="5" y="140">ES256</text>
+  <path class="d-bar-old m-grow t4" d="M98 126h2.5q4 0 4 4v10q0 4-4 4h-2.5z" />
+  <text class="d-text m-in t5" x="112.47933884297521" y="141">64</text>
+  <text class="d-note" x="5" y="166">ML-DSA-44</text>
+  <path class="d-bar m-grow t5" d="M98 152h241.0q4 0 4 4v10q0 4-4 4h-241.0z" />
+  <text class="d-text m-in t6" x="351" y="167">2 420</text>
+</svg><figcaption>Sizes drawn to scale. A signature of <span class="nb">2 420</span> bytes is still far smaller than a small photo.</figcaption></figure>
+<p>If you write code, you can make such a signature yourself. This runs as it is with Node.js 24.6 or newer:</p>
+<figure class="sample"><figcaption>Save as try.mjs and run: node try.mjs</figcaption><pre tabindex="0"><code>import { generateKeyPairSync, sign, verify } from &quot;node:crypto&quot;;
+const { publicKey, privateKey } = generateKeyPairSync(&quot;ml-dsa-44&quot;);
+const question = Buffer.from(&quot;bank.example, question 4711&quot;);
+const signature = sign(null, question, privateKey);
+console.log(signature.length, verify(null, question, publicKey, signature));</code></pre></figure>
+<p>It prints <code>2420 true</code>: the length of the signature, and the result of the check. Change one letter of the question before the check, and it prints <code>false</code>.</p>
 </section>
 
 <section id="which-passkeys-are-quantum-safe" aria-labelledby="which-passkeys-are-quantum-safe-h">
 <h2 id="which-passkeys-are-quantum-safe-h">Which passkeys are quantum safe?</h2>
-<p>Those signed with <span class="nb">ML-DSA</span>, the signature standard NIST published in August 2024. Since May 2026 there is an internet standard (RFC 9964) for how <span class="nb">ML-DSA</span> keys are written down, which passkeys need. This is what we found on 22 December 2026.</p>
+<p>Those signed with <span class="nb">ML-DSA</span>. Since May 2026 there is an internet standard (RFC 9964) for how <span class="nb">ML-DSA</span> keys are written down, which passkeys need. This is what we found on 22 December 2026.</p>
 <div class="table" role="region" aria-label="Table: Who, Post-quantum passkeys, What to know" tabindex="0"><table>
 <thead><tr><th scope="col">Who</th><th scope="col">Post-quantum passkeys</th><th scope="col">What to know</th></tr></thead>
 <tbody>
@@ -178,7 +227,68 @@
 <tr><th scope="row">YubiKey</th><td>In a test program</td><td>The software on a YubiKey cannot be updated, so it will take a new key</td></tr>
 </tbody>
 </table></div>
-<p>Your password manager is only half of it. The website has to accept <span class="nb">ML-DSA</span> too. Appwrite, a platform that developers build apps on, turned this on for all apps in its cloud on 9 December 2026. It asks for a post-quantum passkey first and takes a classic one if your device cannot make it. That is a good way to do it, because nobody is locked out.</p>
+<p>Your password manager is only half of it. The website has to accept <span class="nb">ML-DSA</span> too.</p>
+<figure class="moves"><svg role="img" aria-label="Three rows. Manager and website both know ML-DSA: you get a post-quantum passkey. Only the manager knows it: you get a classic passkey. Only the website knows it: you get a classic passkey." viewBox="0 0 400 224" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-note" x="65" y="18" text-anchor="middle">Your manager</text>
+    <text class="d-note" x="200" y="18" text-anchor="middle">The website</text>
+    <text class="d-note" x="335" y="18" text-anchor="middle">You get</text>
+  </g>
+  <g class="m-from-left t2">
+    <rect class="d-box-new" x="5" y="30" width="120" height="54" rx="10" />
+    <text class="d-good" x="65" y="52.5" text-anchor="middle">ML-DSA</text>
+    <text class="d-good" x="65" y="71.5" text-anchor="middle">or ES256</text>
+  </g>
+  <g class="m-from-right t2">
+    <rect class="d-box-new" x="140" y="30" width="120" height="54" rx="10" />
+    <text class="d-good" x="200" y="52.5" text-anchor="middle">ML-DSA</text>
+    <text class="d-good" x="200" y="71.5" text-anchor="middle">or ES256</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M262 57H273M267 52l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="30" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="52.5" text-anchor="middle">a post-quantum</text>
+    <text class="d-good" x="335" y="71.5" text-anchor="middle">passkey</text>
+  </g>
+  <g class="m-from-left t5">
+    <rect class="d-box-new" x="5" y="96" width="120" height="54" rx="10" />
+    <text class="d-good" x="65" y="118.5" text-anchor="middle">ML-DSA</text>
+    <text class="d-good" x="65" y="137.5" text-anchor="middle">or ES256</text>
+  </g>
+  <g class="m-from-right t5">
+    <rect class="d-box" x="140" y="96" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="118.5" text-anchor="middle">only</text>
+    <text class="d-note" x="200" y="137.5" text-anchor="middle">ES256</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M262 123H273M267 118l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="96" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="118.5" text-anchor="middle">a classic</text>
+    <text class="d-bad" x="335" y="137.5" text-anchor="middle">passkey</text>
+  </g>
+  <g class="m-from-left t8">
+    <rect class="d-box" x="5" y="162" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="184.5" text-anchor="middle">only</text>
+    <text class="d-note" x="65" y="203.5" text-anchor="middle">ES256</text>
+  </g>
+  <g class="m-from-right t8">
+    <rect class="d-box-new" x="140" y="162" width="120" height="54" rx="10" />
+    <text class="d-good" x="200" y="184.5" text-anchor="middle">ML-DSA</text>
+    <text class="d-good" x="200" y="203.5" text-anchor="middle">or ES256</text>
+  </g>
+  <g class="m-from-left t9">
+    <path class="d-line" d="M262 189H273M267 184l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="162" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="184.5" text-anchor="middle">a classic</text>
+    <text class="d-bad" x="335" y="203.5" text-anchor="middle">passkey</text>
+  </g>
+</svg><figcaption>A new passkey needs both sides. If one is missing, you get the old kind.</figcaption></figure>
+<p>Appwrite, a platform that developers build apps on, turned this on for all apps in its cloud on 9 December 2026. It asks for a post-quantum passkey first and takes a classic one if your device cannot make it. That is a good way to do it, because nobody is locked out.</p>
+<p>This is what such a request looks like. The website sends a list with its favourite first, and your device takes the best one it knows:</p>
+<figure class="sample"><figcaption>What a website asks for, best choice first</figcaption><pre tabindex="0"><code>&quot;pubKeyCredParams&quot;: [
+  { &quot;type&quot;: &quot;public-key&quot;, &quot;alg&quot;: -48 },  // ML-DSA-44
+  { &quot;type&quot;: &quot;public-key&quot;, &quot;alg&quot;: -7 }    // ES256, classic
+]</code></pre></figure>
 </section>
 
 <section id="how-to-tell-what-you-have" aria-labelledby="how-to-tell-what-you-have-h">
@@ -186,7 +296,7 @@
 <p>Most apps do not show it. Two rules help.</p>
 <ol>
   <li><b>A passkey keeps the way of signing it was made with.</b> An update of your password manager does not change your old passkeys. For now it takes a new one. 1Password says it is working with the W3C and the FIDO Alliance on a way to update them without any work for you.</li>
-  <li><b>Both sides have to support it.</b> If the website does not ask for <span class="nb">ML-DSA</span>, you get a classic passkey, even from a manager that can do more.</li>
+  <li><b>Both sides have to support it.</b> If the website does not have <span class="nb">ML-DSA</span> on its list, you get a classic passkey, even from a manager that can do more.</li>
 </ol>
 <p>To test your own setup, 1Password points to <a href="https://webauthn.io" target="_blank" rel="noopener">webauthn.io</a>, a test page where you can choose <span class="nb">ML-DSA</span> in the advanced settings.</p>
 </section>
@@ -194,26 +304,36 @@
 <section id="what-is-left-even-with-a-post-quantum-passkey" aria-labelledby="what-is-left-even-with-a-post-quantum-passkey-h">
 <h2 id="what-is-left-even-with-a-post-quantum-passkey-h">What is left, even with a post-quantum passkey</h2>
 <p>The passkey is one part of the way between you and a website. The other parts do not change with it.</p>
-<figure><svg role="img" aria-label="A chain of five links. The account that syncs the passkey: classic at Apple. The passkey: post-quantum. The connection: ready where it is turned on. The certificate of the site: classic. The way back in: often just an email." viewBox="0 0 440 306" xmlns="http://www.w3.org/2000/svg">
-  <rect class="d-box-bad" x="10" y="6" width="420" height="46" rx="10" />
-  <text class="d-text" x="26" y="35">The account that syncs it</text>
-  <text class="d-bad" x="414" y="35" text-anchor="end">classic at Apple</text>
-  <path class="d-line" d="M220 52v14" />
-  <rect class="d-box-good" x="10" y="66" width="420" height="46" rx="10" />
-  <text class="d-text" x="26" y="95">The passkey</text>
-  <text class="d-good" x="414" y="95" text-anchor="end">post-quantum</text>
-  <path class="d-line" d="M220 112v14" />
-  <rect class="d-box" x="10" y="126" width="420" height="46" rx="10" />
-  <text class="d-text" x="26" y="155">The connection</text>
-  <text class="d-note" x="414" y="155" text-anchor="end">ready where it is turned on</text>
-  <path class="d-line" d="M220 172v14" />
-  <rect class="d-box-bad" x="10" y="186" width="420" height="46" rx="10" />
-  <text class="d-text" x="26" y="215">The site's certificate</text>
-  <text class="d-bad" x="414" y="215" text-anchor="end">classic</text>
-  <path class="d-line" d="M220 232v14" />
-  <rect class="d-box-bad" x="10" y="246" width="420" height="46" rx="10" />
-  <text class="d-text" x="26" y="275">The way back in</text>
-  <text class="d-bad" x="414" y="275" text-anchor="end">often just an email</text>
+<figure class="moves"><svg role="img" aria-label="A chain of five links. The account that syncs the passkey: classic at Apple. The passkey: post-quantum. The connection: ready where it is turned on. The certificate of the site: classic. The way back in: often just an email." viewBox="0 0 400 292" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-down t1">
+    <rect class="d-box-bad" x="5" y="2" width="390" height="44" rx="10" />
+    <text class="d-text" x="18" y="30">The account that syncs it</text>
+    <text class="d-bad" x="383" y="30" text-anchor="end">classic at Apple</text>
+  </g>
+  <g class="m-down t3">
+    <path class="d-line" d="M200 46v14" />
+    <rect class="d-box-good" x="5" y="62" width="390" height="44" rx="10" />
+    <text class="d-text" x="18" y="90">The passkey</text>
+    <text class="d-good" x="383" y="90" text-anchor="end">post-quantum</text>
+  </g>
+  <g class="m-down t5">
+    <path class="d-line" d="M200 106v14" />
+    <rect class="d-box" x="5" y="122" width="390" height="44" rx="10" />
+    <text class="d-text" x="18" y="150">The connection</text>
+    <text class="d-note" x="383" y="150" text-anchor="end">ready where turned on</text>
+  </g>
+  <g class="m-down t7">
+    <path class="d-line" d="M200 166v14" />
+    <rect class="d-box-bad" x="5" y="182" width="390" height="44" rx="10" />
+    <text class="d-text" x="18" y="210">The site's certificate</text>
+    <text class="d-bad" x="383" y="210" text-anchor="end">classic</text>
+  </g>
+  <g class="m-down t9">
+    <path class="d-line" d="M200 226v14" />
+    <rect class="d-box-bad" x="5" y="242" width="390" height="44" rx="10" />
+    <text class="d-text" x="18" y="270">The way back in</text>
+    <text class="d-bad" x="383" y="270" text-anchor="end">often just an email</text>
+  </g>
 </svg><figcaption>A new passkey changes one link. The others need their own care.</figcaption></figure>
 <ul>
   <li><b>Your old passkeys.</b> Every classic passkey that a site still accepts is still a way in. The new one helps fully only when the old one is gone.</li>
@@ -224,10 +344,11 @@
 <p>None of these is a reason to wait. They show that a post-quantum passkey is one step, and a good one.</p>
 </section>
 
-<section id="what-changed-in-december-2026" aria-labelledby="what-changed-in-december-2026-h">
-<h2 id="what-changed-in-december-2026-h">What changed in December 2026</h2>
-<p>On 2 December the NSA told the owners of US national security systems to move faster, and said that AI companies had reported discoveries that affect some cryptography in use. Its advisory tells them to look for elliptic curves other than <span class="nb">P-384</span> and <span class="nb">P-521</span>, so <span class="nb">P-256</span> is on that list. A day later Google said that Chrome plans to stop trusting public certificate authorities with <span class="nb">P-256</span> keys from 15 March 2027.</p>
-<p>That is about certificates and government systems, not about your passkeys. Dashlane writes that nobody has published an attack on <span class="nb">P-256</span>. The NSA, CISA and the White House cyber office say the new discoveries are not an immediate and widespread threat. Still, <span class="nb">P-256</span> is the curve under most passkeys, and the direction is clear.</p>
+<section id="can-the-new-math-break-too" aria-labelledby="can-the-new-math-break-too-h">
+<h2 id="can-the-new-math-break-too-h">Can the new math break too?</h2>
+<p>Nobody can prove that it never will. In November 2026 Anthropic published a new quantum attack on the kind of lattices that <span class="nb">ML-DSA</span> uses. The Cryptography Incident Review Group looked at it and says that it falls far short of breaking the standard, even at its smallest size. NIST says it remains confident in its standards.</p>
+<p>What the group recommends is worth keeping in mind for any login: keep moving to the new standards, combine methods that rest on different math, and be able to replace one quickly.</p>
+<p>The old curve is the weaker place by far. The same group says that the systems of today can be broken with far fewer quantum resources than this new attack needs. On 2 December the NSA told the owners of US national security systems to move faster, and to look for elliptic curves other than <span class="nb">P-384</span> and <span class="nb">P-521</span>. <span class="nb">P-256</span> is one of those. A day later Google said that Chrome plans to stop trusting public certificate authorities with <span class="nb">P-256</span> keys from 15 March 2027. That is about government systems and certificates, not about your passkeys, and Dashlane writes that nobody has published an attack on <span class="nb">P-256</span>. Still, it is the curve under most passkeys, and the direction is clear.</p>
 </section>
 
 <section id="what-to-do-now" aria-labelledby="what-to-do-now-h">
@@ -246,23 +367,66 @@
 </ul>
 </section>
 
-<section id="where-qid-fits" aria-labelledby="where-qid-fits-h">
-<h2 id="where-qid-fits-h">Where qID fits</h2>
-<p>If your password manager and the website both support <span class="nb">ML-DSA</span> passkeys, you have a post-quantum sign-in without qID. For that one job you do not need us. qID uses the same standard, <span class="nb">ML-DSA-44</span>, for its sign-in.</p>
-<p>What is different:</p>
-<ul>
-  <li><b>It does not wait for your password manager.</b> You open qID with the passkey you have, and qID signs with <span class="nb">ML-DSA</span> itself. A site that adds qID gets a post-quantum signature from people whose devices only make classic passkeys.</li>
-  <li><b>There is a second kind of math behind it.</b> The daily sign-in key is signed by a root key that uses <span class="nb">SLH-DSA</span>, which rests only on hash functions. If the math behind <span class="nb">ML-DSA</span> breaks one day, the sign-in is open until it moves to a new key, but the identity under it still stands.</li>
+<section id="how-qid-gets-you-there-without-waiting" aria-labelledby="how-qid-gets-you-there-without-waiting-h">
+<h2 id="how-qid-gets-you-there-without-waiting-h">How qID gets you there without waiting</h2>
+<p>A post-quantum passkey needs a password manager that can make one and a website that accepts it. With qID, only the website has to change.</p>
+<ol>
+  <li><b>You use the passkey you have.</b> A classic one is enough. It needs one extra feature, called PRF, which qID uses to make your seed.</li>
+  <li><b>qID signs with the new math.</b> The website gets a signature made with <span class="nb">ML-DSA-44</span>. For the website your sign-in is post-quantum, whatever your device can do.</li>
+  <li><b>A second kind of math stands behind it.</b> The daily key is signed by a root key that uses <span class="nb">SLH-DSA</span>, which rests only on hash functions. If lattices break one day, the root still stands, it signs a new daily key, and your account stays.</li>
   <li><b>You hold the way back.</b> 24 words bring the identity back without a provider.</li>
-</ul>
+</ol>
+<figure class="moves"><svg role="img" aria-label="From top to bottom. Your passkey or your 24 words make one seed. The seed makes a root key, SLH-DSA, which rests on hash functions. The root signs the daily key, ML-DSA-44, which rests on lattices, and can sign the next one if the first must go. The daily key signs you in to the websites you use. They know you by the root, so your account stays." viewBox="0 0 400 372" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <rect class="d-box" x="80" y="2" width="240" height="44" rx="10" />
+    <text class="d-note" x="200" y="29" text-anchor="middle">Your passkey, or your 24 words</text>
+  </g>
+  <g class="m-down t2">
+    <path class="d-line" d="M200 48V64M195 58l5 6 5-6" />
+    <rect class="d-box" x="140" y="66" width="120" height="40" rx="10" />
+    <text class="d-text" x="200" y="91" text-anchor="middle">One seed</text>
+  </g>
+  <g class="m-down t4">
+    <path class="d-line" d="M200 108V124M195 118l5 6 5-6" />
+    <rect class="d-box-good" x="80" y="126" width="240" height="56" rx="10" />
+    <text class="d-good" x="200" y="149.5" text-anchor="middle">Root key: SLH-DSA</text>
+    <text class="d-good" x="200" y="168.5" text-anchor="middle">rests on hash functions</text>
+  </g>
+  <g class="m-down t6">
+    <path class="d-line" d="M100 184V212M95 206l5 6 5-6" />
+    <text class="d-note" x="108" y="203">signs</text>
+    <rect class="d-box-good" x="5" y="214" width="190" height="56" rx="10" />
+    <text class="d-good" x="100" y="237.5" text-anchor="middle">Daily key: ML-DSA-44</text>
+    <text class="d-good" x="100" y="256.5" text-anchor="middle">rests on lattices</text>
+  </g>
+  <g class="m-down t11">
+    <path class="d-line" d="M300 184V212M295 206l5 6 5-6" />
+    <text class="d-note" x="308" y="203">can sign</text>
+    <rect class="d-box-new" x="205" y="214" width="190" height="56" rx="10" />
+    <text class="d-good" x="300" y="237.5" text-anchor="middle">The next daily key</text>
+    <text class="d-good" x="300" y="256.5" text-anchor="middle">if the first must go</text>
+  </g>
+  <g class="m-down t8">
+    <path class="d-line" d="M100 272V300M95 294l5 6 5-6" />
+    <text class="d-note" x="108" y="291">signs you in</text>
+    <rect class="d-box" x="5" y="302" width="390" height="60" rx="10" />
+    <text class="d-text" x="200" y="327" text-anchor="middle">The websites you use</text>
+    <text class="d-note" x="200" y="348" text-anchor="middle">They know you by the root, so your account stays</text>
+  </g>
+  <g class="m-down t12">
+    <path class="d-line" d="M300 272V300M295 294l5 6 5-6" />
+  </g>
+</svg><figcaption>Two kinds of math, and a daily key that can be replaced.</figcaption></figure>
+<p class="remember">Your device may still be waiting for <span class="nb">Q-Day</span> updates. Your qID sign-in is not.</p>
+<p>To be fair: if your password manager and the website both support <span class="nb">ML-DSA</span> passkeys, you have a post-quantum sign-in without qID. For that one job you do not need us.</p>
 <p>What qID does not do:</p>
 <ul>
   <li>The passkey that opens your qID is most likely a classic one, and the account that syncs it is outside qID. Whoever takes over that account can make your seed.</li>
-  <li>The live sign-in is <span class="nb">ML-DSA-44</span>. It is only as strong as the weaker of its two parts. The sign-in that rests on hashes alone is built, but not switched on.</li>
+  <li>The live sign-in is <span class="nb">ML-DSA-44</span>. If lattices break, the sign-in is open until it moves to a new key. A sign-in that rests on hashes alone is built, but not switched on.</li>
   <li>It does not change the certificate or the connection of a website.</li>
   <li>One seed stands behind everything. If it is stolen, the identity is gone for good.</li>
   <li>The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.</li>
-  <li>The independent human audit has not happened yet.</li>
+  <li>The independent human audit has not happened yet. Nobody can promise a login that is never hacked.</li>
 </ul>
 </section>
 
@@ -289,10 +453,12 @@
   <li>Appwrite, Announcing post-quantum passkeys, 14 December 2026: <a href="https://appwrite.io/blog/post/announcing-post-quantum-passkeys" target="_blank" rel="noopener">appwrite.io</a></li>
   <li>Yubico, <a href="https://www.yubico.com/pqc-beta-program/" target="_blank" rel="noopener">post-quantum test program</a> and <a href="https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html" target="_blank" rel="noopener">why the software on a key cannot be updated</a></li>
   <li>W3C, Web Authentication Level 3, 25 August 2026: <a href="https://www.w3.org/TR/webauthn-3/" target="_blank" rel="noopener">w3.org/TR/webauthn-3</a></li>
+  <li>Cryptography Incident Review Group, on the new lattice results, 30 November 2026: <a href="https://cirg.org/statements/1" target="_blank" rel="noopener">cirg.org</a>, the <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener">papers</a>, and NIST, 3 December 2026: <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener">nist.gov</a></li>
   <li>NIST FIPS 204 (<span class="nb">ML-DSA</span>) and FIPS 205 (<span class="nb">SLH-DSA</span>), August 2024: <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">FIPS 204</a>, <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">FIPS 205</a></li>
-  <li>IETF RFC 9964, <span class="nb">ML-DSA</span> for JOSE and COSE, May 2026: <a href="https://www.rfc-editor.org/rfc/rfc9964.html" target="_blank" rel="noopener">rfc-editor.org</a></li>
+  <li>Node.js, crypto documentation, <span class="nb">ML-DSA</span> since version 24.6: <a href="https://nodejs.org/docs/latest-v24.x/api/crypto.html" target="_blank" rel="noopener">nodejs.org</a></li>
+  <li>IETF RFC 9964, <span class="nb">ML-DSA</span> for JOSE and COSE, with the numbers a website asks for, May 2026: <a href="https://www.rfc-editor.org/rfc/rfc9964.html" target="_blank" rel="noopener">rfc-editor.org</a></li>
   <li>Apple, <a href="https://support.apple.com/guide/security/secb-keychain-syncing-sec0a319b35f/web" target="_blank" rel="noopener">how keychain syncing works</a> and <a href="https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web" target="_blank" rel="noopener">where Apple uses quantum-secure cryptography</a></li>
-  <li>NSA, 2 December 2026: <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">press release</a>, <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" target="_blank" rel="noopener">advisory (PDF)</a> and the <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/" target="_blank" rel="noopener">joint statement with ONCD and CISA</a></li>
+  <li>NSA, 2 December 2026: <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">press release</a> and <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" target="_blank" rel="noopener">advisory (PDF)</a></li>
   <li>Google, Keeping HTTPS connections safe in Chrome, 3 December 2026: <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener">blog.google</a></li>
   <li>How qID signs, and its weak points: <a href="/faq/">qid.dev/faq</a></li>
 </ul>

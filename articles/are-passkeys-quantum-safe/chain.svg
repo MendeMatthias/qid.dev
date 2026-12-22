@@ -1,21 +1,31 @@
-<svg viewBox="0 0 440 306" xmlns="http://www.w3.org/2000/svg">
-  <rect class="d-box-bad" x="10" y="6" width="420" height="46" rx="10" />
-  <text class="d-text" x="26" y="35">The account that syncs it</text>
-  <text class="d-bad" x="414" y="35" text-anchor="end">classic at Apple</text>
-  <path class="d-line" d="M220 52v14" />
-  <rect class="d-box-good" x="10" y="66" width="420" height="46" rx="10" />
-  <text class="d-text" x="26" y="95">The passkey</text>
-  <text class="d-good" x="414" y="95" text-anchor="end">post-quantum</text>
-  <path class="d-line" d="M220 112v14" />
-  <rect class="d-box" x="10" y="126" width="420" height="46" rx="10" />
-  <text class="d-text" x="26" y="155">The connection</text>
-  <text class="d-note" x="414" y="155" text-anchor="end">ready where it is turned on</text>
-  <path class="d-line" d="M220 172v14" />
-  <rect class="d-box-bad" x="10" y="186" width="420" height="46" rx="10" />
-  <text class="d-text" x="26" y="215">The site's certificate</text>
-  <text class="d-bad" x="414" y="215" text-anchor="end">classic</text>
-  <path class="d-line" d="M220 232v14" />
-  <rect class="d-box-bad" x="10" y="246" width="420" height="46" rx="10" />
-  <text class="d-text" x="26" y="275">The way back in</text>
-  <text class="d-bad" x="414" y="275" text-anchor="end">often just an email</text>
+<svg viewBox="0 0 400 292" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-down t1">
+    <rect class="d-box-bad" x="5" y="2" width="390" height="44" rx="10" />
+    <text class="d-text" x="18" y="30">The account that syncs it</text>
+    <text class="d-bad" x="383" y="30" text-anchor="end">classic at Apple</text>
+  </g>
+  <g class="m-down t3">
+    <path class="d-line" d="M200 46v14" />
+    <rect class="d-box-good" x="5" y="62" width="390" height="44" rx="10" />
+    <text class="d-text" x="18" y="90">The passkey</text>
+    <text class="d-good" x="383" y="90" text-anchor="end">post-quantum</text>
+  </g>
+  <g class="m-down t5">
+    <path class="d-line" d="M200 106v14" />
+    <rect class="d-box" x="5" y="122" width="390" height="44" rx="10" />
+    <text class="d-text" x="18" y="150">The connection</text>
+    <text class="d-note" x="383" y="150" text-anchor="end">ready where turned on</text>
+  </g>
+  <g class="m-down t7">
+    <path class="d-line" d="M200 166v14" />
+    <rect class="d-box-bad" x="5" y="182" width="390" height="44" rx="10" />
+    <text class="d-text" x="18" y="210">The site's certificate</text>
+    <text class="d-bad" x="383" y="210" text-anchor="end">classic</text>
+  </g>
+  <g class="m-down t9">
+    <path class="d-line" d="M200 226v14" />
+    <rect class="d-box-bad" x="5" y="242" width="390" height="44" rx="10" />
+    <text class="d-text" x="18" y="270">The way back in</text>
+    <text class="d-bad" x="383" y="270" text-anchor="end">often just an email</text>
+  </g>
 </svg>

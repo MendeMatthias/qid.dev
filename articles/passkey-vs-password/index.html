@@ -47,7 +47,7 @@
       "inLanguage": "en",
       "datePublished": "2026-12-22",
       "dateModified": "2026-12-22",
-      "wordCount": 1216,
+      "wordCount": 1765,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -132,9 +132,23 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Passkey vs password</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 6 minute read</p>
+<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 9 minute read</p>
 <h1>Passkey vs password: what a site stores, and what a thief gets</h1>
 <p class="summary">A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until <span class="nb">Q-Day</span>, and this article says what changes then.</p>
+<p class="answer"><b>What qID does about it.</b> With qID there is no password to steal, nothing at the website that can sign in as you, and no elliptic curve in the signature for <span class="nb">Q-Day</span> to break. <a href="#which-doors-qid-closes">Attack by attack, with what stays open</a></p>
+
+<details class="toc"><summary>In this article</summary>
+<ul>
+  <li><a href="#the-difference-in-one-table">The difference in one table</a></li>
+  <li><a href="#what-a-site-stores">What a site stores</a></li>
+  <li><a href="#what-a-thief-gets">What a thief gets</a></li>
+  <li><a href="#what-a-fake-page-gets">What a fake page gets</a></li>
+  <li><a href="#where-passkeys-are-still-weak">Where passkeys are still weak</a></li>
+  <li><a href="#what-changes-on-q-day">What changes on <span class="nb">Q-Day</span></a></li>
+  <li><a href="#so-which-one-should-you-use">So which one should you use?</a></li>
+  <li><a href="#which-doors-qid-closes">Which doors qID closes</a></li>
+</ul>
+</details>
 
 <div class="prose">
 
@@ -156,51 +170,152 @@
 
 <section id="what-a-site-stores" aria-labelledby="what-a-site-stores-h">
 <h2 id="what-a-site-stores-h">What a site stores</h2>
-<p><b>With a password</b>, the site has to check a secret, so it has to keep something made from that secret. The rules of NIST, the US standards office, say what a careful site does: mix in a random value, run the password through a slow one-way function, and store only the result. That result is the hash. The slow function makes every guess cost time. Not every site is careful, and you cannot see from the outside which ones are.</p>
-<p><b>With a passkey</b>, your device makes a pair of keys for that one site. The private key stays with you, on the device or in your password manager. The site gets the public key. When you sign in, the site sends a fresh question, your device signs it, and the site checks the signature with the public key. The standard behind this, W3C Web Authentication, notes that the site does not have to store any extra secret. Apple says plainly that the public key is not a secret and that the server does not need to protect it.</p>
-<figure><svg role="img" aria-label="Two rows. With a password, you type the secret, the site stores a hash, and a thief guesses until one fits. With a passkey, your device signs, the site stores a public key, and a thief gets nothing that signs in." viewBox="0 0 440 262" xmlns="http://www.w3.org/2000/svg">
-  <text class="d-note" x="70" y="22" text-anchor="middle">You</text>
-  <text class="d-note" x="220" y="22" text-anchor="middle">The site</text>
-  <text class="d-note" x="370" y="22" text-anchor="middle">A thief</text>
-  <text class="d-text" x="10" y="58">Password</text>
-  <rect class="d-box" x="10" y="70" width="120" height="56" rx="10" />
-  <text class="d-note" x="70" y="94" text-anchor="middle">type the</text>
-  <text class="d-note" x="70" y="113" text-anchor="middle">secret</text>
-  <path class="d-line" d="M134 98H154M147 92l7 6-7 6" />
-  <rect class="d-box" x="160" y="70" width="120" height="56" rx="10" />
-  <text class="d-note" x="220" y="94" text-anchor="middle">stores</text>
-  <text class="d-note" x="220" y="113" text-anchor="middle">a hash</text>
-  <path class="d-line" d="M284 98H304M297 92l7 6-7 6" />
-  <rect class="d-box-bad" x="310" y="70" width="120" height="56" rx="10" />
-  <text class="d-bad" x="370" y="94" text-anchor="middle">guesses until</text>
-  <text class="d-bad" x="370" y="113" text-anchor="middle">one fits</text>
-  <text class="d-text" x="10" y="172">Passkey</text>
-  <rect class="d-box" x="10" y="184" width="120" height="56" rx="10" />
-  <text class="d-note" x="70" y="208" text-anchor="middle">sign on</text>
-  <text class="d-note" x="70" y="227" text-anchor="middle">your device</text>
-  <path class="d-line" d="M134 212H154M147 206l7 6-7 6" />
-  <rect class="d-box" x="160" y="184" width="120" height="56" rx="10" />
-  <text class="d-note" x="220" y="208" text-anchor="middle">stores a</text>
-  <text class="d-note" x="220" y="227" text-anchor="middle">public key</text>
-  <path class="d-line" d="M284 212H304M297 206l7 6-7 6" />
-  <rect class="d-box-good" x="310" y="184" width="120" height="56" rx="10" />
-  <text class="d-good" x="370" y="208" text-anchor="middle">gets nothing</text>
-  <text class="d-good" x="370" y="227" text-anchor="middle">that signs in</text>
+<p>Anna opens an account at a website. This is what the website keeps about her sign-in, once with a password and once with a passkey. Anna is invented, the values are real: we made them for this article.</p>
+<figure class="sample"><figcaption>With the password Summer2026! the site keeps a hash</figcaption><pre tabindex="0"><code>name   anna
+salt   eea4c0199cfbf313fd8d059e69fcaa86
+hash   1d5b33c54f1c0fcad4d48065ce57ee71
+       7ba8daeef2461e8ccdafbd7d5b440ddf</code></pre></figure>
+<p><b>With a password</b>, the site has to check a secret, so it has to keep something made from that secret. The rules of NIST, the US standards office, say what a careful site does: mix in a random value (the salt), run the password through a slow one-way function, and store only the result. That result is the hash. The slow function makes every guess cost time. Not every site is careful, and you cannot see from the outside which ones are.</p>
+<figure class="sample"><figcaption>With a passkey the site keeps a public key</figcaption><pre tabindex="0"><code>name   anna
+public key
+npODkBBsjSMObNwtqVYoRNrur1eFtF_X2dKVaRgJxs8
+7AWDtd6RhQSRHPz-8ood55zS0mb4FNLgMj5kyj6DpcA</code></pre></figure>
+<p><b>With a passkey</b>, Anna's device makes a pair of keys for that one site. The private key stays with her, on the device or in her password manager. The site gets the public key. At every sign-in the site sends a fresh question, the device signs it, and the site checks the signature with the public key. Apple says plainly that the public key is not a secret and that the server does not need to protect it.</p>
+<figure class="moves"><svg role="img" aria-label="Two rows. With a password, you type the secret, the site stores a hash of it, and a thief guesses until one fits. With a passkey, your device signs, the site stores a public key, and a thief gets no way to sign in." viewBox="0 0 400 206" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">Password</text>
+    <rect class="d-box" x="5" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="52.5" text-anchor="middle">You type</text>
+    <text class="d-note" x="65" y="71.5" text-anchor="middle">the secret</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M127 57H138M132 52l6 5-6 5" />
+    <rect class="d-box" x="140" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="52.5" text-anchor="middle">The site stores</text>
+    <text class="d-note" x="200" y="71.5" text-anchor="middle">a hash of it</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M262 57H273M267 52l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="30" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="52.5" text-anchor="middle">A thief guesses</text>
+    <text class="d-bad" x="335" y="71.5" text-anchor="middle">until one fits</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="128">Passkey</text>
+    <rect class="d-box" x="5" y="140" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="162.5" text-anchor="middle">Your device</text>
+    <text class="d-note" x="65" y="181.5" text-anchor="middle">signs</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M127 167H138M132 162l6 5-6 5" />
+    <rect class="d-box" x="140" y="140" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="162.5" text-anchor="middle">The site stores</text>
+    <text class="d-note" x="200" y="181.5" text-anchor="middle">a public key</text>
+  </g>
+  <g class="m-from-left t7">
+    <path class="d-line" d="M262 167H273M267 162l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="140" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="162.5" text-anchor="middle">A thief gets no</text>
+    <text class="d-good" x="335" y="181.5" text-anchor="middle">way to sign in</text>
+  </g>
 </svg><figcaption>The same theft, two results. The passkey row holds until <span class="nb">Q-Day</span>.</figcaption></figure>
 </section>
 
 <section id="what-a-thief-gets" aria-labelledby="what-a-thief-gets-h">
 <h2 id="what-a-thief-gets-h">What a thief gets</h2>
-<p>Say someone copies the whole user database.</p>
-<p><b>Passwords.</b> The thief takes the hashes home and starts guessing, with no limit on tries and nobody watching. Common words, old leaked passwords and small changes such as &quot;Password1!&quot; go first, because people pick them. A long random password survives this. Many do not look like that. A password that falls can then be tried on other sites, and it works wherever it was used twice.</p>
-<p><b>Passkeys.</b> The thief has a list of public keys. They cannot sign anything. They also do not help anywhere else, because each one belongs to one site.</p>
+<p>Say someone copies the whole user database, with both of Anna's entries in it.</p>
+<p><b>The password falls at home.</b> The thief has no limit on tries, and nobody is watching. The thief takes a guess, runs it through the same function with the same salt, and compares. Common words and small changes go first, because people pick them.</p>
+<figure class="moves"><svg role="img" aria-label="A stolen hash that starts with 1d5b33c5. Four guesses: password, summer2026 and Summer2026 give other values. Summer2026! gives 1d5b33c5, so it fits." viewBox="0 0 400 254" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <rect class="d-box" x="5" y="6" width="390" height="44" rx="10" />
+    <text class="d-note" x="20" y="33">Stolen from the site</text>
+    <text class="d-mono" x="380" y="33" text-anchor="end">1d5b33c5...</text>
+  </g>
+  <g class="m-in t2">
+    <text class="d-note" x="20" y="80">The thief tries</text>
+    <text class="d-note" x="190" y="80">It turns into</text>
+  </g>
+  <g class="m-in t3">
+    <text class="d-mono" x="20" y="114">password</text>
+    <text class="d-mono" x="190" y="114">0cb1a903</text>
+    <text class="d-note" x="380" y="114" text-anchor="end">no</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-mono" x="20" y="152">summer2026</text>
+    <text class="d-mono" x="190" y="152">4bb27729</text>
+    <text class="d-note" x="380" y="152" text-anchor="end">no</text>
+  </g>
+  <g class="m-in t7">
+    <text class="d-mono" x="20" y="190">Summer2026</text>
+    <text class="d-mono" x="190" y="190">c4eb649c</text>
+    <text class="d-note" x="380" y="190" text-anchor="end">no</text>
+  </g>
+  <g class="m-in t9">
+    <rect class="d-box-bad" x="5" y="206" width="390" height="34" rx="8" />
+    <text class="d-mono" x="20" y="228">Summer2026!</text>
+    <text class="d-mono" x="190" y="228">1d5b33c5</text>
+    <text class="d-bad" x="380" y="228" text-anchor="end">It fits</text>
+  </g>
+</svg><figcaption>Real values, four guesses. A thief lets a computer do this day and night.</figcaption></figure>
+<p>A long random password survives this. Summer2026! does not, even with its capital letter, its number and its exclamation mark. And once it is known, the thief can try it on other sites. It works wherever Anna used it twice.</p>
+<p>You can repeat this. The function is scrypt with N 16384, r 8, p 1 and 32 bytes, over the password and the salt above.</p>
+<p><b>The passkey gives the thief nothing to do.</b> There is no secret in the entry, so there is nothing to guess. A public key cannot sign, and it does not help anywhere else, because each one belongs to one site.</p>
 <p>One thing stays the same in both cases. The rest of the database, such as names, addresses and orders, is gone either way. A passkey protects the sign-in. It does not protect what the site knows about you.</p>
 </section>
 
 <section id="what-a-fake-page-gets" aria-labelledby="what-a-fake-page-gets-h">
 <h2 id="what-a-fake-page-gets-h">What a fake page gets</h2>
-<p>This is where most people meet the difference. A copy of your bank's page can take a password, and it can take a six-digit code too. NIST does not count passwords or one-time codes as resistant to phishing.</p>
-<p>A passkey is tied to the address of the site, and the browser checks that address, not you. On a false page there is nothing to type and nothing to hand over. US government agencies have to use this kind of sign-in for their own staff.</p>
+<p>This is where most people meet the difference. Anna gets a message, &quot;Your account is locked&quot;, with a link to a perfect copy of her bank's page.</p>
+<figure class="moves"><svg role="img" aria-label="Anna is on the fake page bank-login.example. With a password: she types Summer2026!, the fake page keeps it, and the thief signs in. With a passkey: she touches the sensor, the browser spots a wrong address, and nothing is sent." viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-note" x="5" y="18">Anna is on the fake page</text>
+    <text class="d-mono" x="395" y="18" text-anchor="end">bank-login.example</text>
+  </g>
+  <g class="m-in t2">
+    <text class="d-text" x="5" y="50">With a password</text>
+    <rect class="d-box" x="5" y="62" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="84.5" text-anchor="middle">Anna types</text>
+    <text class="d-note" x="65" y="103.5" text-anchor="middle">Summer2026!</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M127 89H138M132 84l6 5-6 5" />
+    <rect class="d-box-bad" x="140" y="62" width="120" height="54" rx="10" />
+    <text class="d-bad" x="200" y="84.5" text-anchor="middle">The fake page</text>
+    <text class="d-bad" x="200" y="103.5" text-anchor="middle">keeps it</text>
+  </g>
+  <g class="m-from-left t4">
+    <path class="d-line" d="M262 89H273M267 84l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="62" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="84.5" text-anchor="middle">The thief</text>
+    <text class="d-bad" x="335" y="103.5" text-anchor="middle">signs in</text>
+  </g>
+  <g class="m-in t6">
+    <text class="d-text" x="5" y="156">With a passkey</text>
+    <rect class="d-box" x="5" y="168" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="190.5" text-anchor="middle">Anna touches</text>
+    <text class="d-note" x="65" y="209.5" text-anchor="middle">the sensor</text>
+  </g>
+  <g class="m-from-left t7">
+    <path class="d-line" d="M127 195H138M132 190l6 5-6 5" />
+    <rect class="d-box" x="140" y="168" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="190.5" text-anchor="middle">Browser spots</text>
+    <text class="d-note" x="200" y="209.5" text-anchor="middle">a wrong address</text>
+  </g>
+  <g class="m-from-left t8">
+    <path class="d-line" d="M262 195H273M267 190l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="168" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="190.5" text-anchor="middle">Nothing</text>
+    <text class="d-good" x="335" y="209.5" text-anchor="middle">is sent</text>
+  </g>
+</svg><figcaption>The password depends on Anna noticing. The passkey does not.</figcaption></figure>
+<p>A copy of the page can take her password, and it can take a six-digit code too. NIST does not count passwords or one-time codes as resistant to phishing.</p>
+<p>A passkey is tied to the address of the site, and the browser checks that address, not Anna. The address is also part of what gets signed. This is what her device signs over when she is on the real page:</p>
+<figure class="sample"><figcaption>The question of the site and its address, both under the signature</figcaption><pre tabindex="0"><code>{
+  &quot;type&quot;: &quot;webauthn.get&quot;,
+  &quot;challenge&quot;: &quot;82SjvakaHVF6VybnwPeGcb0kdBBNDAGYpCit3C0EBDs&quot;,
+  &quot;origin&quot;: &quot;https://bank.example&quot;
+}</code></pre></figure>
+<p>We tried it: change one part of the address and the signature no longer checks. The question is new every time, so an old answer is worth nothing either. US government agencies have to use this kind of sign-in for their own staff.</p>
 </section>
 
 <section id="where-passkeys-are-still-weak" aria-labelledby="where-passkeys-are-still-weak-h">
@@ -231,10 +346,24 @@
 </ol>
 </section>
 
-<section id="where-qid-fits" aria-labelledby="where-qid-fits-h">
-<h2 id="where-qid-fits-h">Where qID fits</h2>
-<p>A site that uses qID stores your id, a public key and a few counters. As with a passkey, a thief finds nothing there that can sign in. Two things are different. The sign-in is signed with <span class="nb">ML-DSA-44</span>, a NIST post-quantum standard, and not with an elliptic curve. And 24 words that you keep on paper bring your identity back, without asking a provider.</p>
-<p>What it costs, and what qID does not do:</p>
+<section id="which-doors-qid-closes" aria-labelledby="which-doors-qid-closes-h">
+<h2 id="which-doors-qid-closes-h">Which doors qID closes</h2>
+<p>Go through the ways a sign-in is stolen, one by one. This is where qID stands next to the other two.</p>
+<div class="table many" role="region" aria-label="Table: The attack, Password, Passkey of today, qID" tabindex="0"><table>
+<thead><tr><th scope="col">The attack</th><th scope="col">Password</th><th scope="col">Passkey of today</th><th scope="col">qID</th></tr></thead>
+<tbody>
+<tr><th scope="row">Copy the database and guess</th><td>Often works</td><td>Nothing to guess</td><td>Nothing to guess</td></tr>
+<tr><th scope="row">Use it again on another site</th><td>Works if you did</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">Build a fake page</th><td>Works</td><td>Gets nothing</td><td>Gets nothing, unless you type your 24 words into it</td></tr>
+<tr><th scope="row">Forge the signature after <span class="nb">Q-Day</span></th><td>There is none</td><td>Possible for most</td><td>Not signed with the math that breaks</td></tr>
+<tr><th scope="row">Take over the account that syncs</th><td>Depends on you</td><td>Gets close to all of them</td><td>Can make your seed</td></tr>
+<tr><th scope="row">Get in through a virus on your device</th><td>Works</td><td>Can do harm</td><td>Can do harm</td></tr>
+</tbody>
+</table></div>
+<p>The first four rows are what qID is made for. No password that can leak, no list of sign-ins worth stealing, no proof that works on a second site, and a signature on <span class="nb">ML-DSA-44</span>, a NIST post-quantum standard, in place of an elliptic curve. A passkey of today closes three of these doors. qID closes the fourth too. So does a post-quantum passkey, <a href="/articles/are-passkeys-quantum-safe/">where your device and the website both support it</a>.</p>
+<p>And you hold the way back yourself: 24 words on paper bring your identity back, without asking a provider.</p>
+<p class="remember">No password to steal. Nothing at the site that signs in. No elliptic curve in the signature for <span class="nb">Q-Day</span> to break.</p>
+<p>The last two rows stay open, with qID as with everything else. Nobody can honestly sell you a login that is never hacked. This is what to know before you use it:</p>
 <ul>
   <li>One seed stands behind everything. Whoever gets your 24 words owns the identity for good. If you lose the words and the passkey, nobody can let you back in.</li>
   <li>You open your qID with an ordinary passkey. That passkey and the account that syncs it are outside qID, and whoever takes over that account can make your seed.</li>
@@ -262,7 +391,7 @@
 <ul>
   <li>NIST SP 800-63B-4, Digital Identity Guidelines: storing passwords (section 3.1.1.2), phishing resistance (2.2.2 and 3.2.5), synced keys (appendix B): <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">pages.nist.gov/800-63-4/sp800-63b.html</a></li>
   <li>Dashlane, on the curve most passkeys use, 9 December 2026: <a href="https://www.dashlane.com/blog/passkey-updates" target="_blank" rel="noopener">dashlane.com</a></li>
-  <li>W3C, Web Authentication Level 3, Recommendation of 25 August 2026 (what the server stores, how a key is tied to one site, section 13.5.1): <a href="https://www.w3.org/TR/webauthn-3/" target="_blank" rel="noopener">w3.org/TR/webauthn-3</a></li>
+  <li>W3C, Web Authentication Level 3, Recommendation of 25 August 2026 (what the server stores, what the device signs, how a key is tied to one site, section 13.5.1): <a href="https://www.w3.org/TR/webauthn-3/" target="_blank" rel="noopener">w3.org/TR/webauthn-3</a></li>
   <li>Apple, About the security of passkeys: <a href="https://support.apple.com/en-us/102195" target="_blank" rel="noopener">support.apple.com/102195</a></li>
   <li>Google, where Chrome and Android keep passkeys: <a href="https://developers.google.com/identity/passkeys/supported-environments" target="_blank" rel="noopener">developers.google.com</a></li>
   <li>Appwrite, on what a quantum computer could do with a stored public key, 14 December 2026: <a href="https://appwrite.io/blog/post/announcing-post-quantum-passkeys" target="_blank" rel="noopener">appwrite.io</a></li>

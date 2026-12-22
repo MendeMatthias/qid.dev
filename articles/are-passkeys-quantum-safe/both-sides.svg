@@ -1,0 +1,55 @@
+<svg viewBox="0 0 400 224" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-note" x="65" y="18" text-anchor="middle">Your manager</text>
+    <text class="d-note" x="200" y="18" text-anchor="middle">The website</text>
+    <text class="d-note" x="335" y="18" text-anchor="middle">You get</text>
+  </g>
+  <g class="m-from-left t2">
+    <rect class="d-box-new" x="5" y="30" width="120" height="54" rx="10" />
+    <text class="d-good" x="65" y="52.5" text-anchor="middle">ML-DSA</text>
+    <text class="d-good" x="65" y="71.5" text-anchor="middle">or ES256</text>
+  </g>
+  <g class="m-from-right t2">
+    <rect class="d-box-new" x="140" y="30" width="120" height="54" rx="10" />
+    <text class="d-good" x="200" y="52.5" text-anchor="middle">ML-DSA</text>
+    <text class="d-good" x="200" y="71.5" text-anchor="middle">or ES256</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M262 57H273M267 52l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="30" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="52.5" text-anchor="middle">a post-quantum</text>
+    <text class="d-good" x="335" y="71.5" text-anchor="middle">passkey</text>
+  </g>
+  <g class="m-from-left t5">
+    <rect class="d-box-new" x="5" y="96" width="120" height="54" rx="10" />
+    <text class="d-good" x="65" y="118.5" text-anchor="middle">ML-DSA</text>
+    <text class="d-good" x="65" y="137.5" text-anchor="middle">or ES256</text>
+  </g>
+  <g class="m-from-right t5">
+    <rect class="d-box" x="140" y="96" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="118.5" text-anchor="middle">only</text>
+    <text class="d-note" x="200" y="137.5" text-anchor="middle">ES256</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M262 123H273M267 118l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="96" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="118.5" text-anchor="middle">a classic</text>
+    <text class="d-bad" x="335" y="137.5" text-anchor="middle">passkey</text>
+  </g>
+  <g class="m-from-left t8">
+    <rect class="d-box" x="5" y="162" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="184.5" text-anchor="middle">only</text>
+    <text class="d-note" x="65" y="203.5" text-anchor="middle">ES256</text>
+  </g>
+  <g class="m-from-right t8">
+    <rect class="d-box-new" x="140" y="162" width="120" height="54" rx="10" />
+    <text class="d-good" x="200" y="184.5" text-anchor="middle">ML-DSA</text>
+    <text class="d-good" x="200" y="203.5" text-anchor="middle">or ES256</text>
+  </g>
+  <g class="m-from-left t9">
+    <path class="d-line" d="M262 189H273M267 184l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="162" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="184.5" text-anchor="middle">a classic</text>
+    <text class="d-bad" x="335" y="203.5" text-anchor="middle">passkey</text>
+  </g>
+</svg>

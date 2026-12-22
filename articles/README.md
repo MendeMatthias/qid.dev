@@ -28,6 +28,7 @@ again), then do steps 4 and 5. `node articles/build.mjs --check` tells you if a 
 | `seo_title` | For search results, at most 60 characters |
 | `description` | For search results, the list, the feed and share cards, 70 to 160 characters |
 | `summary` | The short answer at the top. It answers the question in the first two sentences |
+| `qid` | The box under the short answer: what qID does about it, with a link to the part that explains it |
 | `date`, `updated` | Written `2026-12-24` |
 | `checked` | The day the sources were opened and read. Shown above the sources |
 | `card_title`, `card_text` | The words on the share card |
@@ -43,7 +44,21 @@ Headings (`##`, `###`), paragraphs, lists (`- ` or `1. `), tables, `**bold**`, `
     ![What the picture shows, for people who cannot see it](file.svg "The line under it")
 
 An `.svg` goes into the page and follows light and dark. Use the `d-*` classes at the drawing part
-of `article.css`, about 440 units wide, so that the words can be read on a phone. A `.jpg` works too.
+of `article.css`, 400 units wide, so that the words can be read on a phone. A `.jpg` works too.
+
+To make a drawing move, give each part one `m-*` class (how it comes) and one `t*` class (when, half
+a second apart, `t1` to `t12`). Draw the finished picture: people who turn motion off see exactly that.
+The button to stop it or play it again comes by itself.
+
+A sample, such as real values or code, stands between two lines of three backticks, with its title on
+the first one and no empty line inside:
+
+    ```What the site keeps
+    name   anna
+    ```
+
+Only use values that are real, and say how to repeat them. A line that starts with `> ` is the one
+sentence to remember. Use it once or twice in an article.
 
 The last two parts are always `## Read next` and `## Sources`, each one list.
 
@@ -52,8 +67,11 @@ The last two parts are always `## Read next` and `## Sources`, each one list.
 - Open the primary source of every outside fact on the day you write it, and link it. A search
   result or another blog is not a source.
 - Say what a source says, no more. "Plans to" is not "will".
-- Never write that qID saves anyone from Q-Day, and never call it unbreakable. What holds: on Q-Day,
-  sign-ins built on RSA and elliptic curves can be forged, and a qID sign-in is not built on them.
+- Say clearly and early what qID does about Q-Day. The strongest line that is true: when RSA and
+  elliptic curves fall, a qID sign-in does not fall with them, because it is not signed with them.
+- Never write that somebody with qID cannot be hacked, and never call it unbreakable. It is not true
+  of any login, and the questions page says so.
+- Explain in this order: one person and one login, a sample with numbers, a drawing, then the detail.
 - Every article says what qID does not do, and that the independent human audit has not happened yet.
   The script checks for the second one. When the audit is done, change the check in `build.mjs`.
 - Treat other products fairly. Say where they are enough without qID.

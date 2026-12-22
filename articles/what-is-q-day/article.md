@@ -5,17 +5,49 @@ description: Q-Day is the day a quantum computer can break RSA and elliptic curv
 summary: Q-Day is the day a quantum computer becomes strong enough to break RSA and elliptic curves, the math behind most sign-ins and signatures today. From that day, sign-ins built on them can be forged. No such machine is known to exist, and nobody knows the date.
 date: 2026-12-22
 updated: 2026-12-22
+qid: qID is a sign-in built for this day. When RSA and elliptic curves fall, a qID sign-in does not fall with them, because it is not signed with them. [How it gets you through Q-Day, and what it does not cover](#how-qid-gets-your-sign-in-through-q-day)
 checked: 2026-12-22
 card_title: What is Q-Day?
 card_text: What breaks, what does not, and when.
 ---
 ## What does Q-Day mean?
 
-The Q stands for quantum. Q-Day is not a date in a calendar. It is the name for the first day a quantum computer is strong enough to break the keys we use now.
+The Q stands for quantum. Q-Day is the name for the first day a quantum computer is strong enough to break the keys we use now. It is not in any calendar.
 
-Most security online works with pairs of keys. One key is public, and anyone may see it. The other is private, and only its owner has it. The private key signs, and the public key checks the signature. All of this rests on one fact: an ordinary computer cannot work out the private key from the public one in any useful time.
+One login shows what that means. Anna opens the website of her bank and touches the fingerprint sensor. Behind that touch are two keys that belong together:
 
-A large quantum computer could. The method was published in 1994 and is called [Shor's algorithm](https://postquantum.wiki/shors-algorithm). The method is ready. The machine is not.
+- The **private key** signs. Only Anna has it.
+- The **public key** checks the signature. The bank has it, and it is not a secret.
+
+This works because of one fact: nobody can work out the private key from the public key in any useful time. On Q-Day that stops being true for the keys most logins use today.
+
+![Three rows. A passkey today: a thief has the public key, finds no way back in time and stays out. The same passkey after Q-Day: the thief works out the private key and signs in as Anna. A qID sign-in after Q-Day: the thief has the public key, the old trick does not fit, and the thief stays out.](forged.svg "The same theft, three times. First the date changes, then the math behind the key.")
+
+## Try the lock yourself
+
+Multiply 53 by 61. That is one step, and the answer is 3 233.
+
+Now go the other way. Which two numbers, multiplied, give 3 233? There is no button for that. You try 7, then 11, then 13, and so on, until 53 fits.
+
+![Two rows. One way: 53 times 61 gives 3 233 in one step. The way back: from 3 233 you try 7, 11, 13, 17 and more, until 53 fits.](one-way.svg "Easy in one direction, slow in the other. That is the whole idea of RSA.")
+
+RSA is this puzzle with bigger numbers. The large number is public, the two numbers behind it are private. In a common RSA key the large number has 617 digits, and no ordinary computer finds the way back in any useful time.
+
+Passkeys and Bitcoin use elliptic curves. The puzzle is a different one, the idea is the same: one way is easy, the way back is out of reach.
+
+## How a quantum computer gets through
+
+It does not try faster. It looks for a rhythm.
+
+Here is the trick with the small number 15. Start with 2 and keep doubling. Whenever you get past 15, divide by 15 and keep only the rest. You get 2, 4, 8, 1, and then the same again.
+
+![Eight columns with the values 2, 4, 8, 1, 2, 4, 8, 1. The pattern repeats after 4 steps. Half of 4 is 2. Two squared minus one is 3, two squared plus one is 5, and 3 times 5 is 15.](rhythm.svg "The rhythm gives away the two hidden numbers. With other numbers it takes one more step of school math.")
+
+The rhythm is 4 steps long, and from it you get 3 and 5, the two numbers behind 15. With 15 you can see the rhythm. In a number with 617 digits it is far too long for any ordinary computer to find.
+
+A large quantum computer could find it. Peter Shor published the method in 1994, for RSA and for the puzzle behind elliptic curves. [More on Shor's algorithm](https://postquantum.wiki/shors-algorithm).
+
+> The method is ready. The machine is not. Q-Day is the day the machine arrives.
 
 ## What breaks on Q-Day
 
@@ -37,13 +69,20 @@ Q-Day does two kinds of damage, and they do not start at the same time.
 
 **Forging** starts on Q-Day. A sign-in is checked in the moment you make it, so nobody can go back and forge the one you made this morning. NIST, the US standards office, says the same: a login system stays secure as long as its math is secure at the moment of the login.
 
-That sounds like good news, and it has a catch. NIST also says that once such a machine exists, logins on the old math have to switch at once. A switch needs new software on both sides, the site and your device, and sometimes new hardware. That takes years, so it has to be done before the day comes.
+### An example with numbers
+
+A clinic sends patient files that must stay secret for 10 years. Moving all its systems to new math takes 4 years.
+
+- **The files.** The last one sent the old way leaves in year 4 and has to hold until year 14. If Q-Day comes before that, somebody who recorded it can read it while it still matters.
+- **The logins.** Nobody can forge them before Q-Day. But the move takes 4 years, so it has to start at least 4 years before a date that nobody knows.
+
+NIST uses the same sum in its report: the years a secret must last, plus the years the move takes, must be less than the years until the machine. It also says that once such a machine exists, logins on the old math have to switch at once. Whoever has not moved by then is late.
 
 ## What does not break
 
 - **Hash functions and AES.** These are the other half of modern security. NIST calls them far less exposed to the known quantum attacks and keeps them in use.
 - **Stored password hashes.** They are not built on RSA or elliptic curves. Weak passwords are guessed from them with ordinary computers, today and later.
-- **The new signature and encryption standards.** NIST published ML-KEM, ML-DSA and SLH-DSA in August 2024. They are built to hold against quantum computers. Nobody can prove that any method holds forever, which is why it helps to be able to change it.
+- **The new signature and encryption standards.** NIST published ML-KEM, ML-DSA and SLH-DSA in August 2024. They rest on other puzzles, and the trick with the rhythm does not open them. Nobody can prove that any method holds forever, which is why it helps to be able to change it.
 
 Q-Day also changes nothing about phishing and malware. They work without any quantum computer.
 
@@ -66,7 +105,7 @@ While the date is open, the deadlines are not:
 - **The most sensitive US government systems** have to sign with post-quantum methods by the end of 2031.
 - **Google** wants to finish its own move by 2029 and has put sign-in services at the front of the line.
 
-These dates say when to be done. They are not forecasts of Q-Day.
+On 3 December 2026 NIST said that a faster timeline will come soon. These dates say when to be done. They are not forecasts of Q-Day.
 
 ## What changed in December 2026
 
@@ -90,13 +129,21 @@ Our reading: Q-Day is no longer the only reason to leave the old curves. It is a
 - Turn on post-quantum key exchange (X25519MLKEM768) for your connections. Google recommends it to every website.
 - Let your login accept post-quantum signatures next to the old ones, so that people can move over time.
 
-## Where qID fits
+## How qID gets your sign-in through Q-Day
 
-On Q-Day, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. It is signed with ML-DSA-44, and the identity behind it is signed with SLH-DSA. Both are NIST post-quantum standards, and they rest on two different kinds of math.
+On Q-Day, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. That is what qID is built for.
 
-What qID does not do:
+1. **The daily key is already on the new math.** You sign in with ML-DSA-44, a NIST post-quantum standard. This is live today, not a plan for later.
+2. **A second lock stands behind it.** The identity itself is signed with SLH-DSA, which rests only on hash functions. If the first math ever breaks, the root of your identity does not break with it.
+3. **The key can change and you stay you.** The root signs the next daily key and cancels the old one. Your accounts stay.
+4. **The site holds no sign-in worth stealing.** For your sign-in it keeps your id, a public key and a few counters. None of it can sign in, before Q-Day or after it.
+
+> When the old keys fall, your qID sign-in does not fall with them.
+
+No sign-in can promise that you will never be hacked, and we do not promise it. This is what qID does not cover:
 
 - It does not protect the connection to a site, the passkey that opens your qID, or the cloud account that syncs this passkey. Those are outside qID and still mostly classic. Whoever takes over that account can make your seed.
+- The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.
 - The sign-in that is live today uses ML-DSA-44, the smallest of the three strengths in that standard. A hash-based sign-in is built, but not switched on.
 - The Bitcoin, Solana and Ethereum wallets of a qID stay on elliptic curves until those chains change.
 - The independent human audit has not happened yet. Our own tests and AI-run audits are a good sign, not a proof.
@@ -110,8 +157,9 @@ What qID does not do:
 
 ## Sources
 
-- NIST IR 8547, Transition to Post-Quantum Cryptography Standards, final, October 2026 (sections 3.1.2, 4 and 4.1): [csrc.nist.gov/pubs/ir/8547/final](https://csrc.nist.gov/pubs/ir/8547/final)
+- NIST IR 8547, Transition to Post-Quantum Cryptography Standards, final, October 2026 (sections 3, 3.1.2, 4 and 4.1): [csrc.nist.gov/pubs/ir/8547/final](https://csrc.nist.gov/pubs/ir/8547/final)
 - NIST FIPS 203, 204 and 205, August 2024: [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final), [SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final)
+- NIST, on recent research and a faster timeline, 3 December 2026: [nist.gov](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)
 - Peter Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms: [arxiv.org/abs/quant-ph/9508027](https://arxiv.org/abs/quant-ph/9508027)
 - Craig Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits, May 2025 (also gives the 2019 figure): [arxiv.org/abs/2505.15917](https://arxiv.org/abs/2505.15917)
 - Google Quantum AI and others, Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities, March 2026: [eprint.iacr.org/2026/625](https://eprint.iacr.org/2026/625)
