@@ -161,8 +161,8 @@ migration check.
    (AI-assisted, with our own reviewers) and of an outside developer's checks.
 2. May 2026: an independent cryptographer reviewed an early version and found no flaw in the
    cryptography itself. A signer-level issue found later (KI-1, high severity: up to 0.5 the identity root
-   would sign any 32-byte value handed to it as a spend, so a forged attestation could be signed) was fixed in 0.6.0. It is the one
-   high-severity finding in released code so far. The paper (section 7.6) lists every review
+   would sign any 32-byte value handed to it as a spend, so a forged attestation could be signed) was fixed in 0.6.0. It is the only
+   finding rated high in a release since 0.4.1. The paper (section 7.6) lists every review
    with its date.
 3. 0.7: two internal audits (the second on 5 Dec 2026), an external audit of the code (6 to 8 Dec
    2026) and several checks by an outside developer. No Critical or High finding; every Medium and
