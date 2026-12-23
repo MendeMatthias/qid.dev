@@ -308,6 +308,8 @@ QR poll returns status confirm before done."
 Plain articles on Q-Day, passkeys and post-quantum sign-in, each with its sources and with what qID
 does not do. List: https://qid.dev/articles/ (RSS: https://qid.dev/articles/feed.xml)
 
+- We switched off our own signature scheme. This is what still worked (2027-01-03): https://qid.dev/articles/crypto-agility/
+  Crypto agility means that you can replace a broken cryptographic method without rebuilding everything around it. On 3 December 2026 we tested ours: we switched off ML-DSA, the method that qID signs with every day, on a test chain. Signing in, changing keys and moving coins still worked with the second method, 30 of 30 checks.
 - Is your crypto quantum resistant? A chain-by-chain check (2027-01-01): https://qid.dev/articles/quantum-resistant-crypto/
   For most coins the answer today is no. A normal account on Bitcoin, Ethereum, Solana or the XRP Ledger signs with an elliptic curve, and a large quantum computer could forge that. On BTX and QRL the normal signature is already post-quantum, and on Algorand, Aptos and NEAR you can switch your account yourself. No such computer exists yet, and the plans change every month.
 - Harvest now, decrypt later: can a recording of your data be opened one day? (2026-12-30): https://qid.dev/articles/harvest-now-decrypt-later/

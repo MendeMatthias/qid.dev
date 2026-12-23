@@ -1,0 +1,450 @@
+<!doctype html>
+<!-- Made by articles/build.mjs from the article.md files. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crypto agility, tested: we switched off our own scheme</title>
+<meta name="description" content="What crypto agility means, and what happened when we switched off ML-DSA in our own core on a test chain: 30 of 30 checks, what was not tested, and a script." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://qid.dev/articles/crypto-agility/" />
+<link rel="alternate" type="application/rss+xml" title="qID articles" href="/articles/feed.xml" />
+<meta property="og:title" content="We switched off our own signature scheme. This is what still worked" />
+<meta property="og:description" content="What crypto agility means, and what happened when we switched off ML-DSA in our own core on a test chain: 30 of 30 checks, what was not tested, and a script." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://qid.dev/articles/crypto-agility/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/articles/crypto-agility/card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: We switched off our own signature scheme This is what still worked, and what we did not test. qid.dev/articles" />
+<meta property="article:published_time" content="2027-01-03" />
+<meta property="article:modified_time" content="2027-01-03" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="We switched off our own signature scheme. This is what still worked" />
+<meta name="twitter:description" content="What crypto agility means, and what happened when we switched off ML-DSA in our own core on a test chain: 30 of 30 checks, what was not tested, and a script." />
+<meta name="twitter:image" content="https://qid.dev/articles/crypto-agility/card.jpg" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://qid.dev/articles/crypto-agility/",
+      "headline": "We switched off our own signature scheme. This is what still worked",
+      "description": "What crypto agility means, and what happened when we switched off ML-DSA in our own core on a test chain: 30 of 30 checks, what was not tested, and a script.",
+      "url": "https://qid.dev/articles/crypto-agility/",
+      "mainEntityOfPage": "https://qid.dev/articles/crypto-agility/",
+      "image": "https://qid.dev/articles/crypto-agility/card.jpg",
+      "inLanguage": "en",
+      "datePublished": "2027-01-03",
+      "dateModified": "2027-01-03",
+      "wordCount": 1694,
+      "author": {
+        "@type": "Organization",
+        "name": "qID",
+        "url": "https://qid.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://qid.dev/#org",
+        "name": "bonuz technology DMCC",
+        "url": "https://qid.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://qid.dev/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": {
+        "@id": "https://qid.dev/#website"
+      },
+      "citation": [
+        "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf",
+        "https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm",
+        "https://eprint.iacr.org/2022/975",
+        "https://eprint.iacr.org/2022/214",
+        "https://cirg.org/statements/1/",
+        "https://github.com/btxchain/btx/blob/main/doc/btx-protocol.md"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "qID",
+          "item": "https://qid.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://qid.dev/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "We switched off our own signature scheme. This is what still worked",
+          "item": "https://qid.dev/articles/crypto-agility/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/articles/article.css" />
+<link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/articles/">Articles</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#security">Security</a>
+      <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">We switched off our own signature scheme. This is what still worked</li></ol></nav>
+<p class="kicker"><time datetime="2027-01-03">3 January 2027</time> · 8 minute read</p>
+<h1>We switched off our own signature scheme. This is what still worked</h1>
+<p class="summary">Crypto agility means that you can replace a broken cryptographic method without rebuilding everything around it. On 3 December 2026 we tested ours: we switched off <span class="nb">ML-DSA</span>, the method that qID signs with every day, on a test chain. Signing in, changing keys and moving coins still worked with the second method, 30 of 30 checks.</p>
+<p class="answer"><b>What qID does about it.</b> The core of qID carries a second way to sign, from another family of math, and we have rehearsed the day on which the first one falls. No live product has that layer yet: the live sign-in rests on <span class="nb">ML-DSA-44</span> alone. <a href="#what-was-not-tested">What was not tested</a></p>
+
+<details class="toc"><summary>In this article</summary>
+<ul>
+  <li><a href="#what-is-crypto-agility">What is crypto agility?</a></li>
+  <li><a href="#why-would-a-method-fall-at-all">Why would a method fall at all?</a></li>
+  <li><a href="#what-we-switched-off-and-what-stayed-on">What we switched off, and what stayed on</a></li>
+  <li><a href="#what-still-worked">What still worked</a></li>
+  <li><a href="#how-do-we-know-that-the-test-does-not-fool-us">How do we know that the test does not fool us?</a></li>
+  <li><a href="#what-was-not-tested">What was not tested</a></li>
+  <li><a href="#try-it-switch-off-your-own">Try it: switch off your own</a></li>
+  <li><a href="#five-questions-for-your-own-company">Five questions for your own company</a></li>
+  <li><a href="#what-qid-does-here-and-what-it-does-not">What qID does here, and what it does not</a></li>
+</ul>
+</details>
+
+<div class="prose">
+
+<section id="what-is-crypto-agility" aria-labelledby="what-is-crypto-agility-h">
+<h2 id="what-is-crypto-agility-h">What is crypto agility?</h2>
+<p>Many cars have a spare wheel in the back. Few people have ever taken it out to see if it holds air.</p>
+<p>Crypto agility is the spare wheel for locks. A system has it if one method can be taken out and another one put in, while everything keeps running. That is how NIST describes it, in more careful words, in its paper on the topic.</p>
+<p>Almost everybody says they have it. The way to find out is to take a wheel off and drive. So we did.</p>
+</section>
+
+<section id="why-would-a-method-fall-at-all" aria-labelledby="why-would-a-method-fall-at-all-h">
+<h2 id="why-would-a-method-fall-at-all-h">Why would a method fall at all?</h2>
+<p>Because it has happened before, and not only on old methods.</p>
+<ul>
+  <li><b>SIKE</b> was a candidate for a post-quantum standard. In 2022 two researchers broke its smallest size in about ten minutes, on a single processor core.</li>
+  <li><b>Rainbow</b> was one of three finalists for post-quantum signatures. In 2022 a researcher broke its smallest size on a laptop, in 53 hours on average.</li>
+  <li><b>SHA-1</b> went more slowly. The first weakness was published in 2005. NIST wants the last uses gone by the end of 2030.</li>
+</ul>
+<figure class="moves"><svg role="img" aria-label="SHA-1 on a line of years: a standard since 1995, first weakness in 2005, last uses gone by the end of 2030. The stretch from 2005 to 2030 is marked: 25 years." viewBox="0 0 400 146" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="18" y="18">SHA-1</text>
+  </g>
+  <g class="m-in t4">
+    <text class="d-bad" x="249" y="50" text-anchor="middle">25 years to get rid of it</text>
+  </g>
+  <path class="d-bar-old m-grow t2" d="M24 62h96v24h-96z" />
+  <path class="d-bar m-grow t5" d="M124 62h250v24h-250z" />
+  <g class="m-in t1">
+    <path class="d-line" d="M24 74V100" />
+    <text class="d-text" x="18" y="118">1995</text>
+    <text class="d-note" x="18" y="137">standard</text>
+  </g>
+  <g class="m-in t3">
+    <path class="d-line" d="M124 74V100" />
+    <text class="d-text" x="118" y="118">2005</text>
+    <text class="d-note" x="118" y="137">first weakness</text>
+  </g>
+  <g class="m-in t8">
+    <path class="d-line" d="M374 74V100" />
+    <text class="d-text" x="380" y="118" text-anchor="end">2030</text>
+    <text class="d-note" x="380" y="137" text-anchor="end">last uses gone</text>
+  </g>
+</svg><figcaption>The first crack took one paper. Getting rid of it takes 25 years.</figcaption></figure>
+<p><b>And <span class="nb">ML-DSA</span>, the method we use?</b> It is not broken. In November 2026 new research on the math behind it became known. A group of cryptographers looked at it and wrote that the attack falls far short of the current standards. They recommend to go on with the change to post-quantum methods, and to build systems in which one method can be replaced quickly. Our drill tests that last point on ourselves.</p>
+<p class="remember">The question is not whether your method is good. The question is what you do on the morning after.</p>
+</section>
+
+<section id="what-we-switched-off-and-what-stayed-on" aria-labelledby="what-we-switched-off-and-what-stayed-on-h">
+<h2 id="what-we-switched-off-and-what-stayed-on-h">What we switched off, and what stayed on</h2>
+<p>The core of qID can sign in two ways. <span class="nb">ML-DSA</span> is the everyday one, small and fast. <span class="nb">SLH-DSA</span> is the second one, larger and slower. <span class="nb">ML-DSA</span> rests on lattices. <span class="nb">SLH-DSA</span> needs no lattice, only hash functions. So a discovery about lattices, like the one from November, does not touch it. <a href="/articles/ml-kem-ml-dsa-slh-dsa/">The three names in plain words</a>.</p>
+<figure class="moves"><svg role="img" aria-label="A panel with four switches. Off: signing with ML-DSA, in all three sizes. On: signing with SLH-DSA, the hash functions, and checking old signatures." viewBox="0 0 400 242" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <rect class="d-box" x="5" y="4" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="27">Signing with ML-DSA</text>
+    <text class="d-note" x="18" y="45">sizes 44, 65 and 87</text>
+  </g>
+  <g class="m-from-right t2">
+    <rect class="d-box-bad" x="310" y="14" width="72" height="32" rx="10" />
+    <text class="d-bad" x="346" y="35" text-anchor="middle">off</text>
+  </g>
+  <g class="m-in t4">
+    <rect class="d-box" x="5" y="64" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="87">Signing with SLH-DSA</text>
+    <text class="d-note" x="18" y="105">the second method</text>
+  </g>
+  <g class="m-from-right t5">
+    <rect class="d-box-good" x="310" y="74" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="95" text-anchor="middle">on</text>
+  </g>
+  <g class="m-in t7">
+    <rect class="d-box" x="5" y="124" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="147">Hash functions</text>
+    <text class="d-note" x="18" y="165">SLH-DSA is built from them</text>
+  </g>
+  <g class="m-from-right t8">
+    <rect class="d-box-good" x="310" y="134" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="155" text-anchor="middle">on</text>
+  </g>
+  <g class="m-in t9">
+    <rect class="d-box" x="5" y="184" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="207">Checking signatures</text>
+    <text class="d-note" x="18" y="225">old ones and new ones</text>
+  </g>
+  <g class="m-from-right t10">
+    <rect class="d-box-good" x="310" y="194" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="215" text-anchor="middle">on</text>
+  </g>
+</svg><figcaption>Off means: replaced by a part that refuses and counts every attempt.</figcaption></figure>
+<figure class="sample"><figcaption>The setup, 3 December 2026</figcaption><pre tabindex="0"><code>where     a test chain, thrown away
+          afterwards
+judge 1   a BTX node, v0.34.16
+judge 2   a website that takes only
+          hash-based sign-ins
+off       signing with ML-DSA-44,
+          ML-DSA-65 and ML-DSA-87
+when      planned, at block 1 200</code></pre></figure>
+<p>BTX has an emergency switch for this case: from a set block on, it refuses payments signed with <span class="nb">ML-DSA</span>. Its node stops taking new ones 960 blocks earlier.</p>
+</section>
+
+<section id="what-still-worked" aria-labelledby="what-still-worked-h">
+<h2 id="what-still-worked-h">What still worked</h2>
+<figure class="moves"><svg role="img" aria-label="Seven steps, each with a tick. Judged by the website: sign in, change the key, move an older identity. Judged by the node: spend from a vault, spend two addresses, finish or cancel a swap, save a stuck payment." viewBox="0 0 400 316" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-note" x="5" y="16">Step</text>
+    <text class="d-note" x="395" y="16" text-anchor="end">Who judged it</text>
+  </g>
+  <g class="m-from-left t2">
+    <rect class="d-box-good" x="5" y="26" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 44l4 5 8-10" />
+    <text class="d-text" x="42" y="49">Sign in</text>
+    <text class="d-note" x="383" y="49" text-anchor="end">the website</text>
+  </g>
+  <g class="m-from-left t3">
+    <rect class="d-box-good" x="5" y="67" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 85l4 5 8-10" />
+    <text class="d-text" x="42" y="90">Change the sign-in key</text>
+    <text class="d-note" x="383" y="90" text-anchor="end">the website</text>
+  </g>
+  <g class="m-from-left t4">
+    <rect class="d-box-good" x="5" y="108" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 126l4 5 8-10" />
+    <text class="d-text" x="42" y="131">Move an older identity</text>
+    <text class="d-note" x="383" y="131" text-anchor="end">the website</text>
+  </g>
+  <g class="m-from-left t5">
+    <rect class="d-box-good" x="5" y="149" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 167l4 5 8-10" />
+    <text class="d-text" x="42" y="172">Pay from a vault</text>
+    <text class="d-note" x="383" y="172" text-anchor="end">the node</text>
+  </g>
+  <g class="m-from-left t6">
+    <rect class="d-box-good" x="5" y="190" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 208l4 5 8-10" />
+    <text class="d-text" x="42" y="213">Pay from two addresses</text>
+    <text class="d-note" x="383" y="213" text-anchor="end">the node</text>
+  </g>
+  <g class="m-from-left t7">
+    <rect class="d-box-good" x="5" y="231" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 249l4 5 8-10" />
+    <text class="d-text" x="42" y="254">Finish a swap, cancel another</text>
+    <text class="d-note" x="383" y="254" text-anchor="end">the node</text>
+  </g>
+  <g class="m-from-left t8">
+    <rect class="d-box-good" x="5" y="272" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 290l4 5 8-10" />
+    <text class="d-text" x="42" y="295">Save a stuck payment</text>
+    <text class="d-note" x="383" y="295" text-anchor="end">the node</text>
+  </g>
+</svg><figcaption>Every step was signed with <span class="nb">SLH-DSA</span> and judged by the node or the website.</figcaption></figure>
+<ul>
+  <li><b>Signing in.</b> The identity signed in at the website with a hash-based key.</li>
+  <li><b>Changing the key.</b> It got a new sign-in key. The old one was refused from then on.</li>
+  <li><b>Moving an older identity.</b> It got a new root key and kept its ID. The old root was refused.</li>
+  <li><b>Paying from a vault.</b> And from two ordinary addresses in one payment, each address through its second way out.</li>
+  <li><b>Swaps.</b> One was completed. Another was cancelled after its time was up, and the coins came back.</li>
+  <li><b>A payment caught in the middle.</b> We had sent one with <span class="nb">ML-DSA</span> just before the switch and left it unconfirmed. The core built it again with the second method and a higher fee, and that one went through.</li>
+</ul>
+<p><b>30 of 30 checks passed.</b> Not one attempt to sign with <span class="nb">ML-DSA</span> was counted after the switch.</p>
+</section>
+
+<section id="how-do-we-know-that-the-test-does-not-fool-us" aria-labelledby="how-do-we-know-that-the-test-does-not-fool-us-h">
+<h2 id="how-do-we-know-that-the-test-does-not-fool-us-h">How do we know that the test does not fool us?</h2>
+<p>A test that cannot fail proves nothing. A program could sign in the old way somewhere in the background, swallow the error, and look fine.</p>
+<p>So we did two things. The part we put in the place of <span class="nb">ML-DSA</span> counts every call, even if the error disappears on the way. And we ran the drill once with a mistake on purpose: we took out the rule that stops the core from using <span class="nb">ML-DSA</span> near the switch-off. <b>That run failed three checks,</b> each because the core had tried to sign with <span class="nb">ML-DSA</span>.</p>
+<p class="remember">Run your emergency test once with the emergency part taken out. If it still passes, you have tested nothing.</p>
+</section>
+
+<section id="what-was-not-tested" aria-labelledby="what-was-not-tested-h">
+<h2 id="what-was-not-tested-h">What was not tested</h2>
+<p>This is the more important list.</p>
+<ul>
+  <li><b>The live sign-in.</b> Today's qID Login signs with <span class="nb">ML-DSA-44</span>, and the layer from this drill is in no product yet. If <span class="nb">ML-DSA</span> fell tomorrow, a live sign-in could be forged until that layer is in place. Only the root key above it is hash-based already.</li>
+  <li><b>A break without warning.</b> Our switch-off had a date. A real one could begin with somebody who tells nobody.</li>
+  <li><b>The real BTX network.</b> There, a switch-off needs a new release of BTX. That is a decision of its team, and we do not belong to it.</li>
+  <li><b>Coins inside an open swap of the everyday kind.</b> That lock has no second way out. The swaps in the drill used the hash-based kind.</li>
+  <li><b>People.</b> A test chain does not call the support line. Nobody had to read a warning, or find 24 words in a drawer.</li>
+  <li><b>Other eyes.</b> We ran the drill ourselves. The independent human audit has not happened yet.</li>
+</ul>
+<p>And the second method has a price. On BTX, spending with it counts as about <span class="nb">10 000</span> vbytes, the unit in which the fee is worked out. One input signed with <span class="nb">ML-DSA-44</span> adds <span class="nb">3 818</span>.</p>
+</section>
+
+<section id="try-it-switch-off-your-own" aria-labelledby="try-it-switch-off-your-own-h">
+<h2 id="try-it-switch-off-your-own-h">Try it: switch off your own</h2>
+<p>This is the drill in small. It runs as it is with Node.js 24.8 or newer. It signs with the first method, switches it off, signs with the second one, and then shows the site an old answer.</p>
+<figure class="sample"><figcaption>Switch off a signature scheme</figcaption><pre tabindex="0"><code>import * as c from &quot;node:crypto&quot;;
+const make = (name) =&gt;
+  c.generateKeyPairSync(name);
+const keys = {
+  first: make(&quot;ml-dsa-44&quot;),
+  second: make(&quot;slh-dsa-sha2-128f&quot;)
+};
+let off = false, tried = 0;
+const sign = (kind, text) =&gt; {
+  if (off &amp;&amp; kind === &quot;first&quot;) {
+    tried++;
+    throw Error(&quot;switched off&quot;); }
+  const key = keys[kind].privateKey;
+  const s = c.sign(null, text, key);
+  return { kind, sig: s }; };
+const answer = (text) =&gt; sign(
+  off ? &quot;second&quot; : &quot;first&quot;, text);
+const site = (text, a) =&gt;
+  !(off &amp;&amp; a.kind === &quot;first&quot;) &amp;&amp;
+  c.verify(null, text,
+    keys[a.kind].publicKey, a.sig);
+const q1 = c.randomBytes(32);
+const old = answer(q1);
+console.log(site(q1, old));
+off = true;
+const q2 = c.randomBytes(32);
+console.log(site(q2, answer(q2)));
+console.log(site(q1, old));
+console.log(tried);</code></pre></figure>
+<p>It prints <code>true</code>, <code>true</code>, <code>false</code> and <code>0</code>. In words: the first method works, the second one takes over, the old answer is refused, and nobody tried the old way.</p>
+<p>Now the counter-check. Replace <code>off ? &quot;second&quot; : &quot;first&quot;</code> with <code>&quot;first&quot;</code> and run it again. It stops with &quot;switched off&quot;. Only now do you know that the switch is real.</p>
+</section>
+
+<section id="five-questions-for-your-own-company" aria-labelledby="five-questions-for-your-own-company-h">
+<h2 id="five-questions-for-your-own-company-h">Five questions for your own company</h2>
+<ol>
+  <li><b>Do we know where we sign and with what?</b> Without a list there is nothing to replace.</li>
+  <li><b>Is the second method already in place?</b> On the day itself it is too late to install it. And is it from another family of math?</li>
+  <li><b>Who decides, and how do customers hear of it?</b> Our plan has four rules. Facts first, confirmed by two independent cryptographers. One voice. Nobody will ever be asked to type their 24 words anywhere new. And every decision is written down.</li>
+  <li><b>What happens to things that are half done?</b> Payments, contracts and sign-ins that are under way in that minute.</li>
+  <li><b>Have we ever switched it off?</b> Not on paper. In a test, with somebody watching the counter.</li>
+</ol>
+<p>One thing no spare wheel can do: call back what was recorded. For encrypted data that somebody has copied already, a change comes too late. <a href="/articles/harvest-now-decrypt-later/">Harvest now, decrypt later</a>.</p>
+</section>
+
+<section id="what-qid-does-here-and-what-it-does-not" aria-labelledby="what-qid-does-here-and-what-it-does-not-h">
+<h2 id="what-qid-does-here-and-what-it-does-not-h">What qID does here, and what it does not</h2>
+<ul>
+  <li><b>On <span class="nb">Q-Day</span>,</b> sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. The drill was about another day: the one on which our own method falls.</li>
+  <li><b>In the core, built and rehearsed:</b> a second, hash-based way to sign in, to change keys and to move BTX.</li>
+  <li><b>Live today:</b> a sign-in with <span class="nb">ML-DSA-44</span> under a hash-based root key. The second way to sign in is not live.</li>
+  <li><b>BTX addresses</b> made by qID have the second way out built in from the start.</li>
+  <li><b>Not covered:</b> your passkey and the cloud that syncs it, the certificate of the website, and wallets for Bitcoin, Solana, Ethereum and NEAR. They can use only what their makers and chains accept.</li>
+  <li><b>Most likely</b> is not a break of the math at all, but a mistake in our own code. The plan says so too. The answer to that one is: fix, release, and say so.</li>
+</ul>
+<p class="remember">We do not promise that nothing will ever break. We have tried out what happens when it does.</p>
+</section>
+
+</div>
+
+<div class="related">
+<h2>Read next</h2>
+<ul>
+  <li><a href="/articles/ml-kem-ml-dsa-slh-dsa/"><span class="nb">ML-KEM</span>, <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> in plain words</a></li>
+  <li><a href="/articles/quantum-readiness/">Quantum readiness: a plan for a company's sign-in</a></li>
+  <li><a href="/articles/quantum-resistant-crypto/">Is your crypto quantum resistant? A chain-by-chain check</a></li>
+  <li>For technicians, on postquantum.wiki: <a href="https://postquantum.wiki/cryptographic-agility" target="_blank" rel="noopener">cryptographic agility</a>, with the rules for protocols</li>
+</ul>
+</div>
+
+<div class="sources">
+<h2>Sources</h2>
+<p>Opened and read on 23 December 2026.</p>
+<ul>
+  <li>The drill, step by step, in our paper (section 4.5), and the emergency plan (section 7.5): <a href="/qid-paper.pdf" target="_blank" rel="noopener">the qID paper (PDF)</a></li>
+  <li>NIST CSWP 39, update 1, on crypto agility and on SHA-1, June 2026: <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39-upd1.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov (PDF)</a></li>
+  <li>NIST, on the end of SHA-1, December 2022: <a href="https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm" target="_blank" rel="noopener">nist.gov</a></li>
+  <li>Castryck and Decru, on SIKE, 2022: <a href="https://eprint.iacr.org/2022/975" target="_blank" rel="noopener">eprint.iacr.org/2022/975</a></li>
+  <li>Beullens, on Rainbow, 2022: <a href="https://eprint.iacr.org/2022/214" target="_blank" rel="noopener">eprint.iacr.org/2022/214</a></li>
+  <li>CIRG, first statement on the new lattice research, 30 November 2026: <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">cirg.org</a></li>
+  <li>BTX, on its two signatures: <a href="https://github.com/btxchain/btx/blob/main/doc/btx-protocol.md" target="_blank" rel="noopener">protocol</a></li>
+</ul>
+</div>
+</article>
+
+<div class="cta">
+  <a class="btn btn-primary" href="/explainer/">Watch the film, 2 min</a>
+  <a class="btn btn-ghost" href="/articles/">All articles</a>
+  <a class="btn btn-ghost" href="/faq/">Questions and answers</a>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/articles/">Articles</a>
+      <a href="/articles/feed.xml">RSS</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#work-with-us">Work with us</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
+      <a href="/history/">Timeline</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/articles/article.js"></script>
+</body>
+</html>
