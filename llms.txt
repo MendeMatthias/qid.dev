@@ -308,6 +308,8 @@ QR poll returns status confirm before done."
 Plain articles on Q-Day, passkeys and post-quantum sign-in, each with its sources and with what qID
 does not do. List: https://qid.dev/articles/ (RSS: https://qid.dev/articles/feed.xml)
 
+- Is your crypto quantum resistant? A chain-by-chain check (2027-01-01): https://qid.dev/articles/quantum-resistant-crypto/
+  For most coins the answer today is no. A normal account on Bitcoin, Ethereum, Solana or the XRP Ledger signs with an elliptic curve, and a large quantum computer could forge that. On BTX and QRL the normal signature is already post-quantum, and on Algorand, Aptos and NEAR you can switch your account yourself. No such computer exists yet, and the plans change every month.
 - Harvest now, decrypt later: can a recording of your data be opened one day? (2026-12-30): https://qid.dev/articles/harvest-now-decrypt-later/
   Harvest now, decrypt later means that somebody saves encrypted data today, keeps it, and opens it on the day a quantum computer can work out the key. It concerns you if something you send today still has to be secret in many years. Nobody can call such a recording back, so what helps is to send it differently from now on.
 - ML-KEM, ML-DSA and SLH-DSA in plain words (2026-12-28): https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/
