@@ -1,6 +1,6 @@
 ---
 title: We switched off our own signature scheme. This is what still worked
-seo_title: Crypto agility, tested: we switched off our own scheme
+seo_title: Crypto agility, tested: we switched off our own scheme | qID
 description: What crypto agility means, and what happened when we switched off ML-DSA in our own core on a test chain: 30 of 30 checks, what was not tested, and a script.
 summary: Crypto agility means that you can replace a broken cryptographic method without rebuilding everything around it. On 3 December 2026 we tested ours: we switched off ML-DSA, the method that qID signs with every day, on a test chain. Signing in, changing keys and moving coins still worked with the second method, 30 of 30 checks.
 qid: The core of qID carries a second way to sign, from another family of math, and we have rehearsed the day on which the first one falls. No live product has that layer yet: the live sign-in rests on ML-DSA-44 alone. [What was not tested](#what-was-not-tested)
