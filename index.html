@@ -69,10 +69,10 @@
       "@type": "ScholarlyArticle",
       "@id": "https://qid.dev/qid-paper.pdf",
       "headline": "qID: A Post-Quantum Identity Construction",
-      "version": "0.7.1 (draft for review)",
+      "version": "core 0.8.0",
       "author": { "@type": "Person", "name": "Mende Matthias" },
       "datePublished": "2026-11",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-22",
       "url": "https://qid.dev/qid-paper.pdf",
       "about": "post-quantum identity, passkey sign-in, self-custody, NIST FIPS 203/204/205, SLH-DSA, FrodoKEM, crypto agility",
       "isPartOf": { "@id": "https://qid.dev/#website" }
@@ -460,7 +460,7 @@
           <a role="menuitem" href="/connect/how/" target="_blank" rel="noopener">How to connect<span>Scan, paste, or open in wallet</span></a>
           <a role="menuitem" href="https://dashboard.qid.dev" target="_blank" rel="noopener">Dashboard<span>Register &amp; manage your integration</span></a>
           <a role="menuitem" href="/connect/qid-connect-latest.zip" download target="_blank" rel="noopener">Download pack<span>Server SDK, widget &amp; examples</span></a>
-          <a role="menuitem" href="/qid-paper.pdf" target="_blank" rel="noopener">Paper<span>0.7.1 draft, Dec 2026</span></a>
+          <a role="menuitem" href="/qid-paper.pdf" target="_blank" rel="noopener">Paper<span>Core 0.8.0, Dec 2026</span></a>
           <a role="menuitem" href="/vectors.json" target="_blank" rel="noopener">Test vectors<span>0.6.2, byte for byte</span></a>
         </div>
       </div>
@@ -813,7 +813,8 @@
         </div></div>
       </div>
       <div class="quote">
-        <b>The honest claim:</b> none of our own attack tests has broken qID so far. That is a good sign,
+        <b>The honest claim:</b> our own attack tests found real faults in earlier versions, and those are fixed.
+        None has broken the released core 0.8.0 so far. That is a good sign,
         not a proof. The independent human audit is the proof, and it has not happened yet. We never say &ldquo;unbreakable&rdquo;.
       </div>
     </div>
@@ -968,7 +969,7 @@
         <li><span><b>20 and 21 December: real passkeys on real devices.</b> Sealing and opening a seed with a passkey, on the 0.8.0 tag, passes on three set-ups: an iPhone&nbsp;11 with Safari, an Android&nbsp;13 phone with Chrome, and a Mac with Brave. Two messages to the user were worded wrongly. Not run: Safari and Firefox on a Mac, Windows, and two tabs at once on a real device.</span></li>
         <li><span><b>Next: the independent human audit.</b> It is pending for 0.6.2, 0.7 and 0.8.0. Until then the proof is machine proof, AI-run audits and our own review.</span></li>
         <li><span><b>Until the human audit is done,</b> nobody should treat qID as audited for real money.</span></li>
-        <li><span><b>So far, none of our own attack tests has broken it.</b> That is a good sign, not a proof. The independent human audit is the proof, and it has not happened yet.</span></li>
+        <li><span><b>Our own attack tests found real faults in earlier versions, and those are fixed. None has broken the released core 0.8.0 so far.</b> That is a good sign, not a proof. The independent human audit is the proof, and it has not happened yet.</span></li>
       </ol>
       <details class="status-dd">
         <summary>
@@ -1013,7 +1014,7 @@
           <h3>The written spec</h3>
           <p>The 0.7 spec, frozen and now at revision 9: a suite registry pinned by hash, every signed layout,
           and the website's rules and state. It comes to qid.dev with its vectors. Today: the
-          <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper</a> (0.7.1 draft: core 0.6.2, core 0.7.0 and 0.7.1, qID Login, applications and wallets). It does not cover 0.8.0 yet; the <a href="/history/">history</a> has what 0.8.0 adds.</p>
+          <a href="/qid-paper.pdf" target="_blank" rel="noopener">paper</a> (22 December 2026: core 0.8.0, qID Login, applications and wallets). The <a href="/history/">history</a> has every step.</p>
         </div>
       </div>
     </div>

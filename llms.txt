@@ -14,8 +14,8 @@
 > ML-DSA-44 under an SLH-DSA-SHAKE-128s root: hash-based sign-in, category 5 roots, three-lock encryption, vaults
 > and shared wallets are in the core and in no live product yet. The independent human audit has not happened yet.
 > qID Login is live on bonuz ID since 25 Nov 2026.
-> qID Connect (the app-facing login SDK) is at 1.8.0. The technical paper is still the 0.7.1 draft
-> (for review, 9 Dec 2026) and does not cover 0.8.0 yet: https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
+> qID Connect (the app-facing login SDK) is at 1.8.0. The technical paper describes core 0.8.0
+> (22 Dec 2026, 64 pages): https://qid.dev/qid-paper.pdf. Full text for language models: https://qid.dev/llms-full.txt
 > Built by bonuz technology DMCC, Dubai, United Arab Emirates. License: Apache-2.0.
 
 ## What qID is
@@ -162,7 +162,7 @@ migration check.
 2. May 2026: an independent cryptographer reviewed an early version and found no flaw in the
    cryptography itself. A signer-level issue found later (KI-1, high severity: up to 0.5 the identity root
    would sign any 32-byte value handed to it as a spend, so a forged attestation could be signed) was fixed in 0.6.0. It is the one
-   high-severity finding in released code so far. The paper (0.7.1, section 7.6) lists every review
+   high-severity finding in released code so far. The paper (section 7.6) lists every review
    with its date.
 3. 0.7: two internal audits (the second on 5 Dec 2026), an external audit of the code (6 to 8 Dec
    2026) and several checks by an outside developer. No Critical or High finding; every Medium and
@@ -178,7 +178,8 @@ migration check.
    set-ups on 20 and 21 Dec 2026 (see "Core 0.8.0" above). Next: the independent human audit, pending for 0.6.2, 0.7
    and 0.8.0.
 5. Until the human audit is done, nobody should treat qID as audited for real money.
-6. None of our own attack tests has broken qID so far. That is a good sign, not a proof. The
+6. Our own attack tests found real faults in earlier versions, and those are fixed. None has broken the
+   released core 0.8.0 so far. That is a good sign, not a proof. The
    independent human audit is the proof, and it has not happened yet.
 
 ## qID Login (passkey sign-in)
@@ -279,9 +280,13 @@ QR poll returns status confirm before done."
 - Who can use qID, by sector, and how to apply: https://qid.dev/for/
 - Questions and answers (stolen seed, what a site stores, passkeys, wallet sign-in, key changes): https://qid.dev/faq/
 - Article, "Your 24 words are not the point" (why the signature scheme matters and not the word count; what post-quantum does and does not protect against): https://qid.dev/24-words/
-- Technical paper (PDF, 0.7.1 draft for review, 9 Dec 2026, 52 pages; describes core 0.6.2, core 0.7.0 and its patch 0.7.1 (released on 8 and 9 Dec 2026), qID Login, applications and wallets; it does not cover core 0.8.0 yet, and no newer paper exists): https://qid.dev/qid-paper.pdf
+- Technical paper (PDF, 22 Dec 2026, 64 pages; describes core 0.8.0, qID Login, applications and wallets, with the audit status and which core each product runs; preprint, the independent human audit is still to come): https://qid.dev/qid-paper.pdf
 - The same paper as plain text, after this file: https://qid.dev/llms-full.txt
-- What 0.7.1 changed: core 0.7.0 is released (tag v0.7.0, 8 Dec 2026) and the specification is at
+- What the 0.8.0 edition of the paper changed (22 Dec 2026): shared wallets, the claim signed in advance, SwapNet
+  consumer v1 and NEAR; the 0.8.0 audits and release proof; passkeys that sign with ML-DSA as related work;
+  the December 2026 statements by NIST, CISA, OpenAI and Anthropic, and Solana's new dates; and limits said
+  plainly: qID does not meet CNSA 2.0, and the core's encryption is in no live product.
+- What the 0.7.1 edition changed: core 0.7.0 is released (tag v0.7.0, 8 Dec 2026) and the specification is at
   revision 9; the revealed-key rules follow the login key, and a login key that leaves the wallet
   counts as revealed from then on; a new section 9 on applications, with the application sheet for
   connected devices (no device runs qID today); a new section 10 on wallets (BTX is post-quantum;
@@ -336,5 +341,5 @@ proof-of-work change, and the day the network halted and recovered.
 qID treats self-custody and self-sovereignty as human rights, and treats defending them in the
 quantum age as an engineering duty rather than a product feature. It makes honest claims: built
 on the NIST post-quantum standards; core 0.8.0 released on 20 December, after six Fable audit
-rounds and Lucasan's Mythos audits, and live in qID Login with the same ML-DSA-44 sign-in as before; the independent human audit still to come. None of our own attack tests has broken
-it so far; the independent human audit is the proof. It does not claim to be "unhackable" or "the most secure".
+rounds and Lucasan's Mythos audits, and live in qID Login with the same ML-DSA-44 sign-in as before; the independent human audit still to come. Our own attack tests found real faults in
+earlier versions, and those are fixed. None has broken the released core 0.8.0 so far; the independent human audit is the proof. It does not claim to be "unhackable" or "the most secure".
