@@ -81,6 +81,12 @@
   .nav-links a:hover { color: var(--accent); text-decoration: none; }
   #themeToggle { background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 13px; padding: 6px 10px; }
   #themeToggle:hover { border-color: var(--border2); color: var(--text); }
+  /* Four items did not fit beside the logo on a phone: the page was 385 px wide on a 375 px screen. */
+  @media (max-width: 430px) {
+    .nav { padding: 14px 16px; gap: 8px; flex-wrap: wrap; }
+    .nav-links { gap: 0; }
+    .nav-links a { padding: 8px 6px; font-size: 13px; }
+  }
 
   main { padding: 48px 0 72px; }
   .kicker { color: var(--accent); font-size: clamp(16px, 2.6vw, 19px); font-weight: 650; letter-spacing: .2px; margin-bottom: 14px; }
