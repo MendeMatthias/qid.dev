@@ -1,0 +1,28 @@
+<svg viewBox="0 0 400 272" xmlns="http://www.w3.org/2000/svg">
+  <path class="d-line" d="M15 25V229" />
+  <g class="m-in t1">
+    <path class="d-bar" d="M9 19a6 6 0 1 0 12 0a6 6 0 1 0-12 0" />
+    <text class="d-text" x="36" y="24">1 January 2027</text>
+    <text class="d-note" x="36" y="45">New purchases need it, or a promise to update</text>
+  </g>
+  <g class="m-in t3">
+    <path class="d-bar" d="M9 73a6 6 0 1 0 12 0a6 6 0 1 0-12 0" />
+    <text class="d-text" x="36" y="78">1 January 2028</text>
+    <text class="d-note" x="36" y="99">NIAP accepts no product for testing without it</text>
+  </g>
+  <g class="m-in t5">
+    <path class="d-bar" d="M9 127a6 6 0 1 0 12 0a6 6 0 1 0-12 0" />
+    <text class="d-text" x="36" y="132">1 January 2029</text>
+    <text class="d-note" x="36" y="153">NIAP adds no product to its list without it</text>
+  </g>
+  <g class="m-in t7">
+    <path class="d-bar" d="M9 181a6 6 0 1 0 12 0a6 6 0 1 0-12 0" />
+    <text class="d-text" x="36" y="186">31 December 2030</text>
+    <text class="d-note" x="36" y="207">What cannot do it has to go</text>
+  </g>
+  <g class="m-in t9">
+    <path class="d-bar" d="M9 235a6 6 0 1 0 12 0a6 6 0 1 0-12 0" />
+    <text class="d-text" x="36" y="240">31 December 2031</text>
+    <text class="d-note" x="36" y="261">It has to be in use</text>
+  </g>
+</svg>

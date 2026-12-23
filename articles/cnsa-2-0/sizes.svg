@@ -1,0 +1,14 @@
+<svg viewBox="0 0 400 146" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-text" x="5" y="21">P-256</text>
+  <path class="d-bar-old m-grow t1" d="M106 6h0.0q4 0 4 4v12q0 4-4 4h-0.0z" />
+  <text class="d-text m-in t2" x="117.0" y="22">128</text>
+  <text class="d-text" x="5" y="57">ML-DSA-44</text>
+  <path class="d-bar m-grow t2" d="M106 42h112.8q4 0 4 4v12q0 4-4 4h-112.8z" />
+  <text class="d-text m-in t3" x="229.8" y="58">3 732</text>
+  <text class="d-text" x="5" y="93">ML-DSA-65</text>
+  <path class="d-bar m-grow t4" d="M106 78h160.7q4 0 4 4v12q0 4-4 4h-160.7z" />
+  <text class="d-text m-in t5" x="277.7" y="94">5 261</text>
+  <text class="d-text" x="5" y="129">ML-DSA-87</text>
+  <path class="d-bar m-grow t6" d="M106 114h222.0q4 0 4 4v12q0 4-4 4h-222.0z" />
+  <text class="d-text m-in t7" x="339.0" y="130">7 219</text>
+</svg>
