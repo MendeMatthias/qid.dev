@@ -47,7 +47,7 @@
       "inLanguage": "en",
       "datePublished": "2026-12-28",
       "dateModified": "2026-12-28",
-      "wordCount": 2592,
+      "wordCount": 2583,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -168,9 +168,9 @@
 <div class="table" role="region" aria-label="Table: Job, New, Takes over from" tabindex="0"><table>
 <thead><tr><th scope="col">Job</th><th scope="col">New</th><th scope="col">Takes over from</th></tr></thead>
 <tbody>
-<tr><th scope="row">Browser and shop agree on a secret key, so nobody can read along</th><td><span class="nb">ML-KEM</span></td><td>Diffie-Hellman, X25519, RSA</td></tr>
-<tr><th scope="row">Anna proves that it is her</th><td><span class="nb">ML-DSA</span></td><td>RSA and ECDSA signatures</td></tr>
-<tr><th scope="row">A key that has to last for years vouches for another key</th><td><span class="nb">SLH-DSA</span></td><td>The same, where caution counts more than size</td></tr>
+<tr><th scope="row">Browser and shop agree on a secret key, so nobody can read along</th><td><span class="nb">ML-KEM</span></td><td>X25519, RSA</td></tr>
+<tr><th scope="row">Anna proves that it is her</th><td><span class="nb">ML-DSA</span></td><td>ECDSA, RSA</td></tr>
+<tr><th scope="row">A key that has to last for years vouches for another key</th><td><span class="nb">SLH-DSA</span></td><td>The same, when size matters less</td></tr>
 </tbody>
 </table></div>
 <p>The old methods in the last column all rest on two puzzles that a large quantum computer can solve. The day that happens is called <a href="/articles/what-is-q-day/"><span class="nb">Q-Day</span></a>. The three new ones rest on other puzzles.</p>
@@ -380,7 +380,7 @@ for (const name of [&quot;ml-dsa-44&quot;,
 
 <section id="where-you-already-meet-them" aria-labelledby="where-you-already-meet-them-h">
 <h2 id="where-you-already-meet-them-h">Where you already meet them</h2>
-<p><b><span class="nb">ML-KEM</span> is probably open on your screen now.</b> Chrome uses it by default since version 131, Firefox since 132 and Safari since 26. They mix it with the old X25519, so that an attacker has to break both. OpenSSH uses it by default since version 10.0 of April 2025. Cloudflare wrote in April 2026 that over 65% of the traffic it gets from people has post-quantum encryption. On 23 December we asked seven well-known sites and our own, and <a href="/articles/cnsa-2-0/#try-it-who-takes-the-size-on-the-list">all eight took it</a>.</p>
+<p><b><span class="nb">ML-KEM</span> is probably at work while you read this page.</b> Chrome uses it by default since version 131, Firefox since 132 and Safari since 26. They mix it with the old X25519, so that an attacker has to break both. OpenSSH uses it by default since version 10.0 of April 2025. Cloudflare wrote in April 2026 that over 65% of the traffic it gets from people has post-quantum encryption. On 23 December we asked seven well-known sites and our own, and <a href="/articles/cnsa-2-0/#try-it-who-takes-the-size-on-the-list">all eight took it</a>.</p>
 <p><b><span class="nb">ML-DSA</span> is just arriving.</b> It is in the first <a href="/articles/are-passkeys-quantum-safe/">post-quantum passkeys</a>, at 1Password and Appwrite for example, and in the qID sign-in. Google has announced it for Android 17, to check the system when the phone starts. Website certificates still use the old methods.</p>
 <p><b><span class="nb">SLH-DSA</span> works where you do not see it.</b> It fits where one signature has to last for long. Trezor says that the first start-up code of its Safe 7 wallet uses it together with an elliptic curve. Google Cloud offers it for signing. In qID it is the root key.</p>
 </section>
@@ -450,15 +450,16 @@ for (const name of [&quot;ml-dsa-44&quot;,
 
 <section id="what-qid-uses-today-and-what-is-only-in-the-core" aria-labelledby="what-qid-uses-today-and-what-is-only-in-the-core-h">
 <h2 id="what-qid-uses-today-and-what-is-only-in-the-core-h">What qID uses today, and what is only in the core</h2>
-<p>Here &quot;in the core&quot; means built and released, but switched on in no live product.</p>
-<div class="table" role="region" aria-label="Table: Part of qID, Live today, Only in the core" tabindex="0"><table>
-<thead><tr><th scope="col">Part of qID</th><th scope="col">Live today</th><th scope="col">Only in the core</th></tr></thead>
-<tbody>
-<tr><th scope="row">Daily sign-in</th><td><span class="nb">ML-DSA-44</span></td><td><span class="nb">SLH-DSA</span>-SHA2-256f</td></tr>
-<tr><th scope="row">Root key that vouches for it</th><td><span class="nb">SLH-DSA</span>-SHAKE-128s</td><td><span class="nb">SLH-DSA</span>-SHA2-256s</td></tr>
-<tr><th scope="row">Encryption</th><td>None</td><td><span class="nb">ML-KEM-1024</span> with X25519 and FrodoKEM-1344</td></tr>
-</tbody>
-</table></div>
+<figure class="sample"><figcaption>qID, 23 December 2026</figcaption><pre tabindex="0"><code>live today
+  sign-in     ML-DSA-44
+  root key    SLH-DSA-SHAKE-128s
+  encryption  none
+only in the core, in no live product
+  sign-in     SLH-DSA-SHA2-256f
+  root key    SLH-DSA-SHA2-256s
+  encryption  ML-KEM-1024 + X25519
+              + FrodoKEM-1344</code></pre></figure>
+<p>The root key vouches for the sign-in key. &quot;Only in the core&quot; means built and released, but not switched on anywhere.</p>
 <p>What that gives you:</p>
 <ol>
   <li><b>The sign-in is not built on RSA or elliptic curves.</b> On <span class="nb">Q-Day</span>, sign-ins that are built on them can be forged. A qID sign-in is not one of those.</li>

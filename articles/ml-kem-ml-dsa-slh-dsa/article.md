@@ -16,9 +16,9 @@ Anna signs in at shop.example, our invented coffee shop. It takes a second. In t
 
 | Job | New | Takes over from |
 |---|---|---|
-| Browser and shop agree on a secret key, so nobody can read along | ML-KEM | Diffie-Hellman, X25519, RSA |
-| Anna proves that it is her | ML-DSA | RSA and ECDSA signatures |
-| A key that has to last for years vouches for another key | SLH-DSA | The same, where caution counts more than size |
+| Browser and shop agree on a secret key, so nobody can read along | ML-KEM | X25519, RSA |
+| Anna proves that it is her | ML-DSA | ECDSA, RSA |
+| A key that has to last for years vouches for another key | SLH-DSA | The same, when size matters less |
 
 The old methods in the last column all rest on two puzzles that a large quantum computer can solve. The day that happens is called [Q-Day](/articles/what-is-q-day/). The three new ones rest on other puzzles.
 
@@ -162,7 +162,7 @@ It prints `1088 true`, `2420 true` and `7856 true`. Those are the sizes from the
 
 ## Where you already meet them
 
-**ML-KEM is probably open on your screen now.** Chrome uses it by default since version 131, Firefox since 132 and Safari since 26. They mix it with the old X25519, so that an attacker has to break both. OpenSSH uses it by default since version 10.0 of April 2025. Cloudflare wrote in April 2026 that over 65% of the traffic it gets from people has post-quantum encryption. On 23 December we asked seven well-known sites and our own, and [all eight took it](/articles/cnsa-2-0/#try-it-who-takes-the-size-on-the-list).
+**ML-KEM is probably at work while you read this page.** Chrome uses it by default since version 131, Firefox since 132 and Safari since 26. They mix it with the old X25519, so that an attacker has to break both. OpenSSH uses it by default since version 10.0 of April 2025. Cloudflare wrote in April 2026 that over 65% of the traffic it gets from people has post-quantum encryption. On 23 December we asked seven well-known sites and our own, and [all eight took it](/articles/cnsa-2-0/#try-it-who-takes-the-size-on-the-list).
 
 **ML-DSA is just arriving.** It is in the first [post-quantum passkeys](/articles/are-passkeys-quantum-safe/), at 1Password and Appwrite for example, and in the qID sign-in. Google has announced it for Android 17, to check the system when the phone starts. Website certificates still use the old methods.
 
@@ -193,13 +193,19 @@ If you sell to US national security systems, other rules apply. SLH-DSA is [not 
 
 ## What qID uses today, and what is only in the core
 
-Here "in the core" means built and released, but switched on in no live product.
+```qID, 23 December 2026
+live today
+  sign-in     ML-DSA-44
+  root key    SLH-DSA-SHAKE-128s
+  encryption  none
+only in the core, in no live product
+  sign-in     SLH-DSA-SHA2-256f
+  root key    SLH-DSA-SHA2-256s
+  encryption  ML-KEM-1024 + X25519
+              + FrodoKEM-1344
+```
 
-| Part of qID | Live today | Only in the core |
-|---|---|---|
-| Daily sign-in | ML-DSA-44 | SLH-DSA-SHA2-256f |
-| Root key that vouches for it | SLH-DSA-SHAKE-128s | SLH-DSA-SHA2-256s |
-| Encryption | None | ML-KEM-1024 with X25519 and FrodoKEM-1344 |
+The root key vouches for the sign-in key. "Only in the core" means built and released, but not switched on anywhere.
 
 What that gives you:
 
