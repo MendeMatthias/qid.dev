@@ -47,7 +47,7 @@
       "inLanguage": "en",
       "datePublished": "2027-01-01",
       "dateModified": "2027-01-01",
-      "wordCount": 1954,
+      "wordCount": 1978,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -302,11 +302,11 @@ console.log(key);</code></pre></figure>
 <p>Each entry says what the chain's own documents or its code say. The links are under Sources. We read them on 23 December 2026. They change often, so open the link before you rely on a line.</p>
 <ul>
   <li><b>Algorand.</b> A normal address is an Ed25519 key. Since version 42 of the network rules, a Falcon-1024 key can run an account, and an existing account can be handed over to one and keep its address. The main network was on version 43 when we asked it. The documents also say that for most accounts it is too early, because not every wallet can do it yet. The NIST standard for Falcon is still a draft.</li>
-  <li><b>Aptos.</b> Ed25519 is the default. An account can also sign with <span class="nb">SLH-DSA</span>-SHA2-128s, which rests on hashes only. The switch for it was on in the main network when we asked. One such signature takes <span class="nb">7 856</span> bytes, against 64 for Ed25519.</li>
+  <li><b>Aptos.</b> Ed25519 is the default. An account can also sign with <span class="nb">SLH-DSA</span>-SHA2-128s, which rests on hashes only. The switch for it was on in the main network when we asked. One such signature takes <span class="nb">7 856</span> bytes, against 64 for Ed25519. <span class="nb">ML-DSA-44</span> is in the code as well, but its switch was still off.</li>
   <li><b>Bitcoin.</b> ECDSA and Schnorr, on the same curve. Two proposals are public, and both say &quot;Draft&quot;. BIP 360 adds an address type that keeps the key hidden until you spend. It brings no new signature. BIP 361 would retire the old signatures step by step, over about five years, once a post-quantum one exists.</li>
   <li><b>BTX.</b> <span class="nb">ML-DSA-44</span> for every payment, and a second key from another family, <span class="nb">SLH-DSA</span>, as a way out. It accepts no elliptic-curve signature. <b>Its limits:</b> the network is young, and far less computing power protects it than Bitcoin, so somebody could rewrite recent blocks more cheaply. Its hidden payments were closed at block <span class="nb">199 300</span>, and what was still in there counts as lost. And if <span class="nb">ML-DSA</span> fell one day, switching it off would need a new release of the BTX software.</li>
   <li><b>Cardano.</b> Ed25519. In its public list of proposals, two problem statements on post-quantum signatures are marked &quot;Open&quot;, and one proposal for smart contracts is marked &quot;Proposed&quot;. We found no chosen method and no date there. The press reports a new roadmap. We did not find the original, so it does not count here.</li>
-  <li><b>Ethereum.</b> ECDSA. The plan is that accounts can choose a quantum-safe signature with the next upgrade, called Hegotá. The Ethereum Foundation would like it in the first quarter of 2027. Its page says that no date is confirmed.</li>
+  <li><b>Ethereum.</b> ECDSA. The plan is that accounts can choose a quantum-safe signature with an upgrade called Hegotá, the one after the next. The Ethereum Foundation would like it in the first quarter of 2027. The page of the upgrade currently expects it in the second. No date is confirmed.</li>
   <li><b>NEAR.</b> Mostly Ed25519. An account can hold several keys, and since version 85 of the network rules one of them can be <span class="nb">ML-DSA-65</span>. The main network was on version 89 when we asked. The chain stores only a fingerprint of the new key.</li>
   <li><b>QRL.</b> XMSS, which rests on hashes, from the first block on. The price: each key signs a limited number of times, <span class="nb">1 024</span> by default, and never twice from the same place, so the wallet has to keep count. A version 2.0 is announced and was not out yet.</li>
   <li><b>Solana.</b> The address is the Ed25519 key. <span class="nb">ML-DSA-44</span> for normal accounts is planned for February 2027, and the page says &quot;In Development&quot;. Some wallets that are programs, such as Squads, already check post-quantum signatures today. The fee for each payment is still signed with Ed25519.</li>
@@ -405,7 +405,7 @@ console.log(key);</code></pre></figure>
 <p>Opened and read on 23 December 2026.</p>
 <ul>
   <li>Algorand: <a href="https://dev.algorand.co/concepts/accounts/post-quantum/" target="_blank" rel="noopener">post-quantum accounts</a>, and the <a href="https://github.com/algorand/go-algorand/blob/master/protocol/consensus.go" target="_blank" rel="noopener">network rules by version</a></li>
-  <li>Aptos: <a href="https://aptos.dev/network/blockchain/accounts" target="_blank" rel="noopener">accounts</a>, and <a href="https://github.com/aptos-labs/aptos-core/blob/main/types/src/on_chain_config/aptos_features.rs" target="_blank" rel="noopener">switch 107 in the code</a></li>
+  <li>Aptos: <a href="https://aptos.dev/network/blockchain/accounts" target="_blank" rel="noopener">accounts</a>, and <a href="https://github.com/aptos-labs/aptos-core/blob/main/types/src/on_chain_config/aptos_features.rs" target="_blank" rel="noopener">switches 107 and 133 in the code</a></li>
   <li>Bitcoin: <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener">BIP 360</a> with the table of address types, and <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" target="_blank" rel="noopener">BIP 361</a></li>
   <li>BTX: <a href="https://github.com/btxchain/btx/blob/main/README.md" target="_blank" rel="noopener">README</a> and <a href="https://github.com/btxchain/btx/blob/main/doc/btx-protocol.md" target="_blank" rel="noopener">protocol</a></li>
   <li>Cardano: <a href="https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027" target="_blank" rel="noopener">CPS-0027</a>, <a href="https://github.com/cardano-foundation/CIPs/tree/master/CPS-0030" target="_blank" rel="noopener">CPS-0030</a>, <a href="https://github.com/cardano-foundation/CIPs/tree/master/CIP-0206" target="_blank" rel="noopener">CIP-0206</a>, and <a href="https://github.com/cardano-foundation/CIPs/tree/master/CIP-0019" target="_blank" rel="noopener">addresses, CIP-0019</a></li>
