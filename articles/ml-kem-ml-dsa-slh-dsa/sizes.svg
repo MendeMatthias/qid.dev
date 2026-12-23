@@ -1,0 +1,30 @@
+<svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-text" x="5" y="16">P-256, the old kind</text>
+  <text class="d-note" x="5" y="40">Key</text>
+  <path class="d-bar-old m-grow t1" d="M84 25h2.1v20h-2.1z" />
+  <text class="d-text m-in t2" x="93.1" y="41">64</text>
+  <text class="d-note" x="5" y="66">Signature</text>
+  <path class="d-bar-old m-grow t2" d="M84 51h2.1v20h-2.1z" />
+  <text class="d-text m-in t3" x="93.1" y="67">64</text>
+  <text class="d-text" x="5" y="102">ML-KEM-768</text>
+  <text class="d-note" x="5" y="126">Key</text>
+  <path class="d-bar m-grow t3" d="M84 111h35.5q4 0 4 4v12q0 4-4 4h-35.5z" />
+  <text class="d-text m-in t4" x="130.5" y="127">1 184</text>
+  <text class="d-note" x="5" y="152">Answer</text>
+  <path class="d-bar m-grow t4" d="M84 137h32.3q4 0 4 4v12q0 4-4 4h-32.3z" />
+  <text class="d-text m-in t5" x="127.3" y="153">1 088</text>
+  <text class="d-text" x="5" y="188">ML-DSA-44</text>
+  <text class="d-note" x="5" y="212">Key</text>
+  <path class="d-bar m-grow t5" d="M84 197h39.8q4 0 4 4v12q0 4-4 4h-39.8z" />
+  <text class="d-text m-in t6" x="134.8" y="213">1 312</text>
+  <text class="d-note" x="5" y="238">Signature</text>
+  <path class="d-bar m-grow t6" d="M84 223h76.7q4 0 4 4v12q0 4-4 4h-76.7z" />
+  <text class="d-text m-in t7" x="171.7" y="239">2 420</text>
+  <text class="d-text" x="5" y="274">SLH-DSA-128s</text>
+  <text class="d-note" x="5" y="298">Key</text>
+  <path class="d-bar m-grow t7" d="M84 283h2.0v20h-2.0z" />
+  <text class="d-text m-in t8" x="93.0" y="299">32</text>
+  <text class="d-note" x="5" y="324">Signature</text>
+  <path class="d-bar m-grow t8" d="M84 309h258.0q4 0 4 4v12q0 4-4 4h-258.0z" />
+  <text class="d-text m-in t9" x="353.0" y="325">7 856</text>
+</svg>

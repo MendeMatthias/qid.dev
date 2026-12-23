@@ -162,7 +162,7 @@
 <thead><tr><th scope="col">Job</th><th scope="col">On the list</th><th scope="col">Common today, but not on the list</th></tr></thead>
 <tbody>
 <tr><th scope="row">Sign</th><td><span class="nb">ML-DSA-87</span></td><td>RSA, elliptic curves, <span class="nb">ML-DSA-44</span> and 65</td></tr>
-<tr><th scope="row">Agree on a key</th><td>ML-KEM-1024</td><td>X25519, ML-KEM-768</td></tr>
+<tr><th scope="row">Agree on a key</th><td><span class="nb">ML-KEM-1024</span></td><td>X25519, <span class="nb">ML-KEM-768</span></td></tr>
 <tr><th scope="row">Encrypt</th><td>AES-256</td><td>AES-128</td></tr>
 <tr><th scope="row">Make a hash</th><td>SHA-384, SHA-512</td><td>SHA-256</td></tr>
 <tr><th scope="row">Sign firmware and software</th><td><span class="nb">ML-DSA-87</span>, LMS, XMSS</td><td>RSA, elliptic curves, <span class="nb">SLH-DSA</span></td></tr>
@@ -282,7 +282,7 @@ ML-DSA-87       4627  2592       7219</code></pre></figure>
 
 <section id="try-it-who-takes-the-size-on-the-list" aria-labelledby="try-it-who-takes-the-size-on-the-list-h">
 <h2 id="try-it-who-takes-the-size-on-the-list-h">Try it: who takes the size on the list?</h2>
-<p>Before a browser and a site can talk in secret, they agree on a key. The new way in common browsers is a mix called X25519MLKEM768. The NSA's list asks for ML-KEM-1024. We asked eight public sites which of the two they take.</p>
+<p>Before a browser and a site can talk in secret, they agree on a key. The new way in common browsers is a mix called X25519MLKEM768. The NSA's list asks for <span class="nb">ML-KEM-1024</span>. We asked eight public sites which of the two they take.</p>
 <figure class="sample"><figcaption>Asked on 23 December 2026, from one place</figcaption><pre tabindex="0"><code>site              768 mix   1024
 google.com        yes       yes
 cloudflare.com    yes       no
@@ -381,7 +381,7 @@ NIAP test        none        needed</code></pre></figure>
 <ul>
   <li>It is not a CNSA 2.0 product, it has no national security certificate, and it should not be used in such a system. If you sell to one, look at the <a href="https://www.niap-ccevs.org/" target="_blank" rel="noopener">products that NIAP has certified</a>, not here.</li>
   <li>The live sign-in uses the smallest of the three sizes. It is far out of reach of the attacks known today, but CIRG's advice is to go as high as you can, and we are not there yet.</li>
-  <li>qID's core can encrypt with ML-KEM-1024, the size on the list, together with two other methods. No live product uses that yet.</li>
+  <li>qID's core can encrypt with <span class="nb">ML-KEM-1024</span>, the size on the list, together with two other methods. No live product uses that yet.</li>
   <li>It does not change your certificate, your connection, or the ordinary passkey that opens a qID and its sync in the cloud. Those still have to move.</li>
   <li>The independent human audit has not happened yet. Start with a small group of customers.</li>
 </ul>

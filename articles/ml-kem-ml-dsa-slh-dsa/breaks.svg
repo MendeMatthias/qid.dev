@@ -1,0 +1,40 @@
+<svg viewBox="0 0 400 268" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="65" y="16" text-anchor="middle">ML-KEM</text>
+    <text class="d-text" x="200" y="16" text-anchor="middle">ML-DSA</text>
+    <text class="d-text" x="335" y="16" text-anchor="middle">SLH-DSA</text>
+  </g>
+  <g class="m-in t2">
+    <text class="d-text" x="5" y="50">A large quantum computer comes</text>
+  </g>
+  <g class="m-in t3">
+    <rect class="d-box-good" x="5" y="61" width="120" height="40" rx="10" />
+    <text class="d-good" x="65" y="86" text-anchor="middle">holds</text>
+    <rect class="d-box-good" x="140" y="61" width="120" height="40" rx="10" />
+    <text class="d-good" x="200" y="86" text-anchor="middle">holds</text>
+    <rect class="d-box-good" x="275" y="61" width="120" height="40" rx="10" />
+    <text class="d-good" x="335" y="86" text-anchor="middle">holds</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="130">Somebody solves the noisy sums</text>
+  </g>
+  <g class="m-in t6">
+    <rect class="d-box-bad" x="5" y="141" width="120" height="40" rx="10" />
+    <text class="d-bad" x="65" y="166" text-anchor="middle">falls</text>
+    <rect class="d-box-bad" x="140" y="141" width="120" height="40" rx="10" />
+    <text class="d-bad" x="200" y="166" text-anchor="middle">falls</text>
+    <rect class="d-box-good" x="275" y="141" width="120" height="40" rx="10" />
+    <text class="d-good" x="335" y="166" text-anchor="middle">holds</text>
+  </g>
+  <g class="m-in t8">
+    <text class="d-text" x="5" y="210">Hash functions break</text>
+  </g>
+  <g class="m-in t9">
+    <rect class="d-box-bad" x="5" y="221" width="120" height="40" rx="10" />
+    <text class="d-bad" x="65" y="246" text-anchor="middle">hit as well</text>
+    <rect class="d-box-bad" x="140" y="221" width="120" height="40" rx="10" />
+    <text class="d-bad" x="200" y="246" text-anchor="middle">hit as well</text>
+    <rect class="d-box-bad" x="275" y="221" width="120" height="40" rx="10" />
+    <text class="d-bad" x="335" y="246" text-anchor="middle">falls</text>
+  </g>
+</svg>

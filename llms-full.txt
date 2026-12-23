@@ -303,6 +303,8 @@ QR poll returns status confirm before done."
 Plain articles on Q-Day, passkeys and post-quantum sign-in, each with its sources and with what qID
 does not do. List: https://qid.dev/articles/ (RSS: https://qid.dev/articles/feed.xml)
 
+- ML-KEM, ML-DSA and SLH-DSA in plain words (2026-12-28): https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/
+  ML-KEM lets two computers agree on a secret key, so that nobody else can read what they send. ML-DSA and SLH-DSA sign, so that the other side can check who it was and that nothing was changed. NIST published all three in August 2024, to take over from RSA and elliptic curves before a quantum computer can break those.
 - CNSA 2.0 timeline: what changes on 1 January 2027, and for whom (2026-12-26): https://qid.dev/articles/cnsa-2-0/
   From 1 January 2027, new products bought for US national security systems have to use the post-quantum methods on the NSA's list, CNSA 2.0, or come with a contract that promises the update. A shop, a bank or an app outside those systems gets no new duty from it. It is still a good plan to copy.
 - Quantum readiness: what Q-Day does to a company's login, and what to do first (2026-12-24): https://qid.dev/articles/quantum-readiness/

@@ -47,7 +47,7 @@ function inline(text) {
     })
     // Names with a hyphen and numbers such as 500 000 stay on one line. Tags are skipped, so an
     // address is never touched.
-    .replace(/<[^>]+>|\b(?:P-\d{3}|Q-Day|ML-DSA(?:-\d\d)?|SLH-DSA|\d{1,3}(?: \d{3})+)\b/g, (m) => (m.startsWith("<") ? m : `<span class="nb">${m}</span>`));
+    .replace(/<[^>]+>|\b(?:P-\d{3}|Q-Day|ML-KEM(?:-\d{3,4})?|ML-DSA(?:-\d\d)?|SLH-DSA|\d{1,3}(?: \d{3})+)\b/g, (m) => (m.startsWith("<") ? m : `<span class="nb">${m}</span>`));
 }
 
 function jpegSize(buf, name) {
