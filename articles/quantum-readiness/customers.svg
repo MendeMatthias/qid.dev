@@ -1,0 +1,22 @@
+<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-note" x="5" y="16">Come by each month</text>
+  <text class="d-text" x="5" y="45">30 of 100</text>
+  <path class="d-bar m-grow t1" d="M84 30h16.3q4 0 4 4v12q0 4-4 4h-16.3z" />
+  <text class="d-text m-in t2" x="111.25" y="46">9 months</text>
+  <text class="d-text" x="5" y="81">10 of 100</text>
+  <path class="d-bar m-grow t3" d="M84 66h61.3q4 0 4 4v12q0 4-4 4h-61.3z" />
+  <text class="d-text m-in t4" x="156.25" y="82">29 months</text>
+  <text class="d-text" x="5" y="117">3 of 100</text>
+  <path class="d-bar-old m-grow t5" d="M84 102h218.8q4 0 4 4v12q0 4-4 4h-218.8z" />
+  <text class="d-text m-in t6" x="313.75" y="118">99 months</text>
+  <path class="d-line" d="M84 146H309" />
+  <path class="d-line" d="M84 146v5M111 146v5M138 146v5M165 146v5M219 146v5M246 146v5M273 146v5M300 146v5" />
+  <g class="m-in t8">
+    <path class="d-mark" d="M192 96V158" />
+    <text class="d-bad" x="192" y="177" text-anchor="middle">End of 2030</text>
+  </g>
+  <text class="d-note" x="84" y="170" text-anchor="middle">Today</text>
+  <g class="m-in t9">
+    <text class="d-note" x="5" y="206">Each mark on the line is one year.</text>
+  </g>
+</svg>

@@ -302,7 +302,7 @@ function articlePage(a) {
   const main = `<article>
 ${crumbs(a.title.split("?")[0].split(":")[0] + (a.title.includes("?") ? "?" : ""))}
 <p class="kicker"><time datetime="${a.date}">${longDate(a.date)}</time> · ${a.minutes} minute read${changed}</p>
-<h1>${esc(a.title)}</h1>
+<h1>${inline(a.title)}</h1>
 <p class="summary">${inline(a.summary)}</p>
 <p class="answer"><b>What qID does about it.</b> ${inline(a.qid)}</p>
 
@@ -390,8 +390,8 @@ function indexPage(list) {
 <ul class="list">
 ${list.map((a) => `<li><article class="card">
   <p class="kicker"><time datetime="${a.date}">${longDate(a.date)}</time>${a.minutes ? ` · ${a.minutes} minute read` : ""}</p>
-  <h2><a href="${a.url}">${esc(a.title)}</a></h2>
-  <p>${esc(a.description)}</p>
+  <h2><a href="${a.url}">${inline(a.title)}</a></h2>
+  <p>${inline(a.description)}</p>
 </article></li>`).join("\n")}
 </ul>
 

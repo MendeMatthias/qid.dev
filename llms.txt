@@ -308,6 +308,8 @@ QR poll returns status confirm before done."
 Plain articles on Q-Day, passkeys and post-quantum sign-in, each with its sources and with what qID
 does not do. List: https://qid.dev/articles/ (RSS: https://qid.dev/articles/feed.xml)
 
+- Quantum readiness: what Q-Day does to a company's login, and what to do first (2026-12-24): https://qid.dev/articles/quantum-readiness/
+  A company is quantum ready when Q-Day is no threat to it, because nothing important rests on RSA and elliptic curves any more. For a login, look first at the key that signs in all your customers at once. The slowest part is the customers themselves, because each of them has to come by once.
 - Are passkeys quantum safe? Which ones are, and what is left (2026-12-22): https://qid.dev/articles/are-passkeys-quantum-safe/
   Most passkeys are not quantum safe yet. They are safe today, because no known quantum computer can break them, but they are signed with an elliptic curve that a large one could break. Post-quantum passkeys exist too, but they work only where both your password manager and the website support them.
 - Passkey vs password: what a site stores, and what a thief gets (2026-12-22): https://qid.dev/articles/passkey-vs-password/

@@ -1,0 +1,38 @@
+<svg viewBox="0 0 400 206" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">The real service</text>
+    <rect class="d-box" x="5" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="52.5" text-anchor="middle">Customer 1234</text>
+    <text class="d-note" x="65" y="71.5" text-anchor="middle">signature 1512</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M127 57H138M132 52l6 5-6 5" />
+    <rect class="d-box" x="140" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="52.5" text-anchor="middle">The shop checks</text>
+    <text class="d-note" x="200" y="71.5" text-anchor="middle">and gets 1234</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M262 57H273M267 52l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="30" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="52.5" text-anchor="middle">Anna</text>
+    <text class="d-good" x="335" y="71.5" text-anchor="middle">is in</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="128">A thief, after Q-Day</text>
+    <rect class="d-box-bad" x="5" y="140" width="120" height="54" rx="10" />
+    <text class="d-bad" x="65" y="162.5" text-anchor="middle">Customer 1234</text>
+    <text class="d-bad" x="65" y="181.5" text-anchor="middle">signature 1512</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M127 167H138M132 162l6 5-6 5" />
+    <rect class="d-box" x="140" y="140" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="162.5" text-anchor="middle">The shop checks</text>
+    <text class="d-note" x="200" y="181.5" text-anchor="middle">and gets 1234</text>
+  </g>
+  <g class="m-from-left t7">
+    <path class="d-line" d="M262 167H273M267 162l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="140" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="162.5" text-anchor="middle">The thief is in</text>
+    <text class="d-bad" x="335" y="181.5" text-anchor="middle">as Anna</text>
+  </g>
+</svg>
