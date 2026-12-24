@@ -112,7 +112,13 @@ It could, but not by itself. Waystone takes the new address from BIP 360 and let
 
 The difference matters. P-521 is there in case today's smaller curve turns out to be weaker than people thought. It does not hold against a large quantum computer, because it is an elliptic curve, too. SHRINCS is made to hold. So a `bc1z` address alone would not tell you that coins are ready for Q-Day. You would have to know which signature your wallet uses.
 
-The group leaves out ML-DSA, the standard that a qID sign-in uses today. It points to recent progress against that kind of math, and does not want to fix sizes now that have to last for a very long time. It thinks that Bitcoin will probably add other methods later. What researchers found in November, and why the current standards are not broken, is in [our article on FrodoKEM](/articles/frodokem/).
+### Why does Waystone leave out ML-DSA?
+
+ML-DSA is the standard from NIST that a qID sign-in uses today, so the question matters to us. **It is not broken.** In November 2026 new research on the math behind it became known. A group of cryptographers looked at it and wrote that the attack falls far short of the current standards. That includes ML-DSA-44, the smallest size and the one our sign-in uses. They still advise to take the largest size that fits, and to build systems in which one method can be replaced quickly.
+
+Bitcoin's developers are careful because of how a blockchain works. Once Bitcoin relies on a method, it is very hard to get rid of it again. So they do not want to fix the sizes for ML-DSA in a hurry, and for Q-Day they begin with hash functions. They think that other methods will probably follow.
+
+A sign-in is easier to change. The app and the website need an update, and no coin has to move. The core of qID has a second method ready for that day, and it rests on hash functions as well. We have [rehearsed the switch](/articles/crypto-agility/), but no live product has it yet.
 
 ### What happens to coins that nobody moves?
 
@@ -163,6 +169,7 @@ Not on the Bitcoin network. It accepts only signatures that rest on an elliptic 
 - Statement of nine developers, 3 December 2026: [delvingbitcoin.org](https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166), and the design of 7 December: [delvingbitcoin.org](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338)
 - Waystone, 17 December 2026, with the choice of signatures and the reasons against ML-DSA for now: [delvingbitcoin.org](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789)
 - Bitcoin Optech, the year 2026 in review, with the sizes and Hourglass, 18 December 2026: [bitcoinops.org](https://bitcoinops.org/en/newsletters/2026/12/18/)
+- CIRG, first statement on the new research on lattices, the math behind ML-DSA, 30 November 2026: [cirg.org](https://cirg.org/statements/1/)
 - Anthropic and OpenAI, joint statement, December 2026: [anthropic.com](https://www.anthropic.com/news/joint-statement-cryptography)
 - bitcoin.org, on new addresses: [bitcoin.org](https://bitcoin.org/en/protect-your-privacy)
 - The Bitcoin wallet of a qID, in our paper (section 10): [the qID paper (PDF)](/qid-paper.pdf)
