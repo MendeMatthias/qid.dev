@@ -384,7 +384,7 @@ NIAP test        none        needed</code></pre></figure>
   <li>It is not a CNSA 2.0 product, it has no national security certificate, and it should not be used in such a system. If you sell to one, look at the <a href="https://www.niap-ccevs.org/" target="_blank" rel="noopener">products that NIAP has certified</a>, not here.</li>
   <li>The live sign-in uses the smallest of the three sizes. It is far out of reach of the attacks known today, but CIRG's advice is to go as high as you can, and we are not there yet.</li>
   <li>qID's core can encrypt with <span class="nb">ML-KEM-1024</span>, the size on the list, together with two other methods. No live product uses that yet.</li>
-  <li>It does not change your certificate, your connection, or the ordinary passkey that opens a qID and its sync in the cloud. Those still have to move.</li>
+  <li>It does not change your certificate, your connection, or the ordinary passkey that opens a qID and its sync in the cloud. Those still have to move. So does the certificate of our own login page. If it were still an old one on <span class="nb">Q-Day</span>, somebody on the line could serve a false page that reads the secret behind a qID.</li>
   <li>The independent human audit has not happened yet. Start with a small group of customers.</li>
 </ul>
 <p>If your sign-in service already offers post-quantum passkeys, as Appwrite does, that is a good way too. <a href="/articles/are-passkeys-quantum-safe/">Here is how they compare</a>.</p>
