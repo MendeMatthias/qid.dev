@@ -102,9 +102,17 @@ BIP stands for Bitcoin Improvement Proposal. We read these on 24 December 2026. 
 - **BIP 361: an end for the old signatures.** It has two steps. About three years after the start, nobody could send to old addresses any more. Two years later, old coins could be moved only with an extra proof. It needs a new signature first, and it does not name one.
 - **BIP 362: a common language.** It sorts coins by how visible their key is, so that all wallets give the same answer. It changes no rule. It is waiting to be accepted, too.
 
-In December things sped up. On 3 December nine well-known Bitcoin developers wrote that new signatures are now their top priority. They want to have proposals ready by the end of January 2027. A first design followed on 7 December: a new address type with SHRINCS as its base.
+In December things sped up. On 3 December nine well-known Bitcoin developers wrote that new signatures are now their top priority. They want to have proposals ready by the end of January 2027. A first design followed on 7 December. After many comments the group changed it, and since 17 December it is called Waystone.
 
 The reason they give is not only the quantum computer. They point to discoveries that the US government spoke of on 2 December. Two AI companies, Anthropic and OpenAI, say that their researchers found weaknesses in the math under some of the cryptography that protects the internet. They have not published how, and they say that it is no immediate threat to the public. The nine developers write that they know of no concrete attack.
+
+### Would Waystone make bitcoin quantum resistant?
+
+It could, but not by itself. Waystone takes the new address from BIP 360 and lets every wallet choose how it signs: with SHRINCS, with a larger elliptic curve called P-521, or with both.
+
+The difference matters. P-521 is there in case today's smaller curve turns out to be weaker than people thought. It does not hold against a large quantum computer, because it is an elliptic curve, too. SHRINCS is made to hold. So a `bc1z` address alone would not tell you that coins are ready for Q-Day. You would have to know which signature your wallet uses.
+
+The group leaves out ML-DSA, the standard that a qID sign-in uses today. It points to recent progress against that kind of math, and does not want to fix sizes now that have to last for a very long time. It thinks that Bitcoin will probably add other methods later. What researchers found in November, and why the current standards are not broken, is in [our article on FrodoKEM](/articles/frodokem/).
 
 ### What happens to coins that nobody moves?
 
@@ -118,7 +126,7 @@ BIP 361 wants to lock them, with a way back for holders who can prove more than 
 2. **Empty an address when you pay from it.** Do not leave a rest behind, and do not send the change back to it. A good wallet does this for you.
 3. **Think about who has your xpub.** For coins that are meant to lie for decades, give it to nobody.
 4. **Be able to move.** If a new kind of address comes, every holder has to send their coins there themselves. Know where your recovery phrase is, and check that somebody could do it if you cannot.
-5. **Ask the maker of your wallet** what they plan. If your coins are at an exchange, it holds the keys, and the question goes there.
+5. **Ask the maker of your wallet** what they plan, and with which signature. If your coins are at an exchange, it holds the keys, and the question goes there.
 6. **Never type your recovery phrase into a website,** whatever it promises. As the drafts stand, the move will be a normal payment to a new address that your own wallet makes. Nobody needs your 12 or 24 words for a "quantum update".
 
 ### Do I have to move my coins today?
@@ -153,6 +161,7 @@ Not on the Bitcoin network. It accepts only signatures that rest on an elliptic 
 - Not accepted into the collection yet: [BIP 362](https://github.com/bitcoin/bips/pull/2294), on visible keys and what to do, and [BIP 363](https://github.com/bitcoin/bips/pull/2407), on SHRINCS
 - [BIP 341](https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki), on why Taproot shows the key, and the example addresses in [BIP 84](https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki) and [BIP 86](https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki)
 - Statement of nine developers, 3 December 2026: [delvingbitcoin.org](https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166), and the design of 7 December: [delvingbitcoin.org](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338)
+- Waystone, 17 December 2026, with the choice of signatures and the reasons against ML-DSA for now: [delvingbitcoin.org](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789)
 - Bitcoin Optech, the year 2026 in review, with the sizes and Hourglass, 18 December 2026: [bitcoinops.org](https://bitcoinops.org/en/newsletters/2026/12/18/)
 - Anthropic and OpenAI, joint statement, December 2026: [anthropic.com](https://www.anthropic.com/news/joint-statement-cryptography)
 - bitcoin.org, on new addresses: [bitcoin.org](https://bitcoin.org/en/protect-your-privacy)

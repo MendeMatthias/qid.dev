@@ -47,7 +47,7 @@
       "inLanguage": "en",
       "datePublished": "2027-01-07",
       "dateModified": "2027-01-07",
-      "wordCount": 1992,
+      "wordCount": 2177,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -79,6 +79,7 @@
         "https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki",
         "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
         "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+        "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
         "https://bitcoinops.org/en/newsletters/2026/12/18/",
         "https://www.anthropic.com/news/joint-statement-cryptography",
         "https://bitcoin.org/en/protect-your-privacy"
@@ -138,7 +139,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Q-Day and Bitcoin</li></ol></nav>
-<p class="kicker"><time datetime="2027-01-07">7 January 2027</time> · 10 minute read</p>
+<p class="kicker"><time datetime="2027-01-07">7 January 2027</time> · 11 minute read</p>
 <h1><span class="nb">Q-Day</span> and Bitcoin: which coins would be at risk, and what holders can do</h1>
 <p class="summary">Coins are at risk on <span class="nb">Q-Day</span> if their public key is already on the chain. In November 2026 that was true for about one bitcoin in three, mostly because an address had been used again. No quantum computer can use it today. Holders can take a fresh address for every payment and be ready to move once Bitcoin has a new kind of signature.</p>
 <p class="answer"><b>What qID does about it.</b> qID cannot make bitcoin quantum resistant. Only the Bitcoin network can, with a new kind of signature, and it has none yet. The Bitcoin wallet that comes with a qID uses the classic keys of today and is labelled that way. <a href="#what-qid-does-here-and-what-it-does-not">What qID does, and what not</a></p>
@@ -317,8 +318,12 @@ inside(&quot;bc1qcr8te4kr609gcawutmrza0&quot;,
   <li><b>BIP 361: an end for the old signatures.</b> It has two steps. About three years after the start, nobody could send to old addresses any more. Two years later, old coins could be moved only with an extra proof. It needs a new signature first, and it does not name one.</li>
   <li><b>BIP 362: a common language.</b> It sorts coins by how visible their key is, so that all wallets give the same answer. It changes no rule. It is waiting to be accepted, too.</li>
 </ul>
-<p>In December things sped up. On 3 December nine well-known Bitcoin developers wrote that new signatures are now their top priority. They want to have proposals ready by the end of January 2027. A first design followed on 7 December: a new address type with SHRINCS as its base.</p>
+<p>In December things sped up. On 3 December nine well-known Bitcoin developers wrote that new signatures are now their top priority. They want to have proposals ready by the end of January 2027. A first design followed on 7 December. After many comments the group changed it, and since 17 December it is called Waystone.</p>
 <p>The reason they give is not only the quantum computer. They point to discoveries that the US government spoke of on 2 December. Two AI companies, Anthropic and OpenAI, say that their researchers found weaknesses in the math under some of the cryptography that protects the internet. They have not published how, and they say that it is no immediate threat to the public. The nine developers write that they know of no concrete attack.</p>
+<h3>Would Waystone make bitcoin quantum resistant?</h3>
+<p>It could, but not by itself. Waystone takes the new address from BIP 360 and lets every wallet choose how it signs: with SHRINCS, with a larger elliptic curve called <span class="nb">P-521</span>, or with both.</p>
+<p>The difference matters. <span class="nb">P-521</span> is there in case today's smaller curve turns out to be weaker than people thought. It does not hold against a large quantum computer, because it is an elliptic curve, too. SHRINCS is made to hold. So a <code>bc1z</code> address alone would not tell you that coins are ready for <span class="nb">Q-Day</span>. You would have to know which signature your wallet uses.</p>
+<p>The group leaves out <span class="nb">ML-DSA</span>, the standard that a qID sign-in uses today. It points to recent progress against that kind of math, and does not want to fix sizes now that have to last for a very long time. It thinks that Bitcoin will probably add other methods later. What researchers found in November, and why the current standards are not broken, is in <a href="/articles/frodokem/">our article on FrodoKEM</a>.</p>
 <h3>What happens to coins that nobody moves?</h3>
 <p>This is the hardest question, and it is open. Whoever has lost the key cannot move the coins to a new address. That leaves two bad choices: somebody with a quantum computer takes them one day, or the network locks them.</p>
 <p>BIP 361 wants to lock them, with a way back for holders who can prove more than the key. Another idea, called Hourglass, would let the oldest coins out only slowly. The group of developers takes no side on this and works on the new address type alone.</p>
@@ -331,7 +336,7 @@ inside(&quot;bc1qcr8te4kr609gcawutmrza0&quot;,
   <li><b>Empty an address when you pay from it.</b> Do not leave a rest behind, and do not send the change back to it. A good wallet does this for you.</li>
   <li><b>Think about who has your xpub.</b> For coins that are meant to lie for decades, give it to nobody.</li>
   <li><b>Be able to move.</b> If a new kind of address comes, every holder has to send their coins there themselves. Know where your recovery phrase is, and check that somebody could do it if you cannot.</li>
-  <li><b>Ask the maker of your wallet</b> what they plan. If your coins are at an exchange, it holds the keys, and the question goes there.</li>
+  <li><b>Ask the maker of your wallet</b> what they plan, and with which signature. If your coins are at an exchange, it holds the keys, and the question goes there.</li>
   <li><b>Never type your recovery phrase into a website,</b> whatever it promises. As the drafts stand, the move will be a normal payment to a new address that your own wallet makes. Nobody needs your 12 or 24 words for a &quot;quantum update&quot;.</li>
 </ol>
 <h3>Do I have to move my coins today?</h3>
@@ -373,6 +378,7 @@ inside(&quot;bc1qcr8te4kr609gcawutmrza0&quot;,
   <li>Not accepted into the collection yet: <a href="https://github.com/bitcoin/bips/pull/2294" target="_blank" rel="noopener">BIP 362</a>, on visible keys and what to do, and <a href="https://github.com/bitcoin/bips/pull/2407" target="_blank" rel="noopener">BIP 363</a>, on SHRINCS</li>
   <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki" target="_blank" rel="noopener">BIP 341</a>, on why Taproot shows the key, and the example addresses in <a href="https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki" target="_blank" rel="noopener">BIP 84</a> and <a href="https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki" target="_blank" rel="noopener">BIP 86</a></li>
   <li>Statement of nine developers, 3 December 2026: <a href="https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166" target="_blank" rel="noopener">delvingbitcoin.org</a>, and the design of 7 December: <a href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" target="_blank" rel="noopener">delvingbitcoin.org</a></li>
+  <li>Waystone, 17 December 2026, with the choice of signatures and the reasons against <span class="nb">ML-DSA</span> for now: <a href="https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789" target="_blank" rel="noopener">delvingbitcoin.org</a></li>
   <li>Bitcoin Optech, the year 2026 in review, with the sizes and Hourglass, 18 December 2026: <a href="https://bitcoinops.org/en/newsletters/2026/12/18/" target="_blank" rel="noopener">bitcoinops.org</a></li>
   <li>Anthropic and OpenAI, joint statement, December 2026: <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">anthropic.com</a></li>
   <li>bitcoin.org, on new addresses: <a href="https://bitcoin.org/en/protect-your-privacy" target="_blank" rel="noopener">bitcoin.org</a></li>
