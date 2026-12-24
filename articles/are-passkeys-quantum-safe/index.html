@@ -47,7 +47,7 @@
       "inLanguage": "en",
       "datePublished": "2026-12-22",
       "dateModified": "2026-12-24",
-      "wordCount": 2055,
+      "wordCount": 2245,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -75,6 +75,8 @@
         "https://www.dashlane.com/blog/passkey-updates",
         "https://github.com/Kunzisoft/KeePassDX/releases/tag/4.5.4",
         "https://appwrite.io/blog/post/announcing-post-quantum-passkeys",
+        "https://www.hypr.com/blog/post-quantum-passkeys",
+        "https://www.openssh.com/releasenotes.html",
         "https://www.yubico.com/pqc-beta-program/",
         "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html",
         "https://www.w3.org/TR/webauthn-3/",
@@ -146,7 +148,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Are passkeys quantum safe?</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 10 minute read · updated <time datetime="2026-12-24">24 December 2026</time></p>
+<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 11 minute read · updated <time datetime="2026-12-24">24 December 2026</time></p>
 <h1>Are passkeys quantum safe? Which ones are, and what is left</h1>
 <p class="summary">Most passkeys are not quantum safe yet. They are safe today, because no known quantum computer can break them, but they are signed with an elliptic curve that a large one could break. Post-quantum passkeys exist too, but they work only where both your password manager and the website support them.</p>
 <p class="answer"><b>What qID does about it.</b> qID gives you a post-quantum sign-in today, even if your device can only make a classic passkey. You open it with the passkey you have, and qID signs with the new math. <a href="#how-qid-gets-you-there-without-waiting">How it does that, and what it does not cover</a></p>
@@ -157,6 +159,7 @@
   <li><a href="#why-most-passkeys-are-not-quantum-safe">Why most passkeys are not quantum safe</a></li>
   <li><a href="#what-a-post-quantum-passkey-looks-like">What a post-quantum passkey looks like</a></li>
   <li><a href="#which-passkeys-are-quantum-safe">Which passkeys are quantum safe?</a></li>
+  <li><a href="#which-post-quantum-login-can-you-use-today">Which post-quantum login can you use today?</a></li>
   <li><a href="#how-to-tell-what-you-have">How to tell what you have</a></li>
   <li><a href="#what-is-left-even-with-a-post-quantum-passkey">What is left, even with a post-quantum passkey</a></li>
   <li><a href="#can-the-new-math-break-too">Can the new math break too?</a></li>
@@ -292,6 +295,21 @@ console.log(signature.length, verify(null, question, publicKey, signature));</co
   { &quot;type&quot;: &quot;public-key&quot;, &quot;alg&quot;: -48 },  // ML-DSA-44
   { &quot;type&quot;: &quot;public-key&quot;, &quot;alg&quot;: -7 }    // ES256, classic
 ]</code></pre></figure>
+</section>
+
+<section id="which-post-quantum-login-can-you-use-today" aria-labelledby="which-post-quantum-login-can-you-use-today-h">
+<h2 id="which-post-quantum-login-can-you-use-today-h">Which post-quantum login can you use today?</h2>
+<p>We found three kinds that work today: a post-quantum passkey, a qID sign-in, and a post-quantum SSH key for servers. Each works only where the other side accepts it. We checked this on 24 December 2026.</p>
+<div class="table" role="region" aria-label="Table: Login, What you need, Where it works" tabindex="0"><table>
+<thead><tr><th scope="col">Login</th><th scope="col">What you need</th><th scope="col">Where it works</th></tr></thead>
+<tbody>
+<tr><th scope="row">Post-quantum passkey</th><td>1Password, Dashlane or KeePassDX in a new version</td><td>Websites that accept <span class="nb">ML-DSA</span></td></tr>
+<tr><th scope="row">qID</th><td>The passkey you have, if it has <a href="#how-qid-gets-you-there-without-waiting">a feature called PRF</a></td><td>Websites with a qID sign-in. It is live on bonuz ID</td></tr>
+<tr><th scope="row">SSH key, for people who run servers</th><td>OpenSSH 10.6 or newer</td><td>Servers that accept the new key type</td></tr>
+</tbody>
+</table></div>
+<p>Two more are being tested. HYPR, which makes logins for companies, has a preview in its server and its Android app. Yubico tests a new YubiKey and says that it is not for production use yet.</p>
+<p>The difference is what you wait for. A post-quantum passkey waits for your password manager and for the website. A qID sign-in waits only for the website. <a href="https://bonuz.id/app" target="_blank" rel="noopener">Try qID on bonuz ID</a>.</p>
 </section>
 
 <section id="how-to-tell-what-you-have" aria-labelledby="how-to-tell-what-you-have-h">
@@ -454,6 +472,8 @@ console.log(signature.length, verify(null, question, publicKey, signature));</co
   <li>Dashlane, passkey updates, 9 December 2026: <a href="https://www.dashlane.com/blog/passkey-updates" target="_blank" rel="noopener">dashlane.com</a></li>
   <li>KeePassDX, release 4.5.4, 10 September 2026: <a href="https://github.com/Kunzisoft/KeePassDX/releases/tag/4.5.4" target="_blank" rel="noopener">github.com</a></li>
   <li>Appwrite, Announcing post-quantum passkeys, 14 December 2026: <a href="https://appwrite.io/blog/post/announcing-post-quantum-passkeys" target="_blank" rel="noopener">appwrite.io</a></li>
+  <li>HYPR, on its preview, read on 24 December 2026: <a href="https://www.hypr.com/blog/post-quantum-passkeys" target="_blank" rel="noopener">hypr.com</a></li>
+  <li>OpenSSH 10.6, 6 October 2026, which turns on a signature made of <span class="nb">ML-DSA-44</span> and Ed25519 together: <a href="https://www.openssh.com/releasenotes.html" target="_blank" rel="noopener">release notes</a></li>
   <li>Yubico, <a href="https://www.yubico.com/pqc-beta-program/" target="_blank" rel="noopener">post-quantum test program</a> and <a href="https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html" target="_blank" rel="noopener">why the software on a key cannot be updated</a></li>
   <li>W3C, Web Authentication Level 3, 25 August 2026: <a href="https://www.w3.org/TR/webauthn-3/" target="_blank" rel="noopener">w3.org/TR/webauthn-3</a></li>
   <li>Cryptography Incident Review Group, on the new lattice results, 30 November 2026: <a href="https://cirg.org/statements/1" target="_blank" rel="noopener">cirg.org</a>, the <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener">papers</a>, and NIST, 3 December 2026: <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener">nist.gov</a></li>

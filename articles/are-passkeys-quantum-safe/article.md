@@ -84,6 +84,20 @@ This is what such a request looks like. The website sends a list with its favour
 ]
 ```
 
+## Which post-quantum login can you use today?
+
+We found three kinds that work today: a post-quantum passkey, a qID sign-in, and a post-quantum SSH key for servers. Each works only where the other side accepts it. We checked this on 24 December 2026.
+
+| Login | What you need | Where it works |
+|---|---|---|
+| Post-quantum passkey | 1Password, Dashlane or KeePassDX in a new version | Websites that accept ML-DSA |
+| qID | The passkey you have, if it has [a feature called PRF](#how-qid-gets-you-there-without-waiting) | Websites with a qID sign-in. It is live on bonuz ID |
+| SSH key, for people who run servers | OpenSSH 10.6 or newer | Servers that accept the new key type |
+
+Two more are being tested. HYPR, which makes logins for companies, has a preview in its server and its Android app. Yubico tests a new YubiKey and says that it is not for production use yet.
+
+The difference is what you wait for. A post-quantum passkey waits for your password manager and for the website. A qID sign-in waits only for the website. [Try qID on bonuz ID](https://bonuz.id/app).
+
 ## How to tell what you have
 
 Most apps do not show it. Two rules help.
@@ -166,6 +180,8 @@ What qID does not do:
 - Dashlane, passkey updates, 9 December 2026: [dashlane.com](https://www.dashlane.com/blog/passkey-updates)
 - KeePassDX, release 4.5.4, 10 September 2026: [github.com](https://github.com/Kunzisoft/KeePassDX/releases/tag/4.5.4)
 - Appwrite, Announcing post-quantum passkeys, 14 December 2026: [appwrite.io](https://appwrite.io/blog/post/announcing-post-quantum-passkeys)
+- HYPR, on its preview, read on 24 December 2026: [hypr.com](https://www.hypr.com/blog/post-quantum-passkeys)
+- OpenSSH 10.6, 6 October 2026, which turns on a signature made of ML-DSA-44 and Ed25519 together: [release notes](https://www.openssh.com/releasenotes.html)
 - Yubico, [post-quantum test program](https://www.yubico.com/pqc-beta-program/) and [why the software on a key cannot be updated](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html)
 - W3C, Web Authentication Level 3, 25 August 2026: [w3.org/TR/webauthn-3](https://www.w3.org/TR/webauthn-3/)
 - Cryptography Incident Review Group, on the new lattice results, 30 November 2026: [cirg.org](https://cirg.org/statements/1), the [papers](https://github.com/anthropics/formal-math/tree/main/lattices), and NIST, 3 December 2026: [nist.gov](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)

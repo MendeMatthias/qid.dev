@@ -47,7 +47,7 @@
       "inLanguage": "en",
       "datePublished": "2026-12-22",
       "dateModified": "2026-12-24",
-      "wordCount": 2173,
+      "wordCount": 2351,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -134,7 +134,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Passkey vs password</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 11 minute read · updated <time datetime="2026-12-24">24 December 2026</time></p>
+<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 12 minute read · updated <time datetime="2026-12-24">24 December 2026</time></p>
 <h1>Passkey vs password: what a site stores, and what a thief gets</h1>
 <p class="summary">A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until <span class="nb">Q-Day</span>, and this article says what changes then.</p>
 <p class="answer"><b>What qID does about it.</b> With qID there is no password to steal, nothing at the website that can sign in as you, and no elliptic curve in the signature for <span class="nb">Q-Day</span> to break. <a href="#which-doors-qid-closes">Attack by attack, with what stays open</a></p>
@@ -327,9 +327,14 @@ npODkBBsjSMObNwtqVYoRNrur1eFtF_X2dKVaRgJxs8
 <h3>Passkey or password manager?</h3>
 <p>You do not have to choose. The manager is the place, and the passkey is one of the things you keep in it. Most phones and browsers have a manager built in, and it makes and stores your passkeys for you.</p>
 <p>A password from a manager is long and different for every site, and that helps a lot. It is still a password: the site stores a hash of it, and a fake page can take it if you paste it there. So use the manager for both, passkeys where a site offers them and random passwords everywhere else.</p>
-<h3>Passkey or 2FA?</h3>
-<p>2FA, also called two-step verification, asks for a second proof after the password, often a six-digit code. The NCSC compared the two. It says that passkeys are always as secure or more secure, even against 2FA with the strongest password. One reason is the fake page: it can pass the code on to the real site while the code is still good.</p>
+<h3>Passkey or 2FA with an authenticator app?</h3>
+<p>2FA, also called two-step verification, asks for a second proof after the password, often a six-digit code. The NCSC compared the two. It says that passkeys are always as secure or more secure, even against 2FA with the strongest password. One reason is the fake page: it can pass the code on to the real site while the code is still good. That is also why NIST does not count codes from an authenticator app as protection against fake pages.</p>
 <p>With a passkey you often do not need the second step. Google skips it for its own accounts, because the passkey already shows that you have the device. If a site has no passkeys, turn 2FA on there and keep a strong password.</p>
+<h3>Passkey or security key?</h3>
+<p>A security key is a small device that you plug in or hold to your phone, such as a YubiKey. It can hold a passkey too, so the real question is where the key lives. A synced passkey has copies on your devices and in a cloud account. A passkey on a security key stays on that one device.</p>
+<p>NIST accepts synced keys for its middle level of security, but not for the highest one. There the key must not be able to leave the device.</p>
+<p>For most people the synced passkey is the better choice, because a lost phone does not lock them out. For an account that a skilled attacker would go after, such as the admin of a company, take security keys, and register two of them.</p>
+<p>On <span class="nb">Q-Day</span> the two have the same problem, as long as they sign with an elliptic curve. <a href="/articles/are-passkeys-quantum-safe/#which-post-quantum-login-can-you-use-today">Which logins do not</a>.</p>
 <h3>What happens if you lose your phone?</h3>
 <p>A synced passkey is not lost with the phone. Your password manager has a copy, and Apple says that its users can get their passkeys back even after losing every device. A passkey that lives on one device only, such as a hardware key, is gone with it.</p>
 <p>Whoever finds the phone still has to unlock it. Sign in from another device and remove the old passkey in the settings of your account. That only works if you have a second way in, so set one up before you need it.</p>
@@ -408,7 +413,7 @@ npODkBBsjSMObNwtqVYoRNrur1eFtF_X2dKVaRgJxs8
 <h2>Sources</h2>
 <p>Opened and read on 22 December 2026.</p>
 <ul>
-  <li>NIST SP 800-63B-4, Digital Identity Guidelines: storing passwords (section 3.1.1.2), phishing resistance (2.2.2 and 3.2.5, also why codes do not have it), synced keys (appendix B): <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">pages.nist.gov/800-63-4/sp800-63b.html</a></li>
+  <li>NIST SP 800-63B-4, Digital Identity Guidelines: storing passwords (section 3.1.1.2), phishing resistance (2.2.2 and 3.2.5, also why codes do not have it), the highest level and synced keys (2.3.2 and appendix B): <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">pages.nist.gov/800-63-4/sp800-63b.html</a></li>
   <li>Dashlane, on the curve most passkeys use, 9 December 2026: <a href="https://www.dashlane.com/blog/passkey-updates" target="_blank" rel="noopener">dashlane.com</a></li>
   <li>W3C, Web Authentication Level 3, Recommendation of 25 August 2026 (what the server stores, what the device signs, how a key is tied to one site, section 13.5.1): <a href="https://www.w3.org/TR/webauthn-3/" target="_blank" rel="noopener">w3.org/TR/webauthn-3</a></li>
   <li>Apple, About the security of passkeys: <a href="https://support.apple.com/en-us/102195" target="_blank" rel="noopener">support.apple.com/102195</a></li>
