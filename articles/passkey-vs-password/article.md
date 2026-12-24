@@ -2,9 +2,9 @@
 title: Passkey vs password: what a site stores, and what a thief gets
 seo_title: Passkey vs password: what a thief really gets | qID
 description: Is a passkey safer than a password? What a site stores, what a thief gets, how passkeys compare with 2FA and password managers, and where they are weak.
-summary: A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until Q-Day, and this article says what changes then.
+summary: A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until Q-Day, the day a quantum computer is strong enough to break the math behind most passkeys. This article also says what changes then.
 date: 2026-12-22
-updated: 2026-12-24
+updated: 2026-12-25
 qid: With qID there is no password to steal, nothing at the website that can sign in as you, and no elliptic curve in the signature for Q-Day to break. [Attack by attack, with what stays open](#which-doors-qid-closes)
 checked: 2026-12-22
 card_title: Passkey vs password
@@ -50,13 +50,13 @@ npODkBBsjSMObNwtqVYoRNrur1eFtF_X2dKVaRgJxs8
 
 Say someone copies the whole user database, with both of Anna's entries in it.
 
-**The password falls at home.** The thief has no limit on tries, and nobody is watching. The thief takes a guess, runs it through the same function with the same salt, and compares. Common words and small changes go first, because people pick them.
+**The password falls on the thief's own computer.** The thief has no limit on tries, and nobody is watching. The thief takes a guess, runs it through the same function with the same salt, and compares. Common words and small changes go first, because people pick them.
 
 ![A stolen hash that starts with 1d5b33c5. Four guesses: password, summer2026 and Summer2026 give other values. Summer2026! gives 1d5b33c5, so it fits.](guessing.svg "Real values, four guesses. A thief lets a computer do this day and night.")
 
 A long random password survives this. Summer2026! does not, even with its capital letter, its number and its exclamation mark. And once it is known, the thief can try it on other sites. It works wherever Anna used it twice.
 
-You can repeat this. The function is scrypt with N 16384, r 8, p 1 and 32 bytes, over the password and the salt above.
+You can repeat this. The function is scrypt with N 16384, r 8, p 1 and 32 bytes, over the password and the salt above. The salt is written in hex, so turn it into 16 bytes first.
 
 **The passkey gives the thief nothing to do.** There is no secret in the entry, so there is nothing to guess. A public key cannot sign, and it does not help anywhere else, because each one belongs to one site.
 
@@ -162,11 +162,13 @@ And you hold the way back yourself: 24 words on paper bring your identity back, 
 
 The last two rows stay open, with qID as with everything else. Nobody can honestly sell you a login that is never hacked. This is what to know before you use it:
 
-- One seed stands behind everything. Whoever gets your 24 words owns the identity for good. If you lose the words and the passkey, nobody can let you back in.
+- One seed stands behind everything. It is the secret that all your keys are made from, and your 24 words lead back to it. Whoever gets the words owns the identity for good. If you lose the words and the passkey, nobody can let you back in.
 - You open your qID with an ordinary passkey. That passkey and the account that syncs it are outside qID, and whoever takes over that account can make your seed.
 - The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.
 - qID does not protect the connection to a site or the data the site keeps about you.
 - The independent human audit has not happened yet.
+
+A passkey is the right step for today. A sign-in with a post-quantum signature is the same step, made for the years after Q-Day.
 
 ## Read next
 

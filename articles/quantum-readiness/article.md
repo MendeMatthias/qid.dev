@@ -5,7 +5,7 @@ description: What quantum readiness means for a company's login: which key signs
 summary: A company is quantum ready when Q-Day is no threat to it, because nothing important rests on RSA and elliptic curves any more. For a login, look first at the key that signs in all your customers at once. The slowest part is the customers themselves, because each of them has to come by once.
 qid: With qID your customers sign in with a signature that is not built on RSA or elliptic curves, and no key in the middle signs for all of them. [What it does for a company, and what it does not](#what-qid-does-for-your-brand)
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 checked: 2026-12-23
 card_title: Is your login ready for Q-Day?
 card_text: What it means for a company, and what to do first.
@@ -47,7 +47,7 @@ With [passkeys](/articles/passkey-vs-password/), every customer has a key of the
 
 ## Forge a login with school numbers
 
-In [What is Q-Day?](/articles/what-is-q-day/#try-the-lock-yourself) you found the two numbers behind 3 233. They are 53 and 61. Here is what they open.
+An RSA key hides two numbers behind one large one. In a small example the large one is 3 233, and the two behind it are 53 and 61, because 53 × 61 = 3 233. In [What is Q-Day?](/articles/what-is-q-day/#try-the-lock-yourself) you can try how slow the way back is. Here is what the two numbers open.
 
 ```A sign-in service with a very small RSA key
 public     3233, 17  known to everybody
@@ -61,7 +61,7 @@ check      1234      1512^17 mod 3233
 
 The shop does the last line. It gets 1234, the same number as in the note, so the note is real.
 
-Now the thief. From 53 and 61 comes 52 × 60 = 3 120. The private number is the one that, multiplied by 17, leaves a rest of 1 when you divide by 3 120. That is 2 753, because 17 × 2 753 = 46 801. The thief has the private key.
+Now the thief, who has found 53 and 61. Take 1 off each and multiply: 52 × 60 = 3 120. The private number is the one that, multiplied by 17, leaves a rest of 1 when you divide by 3 120. That is 2 753, because 17 × 2 753 = 46 801, and 15 × 3 120 = 46 800. The thief has the private key.
 
 ![Two rows. The real service signs customer 1234 and gets 1512, the shop checks and gets 1234, Anna is in. The thief after Q-Day signs customer 1234 and also gets 1512, the shop checks and gets 1234, the thief is in as Anna.](same-check.svg "The same number, the same check, the same answer.")
 
@@ -136,7 +136,7 @@ If your shop runs on standard software, this may be most of your work. The Briti
 
 ### 5. Let the login take two kinds of keys
 
-Store with every key which kind it is. Ask for the new kind first, keep accepting the old one, and count once a month how many are left. [Appwrite does this](/articles/are-passkeys-quantum-safe/#what-a-post-quantum-passkey-looks-like) for the apps on its cloud since 9 December 2026.
+Store with every key which kind it is. Ask for the new kind first, keep accepting the old one, and count once a month how many are left. [Appwrite does this](/articles/are-passkeys-quantum-safe/#which-passkeys-are-quantum-safe) for the apps on its cloud since 9 December 2026.
 
 It costs little. A public key grows from 64 to 1 312 bytes, so 100 000 customers need 131 megabytes in place of 6. In our test one Node.js process on a current Mac checked more than 4 000 ML-DSA-44 signatures a second.
 
@@ -164,10 +164,10 @@ qID is a sign-in built for this. It puts one more button next to your old login.
 
 ![Two rows. A login token: Anna shows who she is, one service key signs for all customers, your shop checks it. qID: Anna's own key signs with ML-DSA-44, your server checks it, Anna is in, with no key between.](no-middle.svg "With qID every customer signs with a key of their own, and you check it yourself.")
 
-1. **The sign-in is not built on what breaks.** Your customer signs with ML-DSA-44, a NIST post-quantum standard. This is live today.
+1. **The sign-in is not built on what breaks.** Your customer signs with ML-DSA-44, a NIST post-quantum standard. This is live today, in qID Login on bonuz ID, marked Beta.
 2. **No key in the middle.** Every customer has their own key, and your own server checks the signature. There is no key of ours that signs in all your customers.
 3. **No sign-in to steal from you.** Your site keeps an id, a public key and a few counters for the login. No passwords, so no password list and no reset emails.
-4. **A key can go, and the customer stays.** Behind the daily key stands a root key on a second kind of math, hash functions. It can sign a new daily key, and the customer keeps the same id at your shop. One limit: a site that has not seen the change can accept the old key for up to 30 days.
+4. **A key can go, and the customer stays.** Behind the daily key stands a root key on a second kind of math, hash functions. It can sign a new daily key, and the customer keeps the same id at your shop. One limit: a site that has not seen the change can accept the old key for up to 30 days. And if ML-DSA itself falls one day, the new key has to rest on hash functions too. That kind is built, and not switched on yet.
 5. **You can start before you must.** Nobody is locked out, and customers move when they come by. So the clock from the drawing above starts running now.
 
 > When the old keys fall, a qID sign-in does not fall with them. Every customer who has moved by then is one you do not have to lock out.
@@ -177,7 +177,7 @@ To be fair: if your sign-in service offers ML-DSA for its tokens and passkeys, t
 This is what qID does not do:
 
 - It covers the sign-in of your customers and nothing else. Your certificate, your connection, the sign-on of your staff, other "Continue with" buttons and the data you keep are still your job.
-- All your customers pass one place of ours, the login page. It is the largest risk. Whoever controlled it could serve a bad page that reads seeds.
+- All your customers pass one place of ours, the login page. It is the largest risk. Behind every qID stands one secret, the seed, and all its keys are made from it. Whoever controlled the page could serve a bad one that reads seeds. The page is reached with an ordinary certificate, like yours, and that one has to be replaced before Q-Day too.
 - An ordinary passkey opens a qID. Whoever takes over the account that syncs it can make the seed.
 - If a customer loses the passkey and the 24 words, neither you nor we can bring that qID back. Keep a second way in, and make it a strong one.
 - It is not for US national security systems. Their list, CNSA 2.0, asks for ML-DSA-87 and ML-KEM-1024. The live qID sign-in is ML-DSA-44, and the encryption in qID's core is in no live product yet.
