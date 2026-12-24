@@ -104,8 +104,8 @@
   h1 { font-size: clamp(32px, 5.5vw, 46px); line-height: 1.15; letter-spacing: -.4px; margin-bottom: 14px; }
   .lede { color: var(--body); font-size: 17.5px; line-height: 1.65; max-width: 64ch; text-wrap: balance; }
 
-  .warnbox { margin-top: 28px; border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); border-left-width: 4px; border-radius: 14px; background: color-mix(in srgb, var(--warn) 9%, transparent); color: var(--body); padding: 16px 20px; font-size: 15.5px; }
-  .warnbox b { color: var(--text); }
+  .warnbox { margin-top: 28px; border-radius: 12px; padding: 16px 20px; font-size: 15.5px; background: #150d0c; border: 1px solid rgba(255,138,112,.28); border-top: 3px solid #ff8a70; color: #ffc2b5; }
+  :root[data-theme="light"] .warnbox { background: #fbf1ee; border-color: #f3cfc6; border-top-color: #c8321b; color: #7a2414; }
 
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; }
   .first { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 34px 36px; }
