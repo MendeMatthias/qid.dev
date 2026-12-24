@@ -4,7 +4,7 @@ seo_title: What is Q-Day? What breaks, what does not, and when | qID
 description: Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for.
 summary: Q-Day is the day a quantum computer becomes strong enough to break RSA and elliptic curves, the math behind most sign-ins and signatures today. From that day, sign-ins built on them can be forged. No such machine is known to exist, and nobody knows the date.
 date: 2026-12-22
-updated: 2026-12-24
+updated: 2026-12-25
 qid: qID is a sign-in built for this day. When RSA and elliptic curves fall, a qID sign-in does not fall with them, because it is not signed with them. [How it gets you through Q-Day, and what it does not cover](#how-qid-gets-your-sign-in-through-q-day)
 checked: 2026-12-22
 card_title: What is Q-Day?
@@ -65,7 +65,7 @@ Q-Day does two kinds of damage, and they do not start at the same time.
 
 ![Two rows. Top row, reading: data recorded today can be opened after Q-Day. Bottom row, forging: a sign-in today is safe, a sign-in after Q-Day can be forged.](two-kinds.svg "Reading reaches back to data recorded today. Forging starts on Q-Day itself.")
 
-**Reading** starts today. Someone can record encrypted traffic now, keep it, and open it once the machine exists. Data that must stay secret for ten years is already at risk. The wiki explains this under [harvest now, decrypt later](https://postquantum.wiki/harvest-now-decrypt-later).
+**Reading** starts today. Someone can record encrypted traffic now, keep it, and open it once the machine exists. Data that must stay secret for ten years may already be at risk. The wiki explains this under [harvest now, decrypt later](https://postquantum.wiki/harvest-now-decrypt-later).
 
 **Forging** starts on Q-Day. A sign-in is checked in the moment you make it, so nobody can go back and forge the one you made this morning. NIST, the US standards office, says the same: a login system stays secure as long as its math is secure at the moment of the login.
 
@@ -88,7 +88,7 @@ Q-Day also changes nothing about phishing and malware. They work without any qua
 
 ## When is Q-Day, and how close is it?
 
-Nobody knows when Q-Day is, and no machine that could cause it is known to exist today. What researchers can work out is how big the machine would have to be, and that number keeps falling.
+Nobody knows when Q-Day is, and no machine that could cause it is known to exist today. What researchers can work out is how big the machine would have to be, and that number keeps falling. The size is counted in qubits, the parts a quantum computer calculates with.
 
 | Published | Target | Machine needed | Time needed |
 |---|---|---|---|
@@ -117,7 +117,7 @@ Our reading: Q-Day is no longer the only reason to leave the old curves. It is a
 
 ## The day after Q-Day: who moved, and who waited
 
-Anna and Ben are invented. Both have an account at the same shop. Ben signs in with a classic passkey, the kind most people have today. Anna has moved to a post-quantum sign-in, such as qID or a post-quantum passkey. Then the news of Q-Day breaks.
+Anna and Ben are invented. Both have an account at the same shop. Ben signs in with a classic passkey, the kind most people have today. Anna has moved to a post-quantum sign-in, such as qID or a post-quantum passkey, and has removed the old one. Then the news of Q-Day breaks.
 
 | | Anna moved | Ben waited |
 |---|---|---|
@@ -150,20 +150,22 @@ Anna could move only because the shop offered a new way in. That is why the next
 
 On Q-Day, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. It puts you in Anna's column of the table above, and it does so today. That is what qID is built for.
 
-1. **The daily key is already on the new math.** You sign in with ML-DSA-44, a NIST post-quantum standard. This is live today, not a plan for later.
+1. **The daily key is already on the new math.** You sign in with ML-DSA-44, a NIST post-quantum standard. This is live today, in qID Login on bonuz ID, marked Beta.
 2. **A second lock stands behind it.** The identity itself is signed with SLH-DSA, which rests only on hash functions. If the first math ever breaks, the root of your identity does not break with it.
-3. **The key can change and you stay you.** The root signs the next daily key and cancels the old one. Your accounts stay.
+3. **The key can change and you stay you.** The root signs the next daily key and cancels the old one. Your accounts stay. One limit: a site that has not seen the change can accept the old key for up to 30 days.
 4. **The site holds no sign-in worth stealing.** For your sign-in it keeps your id, a public key and a few counters. None of it can sign in, before Q-Day or after it.
 
 > When the old keys fall, your qID sign-in does not fall with them.
 
 No sign-in can promise that you will never be hacked, and we do not promise it. This is what qID does not cover:
 
-- It does not protect the connection to a site, the passkey that opens your qID, or the cloud account that syncs this passkey. Those are outside qID and still mostly classic. Whoever takes over that account can make your seed.
-- The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.
+- It does not protect the connection to a site, the passkey that opens your qID, or the cloud account that syncs this passkey. Those are outside qID and still mostly classic. Whoever takes over that account can make your seed, the one secret that all keys of your qID are made from.
+- The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds. It is reached with an ordinary certificate, still on an elliptic curve. That one has to be replaced before Q-Day, or somebody on the line between you and the page could do the same.
 - The sign-in that is live today uses ML-DSA-44, the smallest of the three strengths in that standard. A hash-based sign-in is built, but not switched on.
 - The Bitcoin, Solana and Ethereum wallets of a qID stay on elliptic curves until those chains change.
 - The independent human audit has not happened yet. Our own tests and AI-run audits are a good sign, not a proof.
+
+Nobody knows the date of Q-Day. That is a reason to stay calm, and a reason to begin. Whoever starts before Q-Day can take one step at a time.
 
 ## Read next
 

@@ -20,8 +20,8 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: ML-KEM, ML-DSA and SLH-DSA: who does what? The three new standards in plain words. qid.dev/articles" />
-<meta property="article:published_time" content="2026-12-28" />
-<meta property="article:modified_time" content="2026-12-28" />
+<meta property="article:published_time" content="2026-12-26" />
+<meta property="article:modified_time" content="2026-12-26" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="ML-KEM, ML-DSA and SLH-DSA in plain words" />
 <meta name="twitter:description" content="What ML-KEM, ML-DSA and SLH-DSA do, which old methods they replace, how big their keys and signatures are, and what each one rests on." />
@@ -45,9 +45,9 @@
       "mainEntityOfPage": "https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/",
       "image": "https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/card.jpg",
       "inLanguage": "en",
-      "datePublished": "2026-12-28",
-      "dateModified": "2026-12-28",
-      "wordCount": 2614,
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "wordCount": 2631,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -139,7 +139,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">ML-KEM, ML-DSA and SLH-DSA in plain words</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-28">28 December 2026</time> · 13 minute read</p>
+<p class="kicker"><time datetime="2026-12-26">26 December 2026</time> · 13 minute read</p>
 <h1><span class="nb">ML-KEM</span>, <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> in plain words</h1>
 <p class="summary"><span class="nb">ML-KEM</span> lets two computers agree on a secret key, so that nobody else can read what they send. <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> sign, so that the other side can check who it was and that nothing was changed. NIST published all three in August 2024, to take over from RSA and elliptic curves before a quantum computer can break those.</p>
 <p class="answer"><b>What qID does about it.</b> qID signs you in with <span class="nb">ML-DSA-44</span>, and a key of the <span class="nb">SLH-DSA</span> kind vouches for it. So when RSA and elliptic curves fall, a qID sign-in does not fall with them. <span class="nb">ML-KEM</span> is in qID's core, but no live product uses it yet. <a href="#what-qid-uses-today-and-what-is-only-in-the-core">What is live, and what is only in the core</a></p>
@@ -219,7 +219,6 @@
   <li><b>ML</b> means module lattice. That is a grid of numbers, and the puzzle is a set of sums with small errors in them.</li>
   <li><b>SLH</b> means stateless hash-based. It needs nothing but hash functions, the fingerprints of data.</li>
 </ul>
-<p class="remember">The end of the name tells you the job. The start tells you what it rests on.</p>
 <h3>What is the difference between Kyber and <span class="nb">ML-KEM</span>?</h3>
 <p>Kyber is the name from NIST's competition, and <span class="nb">ML-KEM</span> is the finished standard that was made from it. A few steps were changed on the way, so old Kyber and <span class="nb">ML-KEM</span> do not understand each other. The other two have older names as well: <span class="nb">ML-DSA</span> comes from Dilithium, and <span class="nb">SLH-DSA</span> comes from SPHINCS+.</p>
 </section>
@@ -233,7 +232,7 @@
 <figure class="sample"><figcaption>The answer of the shop</figcaption><pre tabindex="0"><code>417 + 138        =  555
 262 + 755        = 1017, so 017
 562 + 191 + 500  = 1253, so 253</code></pre></figure>
-<p>The browser takes out its own part, because only it knows 3 and 5.</p>
+<p>The browser takes out its own part, because only it knows 3 and 5. Only the last three digits count, so it is free to read 253 as 1253.</p>
 <figure class="sample"><figcaption>What the browser finds</figcaption><pre tabindex="0"><code>555 x 3 + 17 x 5 = 1750, so 750
 1253 - 750 = 503, near 500: it is 1</code></pre></figure>
 <p>The 3 that is left over is the two small errors. They do not disturb the browser. They disturb everybody else: without errors, two such lines are school math. With them you have to search.</p>
@@ -289,7 +288,7 @@
 <section id="slh-dsa-sign-with-nothing-but-fingerprints" aria-labelledby="slh-dsa-sign-with-nothing-but-fingerprints-h">
 <h2 id="slh-dsa-sign-with-nothing-but-fingerprints-h"><span class="nb">SLH-DSA</span>: sign with nothing but fingerprints</h2>
 <p>A hash function makes a short fingerprint of any text. From the fingerprint nobody gets back to the text. That alone is enough to sign.</p>
-<p>Say Anna will have to answer yes or no tomorrow, and nobody may be able to fake her answer. Today she writes two notes, keeps them secret, and shows only their fingerprints.</p>
+<p>Say Anna has to answer yes or no tomorrow, and it must be impossible to fake her answer. Today she writes two notes, keeps them secret, and shows only their fingerprints.</p>
 <figure class="sample"><figcaption>Two notes and their fingerprints (SHA-256)</figcaption><pre tabindex="0"><code>yes: 58213   b144e9c14df43a0d...
 no: 90467    543b0fbb202ccc73...</code></pre></figure>
 <p>Tomorrow she shows the first note. Everybody can make the fingerprint and see that it fits. Nobody else could have known the number 58213. You can check it yourself: <code>printf 'yes: 58213' | shasum -a 256</code>.</p>
@@ -464,10 +463,10 @@ only in the core, in no live product
 <p>What that gives you:</p>
 <ol>
   <li><b>The sign-in is not built on RSA or elliptic curves.</b> On <span class="nb">Q-Day</span>, sign-ins that are built on them can be forged. A qID sign-in is not one of those.</li>
-  <li><b>Two kinds of math, one behind the other.</b> The daily key rests on the noisy sums, the root key on hash functions. If the sums are ever solved, the root still stands. It can sign a new daily key, and Anna keeps the same id at her shop.</li>
-  <li><b>The slow one has the rare job.</b> The root key signs rarely, for example when a new daily key is needed. It can be slow: on an old phone, a Galaxy Note9, it took 13.7 seconds in our test. For every single sign-in that would be too much.</li>
+  <li><b>Two kinds of math, one behind the other.</b> The daily key rests on the noisy sums, the root key on hash functions. If a daily key leaks, the root signs a new one, and Anna keeps the same id at her shop. If the sums themselves are ever solved, the root still stands. The new daily key then has to rest on hash functions too, and that kind is built but not switched on yet.</li>
+  <li><b>The slow one has the rare job.</b> The root key signs rarely, for example when a new daily key is needed. It can be slow: on an old phone, a Galaxy Note9, it took 13.9 seconds in our test. For every single sign-in that would be too much.</li>
 </ol>
-<p class="remember">When the old keys fall, a qID sign-in does not fall with them. And if the new math has to go one day, there is a second kind behind it.</p>
+<p class="remember">The daily key is ready for <span class="nb">Q-Day</span>. The root key is there in case the new math has to go one day as well.</p>
 <p>What qID does not do:</p>
 <ul>
   <li>The live sign-in is <span class="nb">ML-DSA-44</span>, the smallest of the three sizes. If the noisy sums were solved, it could be forged until it has moved to a new key. A sign-in that rests on hash functions alone is built, but not switched on.</li>

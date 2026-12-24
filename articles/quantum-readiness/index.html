@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Is your login ready for Q-Day? What it means for a company, and what to do first. qid.dev/articles" />
 <meta property="article:published_time" content="2026-12-24" />
-<meta property="article:modified_time" content="2026-12-24" />
+<meta property="article:modified_time" content="2026-12-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Quantum readiness: what Q-Day does to a company's login, and what to do first" />
 <meta name="twitter:description" content="What quantum readiness means for a company's login: which key signs in all your customers, what Q-Day does to it, and what to do first. With real numbers." />
@@ -46,8 +46,8 @@
       "image": "https://qid.dev/articles/quantum-readiness/card.jpg",
       "inLanguage": "en",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
-      "wordCount": 2412,
+      "dateModified": "2026-12-25",
+      "wordCount": 2532,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -139,7 +139,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Quantum readiness</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-24">24 December 2026</time> · 12 minute read</p>
+<p class="kicker"><time datetime="2026-12-24">24 December 2026</time> · 13 minute read · updated <time datetime="2026-12-25">25 December 2026</time></p>
 <h1>Quantum readiness: what <span class="nb">Q-Day</span> does to a company's login, and what to do first</h1>
 <p class="summary">A company is quantum ready when <span class="nb">Q-Day</span> is no threat to it, because nothing important rests on RSA and elliptic curves any more. For a login, look first at the key that signs in all your customers at once. The slowest part is the customers themselves, because each of them has to come by once.</p>
 <p class="answer"><b>What qID does about it.</b> With qID your customers sign in with a signature that is not built on RSA or elliptic curves, and no key in the middle signs for all of them. <a href="#what-qid-does-for-your-brand">What it does for a company, and what it does not</a></p>
@@ -217,7 +217,7 @@ Microsoft   7      RSA    617 digits</code></pre></figure>
 
 <section id="forge-a-login-with-school-numbers" aria-labelledby="forge-a-login-with-school-numbers-h">
 <h2 id="forge-a-login-with-school-numbers-h">Forge a login with school numbers</h2>
-<p>In <a href="/articles/what-is-q-day/#try-the-lock-yourself">What is <span class="nb">Q-Day</span>?</a> you found the two numbers behind <span class="nb">3 233</span>. They are 53 and 61. Here is what they open.</p>
+<p>An RSA key hides two numbers behind one large one. In a small example the large one is <span class="nb">3 233</span>, and the two behind it are 53 and 61, because 53 × 61 = <span class="nb">3 233</span>. In <a href="/articles/what-is-q-day/#try-the-lock-yourself">What is <span class="nb">Q-Day</span>?</a> you can try how slow the way back is. Here is what the two numbers open.</p>
 <figure class="sample"><figcaption>A sign-in service with a very small RSA key</figcaption><pre tabindex="0"><code>public     3233, 17  known to everybody
 private    2753      kept by the service
 note       1234      the customer number
@@ -225,7 +225,7 @@ signature  1512      1234^2753 mod 3233
 check      1234      1512^17 mod 3233</code></pre></figure>
 <p>1234^2753 means 1234 × 1234 × 1234 and so on, until 1234 stands there 2753 times. &quot;mod 3233&quot; means: divide by 3233 and keep only the rest.</p>
 <p>The shop does the last line. It gets 1234, the same number as in the note, so the note is real.</p>
-<p>Now the thief. From 53 and 61 comes 52 × 60 = <span class="nb">3 120</span>. The private number is the one that, multiplied by 17, leaves a rest of 1 when you divide by <span class="nb">3 120</span>. That is <span class="nb">2 753</span>, because 17 × <span class="nb">2 753</span> = <span class="nb">46 801</span>. The thief has the private key.</p>
+<p>Now the thief, who has found 53 and 61. Take 1 off each and multiply: 52 × 60 = <span class="nb">3 120</span>. The private number is the one that, multiplied by 17, leaves a rest of 1 when you divide by <span class="nb">3 120</span>. That is <span class="nb">2 753</span>, because 17 × <span class="nb">2 753</span> = <span class="nb">46 801</span>, and 15 × <span class="nb">3 120</span> = <span class="nb">46 800</span>. The thief has the private key.</p>
 <figure class="moves"><svg role="img" aria-label="Two rows. The real service signs customer 1234 and gets 1512, the shop checks and gets 1234, Anna is in. The thief after Q-Day signs customer 1234 and also gets 1512, the shop checks and gets 1234, the thief is in as Anna." viewBox="0 0 400 206" xmlns="http://www.w3.org/2000/svg">
   <g class="m-in t1">
     <text class="d-text" x="5" y="18">The real service</text>
@@ -337,7 +337,7 @@ Negotiated TLS1.3 group: X25519MLKEM768</code></pre></figure>
 </ul>
 <p>If your shop runs on standard software, this may be most of your work. The British cyber security centre NCSC expects that small companies get the change through updates from their suppliers.</p>
 <h3>5. Let the login take two kinds of keys</h3>
-<p>Store with every key which kind it is. Ask for the new kind first, keep accepting the old one, and count once a month how many are left. <a href="/articles/are-passkeys-quantum-safe/#what-a-post-quantum-passkey-looks-like">Appwrite does this</a> for the apps on its cloud since 9 December 2026.</p>
+<p>Store with every key which kind it is. Ask for the new kind first, keep accepting the old one, and count once a month how many are left. <a href="/articles/are-passkeys-quantum-safe/#which-passkeys-are-quantum-safe">Appwrite does this</a> for the apps on its cloud since 9 December 2026.</p>
 <p>It costs little. A public key grows from 64 to <span class="nb">1 312</span> bytes, so <span class="nb">100 000</span> customers need 131 megabytes in place of 6. In our test one Node.js process on a current Mac checked more than <span class="nb">4 000</span> <span class="nb">ML-DSA-44</span> signatures a second.</p>
 <h3>6. Set an end date, and practise it</h3>
 <p>Decide when the old kind stops. Then switch it off in a test system for a day and write down what breaks. Look at the way back in as well. If a lost login is reset by a simple email, that is your real front door.</p>
@@ -402,10 +402,10 @@ Negotiated TLS1.3 group: X25519MLKEM768</code></pre></figure>
   </g>
 </svg><figcaption>With qID every customer signs with a key of their own, and you check it yourself.</figcaption></figure>
 <ol>
-  <li><b>The sign-in is not built on what breaks.</b> Your customer signs with <span class="nb">ML-DSA-44</span>, a NIST post-quantum standard. This is live today.</li>
+  <li><b>The sign-in is not built on what breaks.</b> Your customer signs with <span class="nb">ML-DSA-44</span>, a NIST post-quantum standard. This is live today, in qID Login on bonuz ID, marked Beta.</li>
   <li><b>No key in the middle.</b> Every customer has their own key, and your own server checks the signature. There is no key of ours that signs in all your customers.</li>
   <li><b>No sign-in to steal from you.</b> Your site keeps an id, a public key and a few counters for the login. No passwords, so no password list and no reset emails.</li>
-  <li><b>A key can go, and the customer stays.</b> Behind the daily key stands a root key on a second kind of math, hash functions. It can sign a new daily key, and the customer keeps the same id at your shop. One limit: a site that has not seen the change can accept the old key for up to 30 days.</li>
+  <li><b>A key can go, and the customer stays.</b> Behind the daily key stands a root key on a second kind of math, hash functions. It can sign a new daily key, and the customer keeps the same id at your shop. One limit: a site that has not seen the change can accept the old key for up to 30 days. And if <span class="nb">ML-DSA</span> itself falls one day, the new key has to rest on hash functions too. That kind is built, and not switched on yet.</li>
   <li><b>You can start before you must.</b> Nobody is locked out, and customers move when they come by. So the clock from the drawing above starts running now.</li>
 </ol>
 <p class="remember">When the old keys fall, a qID sign-in does not fall with them. Every customer who has moved by then is one you do not have to lock out.</p>
@@ -413,7 +413,7 @@ Negotiated TLS1.3 group: X25519MLKEM768</code></pre></figure>
 <p>This is what qID does not do:</p>
 <ul>
   <li>It covers the sign-in of your customers and nothing else. Your certificate, your connection, the sign-on of your staff, other &quot;Continue with&quot; buttons and the data you keep are still your job.</li>
-  <li>All your customers pass one place of ours, the login page. It is the largest risk. Whoever controlled it could serve a bad page that reads seeds.</li>
+  <li>All your customers pass one place of ours, the login page. It is the largest risk. Behind every qID stands one secret, the seed, and all its keys are made from it. Whoever controlled the page could serve a bad one that reads seeds. The page is reached with an ordinary certificate, like yours, and that one has to be replaced before <span class="nb">Q-Day</span> too.</li>
   <li>An ordinary passkey opens a qID. Whoever takes over the account that syncs it can make the seed.</li>
   <li>If a customer loses the passkey and the 24 words, neither you nor we can bring that qID back. Keep a second way in, and make it a strong one.</li>
   <li>It is not for US national security systems. Their list, CNSA 2.0, asks for <span class="nb">ML-DSA-87</span> and <span class="nb">ML-KEM-1024</span>. The live qID sign-in is <span class="nb">ML-DSA-44</span>, and the encryption in qID's core is in no live product yet.</li>

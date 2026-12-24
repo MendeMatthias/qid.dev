@@ -20,8 +20,8 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Harvest now, decrypt later Can a recording of your data be opened one day? qid.dev/articles" />
-<meta property="article:published_time" content="2026-12-30" />
-<meta property="article:modified_time" content="2026-12-30" />
+<meta property="article:published_time" content="2026-12-27" />
+<meta property="article:modified_time" content="2026-12-27" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Harvest now, decrypt later: can a recording of your data be opened one day?" />
 <meta name="twitter:description" content="What harvest now, decrypt later means, which of your data it concerns, what is already safe, what is not, and what a recorded sign-in gives away." />
@@ -45,9 +45,9 @@
       "mainEntityOfPage": "https://qid.dev/articles/harvest-now-decrypt-later/",
       "image": "https://qid.dev/articles/harvest-now-decrypt-later/card.jpg",
       "inLanguage": "en",
-      "datePublished": "2026-12-30",
-      "dateModified": "2026-12-30",
-      "wordCount": 2046,
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "wordCount": 2096,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -79,6 +79,7 @@
         "https://www.openssh.com/pq.html",
         "https://blog.cloudflare.com/post-quantum-roadmap/",
         "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/",
+        "https://www.secg.org/sec1-v2.pdf",
         "https://www.w3.org/TR/webauthn-3/#sctn-cryptographic-challenges",
         "https://www.gesetze-im-internet.de/bgb/__630f.html",
         "https://www.archives.gov/isoo/policy-documents/cnsi-eo.html"
@@ -138,7 +139,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Harvest now, decrypt later?</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-30">30 December 2026</time> · 10 minute read</p>
+<p class="kicker"><time datetime="2026-12-27">27 December 2026</time> · 10 minute read</p>
 <h1>Harvest now, decrypt later: can a recording of your data be opened one day?</h1>
 <p class="summary">Harvest now, decrypt later means that somebody saves encrypted data today, keeps it, and opens it on the day a quantum computer can work out the key. It concerns you if something you send today still has to be secret in many years. Nobody can call such a recording back, so what helps is to send it differently from now on.</p>
 <p class="answer"><b>What qID does about it.</b> qID is for signing in, not for storing. It does not protect data that you send or store today, because no live product uses its encryption yet. What it changes is the sign-in: in a recorded qID sign-in there is no password and nothing that signs in again, before <span class="nb">Q-Day</span> or after it. <a href="#what-is-in-a-recorded-sign-in">What is in such a recording</a></p>
@@ -207,7 +208,7 @@
 <p>The rule: start with 1 and double it. Whenever you get past 101, take 101 away. Anna and the clinic each choose a secret number and double that many times.</p>
 <figure class="sample"><figcaption>What both sides do</figcaption><pre tabindex="0"><code>Anna     doubles 37 times, gets 55
 Clinic   doubles 58 times, gets 47</code></pre></figure>
-<p>They send each other the results, 55 and 47. Then each one takes the number of the other side and multiplies by it instead of by 2, as often as before. Both arrive at the same number, 82, and nobody ever sent it. Anna adds it to her message, the number 14.</p>
+<p>They send each other the results, 55 and 47. Then each starts again at 1 and multiplies by the number of the other side instead of by 2: Anna 37 times by 47, the clinic 58 times by 55. After every step they take 101 away until the number is below 101. Both arrive at the same number, 82, and nobody ever sent it. Anna adds it to her message, the number 14.</p>
 <figure class="sample"><figcaption>What went over the line</figcaption><pre tabindex="0"><code>55   47   96</code></pre></figure>
 <p>The one who recorded this has three numbers, and that is enough. They start with 1 and double, until 55 comes up. It takes 37 steps. Now they know Anna's secret number, work out the 82 the same way as she did, and take it off: 96 less 82 is 14.</p>
 <p>The real numbers are so long that no ordinary computer gets to the end of the doubling. A large quantum computer does not need to walk the whole way. It finds the <a href="/articles/what-is-q-day/#how-a-quantum-computer-gets-through">rhythm</a> in it.</p>
@@ -256,7 +257,7 @@ Clinic   doubles 58 times, gets 47</code></pre></figure>
 
 <section id="what-is-already-closed-and-what-is-still-open" aria-labelledby="what-is-already-closed-and-what-is-still-open-h">
 <h2 id="what-is-already-closed-and-what-is-still-open-h">What is already closed, and what is still open</h2>
-<p>The answer is a new way to agree on the key, called <a href="/articles/ml-kem-ml-dsa-slh-dsa/"><span class="nb">ML-KEM</span></a>. It is not a plan. Much of what you do already uses it.</p>
+<p>The answer is a new way to agree on the key. The standard is called <a href="/articles/ml-kem-ml-dsa-slh-dsa/"><span class="nb">ML-KEM</span></a>. It is not a plan. Much of what you do already uses it, or a relative that came before the standard.</p>
 <p><b>Closed, for what is sent from now on:</b></p>
 <ul>
   <li><b>Most of your browsing.</b> Chrome, Edge, Firefox and Safari use it by default, wherever the website takes it. Cloudflare wrote in April 2026 that over 65% of the traffic it gets from people is protected this way.</li>
@@ -267,7 +268,7 @@ Clinic   doubles 58 times, gets 47</code></pre></figure>
 <p><b>Often still open: mail.</b> We asked eight mail services, at the address where a mail program fetches the messages.</p>
 <figure class="sample"><figcaption>Asked on 23 December 2026, from one place</figcaption><pre tabindex="0"><code>took the new key exchange     3 of 8
 took only the old one         5 of 8</code></pre></figure>
-<p>Gmail, Fastmail and Posteo took it. You can ask your own service: <code>openssl s_client -connect imap.gmail.com:993 -groups X25519MLKEM768</code>. If the answer says &quot;handshake failure&quot;, it does not take it. Even a yes is only half of it, because your mail program has to ask for it as well. In a browser, the website of the same service may be further.</p>
+<p>Gmail, Fastmail and Posteo took it. You can ask your own service: <code>openssl s_client -connect imap.gmail.com:993 -groups X25519MLKEM768</code>. It needs OpenSSL 3.5 or newer, and the one that comes with a Mac is a different program. If the answer says &quot;handshake failure&quot;, it does not take it. Even a yes is only half of it, because your mail program has to ask for it as well. In a browser, the website of the same service may be further.</p>
 <p><b>Easily forgotten:</b> the way from one office to another, the line to the backup, and files that were locked with somebody's RSA key and then sent or stored. In all of them a key was agreed or wrapped with the old math.</p>
 <p>A disk or a file that is locked with nothing but AES and a long password is a different case. There is no key exchange in it to work out. NIST says such methods are far less open to the known quantum attacks.</p>
 </section>
@@ -275,7 +276,7 @@ took only the old one         5 of 8</code></pre></figure>
 <section id="what-is-in-a-recorded-sign-in" aria-labelledby="what-is-in-a-recorded-sign-in-h">
 <h2 id="what-is-in-a-recorded-sign-in-h">What is in a recorded sign-in?</h2>
 <p>Say somebody recorded how Anna signs in at her clinic, and opens it after <span class="nb">Q-Day</span>. What do they hold in their hands? That depends on how she signed in.</p>
-<figure class="moves"><svg role="img" aria-label="Three recordings, opened after Q-Day. With a password: the password itself, and it works until she changes it. With an ordinary passkey: a used answer, and from the day she made the passkey an old public key that Q-Day breaks. With qID: a used answer and a new public key, and nothing in it signs in again." viewBox="0 0 400 266" xmlns="http://www.w3.org/2000/svg">
+<figure class="moves"><svg role="img" aria-label="Three recordings, opened after Q-Day. With a password: the password itself, and it works until she changes it. With an ordinary passkey: a used answer, and an old public key that can be worked out from it and that Q-Day breaks. With qID: a used answer and a new public key, and nothing in it signs in again." viewBox="0 0 400 266" xmlns="http://www.w3.org/2000/svg">
   <g class="m-in t1">
     <text class="d-text" x="5" y="16">A password</text>
     <rect class="d-box" x="5" y="27" width="188" height="54" rx="10" />
@@ -314,7 +315,7 @@ took only the old one         5 of 8</code></pre></figure>
 </svg><figcaption>The same recording, three times. What it is worth depends on the sign-in.</figcaption></figure>
 <ul>
   <li><b>A password.</b> It is in there as Anna typed it. If she still uses it, here or anywhere else, they can use it too.</li>
-  <li><b>An ordinary passkey.</b> They find a signature under a question that was asked only once. The next time the site asks a different one, so the old answer is useless. But if they also recorded the day on which Anna made the passkey, they have its public key. With <a href="/articles/are-passkeys-quantum-safe/">most passkeys</a> it rests on an elliptic curve. After <span class="nb">Q-Day</span> that is enough to work out the private key, and to sign in as Anna wherever the site still accepts it.</li>
+  <li><b>An ordinary passkey.</b> They find a signature under a question that was asked only once. The next time the site asks a different one, so the old answer cannot be used again. But <a href="/articles/are-passkeys-quantum-safe/">most passkeys</a> rest on an elliptic curve, and there the public key can be worked out from the answer itself. We tried it: one recorded answer was enough. After <span class="nb">Q-Day</span> that is enough to work out the private key, and to sign in as Anna wherever the site still accepts it.</li>
   <li><b>qID.</b> The answer is used up in the same way. The public key next to it belongs to <span class="nb">ML-DSA-44</span>, a post-quantum standard. No known attack leads from there to the private key, not even with a large quantum computer.</li>
 </ul>
 <p>You can play the first case through. This runs as it is with Node.js. The last part does by hand what a quantum computer would do: it brings the private key.</p>
@@ -371,7 +372,7 @@ console.log(open.update(copy) + &quot;&quot;);</code></pre></figure>
   <li>The independent human audit has not happened yet. Start with a small group of customers.</li>
 </ul>
 <p>What it does do is the other half. <span class="nb">Q-Day</span> opens old recordings, and it lets people forge new sign-ins. Against the first you need the new key exchange. Against the second you need a sign-in that does not rest on the old keys.</p>
-<p class="remember">When the old keys fall, a qID sign-in does not fall with them. And a recording of yesterday's does not help anybody to make a new one.</p>
+<p class="remember">A recorded qID sign-in is a used ticket. It signs nobody in a second time, not before <span class="nb">Q-Day</span> and not after it.</p>
 <p><a href="/for/">Who can use qID, and how to start</a></p>
 </section>
 
@@ -399,6 +400,7 @@ console.log(open.update(copy) + &quot;&quot;);</code></pre></figure>
   <li>Signal, on its first step, 19 September 2023: <a href="https://signal.org/blog/pqxdh/" target="_blank" rel="noopener">signal.org</a></li>
   <li>OpenSSH, on post-quantum keys: <a href="https://www.openssh.com/pq.html" target="_blank" rel="noopener">openssh.com</a></li>
   <li>Cloudflare, on its traffic and on Google's order, 7 April 2026: <a href="https://blog.cloudflare.com/post-quantum-roadmap/" target="_blank" rel="noopener">blog.cloudflare.com</a>, and which browsers take part: <a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/" target="_blank" rel="noopener">developers.cloudflare.com</a></li>
+  <li>SECG, SEC 1, on working out a public key from a signature (section 4.1.6): <a href="https://www.secg.org/sec1-v2.pdf" target="_blank" rel="noopener">secg.org (PDF)</a></li>
   <li>W3C, Web Authentication, on questions that are asked only once (section 13.4.3): <a href="https://www.w3.org/TR/webauthn-3/#sctn-cryptographic-challenges" target="_blank" rel="noopener">w3.org</a></li>
   <li>German Civil Code, section 630f, on patient files (in German): <a href="https://www.gesetze-im-internet.de/bgb/__630f.html" target="_blank" rel="noopener">gesetze-im-internet.de</a></li>
   <li>US Executive Order 13526, section 1.5, on how long secrets are marked: <a href="https://www.archives.gov/isoo/policy-documents/cnsi-eo.html" target="_blank" rel="noopener">archives.gov</a></li>
