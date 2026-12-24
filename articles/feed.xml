@@ -5,8 +5,15 @@
   <link>https://qid.dev/articles/</link>
   <description>Plain articles about Q-Day, passkeys and post-quantum sign-in. One question each, a short answer first, and every fact linked to its source.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 03 Jan 2027 08:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 05 Jan 2027 08:00:00 GMT</lastBuildDate>
   <atom:link href="https://qid.dev/articles/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>FrodoKEM: why qID puts a third lock on encryption</title>
+    <link>https://qid.dev/articles/frodokem/</link>
+    <guid isPermaLink="true">https://qid.dev/articles/frodokem/</guid>
+    <pubDate>Tue, 05 Jan 2027 08:00:00 GMT</pubDate>
+    <description>What FrodoKEM is, how it differs from ML-KEM, what NIST, ISO and BSI say about it, and why the core of qID uses it as a third lock. In plain words.</description>
+  </item>
   <item>
     <title>We switched off our own signature scheme. This is what still worked</title>
     <link>https://qid.dev/articles/crypto-agility/</link>
