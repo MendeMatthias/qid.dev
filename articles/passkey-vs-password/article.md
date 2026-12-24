@@ -1,10 +1,10 @@
 ---
 title: Passkey vs password: what a site stores, and what a thief gets
 seo_title: Passkey vs password: what a thief really gets | qID
-description: A password leaves a copy with every website. A passkey leaves only a public key. What a site stores, what a thief gets, and where passkeys are weak.
+description: Is a passkey safer than a password? What a site stores, what a thief gets, how passkeys compare with 2FA and password managers, and where they are weak.
 summary: A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until Q-Day, and this article says what changes then.
 date: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-24
 qid: With qID there is no password to steal, nothing at the website that can sign in as you, and no elliptic curve in the signature for Q-Day to break. [Attack by attack, with what stays open](#which-doors-qid-closes)
 checked: 2026-12-22
 card_title: Passkey vs password
@@ -82,7 +82,31 @@ A passkey is tied to the address of the site, and the browser checks that addres
 
 We tried it: change one part of the address and the signature no longer checks. The question is new every time, so an old answer is worth nothing either. US government agencies have to use this kind of sign-in for their own staff.
 
-## Where passkeys are still weak
+## Are passkeys safer than passwords?
+
+Yes. Nobody can guess a passkey, use it again on another site, or collect it with a fake page. The NCSC, the cyber security centre of the UK, recommends passkeys over passwords wherever a site offers them.
+
+### Passkey or password manager?
+
+You do not have to choose. The manager is the place, and the passkey is one of the things you keep in it. Most phones and browsers have a manager built in, and it makes and stores your passkeys for you.
+
+A password from a manager is long and different for every site, and that helps a lot. It is still a password: the site stores a hash of it, and a fake page can take it if you paste it there. So use the manager for both, passkeys where a site offers them and random passwords everywhere else.
+
+### Passkey or 2FA?
+
+2FA, also called two-step verification, asks for a second proof after the password, often a six-digit code. The NCSC compared the two. It says that passkeys are always as secure or more secure, even against 2FA with the strongest password. One reason is the fake page: it can pass the code on to the real site while the code is still good.
+
+With a passkey you often do not need the second step. Google skips it for its own accounts, because the passkey already shows that you have the device. If a site has no passkeys, turn 2FA on there and keep a strong password.
+
+### What happens if you lose your phone?
+
+A synced passkey is not lost with the phone. Your password manager has a copy, and Apple says that its users can get their passkeys back even after losing every device. A passkey that lives on one device only, such as a hardware key, is gone with it.
+
+Whoever finds the phone still has to unlock it. Sign in from another device and remove the old passkey in the settings of your account. That only works if you have a second way in, so set one up before you need it.
+
+## What are the downsides of passkeys?
+
+Most weak points are not in the passkey. They are around it.
 
 - **The account that syncs them.** Many passkeys are kept and synced by Apple, Google or a password manager. Whoever takes over that account gets close to all of them, so it needs your best protection. Apple, for example, asks for two-factor sign-in before it syncs passkeys.
 - **The way back in.** Many sites still let you reset access by email. Then the email account is the real key. A password that stays active next to the passkey is an open side door too.
@@ -142,10 +166,12 @@ The last two rows stay open, with qID as with everything else. Nobody can honest
 
 ## Sources
 
-- NIST SP 800-63B-4, Digital Identity Guidelines: storing passwords (section 3.1.1.2), phishing resistance (2.2.2 and 3.2.5), synced keys (appendix B): [pages.nist.gov/800-63-4/sp800-63b.html](https://pages.nist.gov/800-63-4/sp800-63b.html)
+- NIST SP 800-63B-4, Digital Identity Guidelines: storing passwords (section 3.1.1.2), phishing resistance (2.2.2 and 3.2.5, also why codes do not have it), synced keys (appendix B): [pages.nist.gov/800-63-4/sp800-63b.html](https://pages.nist.gov/800-63-4/sp800-63b.html)
 - Dashlane, on the curve most passkeys use, 9 December 2026: [dashlane.com](https://www.dashlane.com/blog/passkey-updates)
 - W3C, Web Authentication Level 3, Recommendation of 25 August 2026 (what the server stores, what the device signs, how a key is tied to one site, section 13.5.1): [w3.org/TR/webauthn-3](https://www.w3.org/TR/webauthn-3/)
 - Apple, About the security of passkeys: [support.apple.com/102195](https://support.apple.com/en-us/102195)
+- NCSC, Passkeys: what you need to know (passkeys compared with passwords and two-step verification, the backup in the manager), read on 24 December 2026: [ncsc.gov.uk/passkeys](https://www.ncsc.gov.uk/passkeys)
+- Google Account Help, Sign in with a passkey (the second step, a lost device), read on 24 December 2026: [support.google.com](https://support.google.com/accounts/answer/13548313?hl=en)
 - Google, where Chrome and Android keep passkeys: [developers.google.com](https://developers.google.com/identity/passkeys/supported-environments)
 - Appwrite, on what a quantum computer could do with a stored public key, 14 December 2026: [appwrite.io](https://appwrite.io/blog/post/announcing-post-quantum-passkeys)
 - NIST IR 8547, on hash functions and on logins, October 2026: [csrc.nist.gov/pubs/ir/8547/final](https://csrc.nist.gov/pubs/ir/8547/final)
