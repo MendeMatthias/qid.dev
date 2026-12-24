@@ -157,7 +157,7 @@ Not on the Bitcoin network. It accepts only signatures that rest on an elliptic 
 
 - [Is your crypto quantum resistant? A chain-by-chain check](/articles/quantum-resistant-crypto/)
 - [What is Q-Day? What breaks, what does not, and when](/articles/what-is-q-day/)
-- On postquantum.wiki: [Is Bitcoin quantum safe?](https://postquantum.wiki/is-bitcoin-quantum-safe), with the sizes of the machines
+- On postquantum.wiki: [Is Bitcoin quantum safe?](https://postquantum.wiki/is-bitcoin-quantum-safe), with the sizes of the machines, and more about [BIP 360](https://postquantum.wiki/bip-360) and [BIP 361](https://postquantum.wiki/bip-361)
 - On pq-wallet.com: [What is a post-quantum wallet?](https://pq-wallet.com/learn/post-quantum-wallet)
 
 ## Sources
