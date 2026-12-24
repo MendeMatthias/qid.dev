@@ -129,6 +129,7 @@ No machine can do this today. The answer is also not to go back to passwords. It
 2. For all other sites, let a password manager make a long random password, a new one for every site.
 3. Protect the account that syncs your passkeys, and the email account that can reset everything else.
 4. Have a second way in that you control, such as a passkey on a second device.
+5. Where a site offers a post-quantum sign-in, such as qID or a post-quantum passkey, take that. It keeps what is good about a passkey, and it does not fall with the old curves on Q-Day. [Try qID on bonuz ID](https://bonuz.id/app).
 
 ## Which doors qID closes
 
