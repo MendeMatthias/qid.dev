@@ -4,7 +4,7 @@ seo_title: Are passkeys quantum safe? Which ones are today | qID
 description: Most passkeys use the elliptic curve P-256, which a large quantum computer could break. Who offers post-quantum passkeys, and what they leave open.
 summary: Most passkeys are not quantum safe yet. They are safe today, because no known quantum computer can break them, but they are signed with an elliptic curve that a large one could break. Post-quantum passkeys exist too, but they work only where both your password manager and the website support them.
 date: 2026-12-22
-updated: 2026-12-24
+updated: 2026-12-25
 qid: qID gives you a post-quantum sign-in today, even if your device can only make a classic passkey. You open it with the passkey you have, and qID signs with the new math. [How it does that, and what it does not cover](#how-qid-gets-you-there-without-waiting)
 checked: 2026-12-22
 card_title: Are passkeys quantum safe?
@@ -52,7 +52,7 @@ const signature = sign(null, question, privateKey);
 console.log(signature.length, verify(null, question, publicKey, signature));
 ```
 
-It prints `2420 true`: the length of the signature, and the result of the check. Change one letter of the question before the check, and it prints `false`.
+It prints `2420 true`: the length of the signature, and the result of the check. Give `verify` a different question than `sign`, and it prints `2420 false`.
 
 ## Which passkeys are quantum safe?
 
@@ -84,6 +84,20 @@ This is what such a request looks like. The website sends a list with its favour
 ]
 ```
 
+## Which post-quantum login can you use today?
+
+We found three kinds that work today: a post-quantum passkey, a qID sign-in, and a post-quantum SSH key for servers. Each works only where the other side accepts it. We checked this on 24 December 2026.
+
+| Login | What you need | Where it works |
+|---|---|---|
+| Post-quantum passkey | 1Password, Dashlane or KeePassDX in a new version | Websites that accept ML-DSA |
+| qID | The passkey you have, if it has [a feature called PRF](#how-qid-gets-you-there-without-waiting) | Websites with a qID sign-in. It is live on bonuz ID, marked Beta |
+| SSH key, for people who run servers | OpenSSH 10.6 or newer | Servers that accept the new key type |
+
+Two more are being tested. HYPR, which makes logins for companies, has a preview in its server and its Android app. Yubico tests a new YubiKey and says that it is not for production use yet.
+
+The difference is what you wait for. A post-quantum passkey waits for your password manager and for the website. A qID sign-in waits only for the website. [Try qID on bonuz ID](https://bonuz.id/app).
+
 ## How to tell what you have
 
 Most apps do not show it. Two rules help.
@@ -112,7 +126,7 @@ Nobody can prove that it never will. In November 2026 Anthropic published a new 
 
 What the group recommends is worth keeping in mind for any login: keep moving to the new standards, combine methods that rest on different math, and be able to replace one quickly.
 
-The old curve is the weaker place by far. The same group says that the systems of today can be broken with far fewer quantum resources than this new attack needs. On 2 December the NSA told the owners of US national security systems to move faster, and to look for elliptic curves other than P-384 and P-521. P-256 is one of those. A day later Google said that Chrome plans to stop trusting public certificate authorities with P-256 keys from 15 March 2027. That is about government systems and certificates, not about your passkeys, and Dashlane writes that nobody has published an attack on P-256. Still, it is the curve under most passkeys, and the direction is clear.
+The old curve is the weaker place by far. The same group says that the systems of today can be broken with far fewer quantum resources than this new attack needs. On 2 December the NSA told the owners of US national security systems to move faster, and to search their systems for any elliptic curve that is not P-384 or P-521. P-256, the curve under most passkeys, is one they would find. A day later Google said that Chrome plans to stop trusting public certificate authorities with P-256 keys from 15 March 2027. Both steps are about government systems and certificates, not about your passkeys, and Dashlane writes that nobody has published an attack on P-256. Still, the direction is clear.
 
 ## What to do now
 
@@ -134,10 +148,10 @@ A post-quantum passkey needs a password manager that can make one and a website 
 
 1. **You use the passkey you have.** A classic one is enough. It needs one extra feature, called PRF, which qID uses to make your seed.
 2. **qID signs with the new math.** The website gets a signature made with ML-DSA-44. For the website your sign-in is post-quantum, whatever your device can do.
-3. **A second kind of math stands behind it.** The daily key is signed by a root key that uses SLH-DSA, which rests only on hash functions. If lattices break one day, the root still stands, it signs a new daily key, and your account stays.
+3. **A second kind of math stands behind it.** The daily key is signed by a root key that uses SLH-DSA, which rests only on hash functions. If the daily key leaks, the root signs a new one and your account stays. If lattices themselves break one day, the root still stands, but the new daily key then has to rest on hash functions too. That kind is built, and not switched on yet.
 4. **You hold the way back.** 24 words bring the identity back without a provider.
 
-![From top to bottom. Your passkey or your 24 words make one seed. The seed makes a root key, SLH-DSA, which rests on hash functions. The root signs the daily key, ML-DSA-44, which rests on lattices, and can sign the next one if the first must go. The daily key signs you in to the websites you use. They know you by the root, so your account stays.](two-maths.svg "Two kinds of math, and a daily key that can be replaced.")
+![From top to bottom. Your passkey or your 24 words make one seed. The seed makes a root key, SLH-DSA, which rests on hash functions. The root signs the daily key, ML-DSA-44, which rests on lattices, and can sign the next one if the first one leaks. The daily key signs you in to the websites you use. They know you by the root, so your account stays.](two-maths.svg "Two kinds of math, and a daily key that can be replaced.")
 
 > Your device may still be waiting for Q-Day updates. Your qID sign-in is not.
 
@@ -148,9 +162,11 @@ What qID does not do:
 - The passkey that opens your qID is most likely a classic one, and the account that syncs it is outside qID. Whoever takes over that account can make your seed.
 - The live sign-in is ML-DSA-44. If lattices break, the sign-in is open until it moves to a new key. A sign-in that rests on hashes alone is built, but not switched on.
 - It does not change the certificate or the connection of a website.
-- One seed stands behind everything. If it is stolen, the identity is gone for good.
-- The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.
+- One seed stands behind everything. It is the secret that all your keys are made from. If it is stolen, the identity is gone for good.
+- The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds. It is reached with an ordinary certificate, still on an elliptic curve. That one has to be replaced before Q-Day, or somebody on the line between you and the page could do the same.
 - The independent human audit has not happened yet. Nobody can promise a login that is never hacked.
+
+None of this has to be done today. But every link of the chain that is ready before Q-Day is one you do not have to fix in a hurry afterwards.
 
 ## Read next
 
@@ -166,6 +182,8 @@ What qID does not do:
 - Dashlane, passkey updates, 9 December 2026: [dashlane.com](https://www.dashlane.com/blog/passkey-updates)
 - KeePassDX, release 4.5.4, 10 September 2026: [github.com](https://github.com/Kunzisoft/KeePassDX/releases/tag/4.5.4)
 - Appwrite, Announcing post-quantum passkeys, 14 December 2026: [appwrite.io](https://appwrite.io/blog/post/announcing-post-quantum-passkeys)
+- HYPR, on its preview, read on 24 December 2026: [hypr.com](https://www.hypr.com/blog/post-quantum-passkeys)
+- OpenSSH 10.6, 6 October 2026, which turns on a signature made of ML-DSA-44 and Ed25519 together: [release notes](https://www.openssh.com/releasenotes.html)
 - Yubico, [post-quantum test program](https://www.yubico.com/pqc-beta-program/) and [why the software on a key cannot be updated](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html)
 - W3C, Web Authentication Level 3, 25 August 2026: [w3.org/TR/webauthn-3](https://www.w3.org/TR/webauthn-3/)
 - Cryptography Incident Review Group, on the new lattice results, 30 November 2026: [cirg.org](https://cirg.org/statements/1), the [papers](https://github.com/anthropics/formal-math/tree/main/lattices), and NIST, 3 December 2026: [nist.gov](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)

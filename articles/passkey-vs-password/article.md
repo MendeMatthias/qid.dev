@@ -2,9 +2,9 @@
 title: Passkey vs password: what a site stores, and what a thief gets
 seo_title: Passkey vs password: what a thief really gets | qID
 description: Is a passkey safer than a password? What a site stores, what a thief gets, how passkeys compare with 2FA and password managers, and where they are weak.
-summary: A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until Q-Day, and this article says what changes then.
+summary: A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until Q-Day, the day a quantum computer is strong enough to break the math behind most passkeys. This article also says what changes then.
 date: 2026-12-22
-updated: 2026-12-24
+updated: 2026-12-25
 qid: With qID there is no password to steal, nothing at the website that can sign in as you, and no elliptic curve in the signature for Q-Day to break. [Attack by attack, with what stays open](#which-doors-qid-closes)
 checked: 2026-12-22
 card_title: Passkey vs password
@@ -50,13 +50,13 @@ npODkBBsjSMObNwtqVYoRNrur1eFtF_X2dKVaRgJxs8
 
 Say someone copies the whole user database, with both of Anna's entries in it.
 
-**The password falls at home.** The thief has no limit on tries, and nobody is watching. The thief takes a guess, runs it through the same function with the same salt, and compares. Common words and small changes go first, because people pick them.
+**The password falls on the thief's own computer.** The thief has no limit on tries, and nobody is watching. The thief takes a guess, runs it through the same function with the same salt, and compares. Common words and small changes go first, because people pick them.
 
 ![A stolen hash that starts with 1d5b33c5. Four guesses: password, summer2026 and Summer2026 give other values. Summer2026! gives 1d5b33c5, so it fits.](guessing.svg "Real values, four guesses. A thief lets a computer do this day and night.")
 
 A long random password survives this. Summer2026! does not, even with its capital letter, its number and its exclamation mark. And once it is known, the thief can try it on other sites. It works wherever Anna used it twice.
 
-You can repeat this. The function is scrypt with N 16384, r 8, p 1 and 32 bytes, over the password and the salt above.
+You can repeat this. The function is scrypt with N 16384, r 8, p 1 and 32 bytes, over the password and the salt above. The salt is written in hex, so turn it into 16 bytes first.
 
 **The passkey gives the thief nothing to do.** There is no secret in the entry, so there is nothing to guess. A public key cannot sign, and it does not help anywhere else, because each one belongs to one site.
 
@@ -92,11 +92,21 @@ You do not have to choose. The manager is the place, and the passkey is one of t
 
 A password from a manager is long and different for every site, and that helps a lot. It is still a password: the site stores a hash of it, and a fake page can take it if you paste it there. So use the manager for both, passkeys where a site offers them and random passwords everywhere else.
 
-### Passkey or 2FA?
+### Passkey or 2FA with an authenticator app?
 
-2FA, also called two-step verification, asks for a second proof after the password, often a six-digit code. The NCSC compared the two. It says that passkeys are always as secure or more secure, even against 2FA with the strongest password. One reason is the fake page: it can pass the code on to the real site while the code is still good.
+2FA, also called two-step verification, asks for a second proof after the password, often a six-digit code. The NCSC compared the two. It says that passkeys are always as secure or more secure, even against 2FA with the strongest password. One reason is the fake page: it can pass the code on to the real site while the code is still good. That is also why NIST does not count codes from an authenticator app as protection against fake pages.
 
 With a passkey you often do not need the second step. Google skips it for its own accounts, because the passkey already shows that you have the device. If a site has no passkeys, turn 2FA on there and keep a strong password.
+
+### Passkey or security key?
+
+A security key is a small device that you plug in or hold to your phone, such as a YubiKey. It can hold a passkey too, so the real question is where the key lives. A synced passkey has copies on your devices and in a cloud account. A passkey on a security key stays on that one device.
+
+NIST accepts synced keys for its middle level of security, but not for the highest one. There the key must not be able to leave the device.
+
+For most people the synced passkey is the better choice, because a lost phone does not lock them out. For an account that a skilled attacker would go after, such as the admin of a company, take security keys, and register two of them.
+
+On Q-Day the two have the same problem, as long as they sign with an elliptic curve. [Which logins do not](/articles/are-passkeys-quantum-safe/#which-post-quantum-login-can-you-use-today).
 
 ### What happens if you lose your phone?
 
@@ -152,11 +162,13 @@ And you hold the way back yourself: 24 words on paper bring your identity back, 
 
 The last two rows stay open, with qID as with everything else. Nobody can honestly sell you a login that is never hacked. This is what to know before you use it:
 
-- One seed stands behind everything. Whoever gets your 24 words owns the identity for good. If you lose the words and the passkey, nobody can let you back in.
+- One seed stands behind everything. It is the secret that all your keys are made from, and your 24 words lead back to it. Whoever gets the words owns the identity for good. If you lose the words and the passkey, nobody can let you back in.
 - You open your qID with an ordinary passkey. That passkey and the account that syncs it are outside qID, and whoever takes over that account can make your seed.
 - The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.
 - qID does not protect the connection to a site or the data the site keeps about you.
 - The independent human audit has not happened yet.
+
+A passkey is the right step for today. A sign-in with a post-quantum signature is the same step, made for the years after Q-Day.
 
 ## Read next
 
@@ -167,7 +179,7 @@ The last two rows stay open, with qID as with everything else. Nobody can honest
 
 ## Sources
 
-- NIST SP 800-63B-4, Digital Identity Guidelines: storing passwords (section 3.1.1.2), phishing resistance (2.2.2 and 3.2.5, also why codes do not have it), synced keys (appendix B): [pages.nist.gov/800-63-4/sp800-63b.html](https://pages.nist.gov/800-63-4/sp800-63b.html)
+- NIST SP 800-63B-4, Digital Identity Guidelines: storing passwords (section 3.1.1.2), phishing resistance (2.2.2 and 3.2.5, also why codes do not have it), the highest level and synced keys (2.3.2 and appendix B): [pages.nist.gov/800-63-4/sp800-63b.html](https://pages.nist.gov/800-63-4/sp800-63b.html)
 - Dashlane, on the curve most passkeys use, 9 December 2026: [dashlane.com](https://www.dashlane.com/blog/passkey-updates)
 - W3C, Web Authentication Level 3, Recommendation of 25 August 2026 (what the server stores, what the device signs, how a key is tied to one site, section 13.5.1): [w3.org/TR/webauthn-3](https://www.w3.org/TR/webauthn-3/)
 - Apple, About the security of passkeys: [support.apple.com/102195](https://support.apple.com/en-us/102195)

@@ -4,8 +4,8 @@ seo_title: Harvest now, decrypt later: does it concern you? | qID
 description: What harvest now, decrypt later means, which of your data it concerns, what is already safe, what is not, and what a recorded sign-in gives away.
 summary: Harvest now, decrypt later means that somebody saves encrypted data today, keeps it, and opens it on the day a quantum computer can work out the key. It concerns you if something you send today still has to be secret in many years. Nobody can call such a recording back, so what helps is to send it differently from now on.
 qid: qID is for signing in, not for storing. It does not protect data that you send or store today, because no live product uses its encryption yet. What it changes is the sign-in: in a recorded qID sign-in there is no password and nothing that signs in again, before Q-Day or after it. [What is in such a recording](#what-is-in-a-recorded-sign-in)
-date: 2026-12-30
-updated: 2026-12-30
+date: 2026-12-27
+updated: 2026-12-27
 checked: 2026-12-23
 card_title: Harvest now, decrypt later
 card_text: Can a recording of your data be opened one day?
@@ -33,7 +33,7 @@ Anna     doubles 37 times, gets 55
 Clinic   doubles 58 times, gets 47
 ```
 
-They send each other the results, 55 and 47. Then each one takes the number of the other side and multiplies by it instead of by 2, as often as before. Both arrive at the same number, 82, and nobody ever sent it. Anna adds it to her message, the number 14.
+They send each other the results, 55 and 47. Then each starts again at 1 and multiplies by the number of the other side instead of by 2: Anna 37 times by 47, the clinic 58 times by 55. After every step they take 101 away until the number is below 101. Both arrive at the same number, 82, and nobody ever sent it. Anna adds it to her message, the number 14.
 
 ```What went over the line
 55   47   96
@@ -67,7 +67,7 @@ NIST names government secrets and medical records as its examples. How to work o
 
 ## What is already closed, and what is still open
 
-The answer is a new way to agree on the key, called [ML-KEM](/articles/ml-kem-ml-dsa-slh-dsa/). It is not a plan. Much of what you do already uses it.
+The answer is a new way to agree on the key. The standard is called [ML-KEM](/articles/ml-kem-ml-dsa-slh-dsa/). It is not a plan. Much of what you do already uses it, or a relative that came before the standard.
 
 **Closed, for what is sent from now on:**
 
@@ -83,7 +83,7 @@ took the new key exchange     3 of 8
 took only the old one         5 of 8
 ```
 
-Gmail, Fastmail and Posteo took it. You can ask your own service: `openssl s_client -connect imap.gmail.com:993 -groups X25519MLKEM768`. If the answer says "handshake failure", it does not take it. Even a yes is only half of it, because your mail program has to ask for it as well. In a browser, the website of the same service may be further.
+Gmail, Fastmail and Posteo took it. You can ask your own service: `openssl s_client -connect imap.gmail.com:993 -groups X25519MLKEM768`. It needs OpenSSL 3.5 or newer, and the one that comes with a Mac is a different program. If the answer says "handshake failure", it does not take it. Even a yes is only half of it, because your mail program has to ask for it as well. In a browser, the website of the same service may be further.
 
 **Easily forgotten:** the way from one office to another, the line to the backup, and files that were locked with somebody's RSA key and then sent or stored. In all of them a key was agreed or wrapped with the old math.
 
@@ -93,10 +93,10 @@ A disk or a file that is locked with nothing but AES and a long password is a di
 
 Say somebody recorded how Anna signs in at her clinic, and opens it after Q-Day. What do they hold in their hands? That depends on how she signed in.
 
-![Three recordings, opened after Q-Day. With a password: the password itself, and it works until she changes it. With an ordinary passkey: a used answer, and from the day she made the passkey an old public key that Q-Day breaks. With qID: a used answer and a new public key, and nothing in it signs in again.](signin.svg "The same recording, three times. What it is worth depends on the sign-in.")
+![Three recordings, opened after Q-Day. With a password: the password itself, and it works until she changes it. With an ordinary passkey: a used answer, and an old public key that can be worked out from it and that Q-Day breaks. With qID: a used answer and a new public key, and nothing in it signs in again.](signin.svg "The same recording, three times. What it is worth depends on the sign-in.")
 
 - **A password.** It is in there as Anna typed it. If she still uses it, here or anywhere else, they can use it too.
-- **An ordinary passkey.** They find a signature under a question that was asked only once. The next time the site asks a different one, so the old answer is useless. But if they also recorded the day on which Anna made the passkey, they have its public key. With [most passkeys](/articles/are-passkeys-quantum-safe/) it rests on an elliptic curve. After Q-Day that is enough to work out the private key, and to sign in as Anna wherever the site still accepts it.
+- **An ordinary passkey.** They find a signature under a question that was asked only once. The next time the site asks a different one, so the old answer cannot be used again. But [most passkeys](/articles/are-passkeys-quantum-safe/) rest on an elliptic curve, and there the public key can be worked out from the answer itself. We tried it: one recorded answer was enough. After Q-Day that is enough to work out the private key, and to sign in as Anna wherever the site still accepts it.
 - **qID.** The answer is used up in the same way. The public key next to it belongs to ML-DSA-44, a post-quantum standard. No known attack leads from there to the private key, not even with a large quantum computer.
 
 You can play the first case through. This runs as it is with Node.js. The last part does by hand what a quantum computer would do: it brings the private key.
@@ -155,7 +155,7 @@ The order of the work is changing, too. For years most of it went into the encry
 
 What it does do is the other half. Q-Day opens old recordings, and it lets people forge new sign-ins. Against the first you need the new key exchange. Against the second you need a sign-in that does not rest on the old keys.
 
-> When the old keys fall, a qID sign-in does not fall with them. And a recording of yesterday's does not help anybody to make a new one.
+> A recorded qID sign-in is a used ticket. It signs nobody in a second time, not before Q-Day and not after it.
 
 [Who can use qID, and how to start](/for/)
 
@@ -176,6 +176,7 @@ What it does do is the other half. Q-Day opens old recordings, and it lets peopl
 - Signal, on its first step, 19 September 2023: [signal.org](https://signal.org/blog/pqxdh/)
 - OpenSSH, on post-quantum keys: [openssh.com](https://www.openssh.com/pq.html)
 - Cloudflare, on its traffic and on Google's order, 7 April 2026: [blog.cloudflare.com](https://blog.cloudflare.com/post-quantum-roadmap/), and which browsers take part: [developers.cloudflare.com](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/)
+- SECG, SEC 1, on working out a public key from a signature (section 4.1.6): [secg.org (PDF)](https://www.secg.org/sec1-v2.pdf)
 - W3C, Web Authentication, on questions that are asked only once (section 13.4.3): [w3.org](https://www.w3.org/TR/webauthn-3/#sctn-cryptographic-challenges)
 - German Civil Code, section 630f, on patient files (in German): [gesetze-im-internet.de](https://www.gesetze-im-internet.de/bgb/__630f.html)
 - US Executive Order 13526, section 1.5, on how long secrets are marked: [archives.gov](https://www.archives.gov/isoo/policy-documents/cnsi-eo.html)
