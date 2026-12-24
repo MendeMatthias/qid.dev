@@ -30,6 +30,8 @@ We opened the documents of eleven chains on 23 December 2026 and looked up one t
 
 Ed25519, ECDSA and Schnorr all rest on an elliptic curve. Those are the ones [Q-Day](/articles/what-is-q-day/) breaks. ML-DSA, SLH-DSA, Falcon and XMSS do not.
 
+Some lists call a coin quantum-proof. We say quantum resistant, because nobody can prove that a method holds forever.
+
 Two things first. We build tools for BTX, so read that line with care. We are not affiliated with its team. And nothing here is advice to buy or sell. A good signature does not make a good investment.
 
 ## Three questions for any coin
