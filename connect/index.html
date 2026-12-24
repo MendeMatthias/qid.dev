@@ -32,6 +32,9 @@
   *{box-sizing:border-box;margin:0}
   body{background:var(--bg);color:var(--fg);font:16px/1.6 "Geist Mono", ui-monospace,"SF Mono",Menlo,monospace;min-height:100vh;display:flex;flex-direction:column;padding:0}
   a{color:var(--accent)}
+  .site-footer{border-top:1px solid var(--border);padding:20px 22px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+  .site-footer a{color:var(--muted);text-decoration:none;font-size:13px}
+  .site-footer a:hover{color:var(--accent)}
   .site-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:2px;padding:15px 22px;border-bottom:1px solid var(--border)}
   .brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--fg);font-weight:700;font-size:17px;letter-spacing:.5px}
   .home{color:var(--muted);text-decoration:none;font-size:13px;display:inline-block;padding:10px 2px}
@@ -162,6 +165,14 @@
   </div>
 </main>
 </div>
+
+<footer class="site-footer">
+  <a href="/connect/changelog/">Changelog</a>
+  <a href="/connect/integrate/">Integration guide</a>
+  <a href="/connect/how/">How to connect</a>
+  <a href="https://qid.dev/">qid.dev</a>
+  <a href="/contact/">Contact</a>
+</footer>
 
 <script>
 // qID Connect browser demo. Built by build.mjs from playground.src.js, do not edit.
