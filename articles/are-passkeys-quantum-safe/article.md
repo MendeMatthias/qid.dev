@@ -4,7 +4,7 @@ seo_title: Are passkeys quantum safe? Which ones are today | qID
 description: Most passkeys use the elliptic curve P-256, which a large quantum computer could break. Who offers post-quantum passkeys, and what they leave open.
 summary: Most passkeys are not quantum safe yet. They are safe today, because no known quantum computer can break them, but they are signed with an elliptic curve that a large one could break. Post-quantum passkeys exist too, but they work only where both your password manager and the website support them.
 date: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-24
 qid: qID gives you a post-quantum sign-in today, even if your device can only make a classic passkey. You open it with the passkey you have, and qID signs with the new math. [How it does that, and what it does not cover](#how-qid-gets-you-there-without-waiting)
 checked: 2026-12-22
 card_title: Are passkeys quantum safe?
@@ -14,7 +14,13 @@ card_text: Which ones are, and what is left.
 
 Yes. A passkey is one of the best ways to sign in that most people can get. There is no password to steal, and a fake page gets nothing. [We compared the two here](/articles/passkey-vs-password/).
 
-The quantum question is a different one. It asks what happens to the same passkey on [Q-Day](/articles/what-is-q-day/), when a machine exists that can break elliptic curves. For most passkeys the answer is that their sign-ins can be forged.
+### Can a passkey get hacked?
+
+The key itself is hard to reach. It is not at the website, and the website never learns it. Attacks go for what is around it: the account that syncs your passkeys, a reset by email, or a phone that is already unlocked. [The weak points, one by one](/articles/passkey-vs-password/#what-are-the-downsides-of-passkeys).
+
+### And on Q-Day?
+
+That is a different question. It asks what happens to the same passkey on [Q-Day](/articles/what-is-q-day/), when a machine exists that can break elliptic curves. For most passkeys the answer is that their sign-ins can be forged.
 
 ## Why most passkeys are not quantum safe
 
