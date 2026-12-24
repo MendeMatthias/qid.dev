@@ -5,14 +5,14 @@
   <link>https://qid.dev/articles/</link>
   <description>Plain articles about Q-Day, passkeys and post-quantum sign-in. One question each, a short answer first, and every fact linked to its source.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 01 Jan 2027 08:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 08:00:00 GMT</lastBuildDate>
   <atom:link href="https://qid.dev/articles/feed.xml" rel="self" type="application/rss+xml" />
   <item>
     <title>Is your crypto quantum resistant? A chain-by-chain check</title>
     <link>https://qid.dev/articles/quantum-resistant-crypto/</link>
     <guid isPermaLink="true">https://qid.dev/articles/quantum-resistant-crypto/</guid>
-    <pubDate>Fri, 01 Jan 2027 08:00:00 GMT</pubDate>
-    <description>Eleven blockchains and what their own documents say about post-quantum signatures, read on 23 December 2026. With three questions for any other coin.</description>
+    <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+    <description>Thirteen blockchains and what their own documents say about post-quantum signatures, read on 23 and 24 December 2026. With three questions for any other coin.</description>
   </item>
   <item>
     <title>Harvest now, decrypt later: can a recording of your data be opened one day?</title>
