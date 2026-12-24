@@ -308,9 +308,9 @@ QR poll returns status confirm before done."
 Plain articles on Q-Day, passkeys and post-quantum sign-in, each with its sources and with what qID
 does not do. List: https://qid.dev/articles/ (RSS: https://qid.dev/articles/feed.xml)
 
-- Q-Day and Bitcoin: which coins would be at risk, and what holders can do (2027-01-07): https://qid.dev/articles/bitcoin-q-day/
+- Q-Day and Bitcoin: which coins would be at risk, and what holders can do (2026-12-31): https://qid.dev/articles/bitcoin-q-day/
   Coins are at risk on Q-Day if their public key is already on the chain. In November 2026 that was true for about one bitcoin in three, mostly because an address had been used again. No quantum computer can use it today. Holders can take a fresh address for every payment and be ready to move once Bitcoin has a new kind of signature.
-- FrodoKEM: why qID puts a third lock on encryption (2027-01-05): https://qid.dev/articles/frodokem/
+- FrodoKEM: why qID puts a third lock on encryption (2026-12-30): https://qid.dev/articles/frodokem/
   Good encryption today uses two locks, an old one and a new one. On Q-Day the old one opens, and then a single lock is left. FrodoKEM is the third one: a post-quantum method that does without the repeating pattern inside ML-KEM. The core of qID binds all three into one key. No live product uses that encryption yet.
 - We switched off our own signature scheme. This is what still worked (2026-12-29): https://qid.dev/articles/crypto-agility/
   Crypto agility means that you can replace a broken cryptographic method without rebuilding everything around it. On 3 December 2026 we tested ours: we switched off ML-DSA, the method that qID signs with every day, on a test chain. Signing in, changing keys and moving coins still worked with the second method, 30 of 30 checks.

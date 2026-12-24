@@ -20,8 +20,8 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Q-Day and Bitcoin Which coins would be at risk, and what holders can do. qid.dev/articles" />
-<meta property="article:published_time" content="2027-01-07" />
-<meta property="article:modified_time" content="2027-01-07" />
+<meta property="article:published_time" content="2026-12-31" />
+<meta property="article:modified_time" content="2026-12-31" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Q-Day and Bitcoin: which coins would be at risk, and what holders can do" />
 <meta name="twitter:description" content="Which Bitcoin addresses show their public key today, how many coins that is, what BIP 360, 361, 362 and 363 propose, and what holders can do now." />
@@ -45,9 +45,9 @@
       "mainEntityOfPage": "https://qid.dev/articles/bitcoin-q-day/",
       "image": "https://qid.dev/articles/bitcoin-q-day/card.jpg",
       "inLanguage": "en",
-      "datePublished": "2027-01-07",
-      "dateModified": "2027-01-07",
-      "wordCount": 2310,
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "wordCount": 2354,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -140,7 +140,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Q-Day and Bitcoin</li></ol></nav>
-<p class="kicker"><time datetime="2027-01-07">7 January 2027</time> · 12 minute read</p>
+<p class="kicker"><time datetime="2026-12-31">31 December 2026</time> · 12 minute read</p>
 <h1><span class="nb">Q-Day</span> and Bitcoin: which coins would be at risk, and what holders can do</h1>
 <p class="summary">Coins are at risk on <span class="nb">Q-Day</span> if their public key is already on the chain. In November 2026 that was true for about one bitcoin in three, mostly because an address had been used again. No quantum computer can use it today. Holders can take a fresh address for every payment and be ready to move once Bitcoin has a new kind of signature.</p>
 <p class="answer"><b>What qID does about it.</b> qID cannot make bitcoin quantum resistant. Only the Bitcoin network can, with a new kind of signature, and it has none yet. The Bitcoin wallet that comes with a qID uses the classic keys of today and is labelled that way. <a href="#what-qid-does-here-and-what-it-does-not">What qID does, and what not</a></p>
@@ -229,7 +229,7 @@ inside(&quot;bc1qcr8te4kr609gcawutmrza0&quot;,
 
 <section id="why-is-it-a-problem-to-use-an-address-twice" aria-labelledby="why-is-it-a-problem-to-use-an-address-twice-h">
 <h2 id="why-is-it-a-problem-to-use-an-address-twice-h">Why is it a problem to use an address twice?</h2>
-<p>Because the first payment out shows the key. After that, everything that lies on this address, or arrives there later, lies behind a key that everybody can look up.</p>
+<p>Because the first payment out shows the public key, and from then on everybody can look it up. Nobody can use it today. After <span class="nb">Q-Day</span>, a large quantum computer could work out the private key from it, and whatever still lies on this address, or arrives there later, would be at risk.</p>
 <p>It often happens without anybody noticing. You have 1 bitcoin and pay 0.3. The rest comes back to you as change. The question is where to.</p>
 <figure class="moves"><svg role="img" aria-label="Two rows. In the first, you have 1 bitcoin with a hidden key, you pay 0.3 and the key is shown, and the 0.7 left goes back to the same address, where the key is known. In the second, the 0.7 goes to a fresh address, where the key is hidden." viewBox="0 0 400 188" xmlns="http://www.w3.org/2000/svg">
   <g class="m-in t1">
@@ -272,7 +272,7 @@ inside(&quot;bc1qcr8te4kr609gcawutmrza0&quot;,
 <p>Many wallets take a fresh address for the change by themselves. bitcoin.org recommends new addresses for another reason as well: with a new one each time, not everybody can see what belongs together.</p>
 <p>A key can also get out without any payment:</p>
 <ul>
-  <li><b>You signed a message</b> with the address, to prove that it is yours. Whoever has the signature has the key.</li>
+  <li><b>You signed a message</b> with the address, to prove that it is yours. Whoever has the signature can read the public key from it.</li>
   <li><b>You gave away your xpub.</b> That is the long code with which a portfolio app or an accounting tool can watch your wallet. All the public keys of that account follow from it, also those of addresses you have never used.</li>
 </ul>
 <p>The census sees neither of these. It only knows the chain.</p>
@@ -325,7 +325,7 @@ inside(&quot;bc1qcr8te4kr609gcawutmrza0&quot;,
 <p>It could, but not by itself. Waystone takes the new address from BIP 360 and lets every wallet choose how it signs: with SHRINCS, with a larger elliptic curve called <span class="nb">P-521</span>, or with both.</p>
 <p>The difference matters. <span class="nb">P-521</span> is there in case today's smaller curve turns out to be weaker than people thought. It does not hold against a large quantum computer, because it is an elliptic curve, too. SHRINCS is made to hold. So a <code>bc1z</code> address alone would not tell you that coins are ready for <span class="nb">Q-Day</span>. You would have to know which signature your wallet uses.</p>
 <h3>Why does Waystone leave out <span class="nb">ML-DSA</span>?</h3>
-<p><span class="nb">ML-DSA</span> is the standard from NIST that a qID sign-in uses today, so the question matters to us. <b>It is not broken.</b> In November 2026 new research on the math behind it became known. A group of cryptographers looked at it and wrote that the attack falls far short of the current standards. That includes <span class="nb">ML-DSA-44</span>, the smallest size and the one our sign-in uses. They still advise to take the largest size that fits, and to build systems in which one method can be replaced quickly.</p>
+<p><span class="nb">ML-DSA</span> is the standard from NIST that a qID sign-in uses today, so the question matters to us. <b>It is not broken.</b> In November 2026 new research on the math behind it became known. A group of cryptographers looked at it and wrote that the attack falls far short of breaking the current standards. That includes <span class="nb">ML-DSA-44</span>, the smallest size and the one our sign-in uses. They still advise to take the largest size that fits, and to build systems in which one method can be replaced quickly.</p>
 <p>Bitcoin's developers are careful because of how a blockchain works. Once Bitcoin relies on a method, it is very hard to get rid of it again. So they do not want to fix the sizes for <span class="nb">ML-DSA</span> in a hurry, and for <span class="nb">Q-Day</span> they begin with hash functions. They think that other methods will probably follow.</p>
 <p>A sign-in is easier to change. The app and the website need an update, and no coin has to move. The core of qID has a second method ready for that day, and it rests on hash functions as well. We have <a href="/articles/crypto-agility/">rehearsed the switch</a>, but no live product has it yet.</p>
 <h3>What happens to coins that nobody moves?</h3>
@@ -354,7 +354,7 @@ inside(&quot;bc1qcr8te4kr609gcawutmrza0&quot;,
 <ul>
   <li><b>qID does not protect bitcoin from <span class="nb">Q-Day</span>.</b> The Bitcoin wallet that comes from the 24 words of a qID uses the same classic keys as any other. It is in beta on bonuz ID.</li>
   <li><b>It has a single address,</b> always the same one. That is simple, but it is the opposite of the first rule above. To receive often, or to keep coins for a long time, take a wallet that makes fresh addresses.</li>
-  <li><b>BTX is not Bitcoin.</b> It is a chain of its own with coins of its own, although the names look alike. It signs with <span class="nb">ML-DSA-44</span>, and qID makes a wallet for it. That does nothing for your bitcoin. Its addresses start with <code>btx1z</code>, not with <code>bc1z</code>.</li>
+  <li><b>BTX is not Bitcoin.</b> It is a chain of its own with coins of its own, although the names look alike. It is small and young, and it began in 2026 with the kind of signature that Bitcoin is still discussing: <span class="nb">ML-DSA-44</span>. qID makes a wallet for it. That does nothing for your bitcoin. Its addresses start with <code>btx1z</code>, not with <code>bc1z</code>.</li>
   <li><b>What qID is for is the sign-in.</b> On <span class="nb">Q-Day</span>, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them.</li>
   <li><b>The independent human audit has not happened yet.</b></li>
 </ul>

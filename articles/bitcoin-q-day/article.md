@@ -4,8 +4,8 @@ seo_title: Q-Day and Bitcoin: which coins would be at risk? | qID
 description: Which Bitcoin addresses show their public key today, how many coins that is, what BIP 360, 361, 362 and 363 propose, and what holders can do now.
 summary: Coins are at risk on Q-Day if their public key is already on the chain. In November 2026 that was true for about one bitcoin in three, mostly because an address had been used again. No quantum computer can use it today. Holders can take a fresh address for every payment and be ready to move once Bitcoin has a new kind of signature.
 qid: qID cannot make bitcoin quantum resistant. Only the Bitcoin network can, with a new kind of signature, and it has none yet. The Bitcoin wallet that comes with a qID uses the classic keys of today and is labelled that way. [What qID does, and what not](#what-qid-does-here-and-what-it-does-not)
-date: 2027-01-07
-updated: 2027-01-07
+date: 2026-12-31
+updated: 2026-12-31
 checked: 2026-12-24
 card_title: Q-Day and Bitcoin
 card_text: Which coins would be at risk, and what holders can do.
@@ -72,7 +72,7 @@ The first one gives 32 bytes that begin with `a60869f0`. That is the public key 
 
 ## Why is it a problem to use an address twice?
 
-Because the first payment out shows the key. After that, everything that lies on this address, or arrives there later, lies behind a key that everybody can look up.
+Because the first payment out shows the public key, and from then on everybody can look it up. Nobody can use it today. After Q-Day, a large quantum computer could work out the private key from it, and whatever still lies on this address, or arrives there later, would be at risk.
 
 It often happens without anybody noticing. You have 1 bitcoin and pay 0.3. The rest comes back to you as change. The question is where to.
 
@@ -82,7 +82,7 @@ Many wallets take a fresh address for the change by themselves. bitcoin.org reco
 
 A key can also get out without any payment:
 
-- **You signed a message** with the address, to prove that it is yours. Whoever has the signature has the key.
+- **You signed a message** with the address, to prove that it is yours. Whoever has the signature can read the public key from it.
 - **You gave away your xpub.** That is the long code with which a portfolio app or an accounting tool can watch your wallet. All the public keys of that account follow from it, also those of addresses you have never used.
 
 The census sees neither of these. It only knows the chain.
@@ -114,7 +114,7 @@ The difference matters. P-521 is there in case today's smaller curve turns out t
 
 ### Why does Waystone leave out ML-DSA?
 
-ML-DSA is the standard from NIST that a qID sign-in uses today, so the question matters to us. **It is not broken.** In November 2026 new research on the math behind it became known. A group of cryptographers looked at it and wrote that the attack falls far short of the current standards. That includes ML-DSA-44, the smallest size and the one our sign-in uses. They still advise to take the largest size that fits, and to build systems in which one method can be replaced quickly.
+ML-DSA is the standard from NIST that a qID sign-in uses today, so the question matters to us. **It is not broken.** In November 2026 new research on the math behind it became known. A group of cryptographers looked at it and wrote that the attack falls far short of breaking the current standards. That includes ML-DSA-44, the smallest size and the one our sign-in uses. They still advise to take the largest size that fits, and to build systems in which one method can be replaced quickly.
 
 Bitcoin's developers are careful because of how a blockchain works. Once Bitcoin relies on a method, it is very hard to get rid of it again. So they do not want to fix the sizes for ML-DSA in a hurry, and for Q-Day they begin with hash functions. They think that other methods will probably follow.
 
@@ -147,7 +147,7 @@ Not on the Bitcoin network. It accepts only signatures that rest on an elliptic 
 
 - **qID does not protect bitcoin from Q-Day.** The Bitcoin wallet that comes from the 24 words of a qID uses the same classic keys as any other. It is in beta on bonuz ID.
 - **It has a single address,** always the same one. That is simple, but it is the opposite of the first rule above. To receive often, or to keep coins for a long time, take a wallet that makes fresh addresses.
-- **BTX is not Bitcoin.** It is a chain of its own with coins of its own, although the names look alike. It signs with ML-DSA-44, and qID makes a wallet for it. That does nothing for your bitcoin. Its addresses start with `btx1z`, not with `bc1z`.
+- **BTX is not Bitcoin.** It is a chain of its own with coins of its own, although the names look alike. It is small and young, and it began in 2026 with the kind of signature that Bitcoin is still discussing: ML-DSA-44. qID makes a wallet for it. That does nothing for your bitcoin. Its addresses start with `btx1z`, not with `bc1z`.
 - **What qID is for is the sign-in.** On Q-Day, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them.
 - **The independent human audit has not happened yet.**
 
