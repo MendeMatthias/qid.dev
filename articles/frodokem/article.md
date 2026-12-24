@@ -4,8 +4,8 @@ seo_title: FrodoKEM explained: why encrypt with three locks | qID
 description: What FrodoKEM is, how it differs from ML-KEM, what NIST, ISO and BSI say about it, and why the core of qID uses it as a third lock. In plain words.
 summary: Good encryption today uses two locks, an old one and a new one. On Q-Day the old one opens, and then a single lock is left. FrodoKEM is the third one: a post-quantum method that does without the repeating pattern inside ML-KEM. The core of qID binds all three into one key. No live product uses that encryption yet.
 qid: The core of qID encrypts with ML-KEM-1024, X25519 and FrodoKEM-1344 together, and all three have to fall before a message opens. This is built and released, but it is in no live product, so it does not protect anybody's data today. [What qID does, and what not](#what-qid-does-here-and-what-it-does-not)
-date: 2027-01-05
-updated: 2027-01-05
+date: 2026-12-30
+updated: 2026-12-30
 checked: 2026-12-24
 card_title: Why qID puts a third lock on encryption
 card_text: FrodoKEM in plain words, and what it costs.
@@ -20,9 +20,9 @@ But look at the forty years. On Q-Day a quantum computer opens the old lock. Fro
 
 ![A table with three locks and three days. Today all three hold. On Q-Day X25519 is open, ML-KEM-1024 and FrodoKEM-1344 hold. If ML-KEM falls as well, only FrodoKEM-1344 holds. The message stays closed in all three cases.](days.svg "The third lock is there for the last column. With two locks, the letter would be open.")
 
-The last column has not happened. ML-KEM is not broken, and nobody knows whether it ever will be. The third lock is for the case that it is.
+The last column has not happened. ML-KEM is not broken, and nobody knows whether it ever will be. But forty years is a long time to hang on one lock.
 
-> On Q-Day, two locks become one. The third lock is for that day.
+> On Q-Day, two locks become one. With a third lock, two are still left.
 
 ## What is FrodoKEM?
 
@@ -61,7 +61,7 @@ Three rules belong to it:
 
 ### Try it: two of three are worth nothing
 
-This runs as it is with Node.js. It makes three secrets and one key. Then somebody tries who knows only some of them and has to guess the rest.
+This runs as it is with Node.js. It makes three secrets and one key. Then somebody who knows only some of them tries to open it and has to guess the rest.
 
 ```Three secrets, one key
 import * as c from "node:crypto";
@@ -97,7 +97,7 @@ With all three locks, every message gets about 23.5 KB longer. For Anna's scan t
 
 The reason is the missing pattern. The public key of FrodoKEM-1344 carries 10 752 numbers, the one of ML-KEM-1024 only 1 024.
 
-The time we measured on 3 December 2026. On a Galaxy Note9 from 2018, closing and opening a message took 0.77 seconds in all. On an iPhone 17 Pro Max, a single step of FrodoKEM took 40 milliseconds.
+We measured the time on 3 December 2026. On a Galaxy Note9 from 2018, closing and opening a message took 0.77 seconds in all. On an iPhone 17 Pro Max, a single step of FrodoKEM took 40 milliseconds.
 
 ## What do NIST, ISO and BSI say?
 
@@ -134,7 +134,7 @@ Three questions for whoever sells you encryption: Which methods, by name? Do all
 ## Read next
 
 - [ML-KEM, ML-DSA and SLH-DSA in plain words](/articles/ml-kem-ml-dsa-slh-dsa/)
-- [Harvest now, decrypt later: what is recorded today](/articles/harvest-now-decrypt-later/)
+- [Harvest now, decrypt later: can a recording of your data be opened one day?](/articles/harvest-now-decrypt-later/)
 - [We switched off our own signature scheme](/articles/crypto-agility/)
 - For technicians, on postquantum.wiki: [FrodoKEM](https://postquantum.wiki/frodokem) with all sizes, and [KEM combiners](https://postquantum.wiki/kem-combiner)
 

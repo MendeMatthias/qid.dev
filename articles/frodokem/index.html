@@ -20,8 +20,8 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Why qID puts a third lock on encryption FrodoKEM in plain words, and what it costs. qid.dev/articles" />
-<meta property="article:published_time" content="2027-01-05" />
-<meta property="article:modified_time" content="2027-01-05" />
+<meta property="article:published_time" content="2026-12-30" />
+<meta property="article:modified_time" content="2026-12-30" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="FrodoKEM: why qID puts a third lock on encryption" />
 <meta name="twitter:description" content="What FrodoKEM is, how it differs from ML-KEM, what NIST, ISO and BSI say about it, and why the core of qID uses it as a third lock. In plain words." />
@@ -45,9 +45,9 @@
       "mainEntityOfPage": "https://qid.dev/articles/frodokem/",
       "image": "https://qid.dev/articles/frodokem/card.jpg",
       "inLanguage": "en",
-      "datePublished": "2027-01-05",
-      "dateModified": "2027-01-05",
-      "wordCount": 1874,
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "wordCount": 1880,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -133,7 +133,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">FrodoKEM</li></ol></nav>
-<p class="kicker"><time datetime="2027-01-05">5 January 2027</time> · 9 minute read</p>
+<p class="kicker"><time datetime="2026-12-30">30 December 2026</time> · 9 minute read</p>
 <h1>FrodoKEM: why qID puts a third lock on encryption</h1>
 <p class="summary">Good encryption today uses two locks, an old one and a new one. On <span class="nb">Q-Day</span> the old one opens, and then a single lock is left. FrodoKEM is the third one: a post-quantum method that does without the repeating pattern inside <span class="nb">ML-KEM</span>. The core of qID binds all three into one key. No live product uses that encryption yet.</p>
 <p class="answer"><b>What qID does about it.</b> The core of qID encrypts with <span class="nb">ML-KEM-1024</span>, X25519 and FrodoKEM-1344 together, and all three have to fall before a message opens. This is built and released, but it is in no live product, so it does not protect anybody's data today. <a href="#what-qid-does-here-and-what-it-does-not">What qID does, and what not</a></p>
@@ -193,8 +193,8 @@
     <text class="d-good" x="352.5" y="236" text-anchor="middle">closed</text>
   </g>
 </svg><figcaption>The third lock is there for the last column. With two locks, the letter would be open.</figcaption></figure>
-<p>The last column has not happened. <span class="nb">ML-KEM</span> is not broken, and nobody knows whether it ever will be. The third lock is for the case that it is.</p>
-<p class="remember">On <span class="nb">Q-Day</span>, two locks become one. The third lock is for that day.</p>
+<p>The last column has not happened. <span class="nb">ML-KEM</span> is not broken, and nobody knows whether it ever will be. But forty years is a long time to hang on one lock.</p>
+<p class="remember">On <span class="nb">Q-Day</span>, two locks become one. With a third lock, two are still left.</p>
 </section>
 
 <section id="what-is-frodokem" aria-labelledby="what-is-frodokem-h">
@@ -435,7 +435,7 @@
   <li><b>Never without a new lock.</b> The core refuses to encrypt with X25519 alone.</li>
 </ol>
 <h3>Try it: two of three are worth nothing</h3>
-<p>This runs as it is with Node.js. It makes three secrets and one key. Then somebody tries who knows only some of them and has to guess the rest.</p>
+<p>This runs as it is with Node.js. It makes three secrets and one key. Then somebody who knows only some of them tries to open it and has to guess the rest.</p>
 <figure class="sample"><figcaption>Three secrets, one key</figcaption><pre tabindex="0"><code>import * as c from &quot;node:crypto&quot;;
 const rnd = () =&gt; c.randomBytes(32);
 const mix = (secrets) =&gt; c
@@ -475,7 +475,7 @@ console.log(knows(3));</code></pre></figure>
 </svg><figcaption>In bytes, drawn to scale. Nearly all of the extra weight is FrodoKEM.</figcaption></figure>
 <p>With all three locks, every message gets about 23.5 KB longer. For Anna's scan that does not matter, because the scan itself is larger. For a chat message with three words it is a lot.</p>
 <p>The reason is the missing pattern. The public key of FrodoKEM-1344 carries <span class="nb">10 752</span> numbers, the one of <span class="nb">ML-KEM-1024</span> only <span class="nb">1 024</span>.</p>
-<p>The time we measured on 3 December 2026. On a Galaxy Note9 from 2018, closing and opening a message took 0.77 seconds in all. On an iPhone 17 Pro Max, a single step of FrodoKEM took 40 milliseconds.</p>
+<p>We measured the time on 3 December 2026. On a Galaxy Note9 from 2018, closing and opening a message took 0.77 seconds in all. On an iPhone 17 Pro Max, a single step of FrodoKEM took 40 milliseconds.</p>
 </section>
 
 <section id="what-do-nist-iso-and-bsi-say" aria-labelledby="what-do-nist-iso-and-bsi-say-h">
@@ -521,7 +521,7 @@ console.log(knows(3));</code></pre></figure>
 <h2>Read next</h2>
 <ul>
   <li><a href="/articles/ml-kem-ml-dsa-slh-dsa/"><span class="nb">ML-KEM</span>, <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> in plain words</a></li>
-  <li><a href="/articles/harvest-now-decrypt-later/">Harvest now, decrypt later: what is recorded today</a></li>
+  <li><a href="/articles/harvest-now-decrypt-later/">Harvest now, decrypt later: can a recording of your data be opened one day?</a></li>
   <li><a href="/articles/crypto-agility/">We switched off our own signature scheme</a></li>
   <li>For technicians, on postquantum.wiki: <a href="https://postquantum.wiki/frodokem" target="_blank" rel="noopener">FrodoKEM</a> with all sizes, and <a href="https://postquantum.wiki/kem-combiner" target="_blank" rel="noopener">KEM combiners</a></li>
 </ul>
