@@ -47,7 +47,7 @@
     <link>https://qid.dev/articles/passkey-vs-password/</link>
     <guid isPermaLink="true">https://qid.dev/articles/passkey-vs-password/</guid>
     <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
-    <description>A password leaves a copy with every website. A passkey leaves only a public key. What a site stores, what a thief gets, and where passkeys are weak.</description>
+    <description>Is a passkey safer than a password? What a site stores, what a thief gets, how passkeys compare with 2FA and password managers, and where they are weak.</description>
   </item>
   <item>
     <title>What is Q-Day? What breaks, what does not, and when</title>

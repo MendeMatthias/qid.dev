@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Are passkeys quantum safe? Which ones are, and what is left. qid.dev/articles" />
 <meta property="article:published_time" content="2026-12-22" />
-<meta property="article:modified_time" content="2026-12-23" />
+<meta property="article:modified_time" content="2026-12-24" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Are passkeys quantum safe? Which ones are, and what is left" />
 <meta name="twitter:description" content="Most passkeys use the elliptic curve P-256, which a large quantum computer could break. Who offers post-quantum passkeys, and what they leave open." />
@@ -46,8 +46,8 @@
       "image": "https://qid.dev/articles/are-passkeys-quantum-safe/card.jpg",
       "inLanguage": "en",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-23",
-      "wordCount": 1998,
+      "dateModified": "2026-12-24",
+      "wordCount": 2055,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -146,7 +146,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Are passkeys quantum safe?</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 10 minute read · updated <time datetime="2026-12-23">23 December 2026</time></p>
+<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 10 minute read · updated <time datetime="2026-12-24">24 December 2026</time></p>
 <h1>Are passkeys quantum safe? Which ones are, and what is left</h1>
 <p class="summary">Most passkeys are not quantum safe yet. They are safe today, because no known quantum computer can break them, but they are signed with an elliptic curve that a large one could break. Post-quantum passkeys exist too, but they work only where both your password manager and the website support them.</p>
 <p class="answer"><b>What qID does about it.</b> qID gives you a post-quantum sign-in today, even if your device can only make a classic passkey. You open it with the passkey you have, and qID signs with the new math. <a href="#how-qid-gets-you-there-without-waiting">How it does that, and what it does not cover</a></p>
@@ -170,7 +170,10 @@
 <section id="are-passkeys-safe-today" aria-labelledby="are-passkeys-safe-today-h">
 <h2 id="are-passkeys-safe-today-h">Are passkeys safe today?</h2>
 <p>Yes. A passkey is one of the best ways to sign in that most people can get. There is no password to steal, and a fake page gets nothing. <a href="/articles/passkey-vs-password/">We compared the two here</a>.</p>
-<p>The quantum question is a different one. It asks what happens to the same passkey on <a href="/articles/what-is-q-day/"><span class="nb">Q-Day</span></a>, when a machine exists that can break elliptic curves. For most passkeys the answer is that their sign-ins can be forged.</p>
+<h3>Can a passkey get hacked?</h3>
+<p>The key itself is hard to reach. It is not at the website, and the website never learns it. Attacks go for what is around it: the account that syncs your passkeys, a reset by email, or a phone that is already unlocked. <a href="/articles/passkey-vs-password/#what-are-the-downsides-of-passkeys">The weak points, one by one</a>.</p>
+<h3>And on <span class="nb">Q-Day</span>?</h3>
+<p>That is a different question. It asks what happens to the same passkey on <a href="/articles/what-is-q-day/"><span class="nb">Q-Day</span></a>, when a machine exists that can break elliptic curves. For most passkeys the answer is that their sign-ins can be forged.</p>
 </section>
 
 <section id="why-most-passkeys-are-not-quantum-safe" aria-labelledby="why-most-passkeys-are-not-quantum-safe-h">
@@ -466,7 +469,8 @@ console.log(signature.length, verify(null, question, publicKey, signature));</co
 </article>
 
 <div class="cta">
-  <a class="btn btn-primary" href="/explainer/">Watch the film, 2 min</a>
+  <a class="btn btn-primary" href="https://bonuz.id/app" target="_blank" rel="noopener">Try qID on bonuz ID</a>
+  <a class="btn btn-ghost" href="/explainer/">Watch the film, 2 min</a>
   <a class="btn btn-ghost" href="/articles/">All articles</a>
   <a class="btn btn-ghost" href="/faq/">Questions and answers</a>
 </div>
