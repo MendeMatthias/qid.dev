@@ -32,7 +32,7 @@
   "url": "https://qid.dev/history/",
   "description": "Every major step in qID since day one, dated from the commits.",
   "datePublished": "2026-08-18",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-23",
   "isPartOf": { "@id": "https://qid.dev/#website" }
 }
 </script>
@@ -440,6 +440,14 @@
   <div class="ev"><time datetime="2026-12-21">Dec 20-21</time><div>
     <div class="t">Real passkeys on real devices</div>
     <p>The passkey seal of core 0.8.0, on the release tag, is tried by hand with real passkeys: an iPhone 11 with Safari, an Android 13 phone with Chrome, and a Mac with Brave. Sealing a seed, opening it again after a reload and refusing a second seal pass on all three. Two messages to the user are worded wrongly. Not run: Safari and Firefox on a Mac, Windows, and two tabs at once on a real device.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-23">Dec 23</time><div>
+    <div class="t">qID Connect 1.8.0, a security release <span class="tag">1.8.0</span></div>
+    <p>Fixes from our own check before the independent audit: the poll secret stays out of server logs, a placeholder session secret stops the server from starting, and a session token has exactly one valid spelling. It works together with 1.7.x. The licence is now Apache-2.0. Every change is in the <a href="/connect/changelog/#v1-8-0">changelog</a>.</p>
+  </div></div>
+  <div class="ev"><time datetime="2026-12-23">Dec 23</time><div>
+    <div class="t">The paper describes core 0.8.0</div>
+    <p>The technical paper moves from the 0.7.1 draft to the released core 0.8.0, on 64 pages. A table shows which core each product runs, the text names what no product uses yet, and every review is listed with its date. <a href="/qid-paper.pdf" target="_blank" rel="noopener">Read the paper</a>.</p>
   </div></div>
 </section>
 
