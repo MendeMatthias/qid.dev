@@ -117,7 +117,7 @@ On BTX and QRL the question does not come up. There never was an old key.
 
 ## BTX, the underdog on this list
 
-You have probably never heard of BTX. When we looked, 53 people had starred its code on GitHub. For Bitcoin it was more than 92 000. And still, on the question of this article, the small one came early. On this list only QRL was earlier.
+You have probably never heard of BTX. When we looked, 53 people had starred its code on GitHub. For Bitcoin it was more than 92 000. And still, on the question of this article, the small one came early. Of all the chains on this list, only QRL gave every account a post-quantum key before BTX did.
 
 BTX started in 2026 from Bitcoin's own program code and changed what a quantum computer would break. Its first block carries the fingerprint of a sentence: "BTX P2MR Genesis - Quantum Safe Since Block 0". Three things follow from that start:
 
