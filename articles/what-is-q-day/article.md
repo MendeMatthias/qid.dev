@@ -4,7 +4,7 @@ seo_title: What is Q-Day? What breaks, what does not, and when | qID
 description: Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for.
 summary: Q-Day is the day a quantum computer becomes strong enough to break RSA and elliptic curves, the math behind most sign-ins and signatures today. From that day, sign-ins built on them can be forged. No such machine is known to exist, and nobody knows the date.
 date: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-24
 qid: qID is a sign-in built for this day. When RSA and elliptic curves fall, a qID sign-in does not fall with them, because it is not signed with them. [How it gets you through Q-Day, and what it does not cover](#how-qid-gets-your-sign-in-through-q-day)
 checked: 2026-12-22
 card_title: What is Q-Day?
@@ -86,9 +86,9 @@ NIST uses the same sum in its report: the years a secret must last, plus the yea
 
 Q-Day also changes nothing about phishing and malware. They work without any quantum computer.
 
-## When is Q-Day?
+## When is Q-Day, and how close is it?
 
-Nobody knows. What researchers can work out is how big the machine would have to be, and that number keeps falling.
+Nobody knows when Q-Day is, and no machine that could cause it is known to exist today. What researchers can work out is how big the machine would have to be, and that number keeps falling.
 
 | Published | Target | Machine needed | Time needed |
 |---|---|---|---|
@@ -115,7 +115,7 @@ One day later Google said that Chrome plans to stop trusting public certificate 
 
 Our reading: Q-Day is no longer the only reason to leave the old curves. It is a reason to move with a plan, not a reason to panic.
 
-## What to do now
+## How to prepare for Q-Day
 
 **For yourself**
 
