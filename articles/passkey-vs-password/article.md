@@ -92,11 +92,21 @@ You do not have to choose. The manager is the place, and the passkey is one of t
 
 A password from a manager is long and different for every site, and that helps a lot. It is still a password: the site stores a hash of it, and a fake page can take it if you paste it there. So use the manager for both, passkeys where a site offers them and random passwords everywhere else.
 
-### Passkey or 2FA?
+### Passkey or 2FA with an authenticator app?
 
-2FA, also called two-step verification, asks for a second proof after the password, often a six-digit code. The NCSC compared the two. It says that passkeys are always as secure or more secure, even against 2FA with the strongest password. One reason is the fake page: it can pass the code on to the real site while the code is still good.
+2FA, also called two-step verification, asks for a second proof after the password, often a six-digit code. The NCSC compared the two. It says that passkeys are always as secure or more secure, even against 2FA with the strongest password. One reason is the fake page: it can pass the code on to the real site while the code is still good. That is also why NIST does not count codes from an authenticator app as protection against fake pages.
 
 With a passkey you often do not need the second step. Google skips it for its own accounts, because the passkey already shows that you have the device. If a site has no passkeys, turn 2FA on there and keep a strong password.
+
+### Passkey or security key?
+
+A security key is a small device that you plug in or hold to your phone, such as a YubiKey. It can hold a passkey too, so the real question is where the key lives. A synced passkey has copies on your devices and in a cloud account. A passkey on a security key stays on that one device.
+
+NIST accepts synced keys for its middle level of security, but not for the highest one. There the key must not be able to leave the device.
+
+For most people the synced passkey is the better choice, because a lost phone does not lock them out. For an account that a skilled attacker would go after, such as the admin of a company, take security keys, and register two of them.
+
+On Q-Day the two have the same problem, as long as they sign with an elliptic curve. [Which logins do not](/articles/are-passkeys-quantum-safe/#which-post-quantum-login-can-you-use-today).
 
 ### What happens if you lose your phone?
 
@@ -167,7 +177,7 @@ The last two rows stay open, with qID as with everything else. Nobody can honest
 
 ## Sources
 
-- NIST SP 800-63B-4, Digital Identity Guidelines: storing passwords (section 3.1.1.2), phishing resistance (2.2.2 and 3.2.5, also why codes do not have it), synced keys (appendix B): [pages.nist.gov/800-63-4/sp800-63b.html](https://pages.nist.gov/800-63-4/sp800-63b.html)
+- NIST SP 800-63B-4, Digital Identity Guidelines: storing passwords (section 3.1.1.2), phishing resistance (2.2.2 and 3.2.5, also why codes do not have it), the highest level and synced keys (2.3.2 and appendix B): [pages.nist.gov/800-63-4/sp800-63b.html](https://pages.nist.gov/800-63-4/sp800-63b.html)
 - Dashlane, on the curve most passkeys use, 9 December 2026: [dashlane.com](https://www.dashlane.com/blog/passkey-updates)
 - W3C, Web Authentication Level 3, Recommendation of 25 August 2026 (what the server stores, what the device signs, how a key is tied to one site, section 13.5.1): [w3.org/TR/webauthn-3](https://www.w3.org/TR/webauthn-3/)
 - Apple, About the security of passkeys: [support.apple.com/102195](https://support.apple.com/en-us/102195)
