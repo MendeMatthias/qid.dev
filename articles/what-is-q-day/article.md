@@ -4,7 +4,7 @@ seo_title: What is Q-Day? What breaks, what does not, and when | qID
 description: Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for.
 summary: Q-Day is the day a quantum computer becomes strong enough to break RSA and elliptic curves, the math behind most sign-ins and signatures today. From that day, sign-ins built on them can be forged. No such machine is known to exist, and nobody knows the date.
 date: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-24
 qid: qID is a sign-in built for this day. When RSA and elliptic curves fall, a qID sign-in does not fall with them, because it is not signed with them. [How it gets you through Q-Day, and what it does not cover](#how-qid-gets-your-sign-in-through-q-day)
 checked: 2026-12-22
 card_title: What is Q-Day?
@@ -86,9 +86,9 @@ NIST uses the same sum in its report: the years a secret must last, plus the yea
 
 Q-Day also changes nothing about phishing and malware. They work without any quantum computer.
 
-## When is Q-Day?
+## When is Q-Day, and how close is it?
 
-Nobody knows. What researchers can work out is how big the machine would have to be, and that number keeps falling.
+Nobody knows when Q-Day is, and no machine that could cause it is known to exist today. What researchers can work out is how big the machine would have to be, and that number keeps falling.
 
 | Published | Target | Machine needed | Time needed |
 |---|---|---|---|
@@ -115,23 +115,40 @@ One day later Google said that Chrome plans to stop trusting public certificate 
 
 Our reading: Q-Day is no longer the only reason to leave the old curves. It is a reason to move with a plan, not a reason to panic.
 
-## What to do now
+## The day after Q-Day: who moved, and who waited
+
+Anna and Ben are invented. Both have an account at the same shop. Ben signs in with a classic passkey, the kind most people have today. Anna has moved to a post-quantum sign-in, such as qID or a post-quantum passkey. Then the news of Q-Day breaks.
+
+| | Anna moved | Ben waited |
+|---|---|---|
+| Can it be forged? | Not the way Ben's can | Yes, from the public key |
+| The shop has to | Do nothing | Switch it off, at once |
+| The next sign-in | As always | Prove who you are again, with all the others who waited |
+
+NIST writes in its report that sign-ins on the old math have to change immediately once such a machine exists. So every sign-in moves in the end. It moves now, in peace, or on the day when everybody has to.
+
+> You do not choose whether your sign-in moves. You choose whether it moves before Q-Day or after it.
+
+Anna could move only because the shop offered a new way in. That is why the next part has two halves.
+
+## How to prepare for Q-Day
 
 **For yourself**
 
 - Keep your phone, browser and apps up to date. The new standards reach you through updates.
 - Use passkeys where a site offers them. They are safe today, and they are much harder to steal than passwords. [Here is why](/articles/passkey-vs-password/).
+- Where a site offers a post-quantum sign-in, take it. qID is one, it is live, and you open it with an ordinary passkey. [Try it on bonuz ID](https://bonuz.id/app).
 - Do not move coins or delete passkeys in a hurry. A message that says you must act today because of Q-Day is more likely a scam than a warning.
 
 **If you run a site or an app**
 
 - List where you use RSA and elliptic curves. The NSA puts this step first.
 - Turn on post-quantum key exchange (X25519MLKEM768) for your connections. Google recommends it to every website.
-- Let your login accept post-quantum signatures next to the old ones, so that people can move over time.
+- Let your login accept post-quantum signatures next to the old ones, so that people can move over time. With qID that is one more button next to your old login. [Who can use it, and how to start](/for/).
 
 ## How qID gets your sign-in through Q-Day
 
-On Q-Day, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. That is what qID is built for.
+On Q-Day, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. It puts you in Anna's column of the table above, and it does so today. That is what qID is built for.
 
 1. **The daily key is already on the new math.** You sign in with ML-DSA-44, a NIST post-quantum standard. This is live today, not a plan for later.
 2. **A second lock stands behind it.** The identity itself is signed with SLH-DSA, which rests only on hash functions. If the first math ever breaks, the root of your identity does not break with it.
