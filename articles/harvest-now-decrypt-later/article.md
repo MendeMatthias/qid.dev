@@ -63,7 +63,7 @@ Ask one question about everything you send: would it hurt if somebody read this 
 - **State secrets** of the US are normally marked for 10 years, or for up to 25 if needed. A few exceptions go further.
 - **Your genes** stay the same for life, and your children share them.
 
-NIST names government secrets and medical records as its examples. How to work out the years for a company, with the time the move takes, is in [our article on Q-Day](/articles/what-is-q-day/#an-example-with-numbers).
+NIST names government secrets and medical records as its examples. How to work out the years for a company, with the time the move takes, is in [our article on Q-Day](/articles/what-is-q-day/#read-later-forge-later).
 
 ## What is already closed, and what is still open
 
