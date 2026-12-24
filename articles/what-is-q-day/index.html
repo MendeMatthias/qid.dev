@@ -47,7 +47,7 @@
       "inLanguage": "en",
       "datePublished": "2026-12-22",
       "dateModified": "2026-12-24",
-      "wordCount": 2090,
+      "wordCount": 2351,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -141,7 +141,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">What is Q-Day?</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 10 minute read · updated <time datetime="2026-12-24">24 December 2026</time></p>
+<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 12 minute read · updated <time datetime="2026-12-24">24 December 2026</time></p>
 <h1>What is <span class="nb">Q-Day</span>? What breaks, what does not, and when</h1>
 <p class="summary"><span class="nb">Q-Day</span> is the day a quantum computer becomes strong enough to break RSA and elliptic curves, the math behind most sign-ins and signatures today. From that day, sign-ins built on them can be forged. No such machine is known to exist, and nobody knows the date.</p>
 <p class="answer"><b>What qID does about it.</b> qID is a sign-in built for this day. When RSA and elliptic curves fall, a qID sign-in does not fall with them, because it is not signed with them. <a href="#how-qid-gets-your-sign-in-through-q-day">How it gets you through <span class="nb">Q-Day</span>, and what it does not cover</a></p>
@@ -156,6 +156,7 @@
   <li><a href="#what-does-not-break">What does not break</a></li>
   <li><a href="#when-is-q-day-and-how-close-is-it">When is <span class="nb">Q-Day</span>, and how close is it?</a></li>
   <li><a href="#what-changed-in-december-2026">What changed in December 2026</a></li>
+  <li><a href="#the-day-after-q-day-who-moved-and-who-waited">The day after <span class="nb">Q-Day</span>: who moved, and who waited</a></li>
   <li><a href="#how-to-prepare-for-q-day">How to prepare for <span class="nb">Q-Day</span></a></li>
   <li><a href="#how-qid-gets-your-sign-in-through-q-day">How qID gets your sign-in through <span class="nb">Q-Day</span></a></li>
 </ul>
@@ -436,25 +437,42 @@
 <p>Our reading: <span class="nb">Q-Day</span> is no longer the only reason to leave the old curves. It is a reason to move with a plan, not a reason to panic.</p>
 </section>
 
+<section id="the-day-after-q-day-who-moved-and-who-waited" aria-labelledby="the-day-after-q-day-who-moved-and-who-waited-h">
+<h2 id="the-day-after-q-day-who-moved-and-who-waited-h">The day after <span class="nb">Q-Day</span>: who moved, and who waited</h2>
+<p>Anna and Ben are invented. Both have an account at the same shop. Ben signs in with a classic passkey, the kind most people have today. Anna has moved to a post-quantum sign-in, such as qID or a post-quantum passkey. Then the news of <span class="nb">Q-Day</span> breaks.</p>
+<div class="table" role="region" aria-label="Table: Anna moved, Ben waited" tabindex="0"><table>
+<thead><tr><th scope="col"></th><th scope="col">Anna moved</th><th scope="col">Ben waited</th></tr></thead>
+<tbody>
+<tr><th scope="row">Can it be forged?</th><td>Not the way Ben's can</td><td>Yes, from the public key</td></tr>
+<tr><th scope="row">The shop has to</th><td>Do nothing</td><td>Switch it off, at once</td></tr>
+<tr><th scope="row">The next sign-in</th><td>As always</td><td>Prove who you are again, with all the others who waited</td></tr>
+</tbody>
+</table></div>
+<p>NIST writes in its report that sign-ins on the old math have to change immediately once such a machine exists. So every sign-in moves in the end. It moves now, in peace, or on the day when everybody has to.</p>
+<p class="remember">You do not choose whether your sign-in moves. You choose whether it moves before <span class="nb">Q-Day</span> or after it.</p>
+<p>Anna could move only because the shop offered a new way in. That is why the next part has two halves.</p>
+</section>
+
 <section id="how-to-prepare-for-q-day" aria-labelledby="how-to-prepare-for-q-day-h">
 <h2 id="how-to-prepare-for-q-day-h">How to prepare for <span class="nb">Q-Day</span></h2>
 <p><b>For yourself</b></p>
 <ul>
   <li>Keep your phone, browser and apps up to date. The new standards reach you through updates.</li>
   <li>Use passkeys where a site offers them. They are safe today, and they are much harder to steal than passwords. <a href="/articles/passkey-vs-password/">Here is why</a>.</li>
+  <li>Where a site offers a post-quantum sign-in, take it. qID is one, it is live, and you open it with an ordinary passkey. <a href="https://bonuz.id/app" target="_blank" rel="noopener">Try it on bonuz ID</a>.</li>
   <li>Do not move coins or delete passkeys in a hurry. A message that says you must act today because of <span class="nb">Q-Day</span> is more likely a scam than a warning.</li>
 </ul>
 <p><b>If you run a site or an app</b></p>
 <ul>
   <li>List where you use RSA and elliptic curves. The NSA puts this step first.</li>
   <li>Turn on post-quantum key exchange (X25519MLKEM768) for your connections. Google recommends it to every website.</li>
-  <li>Let your login accept post-quantum signatures next to the old ones, so that people can move over time.</li>
+  <li>Let your login accept post-quantum signatures next to the old ones, so that people can move over time. With qID that is one more button next to your old login. <a href="/for/">Who can use it, and how to start</a>.</li>
 </ul>
 </section>
 
 <section id="how-qid-gets-your-sign-in-through-q-day" aria-labelledby="how-qid-gets-your-sign-in-through-q-day-h">
 <h2 id="how-qid-gets-your-sign-in-through-q-day-h">How qID gets your sign-in through <span class="nb">Q-Day</span></h2>
-<p>On <span class="nb">Q-Day</span>, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. That is what qID is built for.</p>
+<p>On <span class="nb">Q-Day</span>, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. It puts you in Anna's column of the table above, and it does so today. That is what qID is built for.</p>
 <ol>
   <li><b>The daily key is already on the new math.</b> You sign in with <span class="nb">ML-DSA-44</span>, a NIST post-quantum standard. This is live today, not a plan for later.</li>
   <li><b>A second lock stands behind it.</b> The identity itself is signed with <span class="nb">SLH-DSA</span>, which rests only on hash functions. If the first math ever breaks, the root of your identity does not break with it.</li>
@@ -505,7 +523,8 @@
 </article>
 
 <div class="cta">
-  <a class="btn btn-primary" href="/explainer/">Watch the film, 2 min</a>
+  <a class="btn btn-primary" href="https://bonuz.id/app" target="_blank" rel="noopener">Try qID on bonuz ID</a>
+  <a class="btn btn-ghost" href="/explainer/">Watch the film, 2 min</a>
   <a class="btn btn-ghost" href="/articles/">All articles</a>
   <a class="btn btn-ghost" href="/faq/">Questions and answers</a>
 </div>
