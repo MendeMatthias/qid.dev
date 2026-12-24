@@ -58,6 +58,7 @@ h3 { font-size: 18px; line-height: 1.35; margin-bottom: 8px; }
 .prose section > h3 { margin-top: 26px; }
 .prose section > h3 + * { margin-top: 8px; }
 .prose b { color: var(--text); font-weight: 600; }
+.prose a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .prose code { font-size: .92em; }
 .prose .remember { color: var(--text); font-size: 18px; font-weight: 600; line-height: 1.5; border-left: 3px solid var(--accent); padding-left: 16px; }
 
