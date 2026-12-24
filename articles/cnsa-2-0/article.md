@@ -18,6 +18,10 @@ On the same day Ben orders a new VPN box for a US military network. For Ben ther
 
 That list is CNSA 2.0, the Commercial National Security Algorithm Suite. The US agency NSA wrote it for the day when a quantum computer can break RSA and elliptic curves. That day is called [Q-Day](/articles/what-is-q-day/).
 
+### The CNSA 2.0 algorithms
+
+This is the list, next to what is common today.
+
 | Job | On the list | Common today, but not on the list |
 |---|---|---|
 | Sign | ML-DSA-87 | RSA, elliptic curves, ML-DSA-44 and 65 |
@@ -26,9 +30,9 @@ That list is CNSA 2.0, the Commercial National Security Algorithm Suite. The US 
 | Make a hash | SHA-384, SHA-512 | SHA-256 |
 | Sign firmware and software | ML-DSA-87, LMS, XMSS | RSA, elliptic curves, SLH-DSA |
 
-Larger RSA keys are no way out. The NSA says that RSA and elliptic curves have to be replaced, whatever their size.
+AES-256 is on the list, so a product that encrypts with it has that line done. AES-128 is not enough. Larger RSA keys are no way out. The NSA says that RSA and elliptic curves have to be replaced, whatever their size.
 
-## Who has to follow it
+## Who has to follow CNSA 2.0?
 
 ![Three rows. US military, intelligence and secret data: must follow it. A company that sells to them: must, for that product. Every other shop, bank or app: no duty from it.](who.svg "The rule follows the system, not the size of the company.")
 
@@ -38,7 +42,7 @@ For everybody else the NSA is clear. It sets no requirements outside those syste
 
 So the first question is never "are we big enough?". It is "does our product end up in such a system?". If yes, even a small maker of a small part can get the question. If no, nobody can fail CNSA 2.0, because it was never their test.
 
-## The timeline
+## The CNSA 2.0 timeline
 
 ![A line with five dates. 1 January 2027: new purchases need it, or a promise to update. 1 January 2028: NIAP accepts no product for testing without it. 1 January 2029: NIAP adds no product to its list without it. 31 December 2030: what cannot do it has to go. 31 December 2031: it has to be in use.](dates.svg "Five dates for US national security systems. There are exceptions, and somebody has to grant them.")
 
