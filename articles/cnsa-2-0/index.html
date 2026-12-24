@@ -20,8 +20,8 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: 1 January 2027: who has to change? The CNSA 2.0 timeline in plain words. qid.dev/articles" />
-<meta property="article:published_time" content="2026-12-26" />
-<meta property="article:modified_time" content="2026-12-26" />
+<meta property="article:published_time" content="2026-12-25" />
+<meta property="article:modified_time" content="2026-12-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="CNSA 2.0 timeline: what changes on 1 January 2027, and for whom" />
 <meta name="twitter:description" content="The CNSA 2.0 timeline from 2027 to 2031 in plain words: who has to follow it, what it asks for, and what an ordinary company can take from it." />
@@ -45,9 +45,9 @@
       "mainEntityOfPage": "https://qid.dev/articles/cnsa-2-0/",
       "image": "https://qid.dev/articles/cnsa-2-0/card.jpg",
       "inLanguage": "en",
-      "datePublished": "2026-12-26",
-      "dateModified": "2026-12-26",
-      "wordCount": 2223,
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "wordCount": 2354,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -133,7 +133,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">CNSA 2.0 timeline</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-26">26 December 2026</time> · 11 minute read</p>
+<p class="kicker"><time datetime="2026-12-25">25 December 2026</time> · 12 minute read</p>
 <h1>CNSA 2.0 timeline: what changes on 1 January 2027, and for whom</h1>
 <p class="summary">From 1 January 2027, new products bought for US national security systems have to use the post-quantum methods on the NSA's list, CNSA 2.0, or come with a contract that promises the update. A shop, a bank or an app outside those systems gets no new duty from it. It is still a good plan to copy.</p>
 <p class="answer"><b>What qID does about it.</b> qID is not a CNSA 2.0 product and not made for such systems. For everybody else it does the part of the move that people see: a sign-in that is not built on RSA or elliptic curves, so it does not fall with them. <a href="#what-qid-does-here-and-what-it-does-not">What qID meets, and what it does not</a></p>
@@ -155,13 +155,13 @@
 
 <section id="does-anna-s-coffee-shop-have-to-do-anything" aria-labelledby="does-anna-s-coffee-shop-have-to-do-anything-h">
 <h2 id="does-anna-s-coffee-shop-have-to-do-anything-h">Does Anna's coffee shop have to do anything?</h2>
-<p>On 1 January 2027 Anna buys coffee at shop.example, our invented shop. CNSA 2.0 changes nothing about her login that day, and the shop breaks no rule of it.</p>
-<p>On the same day Ben orders a new VPN box for a US military network. For Ben there is a new rule. The box has to use the methods on a certain list, or the maker has to promise the update in the contract.</p>
+<p>On 1 January 2027 Anna buys coffee at shop.example, our invented shop. That day the first date of CNSA 2.0 arrives, a US rule about cryptography. It changes nothing about her login, and the shop does not have to do anything.</p>
+<p>On the same day Ben orders a new VPN box, a device that encrypts network traffic, for a US military network. For Ben there is a new rule. The box has to use the methods on a certain list, or the maker has to promise the update in the contract.</p>
 <p>That list is CNSA 2.0, the Commercial National Security Algorithm Suite. The US agency NSA wrote it for the day when a quantum computer can break RSA and elliptic curves. That day is called <a href="/articles/what-is-q-day/"><span class="nb">Q-Day</span></a>.</p>
 <h3>The CNSA 2.0 algorithms</h3>
-<p>This is the list, next to what is common today.</p>
-<div class="table" role="region" aria-label="Table: Job, On the list, Common today, but not on the list" tabindex="0"><table>
-<thead><tr><th scope="col">Job</th><th scope="col">On the list</th><th scope="col">Common today, but not on the list</th></tr></thead>
+<p>This is the list, next to other methods of today. You do not need to know the names. Compare the last two columns: much of what is common today is not on the list.</p>
+<div class="table" role="region" aria-label="Table: Job, On the list, Not on the list" tabindex="0"><table>
+<thead><tr><th scope="col">Job</th><th scope="col">On the list</th><th scope="col">Not on the list</th></tr></thead>
 <tbody>
 <tr><th scope="row">Sign</th><td><span class="nb">ML-DSA-87</span></td><td>RSA, elliptic curves, <span class="nb">ML-DSA-44</span> and 65</td></tr>
 <tr><th scope="row">Agree on a key</th><td><span class="nb">ML-KEM-1024</span></td><td>X25519, <span class="nb">ML-KEM-768</span></td></tr>
@@ -295,7 +295,7 @@ nist.gov          yes       no
 nsa.gov           yes       no
 qid.dev           yes       no</code></pre></figure>
 <p>Look at the line of the NSA. Its public website does not take the size from its own list, and that is no scandal. The list is for national security systems. A public website has to work with the browser of anybody who visits.</p>
-<p>You can ask any site yourself: <code>openssl s_client -connect nsa.gov:443 -groups MLKEM1024</code>. If the answer says &quot;handshake failure&quot;, the site does not take it.</p>
+<p>You can ask any site yourself: <code>openssl s_client -connect nsa.gov:443 -groups MLKEM1024</code>. It needs OpenSSL 3.5 or newer, and the one that comes with a Mac is a different program. If the answer says &quot;handshake failure&quot;, the site does not take it.</p>
 <p class="remember">Not being on the NSA's list does not mean broken. It means: not made for that job.</p>
 </section>
 
@@ -333,7 +333,7 @@ NIAP test        none        needed</code></pre></figure>
 
 <section id="what-qid-does-here-and-what-it-does-not" aria-labelledby="what-qid-does-here-and-what-it-does-not-h">
 <h2 id="what-qid-does-here-and-what-it-does-not-h">What qID does here, and what it does not</h2>
-<p>Three locks stand between Anna and her shop. On <span class="nb">Q-Day</span> it counts which of them are of the old kind. The shop on the left uses classic passkeys or a &quot;Continue with&quot; button.</p>
+<p>Three locks stand between Anna and her shop. What counts on <span class="nb">Q-Day</span> is which of them are of the old kind. The shop on the left uses classic passkeys or a &quot;Continue with&quot; button.</p>
 <figure class="moves"><svg role="img" aria-label="A table with three locks for a shop today and a shop with qID. Connection: new and holds in both. Certificate: old and falls in both. Sign-in: old and falls today, ML-DSA and holds with qID." viewBox="0 0 400 226" xmlns="http://www.w3.org/2000/svg">
   <g class="m-in t1">
     <text class="d-text" x="170" y="18" text-anchor="middle">Shop today</text>
@@ -374,17 +374,17 @@ NIAP test        none        needed</code></pre></figure>
   </g>
 </svg><figcaption>The first row holds if your host has switched on the new connection. qID changes the last row.</figcaption></figure>
 <ol>
-  <li><b>The sign-in is already on the new side.</b> On <span class="nb">Q-Day</span>, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. It is signed with <span class="nb">ML-DSA-44</span>, a NIST standard, and it is live today.</li>
+  <li><b>The sign-in is already on the new side.</b> On <span class="nb">Q-Day</span>, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. It is signed with <span class="nb">ML-DSA-44</span>, a NIST standard. It is live today, in qID Login on bonuz ID, marked Beta.</li>
   <li><b>It is the half that takes longest.</b> At many hosts the connection is one switch, and customers notice nothing. For a new sign-in every customer has to come by once. With qID they can start now.</li>
-  <li><b>The key can change and the customer stays.</b> A root key on a second kind of math, hash functions, can sign a new daily key. The customer keeps the same id at your shop.</li>
+  <li><b>The key can change and the customer stays.</b> A root key on a second kind of math, hash functions, can sign a new daily key. The customer keeps the same id at your shop. Should <span class="nb">ML-DSA</span> itself fall one day, the new key has to rest on hash functions too. That kind is built, and not switched on yet.</li>
 </ol>
-<p class="remember">When the old keys fall, a qID sign-in does not fall with them. For a shop, that counts more than a line on the NSA's list.</p>
+<p class="remember">The NSA's list is for others. The question for a shop is a different one: can our customers still sign in safely on the day after <span class="nb">Q-Day</span>? With qID they can start now.</p>
 <p>This is what qID does not do:</p>
 <ul>
   <li>It is not a CNSA 2.0 product, it has no national security certificate, and it should not be used in such a system. If you sell to one, look at the <a href="https://www.niap-ccevs.org/" target="_blank" rel="noopener">products that NIAP has certified</a>, not here.</li>
   <li>The live sign-in uses the smallest of the three sizes. It is far out of reach of the attacks known today, but CIRG's advice is to go as high as you can, and we are not there yet.</li>
   <li>qID's core can encrypt with <span class="nb">ML-KEM-1024</span>, the size on the list, together with two other methods. No live product uses that yet.</li>
-  <li>It does not change your certificate, your connection, or the ordinary passkey that opens a qID and its sync in the cloud. Those still have to move.</li>
+  <li>It does not change your certificate, your connection, or the ordinary passkey that opens a qID and its sync in the cloud. Those still have to move. So does the certificate of our own login page. If it were still an old one on <span class="nb">Q-Day</span>, somebody on the line could serve a false page that reads the secret behind a qID.</li>
   <li>The independent human audit has not happened yet. Start with a small group of customers.</li>
 </ul>
 <p>If your sign-in service already offers post-quantum passkeys, as Appwrite does, that is a good way too. <a href="/articles/are-passkeys-quantum-safe/">Here is how they compare</a>.</p>

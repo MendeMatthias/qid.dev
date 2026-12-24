@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: What is Q-Day? What breaks, what does not, and when. qid.dev/articles" />
 <meta property="article:published_time" content="2026-12-22" />
-<meta property="article:modified_time" content="2026-12-24" />
+<meta property="article:modified_time" content="2026-12-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="What is Q-Day? What breaks, what does not, and when" />
 <meta name="twitter:description" content="Q-Day is the day a quantum computer can break RSA and elliptic curves. What breaks on that day, what holds, and which dates people plan for." />
@@ -46,8 +46,8 @@
       "image": "https://qid.dev/articles/what-is-q-day/card.jpg",
       "inLanguage": "en",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-24",
-      "wordCount": 2351,
+      "dateModified": "2026-12-25",
+      "wordCount": 2469,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -141,7 +141,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">What is Q-Day?</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 12 minute read · updated <time datetime="2026-12-24">24 December 2026</time></p>
+<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 12 minute read · updated <time datetime="2026-12-25">25 December 2026</time></p>
 <h1>What is <span class="nb">Q-Day</span>? What breaks, what does not, and when</h1>
 <p class="summary"><span class="nb">Q-Day</span> is the day a quantum computer becomes strong enough to break RSA and elliptic curves, the math behind most sign-ins and signatures today. From that day, sign-ins built on them can be forged. No such machine is known to exist, and nobody knows the date.</p>
 <p class="answer"><b>What qID does about it.</b> qID is a sign-in built for this day. When RSA and elliptic curves fall, a qID sign-in does not fall with them, because it is not signed with them. <a href="#how-qid-gets-your-sign-in-through-q-day">How it gets you through <span class="nb">Q-Day</span>, and what it does not cover</a></p>
@@ -387,7 +387,7 @@
     <text class="d-bad" x="330" y="215.5" text-anchor="middle">can be forged</text>
   </g>
 </svg><figcaption>Reading reaches back to data recorded today. Forging starts on <span class="nb">Q-Day</span> itself.</figcaption></figure>
-<p><b>Reading</b> starts today. Someone can record encrypted traffic now, keep it, and open it once the machine exists. Data that must stay secret for ten years is already at risk. The wiki explains this under <a href="https://postquantum.wiki/harvest-now-decrypt-later" target="_blank" rel="noopener">harvest now, decrypt later</a>.</p>
+<p><b>Reading</b> starts today. Someone can record encrypted traffic now, keep it, and open it once the machine exists. Data that must stay secret for ten years may already be at risk. The wiki explains this under <a href="https://postquantum.wiki/harvest-now-decrypt-later" target="_blank" rel="noopener">harvest now, decrypt later</a>.</p>
 <p><b>Forging</b> starts on <span class="nb">Q-Day</span>. A sign-in is checked in the moment you make it, so nobody can go back and forge the one you made this morning. NIST, the US standards office, says the same: a login system stays secure as long as its math is secure at the moment of the login.</p>
 <h3>An example with numbers</h3>
 <p>A clinic sends patient files that must stay secret for 10 years. Moving all its systems to new math takes 4 years.</p>
@@ -410,7 +410,7 @@
 
 <section id="when-is-q-day-and-how-close-is-it" aria-labelledby="when-is-q-day-and-how-close-is-it-h">
 <h2 id="when-is-q-day-and-how-close-is-it-h">When is <span class="nb">Q-Day</span>, and how close is it?</h2>
-<p>Nobody knows when <span class="nb">Q-Day</span> is, and no machine that could cause it is known to exist today. What researchers can work out is how big the machine would have to be, and that number keeps falling.</p>
+<p>Nobody knows when <span class="nb">Q-Day</span> is, and no machine that could cause it is known to exist today. What researchers can work out is how big the machine would have to be, and that number keeps falling. The size is counted in qubits, the parts a quantum computer calculates with.</p>
 <div class="table many" role="region" aria-label="Table: Published, Target, Machine needed, Time needed" tabindex="0"><table>
 <thead><tr><th scope="col">Published</th><th scope="col">Target</th><th scope="col">Machine needed</th><th scope="col">Time needed</th></tr></thead>
 <tbody>
@@ -439,7 +439,7 @@
 
 <section id="the-day-after-q-day-who-moved-and-who-waited" aria-labelledby="the-day-after-q-day-who-moved-and-who-waited-h">
 <h2 id="the-day-after-q-day-who-moved-and-who-waited-h">The day after <span class="nb">Q-Day</span>: who moved, and who waited</h2>
-<p>Anna and Ben are invented. Both have an account at the same shop. Ben signs in with a classic passkey, the kind most people have today. Anna has moved to a post-quantum sign-in, such as qID or a post-quantum passkey. Then the news of <span class="nb">Q-Day</span> breaks.</p>
+<p>Anna and Ben are invented. Both have an account at the same shop. Ben signs in with a classic passkey, the kind most people have today. Anna has moved to a post-quantum sign-in, such as qID or a post-quantum passkey, and has removed the old one. Then the news of <span class="nb">Q-Day</span> breaks.</p>
 <div class="table" role="region" aria-label="Table: Anna moved, Ben waited" tabindex="0"><table>
 <thead><tr><th scope="col"></th><th scope="col">Anna moved</th><th scope="col">Ben waited</th></tr></thead>
 <tbody>
@@ -474,20 +474,21 @@
 <h2 id="how-qid-gets-your-sign-in-through-q-day-h">How qID gets your sign-in through <span class="nb">Q-Day</span></h2>
 <p>On <span class="nb">Q-Day</span>, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them. It puts you in Anna's column of the table above, and it does so today. That is what qID is built for.</p>
 <ol>
-  <li><b>The daily key is already on the new math.</b> You sign in with <span class="nb">ML-DSA-44</span>, a NIST post-quantum standard. This is live today, not a plan for later.</li>
+  <li><b>The daily key is already on the new math.</b> You sign in with <span class="nb">ML-DSA-44</span>, a NIST post-quantum standard. This is live today, in qID Login on bonuz ID, marked Beta.</li>
   <li><b>A second lock stands behind it.</b> The identity itself is signed with <span class="nb">SLH-DSA</span>, which rests only on hash functions. If the first math ever breaks, the root of your identity does not break with it.</li>
-  <li><b>The key can change and you stay you.</b> The root signs the next daily key and cancels the old one. Your accounts stay.</li>
+  <li><b>The key can change and you stay you.</b> The root signs the next daily key and cancels the old one. Your accounts stay. One limit: a site that has not seen the change can accept the old key for up to 30 days.</li>
   <li><b>The site holds no sign-in worth stealing.</b> For your sign-in it keeps your id, a public key and a few counters. None of it can sign in, before <span class="nb">Q-Day</span> or after it.</li>
 </ol>
 <p class="remember">When the old keys fall, your qID sign-in does not fall with them.</p>
 <p>No sign-in can promise that you will never be hacked, and we do not promise it. This is what qID does not cover:</p>
 <ul>
-  <li>It does not protect the connection to a site, the passkey that opens your qID, or the cloud account that syncs this passkey. Those are outside qID and still mostly classic. Whoever takes over that account can make your seed.</li>
-  <li>The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.</li>
+  <li>It does not protect the connection to a site, the passkey that opens your qID, or the cloud account that syncs this passkey. Those are outside qID and still mostly classic. Whoever takes over that account can make your seed, the one secret that all keys of your qID are made from.</li>
+  <li>The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds. It is reached with an ordinary certificate, still on an elliptic curve. That one has to be replaced before <span class="nb">Q-Day</span>, or somebody on the line between you and the page could do the same.</li>
   <li>The sign-in that is live today uses <span class="nb">ML-DSA-44</span>, the smallest of the three strengths in that standard. A hash-based sign-in is built, but not switched on.</li>
   <li>The Bitcoin, Solana and Ethereum wallets of a qID stay on elliptic curves until those chains change.</li>
   <li>The independent human audit has not happened yet. Our own tests and AI-run audits are a good sign, not a proof.</li>
 </ul>
+<p>Nobody knows the date of <span class="nb">Q-Day</span>. That is a reason to stay calm, and a reason to begin. Whoever starts before <span class="nb">Q-Day</span> can take one step at a time.</p>
 </section>
 
 </div>
