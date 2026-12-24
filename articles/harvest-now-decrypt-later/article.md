@@ -14,7 +14,7 @@ card_text: Can a recording of your data be opened one day?
 
 Anna writes to her doctor on clinic.example, an invented clinic. Her message is locked before it leaves the phone. On its way it passes through many networks, and in one of them somebody saves a copy.
 
-The copy is worth nothing today. It is noise, and no ordinary computer finds the key. So they keep it. If [Q-Day](/articles/what-is-q-day/) comes, a quantum computer can work out the key, and the old message opens.
+The copy is worth nothing today. It is noise, and no ordinary computer finds the key. So they keep it. If [Q-Day](/articles/what-is-q-day/) comes, a quantum computer can work out the key, and the old message opens. Some call it store now, decrypt later. It is the same thing.
 
 ![Three boxes at the top: Anna sends a locked message, the clinic reads it, and on the way somebody keeps a copy. Below, after Q-Day: with the old key exchange the copy opens, with the new key exchange it stays shut.](record.svg "The copy is made today. Whether it opens later was also decided today.")
 
