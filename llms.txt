@@ -232,6 +232,7 @@ custodians (post-quantum identity, signing and encryption on the NIST standards)
 - Not affiliated with BTX: the builders are not BTX core members and not affiliated with the BTX
   team. BTX's rules, including any ML-DSA switch-off on mainnet, are the BTX team's decisions.
 - Cooperation: hello@bonuz.tech (subject "qID").
+- Contact forms (build with qID, general questions, bugs and ideas, governments and institutions): https://qid.dev/contact/
 - Security reports: privately via https://github.com/MendeMatthias/qid-connect-skill/security/advisories/new or see https://qid.dev/.well-known/security.txt
 
 ## qID Connect (Sign in with qID)
