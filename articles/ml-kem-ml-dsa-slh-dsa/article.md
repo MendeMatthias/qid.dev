@@ -4,8 +4,8 @@ seo_title: ML-KEM, ML-DSA and SLH-DSA in plain words | qID
 description: What ML-KEM, ML-DSA and SLH-DSA do, which old methods they replace, how big their keys and signatures are, and what each one rests on.
 summary: ML-KEM lets two computers agree on a secret key, so that nobody else can read what they send. ML-DSA and SLH-DSA sign, so that the other side can check who it was and that nothing was changed. NIST published all three in August 2024, to take over from RSA and elliptic curves before a quantum computer can break those.
 qid: qID signs you in with ML-DSA-44, and a key of the SLH-DSA kind vouches for it. So when RSA and elliptic curves fall, a qID sign-in does not fall with them. ML-KEM is in qID's core, but no live product uses it yet. [What is live, and what is only in the core](#what-qid-uses-today-and-what-is-only-in-the-core)
-date: 2026-12-28
-updated: 2026-12-28
+date: 2026-12-26
+updated: 2026-12-26
 checked: 2026-12-23
 card_title: ML-KEM, ML-DSA and SLH-DSA: who does what?
 card_text: The three new standards in plain words.
@@ -33,8 +33,6 @@ The names look like a wall of letters. They are a small table.
 - **ML** means module lattice. That is a grid of numbers, and the puzzle is a set of sums with small errors in them.
 - **SLH** means stateless hash-based. It needs nothing but hash functions, the fingerprints of data.
 
-> The end of the name tells you the job. The start tells you what it rests on.
-
 ### What is the difference between Kyber and ML-KEM?
 
 Kyber is the name from NIST's competition, and ML-KEM is the finished standard that was made from it. A few steps were changed on the way, so old Kyber and ML-KEM do not understand each other. The other two have older names as well: ML-DSA comes from Dilithium, and SLH-DSA comes from SPHINCS+.
@@ -56,7 +54,7 @@ The shop wants to send a secret 1. It adds up the two lines and puts 500 on top 
 562 + 191 + 500  = 1253, so 253
 ```
 
-The browser takes out its own part, because only it knows 3 and 5.
+The browser takes out its own part, because only it knows 3 and 5. Only the last three digits count, so it is free to read 253 as 1253.
 
 ```What the browser finds
 555 x 3 + 17 x 5 = 1750, so 750
@@ -83,7 +81,7 @@ This is the method you will meet most for signing. NIST calls it the primary sta
 
 A hash function makes a short fingerprint of any text. From the fingerprint nobody gets back to the text. That alone is enough to sign.
 
-Say Anna will have to answer yes or no tomorrow, and nobody may be able to fake her answer. Today she writes two notes, keeps them secret, and shows only their fingerprints.
+Say Anna has to answer yes or no tomorrow, and it must be impossible to fake her answer. Today she writes two notes, keeps them secret, and shows only their fingerprints.
 
 ```Two notes and their fingerprints (SHA-256)
 yes: 58213   b144e9c14df43a0d...
@@ -212,10 +210,10 @@ The root key vouches for the sign-in key. "Only in the core" means built and rel
 What that gives you:
 
 1. **The sign-in is not built on RSA or elliptic curves.** On Q-Day, sign-ins that are built on them can be forged. A qID sign-in is not one of those.
-2. **Two kinds of math, one behind the other.** The daily key rests on the noisy sums, the root key on hash functions. If the sums are ever solved, the root still stands. It can sign a new daily key, and Anna keeps the same id at her shop.
-3. **The slow one has the rare job.** The root key signs rarely, for example when a new daily key is needed. It can be slow: on an old phone, a Galaxy Note9, it took 13.7 seconds in our test. For every single sign-in that would be too much.
+2. **Two kinds of math, one behind the other.** The daily key rests on the noisy sums, the root key on hash functions. If a daily key leaks, the root signs a new one, and Anna keeps the same id at her shop. If the sums themselves are ever solved, the root still stands. The new daily key then has to rest on hash functions too, and that kind is built but not switched on yet.
+3. **The slow one has the rare job.** The root key signs rarely, for example when a new daily key is needed. It can be slow: on an old phone, a Galaxy Note9, it took 13.9 seconds in our test. For every single sign-in that would be too much.
 
-> When the old keys fall, a qID sign-in does not fall with them. And if the new math has to go one day, there is a second kind behind it.
+> The daily key is ready for Q-Day. The root key is there in case the new math has to go one day as well.
 
 What qID does not do:
 

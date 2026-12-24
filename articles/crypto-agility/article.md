@@ -4,8 +4,8 @@ seo_title: Crypto agility, tested: we switched off our own scheme | qID
 description: What crypto agility means, and what happened when we switched off ML-DSA in our own core on a test chain: 30 of 30 checks, what was not tested, and a script.
 summary: Crypto agility means that you can replace a broken cryptographic method without rebuilding everything around it. On 3 December 2026 we tested ours: we switched off ML-DSA, the method that qID signs with every day, on a test chain. Signing in, changing keys and moving coins still worked with the second method, 30 of 30 checks.
 qid: The core of qID carries a second way to sign, from another family of math, and we have rehearsed the day on which the first one falls. No live product has that layer yet: the live sign-in rests on ML-DSA-44 alone. [What was not tested](#what-was-not-tested)
-date: 2027-01-03
-updated: 2027-01-03
+date: 2026-12-29
+updated: 2026-12-29
 checked: 2026-12-23
 card_title: We switched off our own signature scheme
 card_text: This is what still worked, and what we did not test.
@@ -28,7 +28,7 @@ Because it has happened before, and not only on old methods.
 
 ![SHA-1 on a line of years: a standard since 1995, first weakness in 2005, last uses gone by the end of 2030. The stretch from 2005 to 2030 is marked: 25 years.](sha1.svg "The first crack took one paper. Getting rid of it takes 25 years.")
 
-**And ML-DSA, the method we use?** It is not broken. In November 2026 new research on the math behind it became known. A group of cryptographers looked at it and wrote that the attack falls far short of the current standards. They recommend to go on with the change to post-quantum methods, and to build systems in which one method can be replaced quickly. Our drill tests that last point on ourselves.
+**And ML-DSA, the method we use?** It is not broken. In November 2026 new research on the math behind it became known. A group of cryptographers looked at it and wrote that the attack falls far short of breaking the current standards. They recommend to go on with the change to post-quantum methods, and to build systems in which one method can be replaced quickly. Our drill tests that last point on ourselves.
 
 > The question is not whether your method is good. The question is what you do on the morning after.
 
@@ -49,7 +49,7 @@ off       signing with ML-DSA-44,
 when      planned, at block 1 200
 ```
 
-BTX has an emergency switch for this case: from a set block on, it refuses payments signed with ML-DSA. Its node stops taking new ones 960 blocks earlier.
+BTX is the blockchain for which qID makes a post-quantum wallet. Coins on it can have two ways out: the everyday one with ML-DSA, and a second one with SLH-DSA. BTX also has an emergency switch for the day ML-DSA falls: from a set block on, it refuses payments signed with it. Its node, the program that checks the payments, stops taking new ones 960 blocks earlier.
 
 ## What still worked
 
@@ -60,9 +60,9 @@ BTX has an emergency switch for this case: from a set block on, it refuses payme
 - **Moving an older identity.** It got a new root key and kept its ID. The old root was refused.
 - **Paying from a vault.** And from two ordinary addresses in one payment, each address through its second way out.
 - **Swaps.** One was completed. Another was cancelled after its time was up, and the coins came back.
-- **A payment caught in the middle.** We had sent one with ML-DSA just before the switch and left it unconfirmed. The core built it again with the second method and a higher fee, and that one went through.
+- **A payment caught in the middle.** We had sent one with ML-DSA just before the node stopped taking them, and left it unconfirmed. The core built it again with the second method and a higher fee, and that one went through.
 
-**30 of 30 checks passed.** Not one attempt to sign with ML-DSA was counted after the switch.
+**30 of 30 checks passed.** Not one attempt to sign with ML-DSA was counted from that point on.
 
 ## How do we know that the test does not fool us?
 
@@ -142,14 +142,14 @@ One thing no spare wheel can do: call back what was recorded. For encrypted data
 - **Live today:** a sign-in with ML-DSA-44 under a hash-based root key. The second way to sign in is not live.
 - **BTX addresses** made by qID have the second way out built in from the start.
 - **Not covered:** your passkey and the cloud that syncs it, the certificate of the website, and wallets for Bitcoin, Solana, Ethereum and NEAR. They can use only what their makers and chains accept.
-- **Most likely** is not a break of the math at all, but a mistake in our own code. The plan says so too. The answer to that one is: fix, release, and say so.
+- **The most likely emergency** is not a break in the math at all, but a mistake in our own code. Our emergency plan says so too. The answer to that one is: fix it, release the fix, and say so.
 
 > We do not promise that nothing will ever break. We have tried out what happens when it does.
 
 ## Read next
 
 - [ML-KEM, ML-DSA and SLH-DSA in plain words](/articles/ml-kem-ml-dsa-slh-dsa/)
-- [Quantum readiness: a plan for a company's sign-in](/articles/quantum-readiness/)
+- [Quantum readiness: what Q-Day does to a company's login, and what to do first](/articles/quantum-readiness/)
 - [Is your crypto quantum resistant? A chain-by-chain check](/articles/quantum-resistant-crypto/)
 - For technicians, on postquantum.wiki: [cryptographic agility](https://postquantum.wiki/cryptographic-agility), with the rules for protocols
 
