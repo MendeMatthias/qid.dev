@@ -35,9 +35,11 @@ The names look like a wall of letters. They are a small table.
 
 > The end of the name tells you the job. The start tells you what it rests on.
 
-You may also meet Kyber, Dilithium and SPHINCS+. Those were the names in NIST's competition. The standards were changed a little after that, so old Kyber and ML-KEM do not understand each other.
+### What is the difference between Kyber and ML-KEM?
 
-## ML-KEM: agree on a secret while everybody listens
+Kyber is the name from NIST's competition, and ML-KEM is the finished standard that was made from it. A few steps were changed on the way, so old Kyber and ML-KEM do not understand each other. The other two have older names as well: ML-DSA comes from Dilithium, and SLH-DSA comes from SPHINCS+.
+
+## How ML-KEM works: agree on a secret while everybody listens
 
 Here is the idea with numbers small enough for paper. Only the last three digits count. The browser keeps two secret numbers, 3 and 5. It shows two sums, and it has put a small error into each: 1 in the first, 2 in the second.
 
@@ -235,7 +237,7 @@ If your sign-in service already offers passkeys with ML-DSA, you have the new si
 
 ## Sources
 
-- NIST FIPS 203, ML-KEM, August 2024. What it replaces (section 1.1), the puzzle (section 3.2), the numbers and sizes (tables 2 and 3): [nvlpubs.nist.gov (PDF)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf)
+- NIST FIPS 203, ML-KEM, August 2024. What it replaces (section 1.1), what changed from Kyber (appendix C), the puzzle (section 3.2), the numbers and sizes (tables 2 and 3): [nvlpubs.nist.gov (PDF)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf)
 - NIST FIPS 204, ML-DSA, August 2024. The puzzle (section 3.2), the sizes (tables 1 and 2): [nvlpubs.nist.gov (PDF)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf)
 - NIST FIPS 205, SLH-DSA, August 2024. What it rests on (section 1.1), the names and sizes (section 11, table 2): [nvlpubs.nist.gov (PDF)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf)
 - NIST, on the three standards and their old names, 13 August 2024: [nist.gov](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)

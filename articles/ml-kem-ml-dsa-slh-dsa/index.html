@@ -47,7 +47,7 @@
       "inLanguage": "en",
       "datePublished": "2026-12-28",
       "dateModified": "2026-12-28",
-      "wordCount": 2583,
+      "wordCount": 2614,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -148,7 +148,7 @@
 <ul>
   <li><a href="#one-sign-in-three-jobs">One sign-in, three jobs</a></li>
   <li><a href="#how-to-read-the-names">How to read the names</a></li>
-  <li><a href="#ml-kem-agree-on-a-secret-while-everybody-listens"><span class="nb">ML-KEM</span>: agree on a secret while everybody listens</a></li>
+  <li><a href="#how-ml-kem-works-agree-on-a-secret-while-everybody-listens">How <span class="nb">ML-KEM</span> works: agree on a secret while everybody listens</a></li>
   <li><a href="#ml-dsa-sign-with-the-same-kind-of-sums"><span class="nb">ML-DSA</span>: sign with the same kind of sums</a></li>
   <li><a href="#slh-dsa-sign-with-nothing-but-fingerprints"><span class="nb">SLH-DSA</span>: sign with nothing but fingerprints</a></li>
   <li><a href="#how-big-are-the-keys-and-signatures">How big are the keys and signatures?</a></li>
@@ -220,11 +220,12 @@
   <li><b>SLH</b> means stateless hash-based. It needs nothing but hash functions, the fingerprints of data.</li>
 </ul>
 <p class="remember">The end of the name tells you the job. The start tells you what it rests on.</p>
-<p>You may also meet Kyber, Dilithium and SPHINCS+. Those were the names in NIST's competition. The standards were changed a little after that, so old Kyber and <span class="nb">ML-KEM</span> do not understand each other.</p>
+<h3>What is the difference between Kyber and <span class="nb">ML-KEM</span>?</h3>
+<p>Kyber is the name from NIST's competition, and <span class="nb">ML-KEM</span> is the finished standard that was made from it. A few steps were changed on the way, so old Kyber and <span class="nb">ML-KEM</span> do not understand each other. The other two have older names as well: <span class="nb">ML-DSA</span> comes from Dilithium, and <span class="nb">SLH-DSA</span> comes from SPHINCS+.</p>
 </section>
 
-<section id="ml-kem-agree-on-a-secret-while-everybody-listens" aria-labelledby="ml-kem-agree-on-a-secret-while-everybody-listens-h">
-<h2 id="ml-kem-agree-on-a-secret-while-everybody-listens-h"><span class="nb">ML-KEM</span>: agree on a secret while everybody listens</h2>
+<section id="how-ml-kem-works-agree-on-a-secret-while-everybody-listens" aria-labelledby="how-ml-kem-works-agree-on-a-secret-while-everybody-listens-h">
+<h2 id="how-ml-kem-works-agree-on-a-secret-while-everybody-listens-h">How <span class="nb">ML-KEM</span> works: agree on a secret while everybody listens</h2>
 <p>Here is the idea with numbers small enough for paper. Only the last three digits count. The browser keeps two secret numbers, 3 and 5. It shows two sums, and it has put a small error into each: 1 in the first, 2 in the second.</p>
 <figure class="sample"><figcaption>What the browser shows, and how it was made</figcaption><pre tabindex="0"><code>417 x 3 + 262 x 5 + 1 = 2562, so 562
 138 x 3 + 755 x 5 + 2 = 4191, so 191</code></pre></figure>
@@ -494,7 +495,7 @@ only in the core, in no live product
 <h2>Sources</h2>
 <p>Opened and read on 23 December 2026.</p>
 <ul>
-  <li>NIST FIPS 203, <span class="nb">ML-KEM</span>, August 2024. What it replaces (section 1.1), the puzzle (section 3.2), the numbers and sizes (tables 2 and 3): <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov (PDF)</a></li>
+  <li>NIST FIPS 203, <span class="nb">ML-KEM</span>, August 2024. What it replaces (section 1.1), what changed from Kyber (appendix C), the puzzle (section 3.2), the numbers and sizes (tables 2 and 3): <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov (PDF)</a></li>
   <li>NIST FIPS 204, <span class="nb">ML-DSA</span>, August 2024. The puzzle (section 3.2), the sizes (tables 1 and 2): <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov (PDF)</a></li>
   <li>NIST FIPS 205, <span class="nb">SLH-DSA</span>, August 2024. What it rests on (section 1.1), the names and sizes (section 11, table 2): <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov (PDF)</a></li>
   <li>NIST, on the three standards and their old names, 13 August 2024: <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" target="_blank" rel="noopener">nist.gov</a></li>
