@@ -20,8 +20,8 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: We switched off our own signature scheme This is what still worked, and what we did not test. qid.dev/articles" />
-<meta property="article:published_time" content="2027-01-03" />
-<meta property="article:modified_time" content="2027-01-03" />
+<meta property="article:published_time" content="2026-12-29" />
+<meta property="article:modified_time" content="2026-12-29" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="We switched off our own signature scheme. This is what still worked" />
 <meta name="twitter:description" content="What crypto agility means, and what happened when we switched off ML-DSA in our own core on a test chain: 30 of 30 checks, what was not tested, and a script." />
@@ -45,9 +45,9 @@
       "mainEntityOfPage": "https://qid.dev/articles/crypto-agility/",
       "image": "https://qid.dev/articles/crypto-agility/card.jpg",
       "inLanguage": "en",
-      "datePublished": "2027-01-03",
-      "dateModified": "2027-01-03",
-      "wordCount": 1694,
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "wordCount": 1744,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -131,7 +131,7 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">We switched off our own signature scheme. This is what still worked</li></ol></nav>
-<p class="kicker"><time datetime="2027-01-03">3 January 2027</time> · 8 minute read</p>
+<p class="kicker"><time datetime="2026-12-29">29 December 2026</time> · 9 minute read</p>
 <h1>We switched off our own signature scheme. This is what still worked</h1>
 <p class="summary">Crypto agility means that you can replace a broken cryptographic method without rebuilding everything around it. On 3 December 2026 we tested ours: we switched off <span class="nb">ML-DSA</span>, the method that qID signs with every day, on a test chain. Signing in, changing keys and moving coins still worked with the second method, 30 of 30 checks.</p>
 <p class="answer"><b>What qID does about it.</b> The core of qID carries a second way to sign, from another family of math, and we have rehearsed the day on which the first one falls. No live product has that layer yet: the live sign-in rests on <span class="nb">ML-DSA-44</span> alone. <a href="#what-was-not-tested">What was not tested</a></p>
@@ -192,7 +192,7 @@
     <text class="d-note" x="380" y="137" text-anchor="end">last uses gone</text>
   </g>
 </svg><figcaption>The first crack took one paper. Getting rid of it takes 25 years.</figcaption></figure>
-<p><b>And <span class="nb">ML-DSA</span>, the method we use?</b> It is not broken. In November 2026 new research on the math behind it became known. A group of cryptographers looked at it and wrote that the attack falls far short of the current standards. They recommend to go on with the change to post-quantum methods, and to build systems in which one method can be replaced quickly. Our drill tests that last point on ourselves.</p>
+<p><b>And <span class="nb">ML-DSA</span>, the method we use?</b> It is not broken. In November 2026 new research on the math behind it became known. A group of cryptographers looked at it and wrote that the attack falls far short of breaking the current standards. They recommend to go on with the change to post-quantum methods, and to build systems in which one method can be replaced quickly. Our drill tests that last point on ourselves.</p>
 <p class="remember">The question is not whether your method is good. The question is what you do on the morning after.</p>
 </section>
 
@@ -245,7 +245,7 @@ judge 2   a website that takes only
 off       signing with ML-DSA-44,
           ML-DSA-65 and ML-DSA-87
 when      planned, at block 1 200</code></pre></figure>
-<p>BTX has an emergency switch for this case: from a set block on, it refuses payments signed with <span class="nb">ML-DSA</span>. Its node stops taking new ones 960 blocks earlier.</p>
+<p>BTX is the blockchain for which qID makes a post-quantum wallet. Coins on it can have two ways out: the everyday one with <span class="nb">ML-DSA</span>, and a second one with <span class="nb">SLH-DSA</span>. BTX also has an emergency switch for the day <span class="nb">ML-DSA</span> falls: from a set block on, it refuses payments signed with it. Its node, the program that checks the payments, stops taking new ones 960 blocks earlier.</p>
 </section>
 
 <section id="what-still-worked" aria-labelledby="what-still-worked-h">
@@ -304,9 +304,9 @@ when      planned, at block 1 200</code></pre></figure>
   <li><b>Moving an older identity.</b> It got a new root key and kept its ID. The old root was refused.</li>
   <li><b>Paying from a vault.</b> And from two ordinary addresses in one payment, each address through its second way out.</li>
   <li><b>Swaps.</b> One was completed. Another was cancelled after its time was up, and the coins came back.</li>
-  <li><b>A payment caught in the middle.</b> We had sent one with <span class="nb">ML-DSA</span> just before the switch and left it unconfirmed. The core built it again with the second method and a higher fee, and that one went through.</li>
+  <li><b>A payment caught in the middle.</b> We had sent one with <span class="nb">ML-DSA</span> just before the node stopped taking them, and left it unconfirmed. The core built it again with the second method and a higher fee, and that one went through.</li>
 </ul>
-<p><b>30 of 30 checks passed.</b> Not one attempt to sign with <span class="nb">ML-DSA</span> was counted after the switch.</p>
+<p><b>30 of 30 checks passed.</b> Not one attempt to sign with <span class="nb">ML-DSA</span> was counted from that point on.</p>
 </section>
 
 <section id="how-do-we-know-that-the-test-does-not-fool-us" aria-labelledby="how-do-we-know-that-the-test-does-not-fool-us-h">
@@ -386,7 +386,7 @@ console.log(tried);</code></pre></figure>
   <li><b>Live today:</b> a sign-in with <span class="nb">ML-DSA-44</span> under a hash-based root key. The second way to sign in is not live.</li>
   <li><b>BTX addresses</b> made by qID have the second way out built in from the start.</li>
   <li><b>Not covered:</b> your passkey and the cloud that syncs it, the certificate of the website, and wallets for Bitcoin, Solana, Ethereum and NEAR. They can use only what their makers and chains accept.</li>
-  <li><b>Most likely</b> is not a break of the math at all, but a mistake in our own code. The plan says so too. The answer to that one is: fix, release, and say so.</li>
+  <li><b>The most likely emergency</b> is not a break in the math at all, but a mistake in our own code. Our emergency plan says so too. The answer to that one is: fix it, release the fix, and say so.</li>
 </ul>
 <p class="remember">We do not promise that nothing will ever break. We have tried out what happens when it does.</p>
 </section>
@@ -397,7 +397,7 @@ console.log(tried);</code></pre></figure>
 <h2>Read next</h2>
 <ul>
   <li><a href="/articles/ml-kem-ml-dsa-slh-dsa/"><span class="nb">ML-KEM</span>, <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> in plain words</a></li>
-  <li><a href="/articles/quantum-readiness/">Quantum readiness: a plan for a company's sign-in</a></li>
+  <li><a href="/articles/quantum-readiness/">Quantum readiness: what <span class="nb">Q-Day</span> does to a company's login, and what to do first</a></li>
   <li><a href="/articles/quantum-resistant-crypto/">Is your crypto quantum resistant? A chain-by-chain check</a></li>
   <li>For technicians, on postquantum.wiki: <a href="https://postquantum.wiki/cryptographic-agility" target="_blank" rel="noopener">cryptographic agility</a>, with the rules for protocols</li>
 </ul>
