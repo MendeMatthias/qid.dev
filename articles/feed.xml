@@ -5,8 +5,15 @@
   <link>https://qid.dev/articles/</link>
   <description>Plain articles about Q-Day, passkeys and post-quantum sign-in. One question each, a short answer first, and every fact linked to its source.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 05 Jan 2027 08:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 07 Jan 2027 08:00:00 GMT</lastBuildDate>
   <atom:link href="https://qid.dev/articles/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Q-Day and Bitcoin: which coins would be at risk, and what holders can do</title>
+    <link>https://qid.dev/articles/bitcoin-q-day/</link>
+    <guid isPermaLink="true">https://qid.dev/articles/bitcoin-q-day/</guid>
+    <pubDate>Thu, 07 Jan 2027 08:00:00 GMT</pubDate>
+    <description>Which Bitcoin addresses show their public key today, how many coins that is, what BIP 360, 361, 362 and 363 propose, and what holders can do now.</description>
+  </item>
   <item>
     <title>FrodoKEM: why qID puts a third lock on encryption</title>
     <link>https://qid.dev/articles/frodokem/</link>
