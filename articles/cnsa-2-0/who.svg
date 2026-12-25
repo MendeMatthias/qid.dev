@@ -1,0 +1,33 @@
+<svg viewBox="0 0 400 206" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <rect class="d-box" x="5" y="6" width="200" height="54" rx="10" />
+    <text class="d-note" x="105" y="28.5" text-anchor="middle">US military, intelligence</text>
+    <text class="d-note" x="105" y="47.5" text-anchor="middle">and secret data</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M209 33H233M227 28l6 5-6 5" />
+    <rect class="d-box-good" x="237" y="6" width="158" height="54" rx="10" />
+    <text class="d-good" x="316" y="38" text-anchor="middle">Must follow it</text>
+  </g>
+  <g class="m-in t3">
+    <rect class="d-box" x="5" y="76" width="200" height="54" rx="10" />
+    <text class="d-note" x="105" y="98.5" text-anchor="middle">A company that sells</text>
+    <text class="d-note" x="105" y="117.5" text-anchor="middle">to them</text>
+  </g>
+  <g class="m-from-left t4">
+    <path class="d-line" d="M209 103H233M227 98l6 5-6 5" />
+    <rect class="d-box-good" x="237" y="76" width="158" height="54" rx="10" />
+    <text class="d-good" x="316" y="98.5" text-anchor="middle">Must follow it,</text>
+    <text class="d-good" x="316" y="117.5" text-anchor="middle">for that product</text>
+  </g>
+  <g class="m-in t5">
+    <rect class="d-box" x="5" y="146" width="200" height="54" rx="10" />
+    <text class="d-note" x="105" y="168.5" text-anchor="middle">Every other company,</text>
+    <text class="d-note" x="105" y="187.5" text-anchor="middle">shop, bank or app</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M209 173H233M227 168l6 5-6 5" />
+    <rect class="d-box" x="237" y="146" width="158" height="54" rx="10" />
+    <text class="d-note" x="316" y="178" text-anchor="middle">No duty from it</text>
+  </g>
+</svg>

@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Passkey vs password What a site stores, and what a thief gets. qid.dev/articles" />
 <meta property="article:published_time" content="2026-12-22" />
-<meta property="article:modified_time" content="2026-12-24" />
+<meta property="article:modified_time" content="2026-12-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Passkey vs password: what a site stores, and what a thief gets" />
 <meta name="twitter:description" content="Is a passkey safer than a password? What a site stores, what a thief gets, how passkeys compare with 2FA and password managers, and where they are weak." />
@@ -46,8 +46,8 @@
       "image": "https://qid.dev/articles/passkey-vs-password/card.jpg",
       "inLanguage": "en",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-24",
-      "wordCount": 2351,
+      "dateModified": "2026-12-25",
+      "wordCount": 2424,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -134,9 +134,9 @@
 
 <article>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Passkey vs password</li></ol></nav>
-<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 12 minute read · updated <time datetime="2026-12-24">24 December 2026</time></p>
+<p class="kicker"><time datetime="2026-12-22">22 December 2026</time> · 12 minute read · updated <time datetime="2026-12-25">25 December 2026</time></p>
 <h1>Passkey vs password: what a site stores, and what a thief gets</h1>
-<p class="summary">A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until <span class="nb">Q-Day</span>, and this article says what changes then.</p>
+<p class="summary">A password is a secret you share with a website, so the website has to keep something a thief can work on. A passkey keeps the secret on your side, and the website holds only a public key. Steal that, and you still cannot sign in. That holds until <span class="nb">Q-Day</span>, the day a quantum computer is strong enough to break the math behind most passkeys. This article also says what changes then.</p>
 <p class="answer"><b>What qID does about it.</b> With qID there is no password to steal, nothing at the website that can sign in as you, and no elliptic curve in the signature for <span class="nb">Q-Day</span> to break. <a href="#which-doors-qid-closes">Attack by attack, with what stays open</a></p>
 
 <details class="toc"><summary>In this article</summary>
@@ -227,7 +227,7 @@ npODkBBsjSMObNwtqVYoRNrur1eFtF_X2dKVaRgJxs8
 <section id="what-a-thief-gets" aria-labelledby="what-a-thief-gets-h">
 <h2 id="what-a-thief-gets-h">What a thief gets</h2>
 <p>Say someone copies the whole user database, with both of Anna's entries in it.</p>
-<p><b>The password falls at home.</b> The thief has no limit on tries, and nobody is watching. The thief takes a guess, runs it through the same function with the same salt, and compares. Common words and small changes go first, because people pick them.</p>
+<p><b>The password falls on the thief's own computer.</b> The thief has no limit on tries, and nobody is watching. The thief takes a guess, runs it through the same function with the same salt, and compares. Common words and small changes go first, because people pick them.</p>
 <figure class="moves"><svg role="img" aria-label="A stolen hash that starts with 1d5b33c5. Four guesses: password, summer2026 and Summer2026 give other values. Summer2026! gives 1d5b33c5, so it fits." viewBox="0 0 400 254" xmlns="http://www.w3.org/2000/svg">
   <g class="m-in t1">
     <rect class="d-box" x="5" y="6" width="390" height="44" rx="10" />
@@ -261,7 +261,7 @@ npODkBBsjSMObNwtqVYoRNrur1eFtF_X2dKVaRgJxs8
   </g>
 </svg><figcaption>Real values, four guesses. A thief lets a computer do this day and night.</figcaption></figure>
 <p>A long random password survives this. Summer2026! does not, even with its capital letter, its number and its exclamation mark. And once it is known, the thief can try it on other sites. It works wherever Anna used it twice.</p>
-<p>You can repeat this. The function is scrypt with N 16384, r 8, p 1 and 32 bytes, over the password and the salt above.</p>
+<p>You can repeat this. The function is scrypt with N 16384, r 8, p 1 and 32 bytes, over the password and the salt above. The salt is written in hex, so turn it into 16 bytes first.</p>
 <p><b>The passkey gives the thief nothing to do.</b> There is no secret in the entry, so there is nothing to guess. A public key cannot sign, and it does not help anywhere else, because each one belongs to one site.</p>
 <p>One thing stays the same in both cases. The rest of the database, such as names, addresses and orders, is gone either way. A passkey protects the sign-in. It does not protect what the site knows about you.</p>
 </section>
@@ -389,12 +389,13 @@ npODkBBsjSMObNwtqVYoRNrur1eFtF_X2dKVaRgJxs8
 <p class="remember">No password to steal. Nothing at the site that signs in. No elliptic curve in the signature for <span class="nb">Q-Day</span> to break.</p>
 <p>The last two rows stay open, with qID as with everything else. Nobody can honestly sell you a login that is never hacked. This is what to know before you use it:</p>
 <ul>
-  <li>One seed stands behind everything. Whoever gets your 24 words owns the identity for good. If you lose the words and the passkey, nobody can let you back in.</li>
+  <li>One seed stands behind everything. It is the secret that all your keys are made from, and your 24 words lead back to it. Whoever gets the words owns the identity for good. If you lose the words and the passkey, nobody can let you back in.</li>
   <li>You open your qID with an ordinary passkey. That passkey and the account that syncs it are outside qID, and whoever takes over that account can make your seed.</li>
   <li>The login page itself is the largest risk. Whoever controls it could serve a bad page that reads seeds.</li>
   <li>qID does not protect the connection to a site or the data the site keeps about you.</li>
   <li>The independent human audit has not happened yet.</li>
 </ul>
+<p>A passkey is the right step for today. A sign-in with a post-quantum signature is the same step, made for the years after <span class="nb">Q-Day</span>.</p>
 </section>
 
 </div>
