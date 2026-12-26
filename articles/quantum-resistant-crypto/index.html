@@ -1,0 +1,484 @@
+<!doctype html>
+<!-- Made by articles/build.mjs from the article.md files. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quantum resistant crypto: a chain-by-chain check | qID</title>
+<meta name="description" content="Thirteen blockchains and what their own documents say about post-quantum signatures, read on 23 and 24 December 2026. With three questions for any other coin." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://qid.dev/articles/quantum-resistant-crypto/" />
+<link rel="alternate" type="application/rss+xml" title="qID articles" href="/articles/feed.xml" />
+<meta property="og:title" content="Is your crypto quantum resistant? A chain-by-chain check" />
+<meta property="og:description" content="Thirteen blockchains and what their own documents say about post-quantum signatures, read on 23 and 24 December 2026. With three questions for any other coin." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://qid.dev/articles/quantum-resistant-crypto/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/articles/quantum-resistant-crypto/card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Is your crypto quantum resistant? Thirteen chains, and what their own documents say. qid.dev/articles" />
+<meta property="article:published_time" content="2026-12-28" />
+<meta property="article:modified_time" content="2026-12-28" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Is your crypto quantum resistant? A chain-by-chain check" />
+<meta name="twitter:description" content="Thirteen blockchains and what their own documents say about post-quantum signatures, read on 23 and 24 December 2026. With three questions for any other coin." />
+<meta name="twitter:image" content="https://qid.dev/articles/quantum-resistant-crypto/card.jpg" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://qid.dev/articles/quantum-resistant-crypto/",
+      "headline": "Is your crypto quantum resistant? A chain-by-chain check",
+      "description": "Thirteen blockchains and what their own documents say about post-quantum signatures, read on 23 and 24 December 2026. With three questions for any other coin.",
+      "url": "https://qid.dev/articles/quantum-resistant-crypto/",
+      "mainEntityOfPage": "https://qid.dev/articles/quantum-resistant-crypto/",
+      "image": "https://qid.dev/articles/quantum-resistant-crypto/card.jpg",
+      "inLanguage": "en",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "wordCount": 2500,
+      "author": {
+        "@type": "Organization",
+        "name": "qID",
+        "url": "https://qid.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://qid.dev/#org",
+        "name": "bonuz technology DMCC",
+        "url": "https://qid.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://qid.dev/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": {
+        "@id": "https://qid.dev/#website"
+      },
+      "citation": [
+        "https://dev.algorand.co/concepts/accounts/post-quantum/",
+        "https://github.com/algorand/go-algorand/blob/master/protocol/consensus.go",
+        "https://aptos.dev/network/blockchain/accounts",
+        "https://github.com/aptos-labs/aptos-core/blob/main/types/src/on_chain_config/aptos_features.rs",
+        "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
+        "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+        "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+        "https://github.com/bitcoin/bips/pull/2407",
+        "https://github.com/btxchain/btx/blob/main/README.md",
+        "https://github.com/btxchain/btx/blob/main/doc/btx-protocol.md",
+        "https://github.com/btxchain/btx/blob/main/src/kernel/chainparams.cpp",
+        "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027",
+        "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0030",
+        "https://github.com/cardano-foundation/CIPs/tree/master/CIP-0206",
+        "https://github.com/cardano-foundation/CIPs/tree/master/CIP-0019",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://ethereum.org/roadmap/hegota/",
+        "https://ethereum.org/developers/docs/accounts/",
+        "https://docs.near.org/protocol/accounts-contracts/access-keys",
+        "https://github.com/near/nearcore/blob/2.13.0/core/primitives-core/src/version.rs",
+        "https://docs.theqrl.org/build/fundamentals/ots-keys",
+        "https://docs.theqrl.org/what-is-qrl",
+        "https://www.theqrl.org/",
+        "https://solana.com/upgrades/post-quantum-transaction-signing",
+        "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus",
+        "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures",
+        "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3",
+        "https://github.com/ton-blockchain/TEPs/blob/master/text/0911-post-quantum-backup-commitments.md",
+        "https://docs.ton.org/",
+        "https://github.com/XRPLF/xrpl-dev-portal/blob/master/blog/2026/accelerating-post-quantum-readiness-on-xrpl.md",
+        "https://xrpl.org/docs/concepts/accounts/cryptographic-keys",
+        "https://zips.z.cash/zip-0280",
+        "https://zips.z.cash/zip-0273",
+        "https://zips.z.cash/zip-0274",
+        "https://zips.z.cash/zip-2005"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "qID",
+          "item": "https://qid.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://qid.dev/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Is your crypto quantum resistant? A chain-by-chain check",
+          "item": "https://qid.dev/articles/quantum-resistant-crypto/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/articles/article.css" />
+<link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/articles/">Articles</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#security">Security</a>
+      <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Is your crypto quantum resistant?</li></ol></nav>
+<p class="kicker"><time datetime="2026-12-28">28 December 2026</time> · 13 minute read</p>
+<h1>Is your crypto quantum resistant? A chain-by-chain check</h1>
+<p class="summary">For most coins the answer today is no. A normal account on Bitcoin, Ethereum, Solana or the XRP Ledger signs with an elliptic curve, and a large quantum computer could forge that. On BTX and QRL the normal signature is already post-quantum. On Algorand, Aptos, NEAR and Sui you can switch your account yourself, and on Zcash you can move your coins to a new kind of address. No such computer exists yet, and the plans change every month.</p>
+<p class="answer"><b>What qID does about it.</b> qID cannot change what a chain accepts. It makes a post-quantum wallet for BTX. Its wallets for Bitcoin, Solana, Ethereum and NEAR use the classic keys of today, and a qID does not make those coins quantum resistant. <a href="#what-qid-does-here-and-what-it-does-not">What qID does, and what not</a></p>
+
+<details class="toc"><summary>In this article</summary>
+<ul>
+  <li><a href="#the-check-in-one-table">The check in one table</a></li>
+  <li><a href="#three-questions-for-any-coin">Three questions for any coin</a></li>
+  <li><a href="#your-address-may-already-show-your-key">Your address may already show your key</a></li>
+  <li><a href="#chain-by-chain">Chain by chain</a></li>
+  <li><a href="#a-new-key-next-to-the-old-one-is-not-enough">A new key next to the old one is not enough</a></li>
+  <li><a href="#btx-the-underdog-on-this-list">BTX, the underdog on this list</a></li>
+  <li><a href="#what-this-check-leaves-out">What this check leaves out</a></li>
+  <li><a href="#what-to-do-now">What to do now</a></li>
+  <li><a href="#what-qid-does-here-and-what-it-does-not">What qID does here, and what it does not</a></li>
+</ul>
+</details>
+
+<div class="prose">
+
+<section id="the-check-in-one-table" aria-labelledby="the-check-in-one-table-h">
+<h2 id="the-check-in-one-table-h">The check in one table</h2>
+<p>We opened the documents of thirteen chains on 23 and 24 December 2026 and looked up one thing: which key moves the coins of a normal account? The order is the alphabet, not a ranking.</p>
+<div class="table" role="region" aria-label="Table: Chain, A normal account signs with, A post-quantum key?" tabindex="0"><table>
+<thead><tr><th scope="col">Chain</th><th scope="col">A normal account signs with</th><th scope="col">A post-quantum key?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Algorand</th><td>Ed25519</td><td>yes, if you switch</td></tr>
+<tr><th scope="row">Aptos</th><td>Ed25519</td><td>yes, if you switch</td></tr>
+<tr><th scope="row">Bitcoin</th><td>ECDSA, Schnorr</td><td>drafts, no date</td></tr>
+<tr><th scope="row">BTX</th><td><span class="nb">ML-DSA-44</span></td><td>yes, always</td></tr>
+<tr><th scope="row">Cardano</th><td>Ed25519</td><td>open, no date</td></tr>
+<tr><th scope="row">Ethereum</th><td>ECDSA</td><td>planned for 2027</td></tr>
+<tr><th scope="row">NEAR</th><td>Ed25519</td><td>yes, if you switch</td></tr>
+<tr><th scope="row">QRL</th><td>XMSS</td><td>yes, always</td></tr>
+<tr><th scope="row">Solana</th><td>Ed25519</td><td>planned, February 2027</td></tr>
+<tr><th scope="row">Sui</th><td>Ed25519, ECDSA</td><td>yes, if you switch</td></tr>
+<tr><th scope="row">TON</th><td>Ed25519</td><td>you can file a backup</td></tr>
+<tr><th scope="row">XRP Ledger</th><td>ECDSA, Ed25519</td><td>planned for 2027</td></tr>
+<tr><th scope="row">Zcash</th><td>ECDSA</td><td>yes, at a new address</td></tr>
+</tbody>
+</table></div>
+<p>Ed25519, ECDSA and Schnorr all rest on an elliptic curve. Those are the ones <a href="/articles/what-is-q-day/"><span class="nb">Q-Day</span></a> breaks. <span class="nb">ML-DSA</span>, <span class="nb">SLH-DSA</span>, Falcon and XMSS do not.</p>
+<p>Some lists call a coin quantum-proof. We say quantum resistant, because nobody can prove that a method holds forever.</p>
+<p>Two things first. We build tools for BTX and we like it, so weigh our words about it. We are not affiliated with its team. And nothing here is advice to buy or sell. A good signature does not make a good investment.</p>
+</section>
+
+<section id="three-questions-for-any-coin" aria-labelledby="three-questions-for-any-coin-h">
+<h2 id="three-questions-for-any-coin-h">Three questions for any coin</h2>
+<p>Your coin is not on the list? Ask these three. The answers are in the documents of the chain, not in its advertising.</p>
+<figure class="moves"><svg role="img" aria-label="Three questions, one under the other, each with the answer you want. Which key signs? A post-quantum one. Can everyone see my public key? Not yet. Does the old key still work? No, it is switched off." viewBox="0 0 400 192" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <rect class="d-box" x="5" y="5" width="210" height="52" rx="10" />
+    <text class="d-text" x="110" y="36" text-anchor="middle">Which key signs?</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M218 31H240M234 26l6 5-6 5" />
+    <rect class="d-box-good" x="243" y="5" width="152" height="52" rx="10" />
+    <text class="d-good" x="319" y="26.5" text-anchor="middle">A post-quantum</text>
+    <text class="d-good" x="319" y="45.5" text-anchor="middle">one</text>
+  </g>
+  <g class="m-in t4">
+    <rect class="d-box" x="5" y="70" width="210" height="52" rx="10" />
+    <text class="d-text" x="110" y="101" text-anchor="middle">Who sees my key?</text>
+  </g>
+  <g class="m-from-left t5">
+    <path class="d-line" d="M218 96H240M234 91l6 5-6 5" />
+    <rect class="d-box-good" x="243" y="70" width="152" height="52" rx="10" />
+    <text class="d-good" x="319" y="101" text-anchor="middle">Nobody yet</text>
+  </g>
+  <g class="m-in t7">
+    <rect class="d-box" x="5" y="135" width="210" height="52" rx="10" />
+    <text class="d-text" x="110" y="166" text-anchor="middle">Is the old key off?</text>
+  </g>
+  <g class="m-from-left t8">
+    <path class="d-line" d="M218 161H240M234 156l6 5-6 5" />
+    <rect class="d-box-good" x="243" y="135" width="152" height="52" rx="10" />
+    <text class="d-good" x="319" y="166" text-anchor="middle">Yes, it is</text>
+  </g>
+</svg><figcaption>Only if the third answer is right does the first one count.</figcaption></figure>
+<ol>
+  <li><b>Which key signs?</b> Look for the names above. &quot;Quantum-ready&quot; is not an answer. The name of a method is.</li>
+  <li><b>Can everyone already see your public key?</b> A quantum computer works from the public key to the private one. As long as nobody has seen the public key, there is nothing to start from.</li>
+  <li><b>Does the old key still work?</b> This is the one that most lists leave out. More on it below.</li>
+</ol>
+</section>
+
+<section id="your-address-may-already-show-your-key" aria-labelledby="your-address-may-already-show-your-key-h">
+<h2 id="your-address-may-already-show-your-key-h">Your address may already show your key</h2>
+<p>On some chains your address is your public key, only written differently. Whoever knows your address has what a quantum computer needs. On others the address is a fingerprint of the key, and the key itself comes out when you first send something.</p>
+<figure class="moves"><svg role="img" aria-label="Two rows. In the first, the address is the key: it is visible from the first day. In the second, the address is a fingerprint: the key is hidden until the first payment out, and visible after it." viewBox="0 0 400 188" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="16">The address is the key</text>
+  </g>
+  <g class="m-in t2">
+    <rect class="d-box-bad" x="5" y="28" width="180" height="54" rx="10" />
+    <text class="d-bad" x="95" y="50.5" text-anchor="middle">Day one:</text>
+    <text class="d-bad" x="95" y="69.5" text-anchor="middle">key visible</text>
+  </g>
+  <g class="m-from-left t4">
+    <path class="d-line" d="M188 55H212M206 50l6 5-6 5" />
+    <rect class="d-box-bad" x="215" y="28" width="180" height="54" rx="10" />
+    <text class="d-bad" x="305" y="50.5" text-anchor="middle">First payment out:</text>
+    <text class="d-bad" x="305" y="69.5" text-anchor="middle">key visible</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="116">The address is a fingerprint</text>
+  </g>
+  <g class="m-in t6">
+    <rect class="d-box-good" x="5" y="128" width="180" height="54" rx="10" />
+    <text class="d-good" x="95" y="150.5" text-anchor="middle">Day one:</text>
+    <text class="d-good" x="95" y="169.5" text-anchor="middle">key hidden</text>
+  </g>
+  <g class="m-from-left t8">
+    <path class="d-line" d="M188 155H212M206 150l6 5-6 5" />
+    <rect class="d-box-bad" x="215" y="128" width="180" height="54" rx="10" />
+    <text class="d-bad" x="305" y="150.5" text-anchor="middle">First payment out:</text>
+    <text class="d-bad" x="305" y="169.5" text-anchor="middle">key visible</text>
+  </g>
+</svg><figcaption>Same coins, different start. After the first payment out, both are visible.</figcaption></figure>
+<ul>
+  <li><b>The address is the key:</b> Solana, normal Algorand addresses, and Bitcoin addresses that start with <code>bc1p</code>.</li>
+  <li><b>The address is a fingerprint:</b> Bitcoin addresses that start with <code>1</code>, <code>3</code> or <code>bc1q</code>, and those of Cardano, Ethereum, Sui and the XRP Ledger.</li>
+</ul>
+<p>You can check the first case. This runs as it is with Node.js and reads the key out of a Solana address. We made the address for this article and threw its private key away.</p>
+<figure class="sample"><figcaption>Read the key out of an address</figcaption><pre tabindex="0"><code>import * as c from &quot;node:crypto&quot;;
+const abc = &quot;123456789ABCDEFGHJK&quot; +
+  &quot;LMNPQRSTUVWXYZabcdefghijk&quot; +
+  &quot;mnopqrstuvwxyz&quot;;
+const address =
+  &quot;4cgyz18WuXEfJpVXV7FFhs&quot; +
+  &quot;FLiQbhd1dj1PvYtGXsbhAg&quot;;
+let n = 0n;
+for (const letter of address)
+  n = n * 58n +
+    BigInt(abc.indexOf(letter));
+const key = n.toString(16)
+  .padStart(64, &quot;0&quot;);
+const der = Buffer.from(
+  &quot;302a300506032b6570032100&quot; + key,
+  &quot;hex&quot;);
+const read = c.createPublicKey({
+  key: der,
+  format: &quot;der&quot;, type: &quot;spki&quot; });
+console.log(read.asymmetricKeyType);
+console.log(key);</code></pre></figure>
+<p>It prints <code>ed25519</code> and a key that begins with <code>35b798ef</code>. No network, no trick. The address was the key all the time.</p>
+<p><b>What follows for Bitcoin:</b> do not use an address a second time. After the first payment out, its key is public, and whatever arrives there later lies behind a key that everybody knows. postquantum.wiki has <a href="https://postquantum.wiki/is-bitcoin-quantum-safe" target="_blank" rel="noopener">the full table of Bitcoin address types</a>.</p>
+</section>
+
+<section id="chain-by-chain" aria-labelledby="chain-by-chain-h">
+<h2 id="chain-by-chain-h">Chain by chain</h2>
+<p>Each entry says what the chain's own documents or its code say. The links are under Sources. We read them on 23 and 24 December 2026. They change often, so open the link before you rely on a line.</p>
+<ul>
+  <li><b>Algorand.</b> A normal address is an Ed25519 key. Since version 42 of the network rules, a Falcon-1024 key can run an account, and an existing account can be handed over to one and keep its address. The main network was on version 43 when we asked it. The documents also say that for most accounts it is too early, because not every wallet can do it yet. The NIST standard for Falcon is still a draft.</li>
+  <li><b>Aptos.</b> Ed25519 is the default. An account can also sign with <span class="nb">SLH-DSA</span>-SHA2-128s, which rests on hashes only. The main network has accepted such keys since 21 December 2026. One such signature takes <span class="nb">7 856</span> bytes, against 64 for Ed25519. <span class="nb">ML-DSA-44</span> is in the code as well, but its switch was still off.</li>
+  <li><b>Bitcoin.</b> ECDSA and Schnorr, on the same curve. Two proposals are in the official collection, and both say &quot;Draft&quot;. BIP 360 adds an address type that keeps the key hidden until you spend. It brings no new signature. BIP 361 would retire the old signatures step by step, over about five years, once a post-quantum one exists. A proposal for such a signature, SHRINCS, was handed in on 10 December 2026 and is waiting to be accepted into the collection.</li>
+  <li><b>BTX.</b> <span class="nb">ML-DSA-44</span> for every payment, and a second key from another family, <span class="nb">SLH-DSA</span>, as a way out. It accepts no elliptic-curve signature. <b>Its limits:</b> the network is young, and far less computing power protects it than Bitcoin, so somebody could rewrite recent blocks more cheaply. Its hidden payments were closed at block <span class="nb">199 300</span>, and what was still in there counts as lost. And if <span class="nb">ML-DSA</span> fell one day, switching it off would need a new release of the BTX software.</li>
+  <li><b>Cardano.</b> Ed25519. In its public list of proposals, two problem statements on post-quantum signatures are marked &quot;Open&quot;, and one proposal for smart contracts is marked &quot;Proposed&quot;. We found no chosen method and no date there. The press reports a new roadmap. We did not find the original, so it does not count here.</li>
+  <li><b>Ethereum.</b> ECDSA. The plan is that accounts can choose a quantum-safe signature with an upgrade called Hegotá, the one after the next. The Ethereum Foundation would like it in the first quarter of 2027. The page of the upgrade currently expects it in the second. No date is confirmed.</li>
+  <li><b>NEAR.</b> Mostly Ed25519. An account can hold several keys, and since version 85 of the network rules one of them can be <span class="nb">ML-DSA-65</span>. The main network was on version 89 when we asked. The chain stores only a fingerprint of the new key.</li>
+  <li><b>QRL.</b> XMSS, which rests on hashes, from the first block on. The price: each key signs a limited number of times, <span class="nb">1 024</span> by default, and never twice from the same place, so the wallet has to keep count. A version 2.0 is announced and was not out yet.</li>
+  <li><b>Solana.</b> The address is the Ed25519 key. <span class="nb">ML-DSA-44</span> for normal accounts is planned for February 2027, and the page says &quot;In Development&quot;. Some wallets that are programs, such as Squads, already check post-quantum signatures today. The fee for each payment is still signed with Ed25519.</li>
+  <li><b>Sui.</b> Ed25519 or ECDSA. Since 9 December 2026, with version 145 of the network rules, an account can sign with <span class="nb">ML-DSA-65</span>. An old address can stay as it is: its owner adds the new key and then takes the old one out. Wallets have to support this first.</li>
+  <li><b>TON.</b> Ed25519. Since December 2026 two wallets can file the fingerprints of two post-quantum backup keys on the chain. The standard says plainly that it does not define how a recovery would work, and that it guarantees none.</li>
+  <li><b>XRP Ledger.</b> ECDSA by default, or Ed25519. On the day we looked, Ripple and the XRPL Foundation wrote that post-quantum signatures should be ready for a vote by the end of March 2027, with the move of the main network through 2027. An account can already change its key and keep its address.</li>
+  <li><b>Zcash.</b> ECDSA for open payments. Since 17 December 2026, coins can also go to a new kind of address that opens only with a hash-based signature, called Bonsai. Zcash built it itself from SPHINCS+, the method behind <span class="nb">SLH-DSA</span>, and its specification is still marked &quot;Draft&quot;. One signature takes <span class="nb">7 812</span> bytes. Hidden payments still rest on an elliptic curve. The newest pool for them is built so that its coins could be recovered later.</li>
+</ul>
+</section>
+
+<section id="a-new-key-next-to-the-old-one-is-not-enough" aria-labelledby="a-new-key-next-to-the-old-one-is-not-enough-h">
+<h2 id="a-new-key-next-to-the-old-one-is-not-enough-h">A new key next to the old one is not enough</h2>
+<p>Say Anna's account gets a post-quantum key in 2027. She feels safe. But her old key still works. An attacker with a quantum computer does not touch the new one. They take the old one.</p>
+<figure class="moves"><svg role="img" aria-label="Two accounts. In the first, a new key was added and the old key still works: the attacker uses the old one. In the second, the old key was removed: there is nothing left to forge." viewBox="0 0 400 232" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="16">New key added, old one still works</text>
+  </g>
+  <g class="m-in t2">
+    <rect class="d-box" x="5" y="28" width="122" height="54" rx="10" />
+    <text class="d-note" x="66" y="60" text-anchor="middle">Old key</text>
+    <rect class="d-box-good" x="139" y="28" width="122" height="54" rx="10" />
+    <text class="d-good" x="200" y="60" text-anchor="middle">New key</text>
+  </g>
+  <g class="m-in t4">
+    <rect class="d-box-bad" x="273" y="28" width="122" height="54" rx="10" />
+    <text class="d-bad" x="334" y="50.5" text-anchor="middle">Attacker takes</text>
+    <text class="d-bad" x="334" y="69.5" text-anchor="middle">the old one</text>
+  </g>
+  <g class="m-in t6">
+    <text class="d-text" x="5" y="128">New key added, old one switched off</text>
+  </g>
+  <g class="m-in t7">
+    <rect class="d-box" x="5" y="140" width="122" height="54" rx="10" />
+    <text class="d-note" x="66" y="172" text-anchor="middle">Old key</text>
+    <path class="d-mark" d="M102 148l12 12M114 148l-12 12" />
+    <rect class="d-box-good" x="139" y="140" width="122" height="54" rx="10" />
+    <text class="d-good" x="200" y="172" text-anchor="middle">New key</text>
+  </g>
+  <g class="m-in t9">
+    <rect class="d-box-good" x="273" y="140" width="122" height="54" rx="10" />
+    <text class="d-good" x="334" y="162.5" text-anchor="middle">Nothing left</text>
+    <text class="d-good" x="334" y="181.5" text-anchor="middle">to forge</text>
+  </g>
+  <g class="m-in t11">
+    <text class="d-note" x="5" y="222">Ask for the second picture, not only for the new key.</text>
+  </g>
+</svg><figcaption>A second door with a better lock does not help while the first one is open.</figcaption></figure>
+<p>Ethereum's own page says it like this: the original key has to be retired as well. Sui's page is just as clear: an address is safe only when every old key has been taken out. Algorand's documents name a trap of the same kind. If you close such an account completely and use the address again later, the old Ed25519 key is back in charge.</p>
+<p class="remember">A new key alone does not make an account quantum resistant. It is resistant once the old key no longer works.</p>
+<p>On BTX and QRL the question does not come up. There never was an old key.</p>
+</section>
+
+<section id="btx-the-underdog-on-this-list" aria-labelledby="btx-the-underdog-on-this-list-h">
+<h2 id="btx-the-underdog-on-this-list-h">BTX, the underdog on this list</h2>
+<p>You have probably never heard of BTX. When we looked, 53 people had starred its code on GitHub. For Bitcoin it was more than <span class="nb">92 000</span>. And still, on the question of this article, the small one came early. Of all the chains on this list, only QRL gave every account a post-quantum key before BTX did.</p>
+<p>BTX started in 2026 from Bitcoin Knots, a version of Bitcoin's own program code, and changed what a quantum computer would break. Its first block carries the fingerprint of a sentence: &quot;BTX P2MR Genesis - Quantum Safe Since Block 0&quot;. Three things follow from that start:</p>
+<ul>
+  <li><b>Nothing to move.</b> The big chains have to bring their old accounts to new keys, one owner at a time. BTX has never accepted an elliptic-curve key, so nobody has to be asked.</li>
+  <li><b>Two locks from two families.</b> A normal BTX address has an <span class="nb">ML-DSA</span> key for every day and an <span class="nb">SLH-DSA</span> key as a way out. We found no other chain on this list that gives its normal address both.</li>
+  <li><b>Room for one more.</b> The rules already keep a place free for a third method, Falcon.</li>
+</ul>
+<p>That is a choice for the long run, and it has a price today: a signature takes <span class="nb">2 420</span> bytes instead of 64, and every payment carries that weight. Early is also not the same as proven. BTX is young, few people watch over it, and its limits stand in the list above.</p>
+<p class="remember">With its signatures, BTX began where the big chains want to arrive.</p>
+</section>
+
+<section id="what-this-check-leaves-out" aria-labelledby="what-this-check-leaves-out-h">
+<h2 id="what-this-check-leaves-out-h">What this check leaves out</h2>
+<ul>
+  <li><b>How the chain agrees on its blocks.</b> On many chains the validators sign with elliptic curves too. That is a second piece of work. Ethereum plans it separately. Solana wants a first protection for it in February 2027 as well, and the full change by the end of 2027.</li>
+  <li><b>Tokens and bridges.</b> A token is moved with the signature of the chain it lives on. A coin called &quot;quantum&quot; on Ethereum is moved with ECDSA like all others. Bridges and issuers have keys of their own.</li>
+  <li><b>Coins at an exchange.</b> There the exchange holds the keys. Ask it, not the chain.</li>
+  <li><b>The new methods are young.</b> <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> became standards in 2024. Post-quantum does not mean proven for all time. <a href="/articles/ml-kem-ml-dsa-slh-dsa/">What falls with what</a>.</li>
+</ul>
+</section>
+
+<section id="what-to-do-now" aria-labelledby="what-to-do-now-h">
+<h2 id="what-to-do-now-h">What to do now</h2>
+<ol>
+  <li><b>Do not hurry.</b> No quantum computer can do this today. Ethereum, Solana and the XRP Ledger all write that holders do not need to act now.</li>
+  <li><b>Do not fall for helpers.</b> Nobody needs your 24 words to make your wallet quantum safe. Ethereum's page calls that a scam, and it is one on every chain.</li>
+  <li><b>On Bitcoin, use a fresh address each time.</b> Then the key behind the rest of your coins stays hidden. Our own Bitcoin wallet cannot do that: it has a single address.</li>
+  <li><b>Follow your wallet, not the headlines.</b> When your chain offers a new key, the update comes through your wallet. Then ask the third question: is the old one off?</li>
+</ol>
+</section>
+
+<section id="what-qid-does-here-and-what-it-does-not" aria-labelledby="what-qid-does-here-and-what-it-does-not-h">
+<h2 id="what-qid-does-here-and-what-it-does-not-h">What qID does here, and what it does not</h2>
+<ul>
+  <li>A <a href="/for/">qID</a> makes many keys from one seed. One of them is a BTX wallet. It signs with <span class="nb">ML-DSA-44</span> and has a second way out with <span class="nb">SLH-DSA</span>.</li>
+  <li>From the same seed, the core can make wallets for Bitcoin, Solana, Ethereum and its relatives, and NEAR. <b>All of those are classic keys.</b> NEAR already takes <span class="nb">ML-DSA-65</span>, and our wallet for it does not use that yet.</li>
+  <li>Signing in and paying use different keys. The key that signs you in cannot move a coin.</li>
+  <li>The independent human audit has not happened yet. Keep amounts small.</li>
+</ul>
+<p class="remember">A wallet can be no stronger than the signature its chain accepts. No app can change that, and ours cannot either.</p>
+</section>
+
+</div>
+
+<div class="related">
+<h2>Read next</h2>
+<ul>
+  <li><a href="/articles/what-is-q-day/">What is <span class="nb">Q-Day</span>? What breaks, what does not, and when</a></li>
+  <li><a href="/articles/ml-kem-ml-dsa-slh-dsa/"><span class="nb">ML-KEM</span>, <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> in plain words</a></li>
+  <li><a href="/24-words/">24 words: what they open, and how to keep them</a></li>
+  <li>For technicians, on postquantum.wiki: <a href="https://postquantum.wiki/post-quantum-blockchains" target="_blank" rel="noopener">post-quantum blockchains</a> and <a href="https://postquantum.wiki/btx" target="_blank" rel="noopener">BTX</a>, with sizes and limits</li>
+</ul>
+</div>
+
+<div class="sources">
+<h2>Sources</h2>
+<p>Opened and read on 24 December 2026.</p>
+<ul>
+  <li>Algorand: <a href="https://dev.algorand.co/concepts/accounts/post-quantum/" target="_blank" rel="noopener">post-quantum accounts</a>, and the <a href="https://github.com/algorand/go-algorand/blob/master/protocol/consensus.go" target="_blank" rel="noopener">network rules by version</a></li>
+  <li>Aptos: <a href="https://aptos.dev/network/blockchain/accounts" target="_blank" rel="noopener">accounts</a>, <a href="https://github.com/aptos-labs/aptos-core/blob/main/types/src/on_chain_config/aptos_features.rs" target="_blank" rel="noopener">switches 107 and 133 in the code</a>, and <a href="https://github.com/aptos-foundation/mainnet-proposals/pull/239" target="_blank" rel="noopener">the proposal that turned on 107</a></li>
+  <li>Bitcoin: <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener">BIP 360</a> with the table of address types, <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" target="_blank" rel="noopener">BIP 361</a>, and the <a href="https://github.com/bitcoin/bips/pull/2407" target="_blank" rel="noopener">proposal for SHRINCS</a></li>
+  <li>BTX: <a href="https://github.com/btxchain/btx/blob/main/README.md" target="_blank" rel="noopener">README</a>, <a href="https://github.com/btxchain/btx/blob/main/doc/btx-protocol.md" target="_blank" rel="noopener">protocol</a>, and <a href="https://github.com/btxchain/btx/blob/main/src/kernel/chainparams.cpp" target="_blank" rel="noopener">the first block in the code</a></li>
+  <li>Cardano: <a href="https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027" target="_blank" rel="noopener">CPS-0027</a>, <a href="https://github.com/cardano-foundation/CIPs/tree/master/CPS-0030" target="_blank" rel="noopener">CPS-0030</a>, <a href="https://github.com/cardano-foundation/CIPs/tree/master/CIP-0206" target="_blank" rel="noopener">CIP-0206</a>, and <a href="https://github.com/cardano-foundation/CIPs/tree/master/CIP-0019" target="_blank" rel="noopener">addresses, CIP-0019</a></li>
+  <li>Ethereum: <a href="https://ethereum.org/roadmap/security/quantum-resistance/" target="_blank" rel="noopener">quantum resistance</a>, <a href="https://ethereum.org/roadmap/hegota/" target="_blank" rel="noopener">Hegotá</a> and <a href="https://ethereum.org/developers/docs/accounts/" target="_blank" rel="noopener">accounts</a></li>
+  <li>NEAR: <a href="https://docs.near.org/protocol/accounts-contracts/access-keys" target="_blank" rel="noopener">access keys</a> and <a href="https://github.com/near/nearcore/blob/2.13.0/core/primitives-core/src/version.rs" target="_blank" rel="noopener">network rules by version, 2.13.0</a></li>
+  <li>QRL: <a href="https://docs.theqrl.org/build/fundamentals/ots-keys" target="_blank" rel="noopener">one-time keys</a>, <a href="https://docs.theqrl.org/what-is-qrl" target="_blank" rel="noopener">what QRL is</a>, and <a href="https://www.theqrl.org/" target="_blank" rel="noopener">the first page</a> on version 2.0</li>
+  <li>Solana: <a href="https://solana.com/upgrades/post-quantum-transaction-signing" target="_blank" rel="noopener">post-quantum transaction signing</a>, and the <a href="https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus" target="_blank" rel="noopener">plan of 17 December 2026</a></li>
+  <li>Sui: <a href="https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures" target="_blank" rel="noopener">post-quantum signatures</a>, and the <a href="https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3" target="_blank" rel="noopener">release with version 145</a></li>
+  <li>TON: <a href="https://github.com/ton-blockchain/TEPs/blob/master/text/0911-post-quantum-backup-commitments.md" target="_blank" rel="noopener">TEP-911</a> and <a href="https://docs.ton.org/" target="_blank" rel="noopener">docs.ton.org</a></li>
+  <li>XRP Ledger: <a href="https://github.com/XRPLF/xrpl-dev-portal/blob/master/blog/2026/accelerating-post-quantum-readiness-on-xrpl.md" target="_blank" rel="noopener">post of 23 December 2026</a> and <a href="https://xrpl.org/docs/concepts/accounts/cryptographic-keys" target="_blank" rel="noopener">cryptographic keys</a></li>
+  <li>Zcash: <a href="https://zips.z.cash/zip-0280" target="_blank" rel="noopener">the upgrade NU8, ZIP 280</a>, <a href="https://zips.z.cash/zip-0273" target="_blank" rel="noopener">the new addresses, ZIP 273</a>, <a href="https://zips.z.cash/zip-0274" target="_blank" rel="noopener">Bonsai, ZIP 274</a>, and <a href="https://zips.z.cash/zip-2005" target="_blank" rel="noopener">recovery of hidden coins, ZIP 2005</a></li>
+  <li>What qID protects, and what is not done yet: <a href="/faq/">qid.dev/faq</a></li>
+</ul>
+</div>
+</article>
+
+<div class="cta">
+  <a class="btn btn-primary" href="https://bonuz.id/app" target="_blank" rel="noopener">Try qID on bonuz ID</a>
+  <a class="btn btn-ghost" href="/explainer/">Watch the film, 2 min</a>
+  <a class="btn btn-ghost" href="/articles/">All articles</a>
+  <a class="btn btn-ghost" href="/faq/">Questions and answers</a>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/articles/">Articles</a>
+      <a href="/articles/feed.xml">RSS</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#work-with-us">Work with us</a>
+      <a href="/contact/">Contact</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
+      <a href="/history/">Timeline</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/articles/article.js"></script>
+</body>
+</html>

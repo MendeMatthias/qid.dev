@@ -5,8 +5,29 @@
   <link>https://qid.dev/articles/</link>
   <description>Plain articles about Q-Day, passkeys and post-quantum sign-in. One question each, a short answer first, and every fact linked to its source.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 26 Dec 2026 08:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 08:00:00 GMT</lastBuildDate>
   <atom:link href="https://qid.dev/articles/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>We switched off our own signature scheme. This is what still worked</title>
+    <link>https://qid.dev/articles/crypto-agility/</link>
+    <guid isPermaLink="true">https://qid.dev/articles/crypto-agility/</guid>
+    <pubDate>Tue, 29 Dec 2026 08:00:00 GMT</pubDate>
+    <description>What crypto agility means, and what happened when we switched off ML-DSA in our own core on a test chain: 30 of 30 checks, what was not tested, and a script.</description>
+  </item>
+  <item>
+    <title>Is your crypto quantum resistant? A chain-by-chain check</title>
+    <link>https://qid.dev/articles/quantum-resistant-crypto/</link>
+    <guid isPermaLink="true">https://qid.dev/articles/quantum-resistant-crypto/</guid>
+    <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+    <description>Thirteen blockchains and what their own documents say about post-quantum signatures, read on 23 and 24 December 2026. With three questions for any other coin.</description>
+  </item>
+  <item>
+    <title>Harvest now, decrypt later: can a recording of your data be opened one day?</title>
+    <link>https://qid.dev/articles/harvest-now-decrypt-later/</link>
+    <guid isPermaLink="true">https://qid.dev/articles/harvest-now-decrypt-later/</guid>
+    <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+    <description>What harvest now, decrypt later means, which of your data it concerns, what is already safe, what is not, and what a recorded sign-in gives away.</description>
+  </item>
   <item>
     <title>ML-KEM, ML-DSA and SLH-DSA in plain words</title>
     <link>https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/</link>
