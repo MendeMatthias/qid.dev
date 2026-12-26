@@ -1,0 +1,546 @@
+<!doctype html>
+<!-- Made by articles/build.mjs from the article.md files. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ML-KEM, ML-DSA and SLH-DSA in plain words | qID</title>
+<meta name="description" content="What ML-KEM, ML-DSA and SLH-DSA do, which old methods they replace, how big their keys and signatures are, and what each one rests on." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/" />
+<link rel="alternate" type="application/rss+xml" title="qID articles" href="/articles/feed.xml" />
+<meta property="og:title" content="ML-KEM, ML-DSA and SLH-DSA in plain words" />
+<meta property="og:description" content="What ML-KEM, ML-DSA and SLH-DSA do, which old methods they replace, how big their keys and signatures are, and what each one rests on." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: ML-KEM, ML-DSA and SLH-DSA: who does what? The three new standards in plain words. qid.dev/articles" />
+<meta property="article:published_time" content="2026-12-26" />
+<meta property="article:modified_time" content="2026-12-26" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ML-KEM, ML-DSA and SLH-DSA in plain words" />
+<meta name="twitter:description" content="What ML-KEM, ML-DSA and SLH-DSA do, which old methods they replace, how big their keys and signatures are, and what each one rests on." />
+<meta name="twitter:image" content="https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/card.jpg" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/",
+      "headline": "ML-KEM, ML-DSA and SLH-DSA in plain words",
+      "description": "What ML-KEM, ML-DSA and SLH-DSA do, which old methods they replace, how big their keys and signatures are, and what each one rests on.",
+      "url": "https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/",
+      "mainEntityOfPage": "https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/",
+      "image": "https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/card.jpg",
+      "inLanguage": "en",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "wordCount": 2631,
+      "author": {
+        "@type": "Organization",
+        "name": "qID",
+        "url": "https://qid.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://qid.dev/#org",
+        "name": "bonuz technology DMCC",
+        "url": "https://qid.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://qid.dev/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": {
+        "@id": "https://qid.dev/#website"
+      },
+      "citation": [
+        "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+        "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+        "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+        "https://cirg.org/statements/1/",
+        "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+        "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/",
+        "https://www.openssh.com/pq.html",
+        "https://blog.cloudflare.com/post-quantum-roadmap/",
+        "https://blog.google/security/security-for-the-quantum-era-implementing-post-quantum-cryptography-in-android/",
+        "https://docs.cloud.google.com/kms/docs/algorithms",
+        "https://trezor.io/guides/trezor-devices/trezor-safe-7/going-quantum-our-choices-for-trezor-safe-7-s-quantum-readiness",
+        "https://nodejs.org/api/crypto.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "qID",
+          "item": "https://qid.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://qid.dev/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ML-KEM, ML-DSA and SLH-DSA in plain words",
+          "item": "https://qid.dev/articles/ml-kem-ml-dsa-slh-dsa/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/articles/article.css" />
+<link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/articles/">Articles</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#security">Security</a>
+      <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">ML-KEM, ML-DSA and SLH-DSA in plain words</li></ol></nav>
+<p class="kicker"><time datetime="2026-12-26">26 December 2026</time> · 13 minute read</p>
+<h1><span class="nb">ML-KEM</span>, <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> in plain words</h1>
+<p class="summary"><span class="nb">ML-KEM</span> lets two computers agree on a secret key, so that nobody else can read what they send. <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> sign, so that the other side can check who it was and that nothing was changed. NIST published all three in August 2024, to take over from RSA and elliptic curves before a quantum computer can break those.</p>
+<p class="answer"><b>What qID does about it.</b> qID signs you in with <span class="nb">ML-DSA-44</span>, and a key of the <span class="nb">SLH-DSA</span> kind vouches for it. So when RSA and elliptic curves fall, a qID sign-in does not fall with them. <span class="nb">ML-KEM</span> is in qID's core, but no live product uses it yet. <a href="#what-qid-uses-today-and-what-is-only-in-the-core">What is live, and what is only in the core</a></p>
+
+<details class="toc"><summary>In this article</summary>
+<ul>
+  <li><a href="#one-sign-in-three-jobs">One sign-in, three jobs</a></li>
+  <li><a href="#how-to-read-the-names">How to read the names</a></li>
+  <li><a href="#how-ml-kem-works-agree-on-a-secret-while-everybody-listens">How <span class="nb">ML-KEM</span> works: agree on a secret while everybody listens</a></li>
+  <li><a href="#ml-dsa-sign-with-the-same-kind-of-sums"><span class="nb">ML-DSA</span>: sign with the same kind of sums</a></li>
+  <li><a href="#slh-dsa-sign-with-nothing-but-fingerprints"><span class="nb">SLH-DSA</span>: sign with nothing but fingerprints</a></li>
+  <li><a href="#how-big-are-the-keys-and-signatures">How big are the keys and signatures?</a></li>
+  <li><a href="#try-all-three-yourself">Try all three yourself</a></li>
+  <li><a href="#where-you-already-meet-them">Where you already meet them</a></li>
+  <li><a href="#what-if-one-of-them-breaks">What if one of them breaks?</a></li>
+  <li><a href="#which-one-do-you-need">Which one do you need?</a></li>
+  <li><a href="#what-qid-uses-today-and-what-is-only-in-the-core">What qID uses today, and what is only in the core</a></li>
+</ul>
+</details>
+
+<div class="prose">
+
+<section id="one-sign-in-three-jobs" aria-labelledby="one-sign-in-three-jobs-h">
+<h2 id="one-sign-in-three-jobs-h">One sign-in, three jobs</h2>
+<p>Anna signs in at shop.example, our invented coffee shop. It takes a second. In that second three different things have to go right.</p>
+<div class="table" role="region" aria-label="Table: Job, New, Takes over from" tabindex="0"><table>
+<thead><tr><th scope="col">Job</th><th scope="col">New</th><th scope="col">Takes over from</th></tr></thead>
+<tbody>
+<tr><th scope="row">Browser and shop agree on a secret key, so nobody can read along</th><td><span class="nb">ML-KEM</span></td><td>X25519, RSA</td></tr>
+<tr><th scope="row">Anna proves that it is her</th><td><span class="nb">ML-DSA</span></td><td>ECDSA, RSA</td></tr>
+<tr><th scope="row">A key that has to last for years vouches for another key</th><td><span class="nb">SLH-DSA</span></td><td>The same, when size matters less</td></tr>
+</tbody>
+</table></div>
+<p>The old methods in the last column all rest on two puzzles that a large quantum computer can solve. The day that happens is called <a href="/articles/what-is-q-day/"><span class="nb">Q-Day</span></a>. The three new ones rest on other puzzles.</p>
+</section>
+
+<section id="how-to-read-the-names" aria-labelledby="how-to-read-the-names-h">
+<h2 id="how-to-read-the-names-h">How to read the names</h2>
+<p>The names look like a wall of letters. They are a small table.</p>
+<figure class="moves"><svg role="img" aria-label="A table with two columns and two rows. Columns: agree on a key, KEM, and sign, DSA. Rows: noisy sums, ML, and hash functions, SLH. ML-KEM agrees on a key with noisy sums. ML-DSA signs with noisy sums. SLH-DSA signs with hash functions. The fourth field, a key from hash functions, has no standard." viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-note" x="170" y="16" text-anchor="middle">Agree on a key</text>
+    <text class="d-text" x="170" y="37" text-anchor="middle">KEM</text>
+  </g>
+  <g class="m-in t2">
+    <text class="d-note" x="325" y="16" text-anchor="middle">Sign</text>
+    <text class="d-text" x="325" y="37" text-anchor="middle">DSA</text>
+  </g>
+  <g class="m-in t3">
+    <text class="d-text" x="5" y="74">ML</text>
+    <text class="d-note" x="5" y="93">noisy sums</text>
+  </g>
+  <g class="m-in t4">
+    <rect class="d-box-good" x="100" y="50" width="140" height="62" rx="10" />
+    <text class="d-text" x="170" y="86" text-anchor="middle">ML-KEM</text>
+  </g>
+  <g class="m-in t5">
+    <rect class="d-box-good" x="255" y="50" width="140" height="62" rx="10" />
+    <text class="d-text" x="325" y="86" text-anchor="middle">ML-DSA</text>
+  </g>
+  <g class="m-in t6">
+    <text class="d-text" x="5" y="152">SLH</text>
+    <text class="d-note" x="5" y="171">hashes</text>
+  </g>
+  <g class="m-in t7">
+    <rect class="d-box-good" x="255" y="128" width="140" height="62" rx="10" />
+    <text class="d-text" x="325" y="164" text-anchor="middle">SLH-DSA</text>
+  </g>
+  <g class="m-in t8">
+    <rect class="d-box" x="100" y="128" width="140" height="62" rx="10" />
+    <text class="d-note" x="170" y="164" text-anchor="middle">No standard</text>
+  </g>
+</svg><figcaption>The end of the name says the job. The start says the math.</figcaption></figure>
+<ul>
+  <li><b>KEM</b> means key encapsulation mechanism: a way to agree on a key.</li>
+  <li><b>DSA</b> means digital signature algorithm: a way to sign.</li>
+  <li><b>ML</b> means module lattice. That is a grid of numbers, and the puzzle is a set of sums with small errors in them.</li>
+  <li><b>SLH</b> means stateless hash-based. It needs nothing but hash functions, the fingerprints of data.</li>
+</ul>
+<h3>What is the difference between Kyber and <span class="nb">ML-KEM</span>?</h3>
+<p>Kyber is the name from NIST's competition, and <span class="nb">ML-KEM</span> is the finished standard that was made from it. A few steps were changed on the way, so old Kyber and <span class="nb">ML-KEM</span> do not understand each other. The other two have older names as well: <span class="nb">ML-DSA</span> comes from Dilithium, and <span class="nb">SLH-DSA</span> comes from SPHINCS+.</p>
+</section>
+
+<section id="how-ml-kem-works-agree-on-a-secret-while-everybody-listens" aria-labelledby="how-ml-kem-works-agree-on-a-secret-while-everybody-listens-h">
+<h2 id="how-ml-kem-works-agree-on-a-secret-while-everybody-listens-h">How <span class="nb">ML-KEM</span> works: agree on a secret while everybody listens</h2>
+<p>Here is the idea with numbers small enough for paper. Only the last three digits count. The browser keeps two secret numbers, 3 and 5. It shows two sums, and it has put a small error into each: 1 in the first, 2 in the second.</p>
+<figure class="sample"><figcaption>What the browser shows, and how it was made</figcaption><pre tabindex="0"><code>417 x 3 + 262 x 5 + 1 = 2562, so 562
+138 x 3 + 755 x 5 + 2 = 4191, so 191</code></pre></figure>
+<p>The shop wants to send a secret 1. It adds up the two lines and puts 500 on top of the result. For a 0 it would leave the result as it is.</p>
+<figure class="sample"><figcaption>The answer of the shop</figcaption><pre tabindex="0"><code>417 + 138        =  555
+262 + 755        = 1017, so 017
+562 + 191 + 500  = 1253, so 253</code></pre></figure>
+<p>The browser takes out its own part, because only it knows 3 and 5. Only the last three digits count, so it is free to read 253 as 1253.</p>
+<figure class="sample"><figcaption>What the browser finds</figcaption><pre tabindex="0"><code>555 x 3 + 17 x 5 = 1750, so 750
+1253 - 750 = 503, near 500: it is 1</code></pre></figure>
+<p>The 3 that is left over is the two small errors. They do not disturb the browser. They disturb everybody else: without errors, two such lines are school math. With them you have to search.</p>
+<figure class="moves"><svg role="img" aria-label="Four steps. The browser keeps 3 and 5 and shows two sums. The shop adds them and hides a 1. It sends 555, 017, 253. The browser takes its part out and finds the 1. A listener sees both messages, but not 3 and 5." viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="75" y="16" text-anchor="middle">Browser</text>
+    <text class="d-text" x="325" y="16" text-anchor="middle">Shop</text>
+  </g>
+  <g class="m-in t1">
+    <rect class="d-box" x="5" y="28" width="140" height="58" rx="10" />
+    <text class="d-note" x="75" y="52.5" text-anchor="middle">Keeps secret:</text>
+    <text class="d-note" x="75" y="71.5" text-anchor="middle">3 and 5</text>
+  </g>
+  <g class="m-from-left t2">
+    <text class="d-note" x="200" y="47" text-anchor="middle">two sums</text>
+    <path class="d-line" d="M149 57H251M245 52l6 5-6 5" />
+  </g>
+  <g class="m-in t4">
+    <rect class="d-box" x="255" y="28" width="140" height="58" rx="10" />
+    <text class="d-note" x="325" y="52.5" text-anchor="middle">Adds them up,</text>
+    <text class="d-note" x="325" y="71.5" text-anchor="middle">hides a 1</text>
+  </g>
+  <g class="m-in t5">
+    <rect class="d-box" x="255" y="110" width="140" height="58" rx="10" />
+    <text class="d-note" x="325" y="134.5" text-anchor="middle">Sends</text>
+    <text class="d-note" x="325" y="153.5" text-anchor="middle">555 017 253</text>
+  </g>
+  <g class="m-in t6">
+    <text class="d-note" x="200" y="129" text-anchor="middle">answer</text>
+    <path class="d-line" d="M251 139H149M155 134l-6 5 6 5" />
+  </g>
+  <g class="m-in t8">
+    <rect class="d-box-good" x="5" y="110" width="140" height="58" rx="10" />
+    <text class="d-good" x="75" y="134.5" text-anchor="middle">Takes its part</text>
+    <text class="d-good" x="75" y="153.5" text-anchor="middle">out, finds the 1</text>
+  </g>
+  <g class="m-in t10">
+    <rect class="d-box-bad" x="5" y="192" width="390" height="50" rx="10" />
+    <text class="d-bad" x="200" y="222" text-anchor="middle">A listener sees both, but not 3 and 5</text>
+  </g>
+</svg><figcaption>The idea in small. The real numbers fill a page.</figcaption></figure>
+<p>Two secret numbers are quickly found by trying. <span class="nb">ML-KEM-768</span> has 768 of them, and that is where its number comes from. The real method also mixes the lines at random and adds new errors to the answer. Our small one does not, so a listener could simply add up the two lines as well.</p>
+<p>The result is always the same size: 32 bytes that both sides know. <span class="nb">ML-KEM</span> does nothing more. It does not encrypt your message. That is done afterwards with these 32 bytes, by a method such as AES.</p>
+</section>
+
+<section id="ml-dsa-sign-with-the-same-kind-of-sums" aria-labelledby="ml-dsa-sign-with-the-same-kind-of-sums-h">
+<h2 id="ml-dsa-sign-with-the-same-kind-of-sums-h"><span class="nb">ML-DSA</span>: sign with the same kind of sums</h2>
+<p><span class="nb">ML-DSA</span> turns the idea around. It rests on the same puzzle as <span class="nb">ML-KEM</span> and on a close relative of it. Anna's device keeps the secret numbers, and the shop has the sums. When Anna signs in, the shop sends a question that is used only once. Her device answers it in a way that only works with the secret numbers, and that does not give them away.</p>
+<p>The question is mixed into the answer. If somebody changes one letter of it, the check fails. That is why a recorded sign-in is worth nothing the next day.</p>
+<p>This is the method you will meet most for signing. NIST calls it the primary standard for signatures. The number tells you the size of the grid: <span class="nb">ML-DSA-44</span> is 4 by 4, <span class="nb">ML-DSA-87</span> is 8 by 7. More about the three sizes is in <a href="/articles/cnsa-2-0/#ml-dsa-44-65-and-87-what-is-the-difference">our article on CNSA 2.0</a>.</p>
+</section>
+
+<section id="slh-dsa-sign-with-nothing-but-fingerprints" aria-labelledby="slh-dsa-sign-with-nothing-but-fingerprints-h">
+<h2 id="slh-dsa-sign-with-nothing-but-fingerprints-h"><span class="nb">SLH-DSA</span>: sign with nothing but fingerprints</h2>
+<p>A hash function makes a short fingerprint of any text. From the fingerprint nobody gets back to the text. That alone is enough to sign.</p>
+<p>Say Anna has to answer yes or no tomorrow, and it must be impossible to fake her answer. Today she writes two notes, keeps them secret, and shows only their fingerprints.</p>
+<figure class="sample"><figcaption>Two notes and their fingerprints (SHA-256)</figcaption><pre tabindex="0"><code>yes: 58213   b144e9c14df43a0d...
+no: 90467    543b0fbb202ccc73...</code></pre></figure>
+<p>Tomorrow she shows the first note. Everybody can make the fingerprint and see that it fits. Nobody else could have known the number 58213. You can check it yourself: <code>printf 'yes: 58213' | shasum -a 256</code>.</p>
+<p>This small key has two weak points. Five digits can be guessed, and it works only once. <span class="nb">SLH-DSA</span> uses numbers of at least 16 bytes, and it grows a huge number of such small keys from one seed. The fingerprints are stacked into trees until a single one is left at the top. That one and a second seed are the public key, 32 bytes together in the smallest size.</p>
+<p>&quot;Stateless&quot; is the S in the name. The signer does not have to keep a list of the small keys that are used up. With older methods of this kind, a lost list is dangerous. <a href="https://postquantum.wiki/hash-based-signatures" target="_blank" rel="noopener">How that works</a> is on postquantum.wiki.</p>
+<p>The price is the size. A signature has to carry many opened notes and the way up the trees.</p>
+</section>
+
+<section id="how-big-are-the-keys-and-signatures" aria-labelledby="how-big-are-the-keys-and-signatures-h">
+<h2 id="how-big-are-the-keys-and-signatures-h">How big are the keys and signatures?</h2>
+<figure class="moves"><svg role="img" aria-label="Bars in bytes. P-256, the old kind: key 64, signature 64. ML-KEM-768: key 1 184, answer 1 088. ML-DSA-44: key 1 312, signature 2 420. SLH-DSA-128s: key 32, signature 7 856." viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-text" x="5" y="16">P-256, the old kind</text>
+  <text class="d-note" x="5" y="40">Key</text>
+  <path class="d-bar-old m-grow t1" d="M84 25h2.1v20h-2.1z" />
+  <text class="d-text m-in t2" x="93.1" y="41">64</text>
+  <text class="d-note" x="5" y="66">Signature</text>
+  <path class="d-bar-old m-grow t2" d="M84 51h2.1v20h-2.1z" />
+  <text class="d-text m-in t3" x="93.1" y="67">64</text>
+  <text class="d-text" x="5" y="102">ML-KEM-768</text>
+  <text class="d-note" x="5" y="126">Key</text>
+  <path class="d-bar m-grow t3" d="M84 111h35.5q4 0 4 4v12q0 4-4 4h-35.5z" />
+  <text class="d-text m-in t4" x="130.5" y="127">1 184</text>
+  <text class="d-note" x="5" y="152">Answer</text>
+  <path class="d-bar m-grow t4" d="M84 137h32.3q4 0 4 4v12q0 4-4 4h-32.3z" />
+  <text class="d-text m-in t5" x="127.3" y="153">1 088</text>
+  <text class="d-text" x="5" y="188">ML-DSA-44</text>
+  <text class="d-note" x="5" y="212">Key</text>
+  <path class="d-bar m-grow t5" d="M84 197h39.8q4 0 4 4v12q0 4-4 4h-39.8z" />
+  <text class="d-text m-in t6" x="134.8" y="213">1 312</text>
+  <text class="d-note" x="5" y="238">Signature</text>
+  <path class="d-bar m-grow t6" d="M84 223h76.7q4 0 4 4v12q0 4-4 4h-76.7z" />
+  <text class="d-text m-in t7" x="171.7" y="239">2 420</text>
+  <text class="d-text" x="5" y="274">SLH-DSA-128s</text>
+  <text class="d-note" x="5" y="298">Key</text>
+  <path class="d-bar m-grow t7" d="M84 283h2.0v20h-2.0z" />
+  <text class="d-text m-in t8" x="93.0" y="299">32</text>
+  <text class="d-note" x="5" y="324">Signature</text>
+  <path class="d-bar m-grow t8" d="M84 309h258.0q4 0 4 4v12q0 4-4 4h-258.0z" />
+  <text class="d-text m-in t9" x="353.0" y="325">7 856</text>
+</svg><figcaption>In bytes, drawn to scale. <span class="nb">SLH-DSA</span> has the smallest key and the longest signature.</figcaption></figure>
+<p>The new methods are bigger, and that is the price of the change. Still, all the bars of the new ones together are <span class="nb">13 892</span> bytes. The share picture of this article is several times larger. These are all sizes in the three standards:</p>
+<figure class="sample"><figcaption>In bytes. Sent: the answer or the signature</figcaption><pre tabindex="0"><code>               public key   sent
+ML-KEM-512            800    768
+ML-KEM-768           1184   1088
+ML-KEM-1024          1568   1568
+ML-DSA-44            1312   2420
+ML-DSA-65            1952   3309
+ML-DSA-87            2592   4627
+SLH-DSA-128s           32   7856
+SLH-DSA-128f           32  17088
+SLH-DSA-192s           48  16224
+SLH-DSA-192f           48  35664
+SLH-DSA-256s           64  29792
+SLH-DSA-256f           64  49856</code></pre></figure>
+<p>The numbers come from table 3 of FIPS 203, table 2 of FIPS 204 and table 2 of FIPS 205. For <span class="nb">ML-KEM</span>, NIST recommends 768 as the normal choice.</p>
+<p>The letter at the end of <span class="nb">SLH-DSA</span> is a choice between size and speed: <b>s</b> for small signatures, <b>f</b> for fast signing. We measured how much that matters:</p>
+<figure class="sample"><figcaption>Thousandths of a second for one signature</figcaption><pre tabindex="0"><code>                       sign    check
+ML-DSA-44               0.2     0.04
+SLH-DSA-SHAKE-128s      300     0.3
+SLH-DSA-SHAKE-128f       15     0.9</code></pre></figure>
+<p>That was OpenSSL 4.1.0 on one core of a current Mac (M5 Pro), rounded, on 23 December 2026. A third of a second is nothing for a key that signs once in a while. For a server that signs thousands of times a minute it is far too much, and an old phone needs much longer.</p>
+</section>
+
+<section id="try-all-three-yourself" aria-labelledby="try-all-three-yourself-h">
+<h2 id="try-all-three-yourself-h">Try all three yourself</h2>
+<p>This runs as it is with Node.js 24.8 or newer. Save it as <code>three.mjs</code> and start it with <code>node three.mjs</code>.</p>
+<figure class="sample"><figcaption>Agree on a key, then sign twice</figcaption><pre tabindex="0"><code>import * as c from &quot;node:crypto&quot;;
+const make = c.generateKeyPairSync;
+// 1. agree on a secret
+const kem = make(&quot;ml-kem-768&quot;);
+const { ciphertext, sharedKey } =
+  c.encapsulate(kem.publicKey);
+const again = c.decapsulate(
+  kem.privateKey, ciphertext);
+console.log(ciphertext.length,
+  again.equals(sharedKey));
+// 2. sign and check
+const note = Buffer.from(&quot;one coffee&quot;);
+for (const name of [&quot;ml-dsa-44&quot;,
+  &quot;slh-dsa-shake-128s&quot;]) {
+  const key = make(name);
+  const sig = c.sign(null, note,
+    key.privateKey);
+  console.log(sig.length, c.verify(
+    null, note, key.publicKey, sig));
+}</code></pre></figure>
+<p>It prints <code>1088 true</code>, <code>2420 true</code> and <code>7856 true</code>. Those are the sizes from the tables, and each check fits.</p>
+</section>
+
+<section id="where-you-already-meet-them" aria-labelledby="where-you-already-meet-them-h">
+<h2 id="where-you-already-meet-them-h">Where you already meet them</h2>
+<p><b><span class="nb">ML-KEM</span> is probably at work while you read this page.</b> Chrome uses it by default since version 131, Firefox since 132 and Safari since 26. They mix it with the old X25519, so that an attacker has to break both. OpenSSH uses it by default since version 10.0 of April 2025. Cloudflare wrote in April 2026 that over 65% of the traffic it gets from people has post-quantum encryption. On 23 December we asked seven well-known sites and our own, and <a href="/articles/cnsa-2-0/#try-it-who-takes-the-size-on-the-list">all eight took it</a>.</p>
+<p><b><span class="nb">ML-DSA</span> is just arriving.</b> It is in the first <a href="/articles/are-passkeys-quantum-safe/">post-quantum passkeys</a>, at 1Password and Appwrite for example, and in the qID sign-in. Google has announced it for Android 17, to check the system when the phone starts. Website certificates still use the old methods.</p>
+<p><b><span class="nb">SLH-DSA</span> works where you do not see it.</b> It fits where one signature has to last for long. Trezor says that the first start-up code of its Safe 7 wallet uses it together with an elliptic curve. Google Cloud offers it for signing. In qID it is the root key.</p>
+</section>
+
+<section id="what-if-one-of-them-breaks" aria-labelledby="what-if-one-of-them-breaks-h">
+<h2 id="what-if-one-of-them-breaks-h">What if one of them breaks?</h2>
+<p>Nobody can prove that a method holds forever. But one can know in advance what would fall with what. That is where the start of the name counts.</p>
+<figure class="moves"><svg role="img" aria-label="Three cases for ML-KEM, ML-DSA and SLH-DSA. A large quantum computer comes: all three hold. Somebody solves the noisy sums: ML-KEM and ML-DSA fall, SLH-DSA holds. Hash functions break: SLH-DSA falls, and the other two are hit as well." viewBox="0 0 400 268" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="65" y="16" text-anchor="middle">ML-KEM</text>
+    <text class="d-text" x="200" y="16" text-anchor="middle">ML-DSA</text>
+    <text class="d-text" x="335" y="16" text-anchor="middle">SLH-DSA</text>
+  </g>
+  <g class="m-in t2">
+    <text class="d-text" x="5" y="50">A large quantum computer comes</text>
+  </g>
+  <g class="m-in t3">
+    <rect class="d-box-good" x="5" y="61" width="120" height="40" rx="10" />
+    <text class="d-good" x="65" y="86" text-anchor="middle">holds</text>
+    <rect class="d-box-good" x="140" y="61" width="120" height="40" rx="10" />
+    <text class="d-good" x="200" y="86" text-anchor="middle">holds</text>
+    <rect class="d-box-good" x="275" y="61" width="120" height="40" rx="10" />
+    <text class="d-good" x="335" y="86" text-anchor="middle">holds</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="130">Somebody solves the noisy sums</text>
+  </g>
+  <g class="m-in t6">
+    <rect class="d-box-bad" x="5" y="141" width="120" height="40" rx="10" />
+    <text class="d-bad" x="65" y="166" text-anchor="middle">falls</text>
+    <rect class="d-box-bad" x="140" y="141" width="120" height="40" rx="10" />
+    <text class="d-bad" x="200" y="166" text-anchor="middle">falls</text>
+    <rect class="d-box-good" x="275" y="141" width="120" height="40" rx="10" />
+    <text class="d-good" x="335" y="166" text-anchor="middle">holds</text>
+  </g>
+  <g class="m-in t8">
+    <text class="d-text" x="5" y="210">Hash functions break</text>
+  </g>
+  <g class="m-in t9">
+    <rect class="d-box-bad" x="5" y="221" width="120" height="40" rx="10" />
+    <text class="d-bad" x="65" y="246" text-anchor="middle">hit as well</text>
+    <rect class="d-box-bad" x="140" y="221" width="120" height="40" rx="10" />
+    <text class="d-bad" x="200" y="246" text-anchor="middle">hit as well</text>
+    <rect class="d-box-bad" x="275" y="221" width="120" height="40" rx="10" />
+    <text class="d-bad" x="335" y="246" text-anchor="middle">falls</text>
+  </g>
+</svg><figcaption>The first row is what NIST expects, not a proof. In that row RSA and elliptic curves fall.</figcaption></figure>
+<ol>
+  <li><b>A large quantum computer comes.</b> RSA and elliptic curves fall. The three new ones were made for this day, and NIST says they are believed to be secure even then.</li>
+  <li><b>Somebody finds a fast way to solve the noisy sums.</b> Then <span class="nb">ML-KEM</span> and <span class="nb">ML-DSA</span> fall together, because both rest on them. <span class="nb">SLH-DSA</span> does not use them and stands.</li>
+  <li><b>Hash functions break.</b> Then <span class="nb">SLH-DSA</span> falls. The other two are hit as well, because they use hash functions inside. So do software updates, certificates and stored passwords.</li>
+</ol>
+<p>The second case was in the news. In November 2026 Anthropic published a new quantum attack on this kind of sums. The review group CIRG says that it falls far short of breaking <span class="nb">ML-KEM</span> or <span class="nb">ML-DSA</span>. NIST says that it remains confident in its standards. CIRG also advises to combine methods that rest on different math, and to be able to change quickly.</p>
+<p>This is why NIST made a third standard that is long and slow. It calls <span class="nb">SLH-DSA</span> a backup in case <span class="nb">ML-DSA</span> proves vulnerable. For <span class="nb">ML-KEM</span> the backup is not ready yet. NIST chose HQC for that in March 2025, which rests on a third kind of math, and plans the standard for 2027.</p>
+</section>
+
+<section id="which-one-do-you-need" aria-labelledby="which-one-do-you-need-h">
+<h2 id="which-one-do-you-need-h">Which one do you need?</h2>
+<ul>
+  <li><b>You use websites and apps.</b> Nothing to choose. Keep your browser and your phone up to date, and <span class="nb">ML-KEM</span> comes by itself.</li>
+  <li><b>You run a website.</b> Ask your host whether the connection offers X25519MLKEM768. Often it is one switch, or on already. It comes first, because somebody can record today and <a href="https://postquantum.wiki/harvest-now-decrypt-later" target="_blank" rel="noopener">open it later</a>.</li>
+  <li><b>You run a login.</b> You need a signature, so <span class="nb">ML-DSA</span>. <span class="nb">ML-KEM</span> alone does not help here: it keeps the line private, but it does not prove who is at the other end.</li>
+  <li><b>You build something that cannot be changed later,</b> such as a key that checks updates for twenty years. Look at <span class="nb">SLH-DSA</span>.</li>
+</ul>
+<p>If you sell to US national security systems, other rules apply. <span class="nb">SLH-DSA</span> is <a href="/articles/cnsa-2-0/">not on that list</a>.</p>
+</section>
+
+<section id="what-qid-uses-today-and-what-is-only-in-the-core" aria-labelledby="what-qid-uses-today-and-what-is-only-in-the-core-h">
+<h2 id="what-qid-uses-today-and-what-is-only-in-the-core-h">What qID uses today, and what is only in the core</h2>
+<figure class="sample"><figcaption>qID, 23 December 2026</figcaption><pre tabindex="0"><code>live today
+  sign-in     ML-DSA-44
+  root key    SLH-DSA-SHAKE-128s
+  encryption  none
+only in the core, in no live product
+  sign-in     SLH-DSA-SHA2-256f
+  root key    SLH-DSA-SHA2-256s
+  encryption  ML-KEM-1024 + X25519
+              + FrodoKEM-1344</code></pre></figure>
+<p>The root key vouches for the sign-in key. &quot;Only in the core&quot; means built and released, but not switched on anywhere.</p>
+<p>What that gives you:</p>
+<ol>
+  <li><b>The sign-in is not built on RSA or elliptic curves.</b> On <span class="nb">Q-Day</span>, sign-ins that are built on them can be forged. A qID sign-in is not one of those.</li>
+  <li><b>Two kinds of math, one behind the other.</b> The daily key rests on the noisy sums, the root key on hash functions. If a daily key leaks, the root signs a new one, and Anna keeps the same id at her shop. If the sums themselves are ever solved, the root still stands. The new daily key then has to rest on hash functions too, and that kind is built but not switched on yet.</li>
+  <li><b>The slow one has the rare job.</b> The root key signs rarely, for example when a new daily key is needed. It can be slow: on an old phone, a Galaxy Note9, it took 13.9 seconds in our test. For every single sign-in that would be too much.</li>
+</ol>
+<p class="remember">The daily key is ready for <span class="nb">Q-Day</span>. The root key is there in case the new math has to go one day as well.</p>
+<p>What qID does not do:</p>
+<ul>
+  <li>The live sign-in is <span class="nb">ML-DSA-44</span>, the smallest of the three sizes. If the noisy sums were solved, it could be forged until it has moved to a new key. A sign-in that rests on hash functions alone is built, but not switched on.</li>
+  <li>No live product uses the core's encryption. The connection to qid.dev uses <span class="nb">ML-KEM-768</span> mixed with X25519, but that comes from our host and not from qID.</li>
+  <li>It does not change the certificate of your website, the ordinary passkey that opens a qID, or its sync in the cloud.</li>
+  <li>The independent human audit has not happened yet. Start with a small group of customers.</li>
+</ul>
+<p>If your sign-in service already offers passkeys with <span class="nb">ML-DSA</span>, you have the new signature without us, and that is fine.</p>
+<p><a href="/for/">Who can use qID, and how to start</a></p>
+</section>
+
+</div>
+
+<div class="related">
+<h2>Read next</h2>
+<ul>
+  <li><a href="/articles/are-passkeys-quantum-safe/">Are passkeys quantum safe? Which ones are, and what is left</a></li>
+  <li><a href="/articles/cnsa-2-0/">CNSA 2.0 timeline: what changes on 1 January 2027, and for whom</a></li>
+  <li><a href="/articles/what-is-q-day/">What is <span class="nb">Q-Day</span>? What breaks, what does not, and when</a></li>
+  <li>For technicians, on postquantum.wiki: <a href="https://postquantum.wiki/ml-kem" target="_blank" rel="noopener"><span class="nb">ML-KEM</span></a>, <a href="https://postquantum.wiki/ml-dsa" target="_blank" rel="noopener"><span class="nb">ML-DSA</span></a>, <a href="https://postquantum.wiki/slh-dsa" target="_blank" rel="noopener"><span class="nb">SLH-DSA</span></a> and <a href="https://postquantum.wiki/pqc-algorithm-comparison" target="_blank" rel="noopener">all of them compared</a></li>
+</ul>
+</div>
+
+<div class="sources">
+<h2>Sources</h2>
+<p>Opened and read on 23 December 2026.</p>
+<ul>
+  <li>NIST FIPS 203, <span class="nb">ML-KEM</span>, August 2024. What it replaces (section 1.1), what changed from Kyber (appendix C), the puzzle (section 3.2), the numbers and sizes (tables 2 and 3): <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov (PDF)</a></li>
+  <li>NIST FIPS 204, <span class="nb">ML-DSA</span>, August 2024. The puzzle (section 3.2), the sizes (tables 1 and 2): <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov (PDF)</a></li>
+  <li>NIST FIPS 205, <span class="nb">SLH-DSA</span>, August 2024. What it rests on (section 1.1), the names and sizes (section 11, table 2): <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov (PDF)</a></li>
+  <li>NIST, on the three standards and their old names, 13 August 2024: <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" target="_blank" rel="noopener">nist.gov</a></li>
+  <li>NIST, on HQC as the backup for <span class="nb">ML-KEM</span>, 11 March 2025: <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" target="_blank" rel="noopener">nist.gov</a></li>
+  <li>CIRG, on new research about lattices, 30 November 2026: <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">cirg.org</a>, and NIST's answer, 3 December 2026: <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener">nist.gov</a></li>
+  <li>Cloudflare, which browsers use <span class="nb">ML-KEM</span>: <a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/" target="_blank" rel="noopener">developers.cloudflare.com</a></li>
+  <li>OpenSSH, on post-quantum keys: <a href="https://www.openssh.com/pq.html" target="_blank" rel="noopener">openssh.com</a></li>
+  <li>Cloudflare, on its plan and its traffic, 7 April 2026: <a href="https://blog.cloudflare.com/post-quantum-roadmap/" target="_blank" rel="noopener">blog.cloudflare.com</a></li>
+  <li>Google, on <span class="nb">ML-DSA</span> in Android 17, 25 March 2026: <a href="https://blog.google/security/security-for-the-quantum-era-implementing-post-quantum-cryptography-in-android/" target="_blank" rel="noopener">blog.google</a></li>
+  <li>Google Cloud, the methods its key service offers: <a href="https://docs.cloud.google.com/kms/docs/algorithms" target="_blank" rel="noopener">docs.cloud.google.com</a></li>
+  <li>Trezor, on the methods in the Safe 7: <a href="https://trezor.io/guides/trezor-devices/trezor-safe-7/going-quantum-our-choices-for-trezor-safe-7-s-quantum-readiness" target="_blank" rel="noopener">trezor.io</a></li>
+  <li>Node.js, from which version it knows the three methods: <a href="https://nodejs.org/api/crypto.html" target="_blank" rel="noopener">nodejs.org</a></li>
+  <li>What qID uses, and what is not done yet: <a href="/#standards">qid.dev</a> and <a href="/faq/">qid.dev/faq</a></li>
+</ul>
+</div>
+</article>
+
+<div class="cta">
+  <a class="btn btn-primary" href="https://bonuz.id/app" target="_blank" rel="noopener">Try qID on bonuz ID</a>
+  <a class="btn btn-ghost" href="/explainer/">Watch the film, 2 min</a>
+  <a class="btn btn-ghost" href="/articles/">All articles</a>
+  <a class="btn btn-ghost" href="/faq/">Questions and answers</a>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/articles/">Articles</a>
+      <a href="/articles/feed.xml">RSS</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#work-with-us">Work with us</a>
+      <a href="/contact/">Contact</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
+      <a href="/history/">Timeline</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/articles/article.js"></script>
+</body>
+</html>

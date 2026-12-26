@@ -1,0 +1,38 @@
+<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="75" y="16" text-anchor="middle">Browser</text>
+    <text class="d-text" x="325" y="16" text-anchor="middle">Shop</text>
+  </g>
+  <g class="m-in t1">
+    <rect class="d-box" x="5" y="28" width="140" height="58" rx="10" />
+    <text class="d-note" x="75" y="52.5" text-anchor="middle">Keeps secret:</text>
+    <text class="d-note" x="75" y="71.5" text-anchor="middle">3 and 5</text>
+  </g>
+  <g class="m-from-left t2">
+    <text class="d-note" x="200" y="47" text-anchor="middle">two sums</text>
+    <path class="d-line" d="M149 57H251M245 52l6 5-6 5" />
+  </g>
+  <g class="m-in t4">
+    <rect class="d-box" x="255" y="28" width="140" height="58" rx="10" />
+    <text class="d-note" x="325" y="52.5" text-anchor="middle">Adds them up,</text>
+    <text class="d-note" x="325" y="71.5" text-anchor="middle">hides a 1</text>
+  </g>
+  <g class="m-in t5">
+    <rect class="d-box" x="255" y="110" width="140" height="58" rx="10" />
+    <text class="d-note" x="325" y="134.5" text-anchor="middle">Sends</text>
+    <text class="d-note" x="325" y="153.5" text-anchor="middle">555 017 253</text>
+  </g>
+  <g class="m-in t6">
+    <text class="d-note" x="200" y="129" text-anchor="middle">answer</text>
+    <path class="d-line" d="M251 139H149M155 134l-6 5 6 5" />
+  </g>
+  <g class="m-in t8">
+    <rect class="d-box-good" x="5" y="110" width="140" height="58" rx="10" />
+    <text class="d-good" x="75" y="134.5" text-anchor="middle">Takes its part</text>
+    <text class="d-good" x="75" y="153.5" text-anchor="middle">out, finds the 1</text>
+  </g>
+  <g class="m-in t10">
+    <rect class="d-box-bad" x="5" y="192" width="390" height="50" rx="10" />
+    <text class="d-bad" x="200" y="222" text-anchor="middle">A listener sees both, but not 3 and 5</text>
+  </g>
+</svg>

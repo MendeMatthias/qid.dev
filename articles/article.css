@@ -175,3 +175,5 @@ footer { border-top: 1px solid var(--border); padding: 22px 24px; }
 }
 
 .nb { white-space: nowrap; }
+/* The smallest phones: three columns fit without scrolling. */
+@media (max-width: 340px) { th, td { min-width: 92px; } }
