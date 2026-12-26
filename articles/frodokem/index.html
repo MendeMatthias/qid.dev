@@ -1,0 +1,578 @@
+<!doctype html>
+<!-- Made by articles/build.mjs from the article.md files. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FrodoKEM explained: why encrypt with three locks | qID</title>
+<meta name="description" content="What FrodoKEM is, how it differs from ML-KEM, what NIST, ISO and BSI say about it, and why the core of qID uses it as a third lock. In plain words." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://qid.dev/articles/frodokem/" />
+<link rel="alternate" type="application/rss+xml" title="qID articles" href="/articles/feed.xml" />
+<meta property="og:title" content="FrodoKEM: why qID puts a third lock on encryption" />
+<meta property="og:description" content="What FrodoKEM is, how it differs from ML-KEM, what NIST, ISO and BSI say about it, and why the core of qID uses it as a third lock. In plain words." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://qid.dev/articles/frodokem/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/articles/frodokem/card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Why qID puts a third lock on encryption FrodoKEM in plain words, and what it costs. qid.dev/articles" />
+<meta property="article:published_time" content="2026-12-30" />
+<meta property="article:modified_time" content="2026-12-30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="FrodoKEM: why qID puts a third lock on encryption" />
+<meta name="twitter:description" content="What FrodoKEM is, how it differs from ML-KEM, what NIST, ISO and BSI say about it, and why the core of qID uses it as a third lock. In plain words." />
+<meta name="twitter:image" content="https://qid.dev/articles/frodokem/card.jpg" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://qid.dev/articles/frodokem/",
+      "headline": "FrodoKEM: why qID puts a third lock on encryption",
+      "description": "What FrodoKEM is, how it differs from ML-KEM, what NIST, ISO and BSI say about it, and why the core of qID uses it as a third lock. In plain words.",
+      "url": "https://qid.dev/articles/frodokem/",
+      "mainEntityOfPage": "https://qid.dev/articles/frodokem/",
+      "image": "https://qid.dev/articles/frodokem/card.jpg",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "wordCount": 1880,
+      "author": {
+        "@type": "Organization",
+        "name": "qID",
+        "url": "https://qid.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://qid.dev/#org",
+        "name": "bonuz technology DMCC",
+        "url": "https://qid.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://qid.dev/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": {
+        "@id": "https://qid.dev/#website"
+      },
+      "citation": [
+        "https://frodokem.org/",
+        "https://eprint.iacr.org/2016/659",
+        "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf",
+        "https://csrc.nist.gov/projects/post-quantum-cryptography",
+        "https://csrc.nist.gov/pubs/fips/203/final",
+        "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html",
+        "https://datatracker.ietf.org/doc/draft-longa-cfrg-frodokem/",
+        "https://cirg.org/statements/1/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "qID",
+          "item": "https://qid.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://qid.dev/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FrodoKEM: why qID puts a third lock on encryption",
+          "item": "https://qid.dev/articles/frodokem/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/articles/article.css" />
+<link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/articles/">Articles</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#security">Security</a>
+      <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">FrodoKEM</li></ol></nav>
+<p class="kicker"><time datetime="2026-12-30">30 December 2026</time> · 9 minute read</p>
+<h1>FrodoKEM: why qID puts a third lock on encryption</h1>
+<p class="summary">Good encryption today uses two locks, an old one and a new one. On <span class="nb">Q-Day</span> the old one opens, and then a single lock is left. FrodoKEM is the third one: a post-quantum method that does without the repeating pattern inside <span class="nb">ML-KEM</span>. The core of qID binds all three into one key. No live product uses that encryption yet.</p>
+<p class="answer"><b>What qID does about it.</b> The core of qID encrypts with <span class="nb">ML-KEM-1024</span>, X25519 and FrodoKEM-1344 together, and all three have to fall before a message opens. This is built and released, but it is in no live product, so it does not protect anybody's data today. <a href="#what-qid-does-here-and-what-it-does-not">What qID does, and what not</a></p>
+
+<details class="toc"><summary>In this article</summary>
+<ul>
+  <li><a href="#why-are-two-locks-not-enough">Why are two locks not enough?</a></li>
+  <li><a href="#what-is-frodokem">What is FrodoKEM?</a></li>
+  <li><a href="#how-do-three-locks-become-one-key">How do three locks become one key?</a></li>
+  <li><a href="#what-does-the-third-lock-cost">What does the third lock cost?</a></li>
+  <li><a href="#what-do-nist-iso-and-bsi-say">What do NIST, ISO and BSI say?</a></li>
+  <li><a href="#do-you-need-a-third-lock">Do you need a third lock?</a></li>
+  <li><a href="#what-qid-does-here-and-what-it-does-not">What qID does here, and what it does not</a></li>
+</ul>
+</details>
+
+<div class="prose">
+
+<section id="why-are-two-locks-not-enough" aria-labelledby="why-are-two-locks-not-enough-h">
+<h2 id="why-are-two-locks-not-enough-h">Why are two locks not enough?</h2>
+<p>Anna sends her sister a scan of her will. It should stay closed for forty years.</p>
+<p>The usual advice today is two locks at once. One is old and well tested, X25519. One is new and made for the time after <a href="/articles/what-is-q-day/"><span class="nb">Q-Day</span></a>, <span class="nb">ML-KEM</span>. Whoever wants to read the letter has to open both. That is good advice, and many browsers and websites already do it.</p>
+<p>But look at the forty years. On <span class="nb">Q-Day</span> a quantum computer opens the old lock. From that day on, Anna's letter hangs on <span class="nb">ML-KEM</span> alone. And a copy that somebody made today is still around then.</p>
+<figure class="moves"><svg role="img" aria-label="A table with three locks and three days. Today all three hold. On Q-Day X25519 is open, ML-KEM-1024 and FrodoKEM-1344 hold. If ML-KEM falls as well, only FrodoKEM-1344 holds. The message stays closed in all three cases." viewBox="0 0 400 268" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-note" x="5" y="72">X25519</text>
+    <text class="d-note" x="5" y="120">ML-KEM-1024</text>
+    <text class="d-note" x="5" y="168">FrodoKEM-1344</text>
+    <text class="d-text" x="5" y="236">The letter</text>
+  </g>
+  <g class="m-in t1">
+    <text class="d-note" x="170.5" y="33" text-anchor="middle">today</text>
+    <rect class="d-box-good" x="128" y="48" width="85" height="38" rx="10" />,<text class="d-good" x="170.5" y="72" text-anchor="middle">holds</text>
+    <rect class="d-box-good" x="128" y="96" width="85" height="38" rx="10" />,<text class="d-good" x="170.5" y="120" text-anchor="middle">holds</text>
+    <rect class="d-box-good" x="128" y="144" width="85" height="38" rx="10" />,<text class="d-good" x="170.5" y="168" text-anchor="middle">holds</text>
+  </g>,  <g class="m-rise t3">
+    <rect class="d-box-good" x="128" y="210" width="85" height="42" rx="10" />
+    <text class="d-good" x="170.5" y="236" text-anchor="middle">closed</text>
+  </g>
+  <g class="m-in t4">
+    <text class="d-note" x="261.5" y="33" text-anchor="middle">on Q-Day</text>
+    <rect class="d-box-bad" x="219" y="48" width="85" height="38" rx="10" />,<text class="d-bad" x="261.5" y="72" text-anchor="middle">open</text>
+    <rect class="d-box-good" x="219" y="96" width="85" height="38" rx="10" />,<text class="d-good" x="261.5" y="120" text-anchor="middle">holds</text>
+    <rect class="d-box-good" x="219" y="144" width="85" height="38" rx="10" />,<text class="d-good" x="261.5" y="168" text-anchor="middle">holds</text>
+  </g>,  <g class="m-rise t6">
+    <rect class="d-box-good" x="219" y="210" width="85" height="42" rx="10" />
+    <text class="d-good" x="261.5" y="236" text-anchor="middle">closed</text>
+  </g>
+  <g class="m-in t7">
+    <text class="d-note" x="395" y="15" text-anchor="end">and if ML-KEM</text>
+    <text class="d-note" x="395" y="33" text-anchor="end">falls as well</text>
+    <rect class="d-box-bad" x="310" y="48" width="85" height="38" rx="10" />,<text class="d-bad" x="352.5" y="72" text-anchor="middle">open</text>
+    <rect class="d-box-bad" x="310" y="96" width="85" height="38" rx="10" />,<text class="d-bad" x="352.5" y="120" text-anchor="middle">open</text>
+    <rect class="d-box-good" x="310" y="144" width="85" height="38" rx="10" />,<text class="d-good" x="352.5" y="168" text-anchor="middle">holds</text>
+  </g>,  <g class="m-rise t9">
+    <rect class="d-box-good" x="310" y="210" width="85" height="42" rx="10" />
+    <text class="d-good" x="352.5" y="236" text-anchor="middle">closed</text>
+  </g>
+</svg><figcaption>The third lock is there for the last column. With two locks, the letter would be open.</figcaption></figure>
+<p>The last column has not happened. <span class="nb">ML-KEM</span> is not broken, and nobody knows whether it ever will be. But forty years is a long time to hang on one lock.</p>
+<p class="remember">On <span class="nb">Q-Day</span>, two locks become one. With a third lock, two are still left.</p>
+</section>
+
+<section id="what-is-frodokem" aria-labelledby="what-is-frodokem-h">
+<h2 id="what-is-frodokem-h">What is FrodoKEM?</h2>
+<p>FrodoKEM is a way for two sides to agree on a secret key, made so that a quantum computer does not help an attacker. It does the same job as <span class="nb">ML-KEM</span> and rests on the same puzzle: sums with small errors in them. <a href="/articles/ml-kem-ml-dsa-slh-dsa/#how-ml-kem-works-agree-on-a-secret-while-everybody-listens">How that puzzle works, with numbers for paper</a>.</p>
+<p>The difference is in the grid of numbers behind the sums. In <span class="nb">ML-KEM</span> the grid is put together from blocks with a pattern: one row is enough, and the rest of the block follows from it. In FrodoKEM there is no pattern at all.</p>
+<figure class="moves"><svg role="img" aria-label="Two grids of six by six numbers. On the left, every row is the row above, moved by one place, so six numbers make all 36. On the right there is no pattern, and all 36 numbers stand for themselves." viewBox="0 0 400 238" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="20">ML-KEM</text>
+    <text class="d-text" x="224" y="20">FrodoKEM</text>
+  </g>
+  <g class="m-down t2">
+    <rect class="d-box-good" x="5" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="18" y="52" text-anchor="middle">4</text>
+    <rect class="d-box-good" x="34" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="47" y="52" text-anchor="middle">8</text>
+    <rect class="d-box-good" x="63" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="76" y="52" text-anchor="middle">2</text>
+    <rect class="d-box-good" x="92" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="105" y="52" text-anchor="middle">7</text>
+    <rect class="d-box-good" x="121" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="134" y="52" text-anchor="middle">1</text>
+    <rect class="d-box-good" x="150" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="163" y="52" text-anchor="middle">5</text>
+  </g>
+  <g class="m-down t3">
+    <rect class="d-box" x="5" y="63" width="26" height="26" rx="5" />
+    <text class="d-note" x="18" y="81" text-anchor="middle">5</text>
+    <rect class="d-box" x="34" y="63" width="26" height="26" rx="5" />
+    <text class="d-note" x="47" y="81" text-anchor="middle">4</text>
+    <rect class="d-box" x="63" y="63" width="26" height="26" rx="5" />
+    <text class="d-note" x="76" y="81" text-anchor="middle">8</text>
+    <rect class="d-box" x="92" y="63" width="26" height="26" rx="5" />
+    <text class="d-note" x="105" y="81" text-anchor="middle">2</text>
+    <rect class="d-box" x="121" y="63" width="26" height="26" rx="5" />
+    <text class="d-note" x="134" y="81" text-anchor="middle">7</text>
+    <rect class="d-box" x="150" y="63" width="26" height="26" rx="5" />
+    <text class="d-note" x="163" y="81" text-anchor="middle">1</text>
+  </g>
+  <g class="m-down t4">
+    <rect class="d-box" x="5" y="92" width="26" height="26" rx="5" />
+    <text class="d-note" x="18" y="110" text-anchor="middle">1</text>
+    <rect class="d-box" x="34" y="92" width="26" height="26" rx="5" />
+    <text class="d-note" x="47" y="110" text-anchor="middle">5</text>
+    <rect class="d-box" x="63" y="92" width="26" height="26" rx="5" />
+    <text class="d-note" x="76" y="110" text-anchor="middle">4</text>
+    <rect class="d-box" x="92" y="92" width="26" height="26" rx="5" />
+    <text class="d-note" x="105" y="110" text-anchor="middle">8</text>
+    <rect class="d-box" x="121" y="92" width="26" height="26" rx="5" />
+    <text class="d-note" x="134" y="110" text-anchor="middle">2</text>
+    <rect class="d-box" x="150" y="92" width="26" height="26" rx="5" />
+    <text class="d-note" x="163" y="110" text-anchor="middle">7</text>
+  </g>
+  <g class="m-down t5">
+    <rect class="d-box" x="5" y="121" width="26" height="26" rx="5" />
+    <text class="d-note" x="18" y="139" text-anchor="middle">7</text>
+    <rect class="d-box" x="34" y="121" width="26" height="26" rx="5" />
+    <text class="d-note" x="47" y="139" text-anchor="middle">1</text>
+    <rect class="d-box" x="63" y="121" width="26" height="26" rx="5" />
+    <text class="d-note" x="76" y="139" text-anchor="middle">5</text>
+    <rect class="d-box" x="92" y="121" width="26" height="26" rx="5" />
+    <text class="d-note" x="105" y="139" text-anchor="middle">4</text>
+    <rect class="d-box" x="121" y="121" width="26" height="26" rx="5" />
+    <text class="d-note" x="134" y="139" text-anchor="middle">8</text>
+    <rect class="d-box" x="150" y="121" width="26" height="26" rx="5" />
+    <text class="d-note" x="163" y="139" text-anchor="middle">2</text>
+  </g>
+  <g class="m-down t6">
+    <rect class="d-box" x="5" y="150" width="26" height="26" rx="5" />
+    <text class="d-note" x="18" y="168" text-anchor="middle">2</text>
+    <rect class="d-box" x="34" y="150" width="26" height="26" rx="5" />
+    <text class="d-note" x="47" y="168" text-anchor="middle">7</text>
+    <rect class="d-box" x="63" y="150" width="26" height="26" rx="5" />
+    <text class="d-note" x="76" y="168" text-anchor="middle">1</text>
+    <rect class="d-box" x="92" y="150" width="26" height="26" rx="5" />
+    <text class="d-note" x="105" y="168" text-anchor="middle">5</text>
+    <rect class="d-box" x="121" y="150" width="26" height="26" rx="5" />
+    <text class="d-note" x="134" y="168" text-anchor="middle">4</text>
+    <rect class="d-box" x="150" y="150" width="26" height="26" rx="5" />
+    <text class="d-note" x="163" y="168" text-anchor="middle">8</text>
+  </g>
+  <g class="m-down t7">
+    <rect class="d-box" x="5" y="179" width="26" height="26" rx="5" />
+    <text class="d-note" x="18" y="197" text-anchor="middle">8</text>
+    <rect class="d-box" x="34" y="179" width="26" height="26" rx="5" />
+    <text class="d-note" x="47" y="197" text-anchor="middle">2</text>
+    <rect class="d-box" x="63" y="179" width="26" height="26" rx="5" />
+    <text class="d-note" x="76" y="197" text-anchor="middle">7</text>
+    <rect class="d-box" x="92" y="179" width="26" height="26" rx="5" />
+    <text class="d-note" x="105" y="197" text-anchor="middle">1</text>
+    <rect class="d-box" x="121" y="179" width="26" height="26" rx="5" />
+    <text class="d-note" x="134" y="197" text-anchor="middle">5</text>
+    <rect class="d-box" x="150" y="179" width="26" height="26" rx="5" />
+    <text class="d-note" x="163" y="197" text-anchor="middle">4</text>
+  </g>
+  <g class="m-in t2">
+    <rect class="d-box-good" x="224" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="237" y="52" text-anchor="middle">4</text>
+    <rect class="d-box-good" x="253" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="266" y="52" text-anchor="middle">8</text>
+    <rect class="d-box-good" x="282" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="295" y="52" text-anchor="middle">2</text>
+    <rect class="d-box-good" x="311" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="324" y="52" text-anchor="middle">7</text>
+    <rect class="d-box-good" x="340" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="353" y="52" text-anchor="middle">1</text>
+    <rect class="d-box-good" x="369" y="34" width="26" height="26" rx="5" />
+    <text class="d-good" x="382" y="52" text-anchor="middle">5</text>
+  </g>
+  <g class="m-in t3">
+    <rect class="d-box-good" x="224" y="63" width="26" height="26" rx="5" />
+    <text class="d-good" x="237" y="81" text-anchor="middle">3</text>
+    <rect class="d-box-good" x="253" y="63" width="26" height="26" rx="5" />
+    <text class="d-good" x="266" y="81" text-anchor="middle">6</text>
+    <rect class="d-box-good" x="282" y="63" width="26" height="26" rx="5" />
+    <text class="d-good" x="295" y="81" text-anchor="middle">9</text>
+    <rect class="d-box-good" x="311" y="63" width="26" height="26" rx="5" />
+    <text class="d-good" x="324" y="81" text-anchor="middle">1</text>
+    <rect class="d-box-good" x="340" y="63" width="26" height="26" rx="5" />
+    <text class="d-good" x="353" y="81" text-anchor="middle">4</text>
+    <rect class="d-box-good" x="369" y="63" width="26" height="26" rx="5" />
+    <text class="d-good" x="382" y="81" text-anchor="middle">8</text>
+  </g>
+  <g class="m-in t4">
+    <rect class="d-box-good" x="224" y="92" width="26" height="26" rx="5" />
+    <text class="d-good" x="237" y="110" text-anchor="middle">7</text>
+    <rect class="d-box-good" x="253" y="92" width="26" height="26" rx="5" />
+    <text class="d-good" x="266" y="110" text-anchor="middle">2</text>
+    <rect class="d-box-good" x="282" y="92" width="26" height="26" rx="5" />
+    <text class="d-good" x="295" y="110" text-anchor="middle">5</text>
+    <rect class="d-box-good" x="311" y="92" width="26" height="26" rx="5" />
+    <text class="d-good" x="324" y="110" text-anchor="middle">8</text>
+    <rect class="d-box-good" x="340" y="92" width="26" height="26" rx="5" />
+    <text class="d-good" x="353" y="110" text-anchor="middle">3</text>
+    <rect class="d-box-good" x="369" y="92" width="26" height="26" rx="5" />
+    <text class="d-good" x="382" y="110" text-anchor="middle">6</text>
+  </g>
+  <g class="m-in t5">
+    <rect class="d-box-good" x="224" y="121" width="26" height="26" rx="5" />
+    <text class="d-good" x="237" y="139" text-anchor="middle">9</text>
+    <rect class="d-box-good" x="253" y="121" width="26" height="26" rx="5" />
+    <text class="d-good" x="266" y="139" text-anchor="middle">1</text>
+    <rect class="d-box-good" x="282" y="121" width="26" height="26" rx="5" />
+    <text class="d-good" x="295" y="139" text-anchor="middle">7</text>
+    <rect class="d-box-good" x="311" y="121" width="26" height="26" rx="5" />
+    <text class="d-good" x="324" y="139" text-anchor="middle">4</text>
+    <rect class="d-box-good" x="340" y="121" width="26" height="26" rx="5" />
+    <text class="d-good" x="353" y="139" text-anchor="middle">6</text>
+    <rect class="d-box-good" x="369" y="121" width="26" height="26" rx="5" />
+    <text class="d-good" x="382" y="139" text-anchor="middle">2</text>
+  </g>
+  <g class="m-in t6">
+    <rect class="d-box-good" x="224" y="150" width="26" height="26" rx="5" />
+    <text class="d-good" x="237" y="168" text-anchor="middle">2</text>
+    <rect class="d-box-good" x="253" y="150" width="26" height="26" rx="5" />
+    <text class="d-good" x="266" y="168" text-anchor="middle">5</text>
+    <rect class="d-box-good" x="282" y="150" width="26" height="26" rx="5" />
+    <text class="d-good" x="295" y="168" text-anchor="middle">8</text>
+    <rect class="d-box-good" x="311" y="150" width="26" height="26" rx="5" />
+    <text class="d-good" x="324" y="168" text-anchor="middle">3</text>
+    <rect class="d-box-good" x="340" y="150" width="26" height="26" rx="5" />
+    <text class="d-good" x="353" y="168" text-anchor="middle">9</text>
+    <rect class="d-box-good" x="369" y="150" width="26" height="26" rx="5" />
+    <text class="d-good" x="382" y="168" text-anchor="middle">7</text>
+  </g>
+  <g class="m-in t7">
+    <rect class="d-box-good" x="224" y="179" width="26" height="26" rx="5" />
+    <text class="d-good" x="237" y="197" text-anchor="middle">6</text>
+    <rect class="d-box-good" x="253" y="179" width="26" height="26" rx="5" />
+    <text class="d-good" x="266" y="197" text-anchor="middle">3</text>
+    <rect class="d-box-good" x="282" y="179" width="26" height="26" rx="5" />
+    <text class="d-good" x="295" y="197" text-anchor="middle">1</text>
+    <rect class="d-box-good" x="311" y="179" width="26" height="26" rx="5" />
+    <text class="d-good" x="324" y="197" text-anchor="middle">9</text>
+    <rect class="d-box-good" x="340" y="179" width="26" height="26" rx="5" />
+    <text class="d-good" x="353" y="197" text-anchor="middle">5</text>
+    <rect class="d-box-good" x="369" y="179" width="26" height="26" rx="5" />
+    <text class="d-good" x="382" y="197" text-anchor="middle">4</text>
+  </g>
+  <g class="m-in t9">
+    <text class="d-note" x="5" y="228">6 numbers make 36</text>
+    <text class="d-note" x="224" y="228">36 numbers make 36</text>
+  </g>
+</svg><figcaption>The idea in small. The left grid saves space. The right one gives an attacker no pattern to use.</figcaption></figure>
+<p>Think of wallpaper. If it repeats, one strip tells you the whole wall. That is practical for whoever puts it up. It is also the first thing somebody would look at who wants to find a weak spot.</p>
+<ul>
+  <li><b><span class="nb">ML-KEM-1024</span>:</b> <span class="nb">4 096</span> numbers make a grid of more than one million.</li>
+  <li><b>FrodoKEM-1344:</b> the grid has <span class="nb">1 344</span> rows and <span class="nb">1 344</span> columns, and no number in it follows from another. That is <span class="nb">1 806 336</span>.</li>
+</ul>
+<p>Neither of them sends the grid. Both sides grow it from a short seed.</p>
+<p>The name is a joke by its makers. The pattern comes from something that mathematicians call a ring, and the paper from 2016 has the title &quot;Take off the ring!&quot;.</p>
+<h3>Has the pattern ever been a problem?</h3>
+<p>Not for <span class="nb">ML-KEM</span> as it is used today. But in November 2026 researchers showed a new quantum attack that starts exactly there. A group of cryptographers looked at it and wrote that it falls far short of breaking the current standards. Against grids without a pattern, the researchers themselves found nothing better than before. The advice of the group: go on with the change, take the largest size that fits, and combine methods that rest on different math.</p>
+</section>
+
+<section id="how-do-three-locks-become-one-key" aria-labelledby="how-do-three-locks-become-one-key-h">
+<h2 id="how-do-three-locks-become-one-key-h">How do three locks become one key?</h2>
+<p>Not by locking three times in a row, and not by cutting the key into three parts. If the key were cut into parts, each lock that opens would give away a piece of it.</p>
+<p>Instead, each lock produces a secret of 32 bytes. All three go into a hash function together, and out comes one key. Whoever is missing a single one of the three gets a completely different key, and not one that is a third wrong.</p>
+<figure class="moves"><svg role="img" aria-label="Three boxes on top: X25519 gives secret 1, ML-KEM-1024 gives secret 2, FrodoKEM-1344 gives secret 3. All three go down into one box, SHA3-256, which mixes them. Out of it comes one key. With that key AES-256-GCM closes the letter." viewBox="0 0 400 262" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-down t1">
+    <rect class="d-box" x="5" y="5" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="27.5" text-anchor="middle">X25519</text>
+    <text class="d-note" x="65" y="46.5" text-anchor="middle">secret 1</text>
+    <path class="d-line" d="M65 63V87M60 81l5 6 5-6" />
+  </g>
+  <g class="m-down t2">
+    <rect class="d-box" x="140" y="5" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="27.5" text-anchor="middle">ML-KEM-1024</text>
+    <text class="d-note" x="200" y="46.5" text-anchor="middle">secret 2</text>
+    <path class="d-line" d="M200 63V87M195 81l5 6 5-6" />
+  </g>
+  <g class="m-down t3">
+    <rect class="d-box" x="275" y="5" width="120" height="54" rx="10" />
+    <text class="d-note" x="335" y="27.5" text-anchor="middle">FrodoKEM-1344</text>
+    <text class="d-note" x="335" y="46.5" text-anchor="middle">secret 3</text>
+    <path class="d-line" d="M335 63V87M330 81l5 6 5-6" />
+  </g>
+  <g class="m-in t5">
+    <rect class="d-box-good" x="5" y="92" width="390" height="40" rx="10" />
+    <text class="d-good" x="200" y="117" text-anchor="middle">all three into SHA3-256</text>
+  </g>
+  <g class="m-down t6">
+    <path class="d-line" d="M200 136V152M195 146l5 6 5-6" />
+    <rect class="d-box-good" x="140" y="157" width="120" height="34" rx="10" />
+    <text class="d-good" x="200" y="179" text-anchor="middle">one key</text>
+  </g>
+  <g class="m-down t8">
+    <path class="d-line" d="M200 195V211M195 205l5 6 5-6" />
+    <rect class="d-box" x="5" y="216" width="390" height="40" rx="10" />
+    <text class="d-note" x="200" y="241" text-anchor="middle">closes the letter, with AES-256-GCM</text>
+  </g>
+</svg><figcaption>How the core of qID does it. If one of the three secrets is missing, there is no key.</figcaption></figure>
+<p>Three rules belong to it:</p>
+<ol>
+  <li><b>No lock is left out.</b> If the receiver lists three, the sender uses three. If the sender does not know one of them, it does not send at all. Otherwise somebody could talk it into the weaker way.</li>
+  <li><b>Everything is mixed in.</b> The hash also takes in who the letter is for, the public keys and the three locked secrets. If anybody swaps one of them on the way, the key no longer fits.</li>
+  <li><b>Never without a new lock.</b> The core refuses to encrypt with X25519 alone.</li>
+</ol>
+<h3>Try it: two of three are worth nothing</h3>
+<p>This runs as it is with Node.js. It makes three secrets and one key. Then somebody who knows only some of them tries to open it and has to guess the rest.</p>
+<figure class="sample"><figcaption>Three secrets, one key</figcaption><pre tabindex="0"><code>import * as c from &quot;node:crypto&quot;;
+const rnd = () =&gt; c.randomBytes(32);
+const mix = (secrets) =&gt; c
+  .createHash(&quot;sha3-256&quot;)
+  .update(Buffer.concat(secrets))
+  .digest(&quot;hex&quot;).slice(0, 16);
+const real = [rnd(), rnd(), rnd()];
+const knows = (...list) =&gt; mix(
+  real.map((secret, i) =&gt;
+    list.includes(i + 1)
+      ? secret : rnd()));
+console.log(mix(real));
+console.log(knows(1, 2, 3));
+console.log(knows(1, 2));
+console.log(knows(3));</code></pre></figure>
+<p>The first two lines are the same. The other two have nothing in common with them, and they are different on every run. In the core the hash takes in more than this, as rule 2 says.</p>
+<h3>Is that hybrid encryption?</h3>
+<p>Yes, in the sense in which people use the word around <span class="nb">Q-Day</span>: an old and a new method together. BSI, the German office for security in information technology, warns that the word has a second, older meaning: a slow method locks the key, and a fast one locks the text. The core does that as well. Nearly everybody does.</p>
+</section>
+
+<section id="what-does-the-third-lock-cost" aria-labelledby="what-does-the-third-lock-cost-h">
+<h2 id="what-does-the-third-lock-cost-h">What does the third lock cost?</h2>
+<p>Space, and very little time.</p>
+<figure class="moves"><svg role="img" aria-label="Bars in bytes, drawn to scale. What travels with each message: X25519 32, ML-KEM-1024 1 568, FrodoKEM-1344 21 696." viewBox="0 0 400 172" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="20">X25519</text>
+    <text class="d-note" x="395" y="20" text-anchor="end">32</text>
+  </g>,  <rect class="d-bar-old m-grow t2" x="5" y="29" width="1" height="20" />
+  <g class="m-in t3">
+    <text class="d-text" x="5" y="76">ML-KEM-1024</text>
+    <text class="d-note" x="395" y="76" text-anchor="end">1 568</text>
+  </g>,  <rect class="d-bar m-grow t4" x="5" y="85" width="28.2" height="20" />
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="132">FrodoKEM-1344</text>
+    <text class="d-note" x="395" y="132" text-anchor="end">21 696</text>
+  </g>,  <rect class="d-bar m-grow t6" x="5" y="141" width="390" height="20" />
+</svg><figcaption>In bytes, drawn to scale. Nearly all of the extra weight is FrodoKEM.</figcaption></figure>
+<p>With all three locks, every message gets about 23.5 KB longer. For Anna's scan that does not matter, because the scan itself is larger. For a chat message with three words it is a lot.</p>
+<p>The reason is the missing pattern. The public key of FrodoKEM-1344 carries <span class="nb">10 752</span> numbers, the one of <span class="nb">ML-KEM-1024</span> only <span class="nb">1 024</span>.</p>
+<p>We measured the time on 3 December 2026. On a Galaxy Note9 from 2018, closing and opening a message took 0.77 seconds in all. On an iPhone 17 Pro Max, a single step of FrodoKEM took 40 milliseconds.</p>
+</section>
+
+<section id="what-do-nist-iso-and-bsi-say" aria-labelledby="what-do-nist-iso-and-bsi-say-h">
+<h2 id="what-do-nist-iso-and-bsi-say-h">What do NIST, ISO and BSI say?</h2>
+<p>We opened these on 24 December 2026.</p>
+<ul>
+  <li><b>NIST: no standard.</b> FrodoKEM was in the competition until July 2022. NIST took it out because it is larger and slower, and not because of a weakness. The report even says that it could stay secure if grids with a pattern were ever broken. As a backup for <span class="nb">ML-KEM</span>, NIST picked HQC in March 2025, which rests on another kind of math. The finished standard for it was not out yet.</li>
+  <li><b>BSI: recommended.</b> Its guideline from January 2026 names the two larger sizes, 976 and 1344, as suitable for protecting confidential data for a long time. It calls FrodoKEM the more cautious choice compared with <span class="nb">ML-KEM</span>, which it recommends as well. Both should be used together with a classic method.</li>
+  <li><b>ISO: a standard since 2026.</b> It is in the second amendment to ISO/IEC 18033-2. We have this from the FrodoKEM team, because the page of ISO did not open for us.</li>
+  <li><b>IETF: a draft.</b> Version 04 is dated 5 December 2026. It is a proposal by its authors and has no formal standing there yet.</li>
+</ul>
+<p>The draft adds a sentence that we like. Methods of this kind are still young, so FrodoKEM should be combined with a classic one. That is what the three locks do.</p>
+</section>
+
+<section id="do-you-need-a-third-lock" aria-labelledby="do-you-need-a-third-lock-h">
+<h2 id="do-you-need-a-third-lock-h">Do you need a third lock?</h2>
+<ul>
+  <li><b>You read, shop and write on the web.</b> No. Keep your browser and phone up to date. That is how the two locks come to you.</li>
+  <li><b>You run a website.</b> No. Switch on X25519MLKEM768 at your host. With FrodoKEM-1344 on top, more than 43 KB would travel for the keys of every new connection.</li>
+  <li><b>You keep things that must stay closed for decades,</b> such as health records, contracts or research. Then it is worth asking for. Here a few kilobytes do not count.</li>
+  <li><b>You sell to US national security systems.</b> There the list says <span class="nb">ML-KEM-1024</span>. <a href="/articles/cnsa-2-0/">FrodoKEM is not on it</a>.</li>
+</ul>
+<p>Three questions for whoever sells you encryption: Which methods, by name? Do all of them have to fall before a message opens? And can one be replaced without starting over?</p>
+</section>
+
+<section id="what-qid-does-here-and-what-it-does-not" aria-labelledby="what-qid-does-here-and-what-it-does-not-h">
+<h2 id="what-qid-does-here-and-what-it-does-not-h">What qID does here, and what it does not</h2>
+<ul>
+  <li><b>It does not protect your data today.</b> The encryption with three locks is in core 0.8.0, released on 20 December 2026. No live product uses it, not even our own sign-in.</li>
+  <li><b>A sign-in does not need it.</b> Signing in is about proving who you are, and that takes a signature. The live one is <span class="nb">ML-DSA-44</span>. The big key of FrodoKEM never travels with a sign-in.</li>
+  <li><b>Two of the three locks are related.</b> <span class="nb">ML-KEM</span> and FrodoKEM both rest on sums with small errors. If somebody solved that puzzle itself, both would open. A place for HQC, from another family, is reserved in the core until the standard is finished.</li>
+  <li><b>One recovery phrase stands behind all three.</b> Whoever has your 24 words opens every lock. No math helps against that.</li>
+  <li><b>The FrodoKEM code is our own.</b> It agrees with all 200 official test values, and with the original C code in <span class="nb">4 020</span> random cases. In a browser nobody can promise that a program always takes the same time, and time can give something away. This is one more reason why FrodoKEM never replaces <span class="nb">ML-KEM</span> here, but stands next to it.</li>
+  <li><b>The independent human audit has not happened yet.</b> Our FrodoKEM is the first thing on its list.</li>
+  <li><b>What was copied stays copied.</b> A letter that went out with one lock does not get two more later. <a href="/articles/harvest-now-decrypt-later/">Harvest now, decrypt later</a>.</li>
+</ul>
+<p class="remember">We do not say that three locks hold forever. We say that a single mistake should not be enough.</p>
+</section>
+
+</div>
+
+<div class="related">
+<h2>Read next</h2>
+<ul>
+  <li><a href="/articles/ml-kem-ml-dsa-slh-dsa/"><span class="nb">ML-KEM</span>, <span class="nb">ML-DSA</span> and <span class="nb">SLH-DSA</span> in plain words</a></li>
+  <li><a href="/articles/harvest-now-decrypt-later/">Harvest now, decrypt later: can a recording of your data be opened one day?</a></li>
+  <li><a href="/articles/crypto-agility/">We switched off our own signature scheme</a></li>
+  <li>For technicians, on postquantum.wiki: <a href="https://postquantum.wiki/frodokem" target="_blank" rel="noopener">FrodoKEM</a> with all sizes, and <a href="https://postquantum.wiki/kem-combiner" target="_blank" rel="noopener">KEM combiners</a></li>
+</ul>
+</div>
+
+<div class="sources">
+<h2>Sources</h2>
+<p>Opened and read on 24 December 2026.</p>
+<ul>
+  <li>The encryption, the tests and the times, in our paper (sections 5.5 and 6): <a href="/qid-paper.pdf" target="_blank" rel="noopener">the qID paper (PDF)</a></li>
+  <li>FrodoKEM, page of the team, with the ISO standard: <a href="https://frodokem.org/" target="_blank" rel="noopener">frodokem.org</a></li>
+  <li>Bos and others, the paper from 2016: <a href="https://eprint.iacr.org/2016/659" target="_blank" rel="noopener">eprint.iacr.org/2016/659</a></li>
+  <li>NIST IR 8413, on why FrodoKEM was not chosen, sections 2.3 and 4.3.1: <a href="https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov (PDF)</a></li>
+  <li>NIST, on HQC: <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">csrc.nist.gov</a></li>
+  <li>NIST, FIPS 203, on <span class="nb">ML-KEM</span>: <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">csrc.nist.gov</a></li>
+  <li>BSI TR-02102-1, version 2026-01, sections 2.1 and 2.4: <a href="https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html" target="_blank" rel="noopener">bsi.bund.de</a></li>
+  <li>FrodoKEM as an internet draft, version 04: <a href="https://datatracker.ietf.org/doc/draft-longa-cfrg-frodokem/" target="_blank" rel="noopener">datatracker.ietf.org</a></li>
+  <li>CIRG, first statement on the new lattice research, 30 November 2026: <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">cirg.org</a></li>
+</ul>
+</div>
+</article>
+
+<div class="cta">
+  <a class="btn btn-primary" href="https://bonuz.id/app" target="_blank" rel="noopener">Try qID on bonuz ID</a>
+  <a class="btn btn-ghost" href="/explainer/">Watch the film, 2 min</a>
+  <a class="btn btn-ghost" href="/articles/">All articles</a>
+  <a class="btn btn-ghost" href="/faq/">Questions and answers</a>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/articles/">Articles</a>
+      <a href="/articles/feed.xml">RSS</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#work-with-us">Work with us</a>
+      <a href="/contact/">Contact</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
+      <a href="/history/">Timeline</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/articles/article.js"></script>
+</body>
+</html>

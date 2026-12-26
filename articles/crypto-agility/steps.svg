@@ -1,0 +1,48 @@
+<svg viewBox="0 0 400 316" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-note" x="5" y="16">Step</text>
+    <text class="d-note" x="395" y="16" text-anchor="end">Who judged it</text>
+  </g>
+  <g class="m-from-left t2">
+    <rect class="d-box-good" x="5" y="26" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 44l4 5 8-10" />
+    <text class="d-text" x="42" y="49">Sign in</text>
+    <text class="d-note" x="383" y="49" text-anchor="end">the website</text>
+  </g>
+  <g class="m-from-left t3">
+    <rect class="d-box-good" x="5" y="67" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 85l4 5 8-10" />
+    <text class="d-text" x="42" y="90">Change the sign-in key</text>
+    <text class="d-note" x="383" y="90" text-anchor="end">the website</text>
+  </g>
+  <g class="m-from-left t4">
+    <rect class="d-box-good" x="5" y="108" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 126l4 5 8-10" />
+    <text class="d-text" x="42" y="131">Move an older identity</text>
+    <text class="d-note" x="383" y="131" text-anchor="end">the website</text>
+  </g>
+  <g class="m-from-left t5">
+    <rect class="d-box-good" x="5" y="149" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 167l4 5 8-10" />
+    <text class="d-text" x="42" y="172">Pay from a vault</text>
+    <text class="d-note" x="383" y="172" text-anchor="end">the node</text>
+  </g>
+  <g class="m-from-left t6">
+    <rect class="d-box-good" x="5" y="190" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 208l4 5 8-10" />
+    <text class="d-text" x="42" y="213">Pay from two addresses</text>
+    <text class="d-note" x="383" y="213" text-anchor="end">the node</text>
+  </g>
+  <g class="m-from-left t7">
+    <rect class="d-box-good" x="5" y="231" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 249l4 5 8-10" />
+    <text class="d-text" x="42" y="254">Finish a swap, cancel another</text>
+    <text class="d-note" x="383" y="254" text-anchor="end">the node</text>
+  </g>
+  <g class="m-from-left t8">
+    <rect class="d-box-good" x="5" y="272" width="390" height="35" rx="10" />
+    <path class="d-tick" d="M18 290l4 5 8-10" />
+    <text class="d-text" x="42" y="295">Save a stuck payment</text>
+    <text class="d-note" x="383" y="295" text-anchor="end">the node</text>
+  </g>
+</svg>
