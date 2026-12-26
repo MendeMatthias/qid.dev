@@ -1,0 +1,34 @@
+<svg viewBox="0 0 400 262" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-down t1">
+    <rect class="d-box" x="5" y="5" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="27.5" text-anchor="middle">X25519</text>
+    <text class="d-note" x="65" y="46.5" text-anchor="middle">secret 1</text>
+    <path class="d-line" d="M65 63V87M60 81l5 6 5-6" />
+  </g>
+  <g class="m-down t2">
+    <rect class="d-box" x="140" y="5" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="27.5" text-anchor="middle">ML-KEM-1024</text>
+    <text class="d-note" x="200" y="46.5" text-anchor="middle">secret 2</text>
+    <path class="d-line" d="M200 63V87M195 81l5 6 5-6" />
+  </g>
+  <g class="m-down t3">
+    <rect class="d-box" x="275" y="5" width="120" height="54" rx="10" />
+    <text class="d-note" x="335" y="27.5" text-anchor="middle">FrodoKEM-1344</text>
+    <text class="d-note" x="335" y="46.5" text-anchor="middle">secret 3</text>
+    <path class="d-line" d="M335 63V87M330 81l5 6 5-6" />
+  </g>
+  <g class="m-in t5">
+    <rect class="d-box-good" x="5" y="92" width="390" height="40" rx="10" />
+    <text class="d-good" x="200" y="117" text-anchor="middle">all three into SHA3-256</text>
+  </g>
+  <g class="m-down t6">
+    <path class="d-line" d="M200 136V152M195 146l5 6 5-6" />
+    <rect class="d-box-good" x="140" y="157" width="120" height="34" rx="10" />
+    <text class="d-good" x="200" y="179" text-anchor="middle">one key</text>
+  </g>
+  <g class="m-down t8">
+    <path class="d-line" d="M200 195V211M195 205l5 6 5-6" />
+    <rect class="d-box" x="5" y="216" width="390" height="40" rx="10" />
+    <text class="d-note" x="200" y="241" text-anchor="middle">closes the letter, with AES-256-GCM</text>
+  </g>
+</svg>

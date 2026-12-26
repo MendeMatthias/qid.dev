@@ -1,0 +1,30 @@
+<svg viewBox="0 0 400 242" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <rect class="d-box" x="5" y="4" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="27">Where do coins go?</text>
+    <text class="d-note" x="18" y="45">BIP 360, a new kind of address</text>
+  </g>,  <g class="m-from-right t2">
+    <rect class="d-box-new" x="310" y="14" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="35" text-anchor="middle">draft</text>
+  </g>
+  <g class="m-in t4">
+    <rect class="d-box" x="5" y="64" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="87">How do you sign?</text>
+    <text class="d-note" x="18" y="105">BIP 363, a new signature</text>
+  </g>,  <g class="m-from-right t5">
+    <rect class="d-box-new" x="310" y="74" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="95" text-anchor="middle">draft</text>
+  </g>
+  <g class="m-in t7">
+    <rect class="d-box" x="5" y="124" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="147">What about old coins?</text>
+    <text class="d-note" x="18" y="165">BIP 361, an end date</text>
+  </g>,  <g class="m-from-right t8">
+    <rect class="d-box-new" x="310" y="134" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="155" text-anchor="middle">draft</text>
+  </g>
+  <g class="m-in t11">
+    <rect class="d-box-bad" x="5" y="188" width="390" height="46" rx="10" />
+    <text class="d-bad" x="200" y="216" text-anchor="middle">switched on so far: nothing</text>
+  </g>
+</svg>
