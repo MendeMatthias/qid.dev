@@ -1,0 +1,30 @@
+<svg viewBox="0 0 400 188" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="16">The address is the key</text>
+  </g>
+  <g class="m-in t2">
+    <rect class="d-box-bad" x="5" y="28" width="180" height="54" rx="10" />
+    <text class="d-bad" x="95" y="50.5" text-anchor="middle">Day one:</text>
+    <text class="d-bad" x="95" y="69.5" text-anchor="middle">key visible</text>
+  </g>
+  <g class="m-from-left t4">
+    <path class="d-line" d="M188 55H212M206 50l6 5-6 5" />
+    <rect class="d-box-bad" x="215" y="28" width="180" height="54" rx="10" />
+    <text class="d-bad" x="305" y="50.5" text-anchor="middle">First payment out:</text>
+    <text class="d-bad" x="305" y="69.5" text-anchor="middle">key visible</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="116">The address is a fingerprint</text>
+  </g>
+  <g class="m-in t6">
+    <rect class="d-box-good" x="5" y="128" width="180" height="54" rx="10" />
+    <text class="d-good" x="95" y="150.5" text-anchor="middle">Day one:</text>
+    <text class="d-good" x="95" y="169.5" text-anchor="middle">key hidden</text>
+  </g>
+  <g class="m-from-left t8">
+    <path class="d-line" d="M188 155H212M206 150l6 5-6 5" />
+    <rect class="d-box-bad" x="215" y="128" width="180" height="54" rx="10" />
+    <text class="d-bad" x="305" y="150.5" text-anchor="middle">First payment out:</text>
+    <text class="d-bad" x="305" y="169.5" text-anchor="middle">key visible</text>
+  </g>
+</svg>
