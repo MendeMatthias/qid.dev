@@ -1,0 +1,18 @@
+<svg viewBox="0 0 400 268" xmlns="http://www.w3.org/2000/svg">
+  <text class="d-text" x="5" y="16">A coffee order</text>
+  <path class="d-bar m-grow t1" d="M5 25h2.0v20h-2.0z" />
+  <text class="d-note m-in t2" x="15.0" y="40">days</text>
+  <text class="d-text" x="5" y="70">A patient file in Germany</text>
+  <path class="d-bar m-grow t2" d="M5 79h35.0q4 0 4 4v12q0 4-4 4h-35.0z" />
+  <text class="d-note m-in t3" x="52.0" y="94">kept for 10 years</text>
+  <text class="d-text" x="5" y="124">US state secrets</text>
+  <path class="d-bar m-grow t3" d="M5 133h93.5q4 0 4 4v12q0 4-4 4h-93.5z" />
+  <text class="d-note m-in t4" x="110.5" y="148">up to 25 years</text>
+  <text class="d-text" x="5" y="178">Your genes</text>
+  <path class="d-bar m-grow t4" d="M5 187h308.0q4 0 4 4v12q0 4-4 4h-308.0z" />
+  <text class="d-note m-in t5" x="395" y="178" text-anchor="end">a lifetime and longer</text>
+  <g class="m-in t7">
+    <rect class="d-box-bad" x="5" y="222" width="390" height="40" rx="10" />
+    <text class="d-bad" x="200" y="247" text-anchor="middle">When does Q-Day come? Nobody knows.</text>
+  </g>
+</svg>

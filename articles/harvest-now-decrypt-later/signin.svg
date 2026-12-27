@@ -1,0 +1,37 @@
+<svg viewBox="0 0 400 266" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="16">A password</text>
+    <rect class="d-box" x="5" y="27" width="188" height="54" rx="10" />
+    <text class="d-note" x="99" y="59" text-anchor="middle">The password itself</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M195 54H209M203 49l6 5-6 5" />
+    <rect class="d-box-bad" x="212" y="27" width="183" height="54" rx="10" />
+    <text class="d-bad" x="303.5" y="49.5" text-anchor="middle">Works until</text>
+    <text class="d-bad" x="303.5" y="68.5" text-anchor="middle">she changes it</text>
+  </g>
+  <g class="m-in t4">
+    <text class="d-text" x="5" y="106">An ordinary passkey</text>
+    <rect class="d-box" x="5" y="117" width="188" height="54" rx="10" />
+    <text class="d-note" x="99" y="139.5" text-anchor="middle">A used answer, and</text>
+    <text class="d-note" x="99" y="158.5" text-anchor="middle">an old public key</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M195 144H209M203 139l6 5-6 5" />
+    <rect class="d-box-bad" x="212" y="117" width="183" height="54" rx="10" />
+    <text class="d-bad" x="303.5" y="139.5" text-anchor="middle">The old key</text>
+    <text class="d-bad" x="303.5" y="158.5" text-anchor="middle">falls on Q-Day</text>
+  </g>
+  <g class="m-in t7">
+    <text class="d-text" x="5" y="196">qID</text>
+    <rect class="d-box" x="5" y="207" width="188" height="54" rx="10" />
+    <text class="d-note" x="99" y="229.5" text-anchor="middle">A used answer, and</text>
+    <text class="d-note" x="99" y="248.5" text-anchor="middle">a new public key</text>
+  </g>
+  <g class="m-from-left t9">
+    <path class="d-line" d="M195 234H209M203 229l6 5-6 5" />
+    <rect class="d-box-good" x="212" y="207" width="183" height="54" rx="10" />
+    <text class="d-good" x="303.5" y="229.5" text-anchor="middle">Nothing in it</text>
+    <text class="d-good" x="303.5" y="248.5" text-anchor="middle">signs in again</text>
+  </g>
+</svg>
