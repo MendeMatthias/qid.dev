@@ -1,0 +1,34 @@
+<svg viewBox="0 0 400 232" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="16">New key added, old one still works</text>
+  </g>
+  <g class="m-in t2">
+    <rect class="d-box" x="5" y="28" width="122" height="54" rx="10" />
+    <text class="d-note" x="66" y="60" text-anchor="middle">Old key</text>
+    <rect class="d-box-good" x="139" y="28" width="122" height="54" rx="10" />
+    <text class="d-good" x="200" y="60" text-anchor="middle">New key</text>
+  </g>
+  <g class="m-in t4">
+    <rect class="d-box-bad" x="273" y="28" width="122" height="54" rx="10" />
+    <text class="d-bad" x="334" y="50.5" text-anchor="middle">Attacker takes</text>
+    <text class="d-bad" x="334" y="69.5" text-anchor="middle">the old one</text>
+  </g>
+  <g class="m-in t6">
+    <text class="d-text" x="5" y="128">New key added, old one switched off</text>
+  </g>
+  <g class="m-in t7">
+    <rect class="d-box" x="5" y="140" width="122" height="54" rx="10" />
+    <text class="d-note" x="66" y="172" text-anchor="middle">Old key</text>
+    <path class="d-mark" d="M102 148l12 12M114 148l-12 12" />
+    <rect class="d-box-good" x="139" y="140" width="122" height="54" rx="10" />
+    <text class="d-good" x="200" y="172" text-anchor="middle">New key</text>
+  </g>
+  <g class="m-in t9">
+    <rect class="d-box-good" x="273" y="140" width="122" height="54" rx="10" />
+    <text class="d-good" x="334" y="162.5" text-anchor="middle">Nothing left</text>
+    <text class="d-good" x="334" y="181.5" text-anchor="middle">to forge</text>
+  </g>
+  <g class="m-in t11">
+    <text class="d-note" x="5" y="222">Ask for the second picture, not only for the new key.</text>
+  </g>
+</svg>
