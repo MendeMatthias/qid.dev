@@ -1,0 +1,20 @@
+<svg viewBox="0 0 400 196" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">No key found on the chain</text>
+    <text class="d-note" x="395" y="18" text-anchor="end">12.9 million</text>
+  </g>,  <rect class="d-bar m-grow t2" x="5" y="27" width="320" height="24" />,  <g class="m-in t3">
+    <text class="d-good" x="333" y="44">64.4 %</text>
+  </g>
+  <g class="m-in t3">
+    <text class="d-text" x="5" y="84">Key shown when the address paid</text>
+    <text class="d-note" x="395" y="84" text-anchor="end">5.2 million</text>
+  </g>,  <rect class="d-bar-old m-grow t4" x="5" y="93" width="129.2" height="24" />,  <g class="m-in t5">
+    <text class="d-bad" x="142.2" y="110">26.0 %</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="150">Key in the chain from the first day</text>
+    <text class="d-note" x="395" y="150" text-anchor="end">1.9 million</text>
+  </g>,  <rect class="d-bar-old m-grow t6" x="5" y="159" width="47.9" height="24" />,  <g class="m-in t7">
+    <text class="d-bad" x="60.9" y="176">9.6 %</text>
+  </g>
+</svg>

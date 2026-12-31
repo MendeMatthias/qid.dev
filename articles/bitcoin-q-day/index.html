@@ -1,0 +1,426 @@
+<!doctype html>
+<!-- Made by articles/build.mjs from the article.md files. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Q-Day and Bitcoin: which coins would be at risk? | qID</title>
+<meta name="description" content="Which Bitcoin addresses show their public key today, how many coins that is, what BIP 360, 361, 362 and 363 propose, and what holders can do now." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://qid.dev/articles/bitcoin-q-day/" />
+<link rel="alternate" type="application/rss+xml" title="qID articles" href="/articles/feed.xml" />
+<meta property="og:title" content="Q-Day and Bitcoin: which coins would be at risk, and what holders can do" />
+<meta property="og:description" content="Which Bitcoin addresses show their public key today, how many coins that is, what BIP 360, 361, 362 and 363 propose, and what holders can do now." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://qid.dev/articles/bitcoin-q-day/" />
+<meta property="og:site_name" content="qID" />
+<meta property="og:image" content="https://qid.dev/articles/bitcoin-q-day/card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A light card with the glass-slab qID logo and a glass q-shaped key; text: Q-Day and Bitcoin Which coins would be at risk, and what holders can do. qid.dev/articles" />
+<meta property="article:published_time" content="2026-12-31" />
+<meta property="article:modified_time" content="2026-12-31" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Q-Day and Bitcoin: which coins would be at risk, and what holders can do" />
+<meta name="twitter:description" content="Which Bitcoin addresses show their public key today, how many coins that is, what BIP 360, 361, 362 and 363 propose, and what holders can do now." />
+<meta name="twitter:image" content="https://qid.dev/articles/bitcoin-q-day/card.jpg" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050607" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://qid.dev/articles/bitcoin-q-day/",
+      "headline": "Q-Day and Bitcoin: which coins would be at risk, and what holders can do",
+      "description": "Which Bitcoin addresses show their public key today, how many coins that is, what BIP 360, 361, 362 and 363 propose, and what holders can do now.",
+      "url": "https://qid.dev/articles/bitcoin-q-day/",
+      "mainEntityOfPage": "https://qid.dev/articles/bitcoin-q-day/",
+      "image": "https://qid.dev/articles/bitcoin-q-day/card.jpg",
+      "inLanguage": "en",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "wordCount": 2354,
+      "author": {
+        "@type": "Organization",
+        "name": "qID",
+        "url": "https://qid.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://qid.dev/#org",
+        "name": "bonuz technology DMCC",
+        "url": "https://qid.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://qid.dev/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": {
+        "@id": "https://qid.dev/#website"
+      },
+      "citation": [
+        "https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088",
+        "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+        "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+        "https://github.com/bitcoin/bips/pull/2294",
+        "https://github.com/bitcoin/bips/pull/2407",
+        "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki",
+        "https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki",
+        "https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki",
+        "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+        "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+        "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+        "https://bitcoinops.org/en/newsletters/2026/12/18/",
+        "https://cirg.org/statements/1/",
+        "https://www.anthropic.com/news/joint-statement-cryptography",
+        "https://bitcoin.org/en/protect-your-privacy"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "qID",
+          "item": "https://qid.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://qid.dev/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Q-Day and Bitcoin: which coins would be at risk, and what holders can do",
+          "item": "https://qid.dev/articles/bitcoin-q-day/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/articles/article.css" />
+<link rel="stylesheet" href="/assets/qid.css" />
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><svg class="qid-logo" viewBox="0 0 142 52" role="img" aria-label="qID"><defs><linearGradient id="slq-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#3df2b5" stop-opacity=".7"/></linearGradient><linearGradient id="swq-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="sgq-h" x1="0" x2="1"><stop offset="0" stop-color="#3df2b5" stop-opacity="0"/><stop offset=".5" stop-color="#3df2b5"/><stop offset="1" stop-color="#3df2b5" stop-opacity="0"/></linearGradient><clipPath id="csq-h"><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26"/></clipPath><clipPath id="ctq-h"><text x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text></clipPath></defs><rect x="8" y="9" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="16 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.45"/><rect x="15" y="8" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="23 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.63"/><rect x="22" y="7" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="30 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.81"/><rect x="29" y="6" width="15" height="34" rx="3" transform="skewY(-10)" transform-origin="37 26" fill="url(#slq-h)" stroke="#16c48d" stroke-opacity=".85" stroke-width=".8" opacity="0.99"/><text fill="currentColor" x="57" y="37" font-family="Instrument Sans,sans-serif" font-size="30" font-weight="600" letter-spacing="-1.1">qID</text><g class="sweep"><g clip-path="url(#csq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#swq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g><g clip-path="url(#ctq-h)"><rect x="-30" y="0" width="26" height="60" fill="url(#sgq-h)"><animate attributeName="x" values="-30;145;145" keyTimes="0;.72;1" dur="3.4s" repeatCount="indefinite"/></rect></g></g></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/articles/">Articles</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#security">Security</a>
+      <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">qID</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">Q-Day and Bitcoin</li></ol></nav>
+<p class="kicker"><time datetime="2026-12-31">31 December 2026</time> · 12 minute read</p>
+<h1><span class="nb">Q-Day</span> and Bitcoin: which coins would be at risk, and what holders can do</h1>
+<p class="summary">Coins are at risk on <span class="nb">Q-Day</span> if their public key is already on the chain. In November 2026 that was true for about one bitcoin in three, mostly because an address had been used again. No quantum computer can use it today. Holders can take a fresh address for every payment and be ready to move once Bitcoin has a new kind of signature.</p>
+<p class="answer"><b>What qID does about it.</b> qID cannot make bitcoin quantum resistant. Only the Bitcoin network can, with a new kind of signature, and it has none yet. The Bitcoin wallet that comes with a qID uses the classic keys of today and is labelled that way. <a href="#what-qid-does-here-and-what-it-does-not">What qID does, and what not</a></p>
+
+<details class="toc"><summary>In this article</summary>
+<ul>
+  <li><a href="#is-bitcoin-in-danger-because-of-quantum-computers">Is Bitcoin in danger because of quantum computers?</a></li>
+  <li><a href="#which-coins-show-their-key-today">Which coins show their key today?</a></li>
+  <li><a href="#why-is-it-a-problem-to-use-an-address-twice">Why is it a problem to use an address twice?</a></li>
+  <li><a href="#what-do-bitcoin-s-own-proposals-say">What do Bitcoin's own proposals say?</a></li>
+  <li><a href="#what-can-holders-do-now">What can holders do now?</a></li>
+  <li><a href="#what-qid-does-here-and-what-it-does-not">What qID does here, and what it does not</a></li>
+</ul>
+</details>
+
+<div class="prose">
+
+<section id="is-bitcoin-in-danger-because-of-quantum-computers" aria-labelledby="is-bitcoin-in-danger-because-of-quantum-computers-h">
+<h2 id="is-bitcoin-in-danger-because-of-quantum-computers-h">Is Bitcoin in danger because of quantum computers?</h2>
+<p>Not today. No computer exists that could do it. On <a href="/articles/what-is-q-day/"><span class="nb">Q-Day</span></a> some coins would be at risk and others not. Bitcoin itself would not stop, and <a href="https://postquantum.wiki/quantum-mining" target="_blank" rel="noopener">mining is not the weak spot</a>.</p>
+<p>The weak spot is the signature. Coins move when somebody signs with the private key, and the network checks it with the public key. A large quantum computer could work back from the public key to the private one. Its owner could then sign like the holder, and the network could not tell the difference.</p>
+<p>So everything depends on one question: <b>has anybody ever seen your public key?</b> If not, there is nothing to start from.</p>
+<p><a href="/articles/what-is-q-day/">How large that computer would have to be</a> is in our first article. This page is not advice to buy, sell or hold anything.</p>
+</section>
+
+<section id="which-coins-show-their-key-today" aria-labelledby="which-coins-show-their-key-today-h">
+<h2 id="which-coins-show-their-key-today-h">Which coins show their key today?</h2>
+<p>Somebody counted. The census looks at all bitcoin that existed at block <span class="nb">975 019</span>, in November 2026. That was 20.1 million.</p>
+<figure class="moves"><svg role="img" aria-label="Three bars, drawn to scale. No key found on the chain: 12.9 million bitcoin, 64.4 percent. Key shown when the address was used to pay: 5.2 million, 26.0 percent. Key in the chain from the first day: 1.9 million, 9.6 percent." viewBox="0 0 400 196" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">No key found on the chain</text>
+    <text class="d-note" x="395" y="18" text-anchor="end">12.9 million</text>
+  </g>,  <rect class="d-bar m-grow t2" x="5" y="27" width="320" height="24" />,  <g class="m-in t3">
+    <text class="d-good" x="333" y="44">64.4 %</text>
+  </g>
+  <g class="m-in t3">
+    <text class="d-text" x="5" y="84">Key shown when the address paid</text>
+    <text class="d-note" x="395" y="84" text-anchor="end">5.2 million</text>
+  </g>,  <rect class="d-bar-old m-grow t4" x="5" y="93" width="129.2" height="24" />,  <g class="m-in t5">
+    <text class="d-bad" x="142.2" y="110">26.0 %</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="150">Key in the chain from the first day</text>
+    <text class="d-note" x="395" y="150" text-anchor="end">1.9 million</text>
+  </g>,  <rect class="d-bar-old m-grow t6" x="5" y="159" width="47.9" height="24" />,  <g class="m-in t7">
+    <text class="d-bad" x="60.9" y="176">9.6 %</text>
+  </g>
+</svg><figcaption>Most of the visible keys are visible because an address was used again.</figcaption></figure>
+<p>The last two bars together are 35.6 percent, or about one bitcoin in three. The count includes addresses with several keys, once their rules for spending are public. A second person counted in another way a few weeks later and came to 36.1 percent. BIP 361, one of the proposals further down, says more than 34 percent for March 2026.</p>
+<p>Your address tells you which kind you have:</p>
+<div class="table" role="region" aria-label="Table: Address starts with, Key visible?, Bitcoin there" tabindex="0"><table>
+<thead><tr><th scope="col">Address starts with</th><th scope="col">Key visible?</th><th scope="col">Bitcoin there</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>bc1q</code></th><td>After the first payment out</td><td>10.0 million</td></tr>
+<tr><th scope="row"><code>1</code></th><td>After the first payment out</td><td>4.5 million</td></tr>
+<tr><th scope="row"><code>3</code></th><td>After the first payment out</td><td>3.7 million</td></tr>
+<tr><th scope="row"><code>bc1p</code></th><td>From the first day</td><td>0.2 million</td></tr>
+<tr><th scope="row">No address, early coins</th><td>From the first day</td><td>1.7 million</td></tr>
+</tbody>
+</table></div>
+<p>The first three show only a fingerprint of the key, or of the rules for spending. The key itself comes out when you pay from the address. The last two carry the key openly. The early coins come from the first years, when a payment went straight to a key.</p>
+<p><code>bc1p</code> is Taproot, in use since 2021. Its makers put the key into the address on purpose, because that saves space. <a href="https://postquantum.wiki/taproot-quantum-exposure" target="_blank" rel="noopener">Why they decided so</a> is on postquantum.wiki.</p>
+<h3>Try it: read the key out of an address</h3>
+<p>This runs as it is with Node.js and needs no internet. The two addresses are the examples from Bitcoin's own documents, BIP 86 and BIP 84. They belong to a public example, so never send anything to them.</p>
+<figure class="sample"><figcaption>What is inside a Bitcoin address</figcaption><pre tabindex="0"><code>const abc =
+&quot;qpzry9x8gf2tvdw0s3jn54khce6mua7l&quot;;
+const inside = (...parts) =&gt; {
+  const a = parts.join(&quot;&quot;);
+  const bits = [...a.slice(4, -6)]
+    .map((c) =&gt; abc.indexOf(c)
+      .toString(2).padStart(5, &quot;0&quot;))
+    .join(&quot;&quot;);
+  const hex = bits.match(/.{8}/g)
+    .map((b) =&gt; parseInt(b, 2)
+      .toString(16)
+      .padStart(2, &quot;0&quot;));
+  console.log(hex.length, &quot;bytes&quot;);
+  console.log(hex.join(&quot;&quot;)); };
+inside(&quot;bc1p5cyxnuxmeuwuvkwfem96lq&quot;,
+  &quot;zszd02n6xdcjrs20cac6yqjjwu&quot;,
+  &quot;dpxqkedrcr&quot;);
+inside(&quot;bc1qcr8te4kr609gcawutmrza0&quot;,
+  &quot;j4xv80jy8z306fyu&quot;);</code></pre></figure>
+<p>The first one gives 32 bytes that begin with <code>a60869f0</code>. That is the public key itself. The second one gives 20 bytes that begin with <code>c0cebcd6</code>. That is a fingerprint, and no way leads back from it to the key.</p>
+</section>
+
+<section id="why-is-it-a-problem-to-use-an-address-twice" aria-labelledby="why-is-it-a-problem-to-use-an-address-twice-h">
+<h2 id="why-is-it-a-problem-to-use-an-address-twice-h">Why is it a problem to use an address twice?</h2>
+<p>Because the first payment out shows the public key, and from then on everybody can look it up. Nobody can use it today. After <span class="nb">Q-Day</span>, a large quantum computer could work out the private key from it, and whatever still lies on this address, or arrives there later, would be at risk.</p>
+<p>It often happens without anybody noticing. You have 1 bitcoin and pay 0.3. The rest comes back to you as change. The question is where to.</p>
+<figure class="moves"><svg role="img" aria-label="Two rows. In the first, you have 1 bitcoin with a hidden key, you pay 0.3 and the key is shown, and the 0.7 left goes back to the same address, where the key is known. In the second, the 0.7 goes to a fresh address, where the key is hidden." viewBox="0 0 400 188" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="18">The rest goes to the same address</text>
+    <rect class="d-box" x="5" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="52.5" text-anchor="middle">1 bitcoin</text>
+    <text class="d-note" x="65" y="71.5" text-anchor="middle">key hidden</text>
+  </g>
+  <g class="m-from-left t2">
+    <path class="d-line" d="M127 57H138M132 52l6 5-6 5" />
+    <rect class="d-box" x="140" y="30" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="52.5" text-anchor="middle">you pay 0.3</text>
+    <text class="d-note" x="200" y="71.5" text-anchor="middle">key shown</text>
+  </g>
+  <g class="m-from-left t3">
+    <path class="d-line" d="M262 57H273M267 52l6 5-6 5" />
+    <rect class="d-box-bad" x="275" y="30" width="120" height="54" rx="10" />
+    <text class="d-bad" x="335" y="52.5" text-anchor="middle">0.7 left</text>
+    <text class="d-bad" x="335" y="71.5" text-anchor="middle">key known</text>
+  </g>
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="120">The rest goes to a fresh address</text>
+    <rect class="d-box" x="5" y="132" width="120" height="54" rx="10" />
+    <text class="d-note" x="65" y="154.5" text-anchor="middle">1 bitcoin</text>
+    <text class="d-note" x="65" y="173.5" text-anchor="middle">key hidden</text>
+  </g>
+  <g class="m-from-left t6">
+    <path class="d-line" d="M127 159H138M132 154l6 5-6 5" />
+    <rect class="d-box" x="140" y="132" width="120" height="54" rx="10" />
+    <text class="d-note" x="200" y="154.5" text-anchor="middle">you pay 0.3</text>
+    <text class="d-note" x="200" y="173.5" text-anchor="middle">key shown</text>
+  </g>
+  <g class="m-from-left t7">
+    <path class="d-line" d="M262 159H273M267 154l6 5-6 5" />
+    <rect class="d-box-good" x="275" y="132" width="120" height="54" rx="10" />
+    <text class="d-good" x="335" y="154.5" text-anchor="middle">0.7 left</text>
+    <text class="d-good" x="335" y="173.5" text-anchor="middle">key hidden</text>
+  </g>
+</svg><figcaption>The same payment twice. The only difference is where the rest goes.</figcaption></figure>
+<p>Many wallets take a fresh address for the change by themselves. bitcoin.org recommends new addresses for another reason as well: with a new one each time, not everybody can see what belongs together.</p>
+<p>A key can also get out without any payment:</p>
+<ul>
+  <li><b>You signed a message</b> with the address, to prove that it is yours. Whoever has the signature can read the public key from it.</li>
+  <li><b>You gave away your xpub.</b> That is the long code with which a portfolio app or an accounting tool can watch your wallet. All the public keys of that account follow from it, also those of addresses you have never used.</li>
+</ul>
+<p>The census sees neither of these. It only knows the chain.</p>
+<h3>Is a fresh address safe, then?</h3>
+<p>Safer, but not for good. When you pay, the key is visible while the payment waits for its block, usually for around ten minutes. A very fast quantum computer could try to use that moment. No kind of address that Bitcoin has today helps against it. That takes a new kind of signature.</p>
+</section>
+
+<section id="what-do-bitcoin-s-own-proposals-say" aria-labelledby="what-do-bitcoin-s-own-proposals-say-h">
+<h2 id="what-do-bitcoin-s-own-proposals-say-h">What do Bitcoin's own proposals say?</h2>
+<p>BIP stands for Bitcoin Improvement Proposal. We read these on 24 December 2026. <b>None of them is switched on, and all are drafts.</b></p>
+<figure class="moves"><svg role="img" aria-label="Three questions, each with its proposal and its state. Where do coins go? BIP 360, a new kind of address, draft. How do you sign? BIP 363, a new signature, draft. What about old coins? BIP 361, an end date for old signatures, draft. Below: switched on so far, nothing." viewBox="0 0 400 242" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <rect class="d-box" x="5" y="4" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="27">Where do coins go?</text>
+    <text class="d-note" x="18" y="45">BIP 360, a new kind of address</text>
+  </g>,  <g class="m-from-right t2">
+    <rect class="d-box-new" x="310" y="14" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="35" text-anchor="middle">draft</text>
+  </g>
+  <g class="m-in t4">
+    <rect class="d-box" x="5" y="64" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="87">How do you sign?</text>
+    <text class="d-note" x="18" y="105">BIP 363, a new signature</text>
+  </g>,  <g class="m-from-right t5">
+    <rect class="d-box-new" x="310" y="74" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="95" text-anchor="middle">draft</text>
+  </g>
+  <g class="m-in t7">
+    <rect class="d-box" x="5" y="124" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="147">What about old coins?</text>
+    <text class="d-note" x="18" y="165">BIP 361, an end date</text>
+  </g>,  <g class="m-from-right t8">
+    <rect class="d-box-new" x="310" y="134" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="155" text-anchor="middle">draft</text>
+  </g>
+  <g class="m-in t11">
+    <rect class="d-box-bad" x="5" y="188" width="390" height="46" rx="10" />
+    <text class="d-bad" x="200" y="216" text-anchor="middle">switched on so far: nothing</text>
+  </g>
+</svg><figcaption>Three questions, and so far no answer that is in force.</figcaption></figure>
+<ul>
+  <li><b>BIP 360: a new kind of address.</b> It works much like Taproot, but without the key in the open. Its authors say plainly that this helps only against attacks on keys that are visible for a long time. It brings no new signature. Such addresses would start with <code>bc1z</code>. The text was last changed on 18 December 2026.</li>
+  <li><b>BIP 363: a new signature.</b> It is called SHRINCS and rests on hash functions only. It was handed in on 10 December 2026 and has not been accepted into the collection yet. The smallest signature takes 548 bytes, against 64 today.</li>
+  <li><b>BIP 361: an end for the old signatures.</b> It has two steps. About three years after the start, nobody could send to old addresses any more. Two years later, old coins could be moved only with an extra proof. It needs a new signature first, and it does not name one.</li>
+  <li><b>BIP 362: a common language.</b> It sorts coins by how visible their key is, so that all wallets give the same answer. It changes no rule. It is waiting to be accepted, too.</li>
+</ul>
+<p>In December things sped up. On 3 December nine well-known Bitcoin developers wrote that new signatures are now their top priority. They want to have proposals ready by the end of January 2027. A first design followed on 7 December. After many comments the group changed it, and since 17 December it is called Waystone.</p>
+<p>The reason they give is not only the quantum computer. They point to discoveries that the US government spoke of on 2 December. Two AI companies, Anthropic and OpenAI, say that their researchers found weaknesses in the math under some of the cryptography that protects the internet. They have not published how, and they say that it is no immediate threat to the public. The nine developers write that they know of no concrete attack.</p>
+<h3>Would Waystone make bitcoin quantum resistant?</h3>
+<p>It could, but not by itself. Waystone takes the new address from BIP 360 and lets every wallet choose how it signs: with SHRINCS, with a larger elliptic curve called <span class="nb">P-521</span>, or with both.</p>
+<p>The difference matters. <span class="nb">P-521</span> is there in case today's smaller curve turns out to be weaker than people thought. It does not hold against a large quantum computer, because it is an elliptic curve, too. SHRINCS is made to hold. So a <code>bc1z</code> address alone would not tell you that coins are ready for <span class="nb">Q-Day</span>. You would have to know which signature your wallet uses.</p>
+<h3>Why does Waystone leave out <span class="nb">ML-DSA</span>?</h3>
+<p><span class="nb">ML-DSA</span> is the standard from NIST that a qID sign-in uses today, so the question matters to us. <b>It is not broken.</b> In November 2026 new research on the math behind it became known. A group of cryptographers looked at it and wrote that the attack falls far short of breaking the current standards. That includes <span class="nb">ML-DSA-44</span>, the smallest size and the one our sign-in uses. They still advise to take the largest size that fits, and to build systems in which one method can be replaced quickly.</p>
+<p>Bitcoin's developers are careful because of how a blockchain works. Once Bitcoin relies on a method, it is very hard to get rid of it again. So they do not want to fix the sizes for <span class="nb">ML-DSA</span> in a hurry, and for <span class="nb">Q-Day</span> they begin with hash functions. They think that other methods will probably follow.</p>
+<p>A sign-in is easier to change. The app and the website need an update, and no coin has to move. The core of qID has a second method ready for that day, and it rests on hash functions as well. We have <a href="/articles/crypto-agility/">rehearsed the switch</a>, but no live product has it yet.</p>
+<h3>What happens to coins that nobody moves?</h3>
+<p>This is the hardest question, and it is open. Whoever has lost the key cannot move the coins to a new address. That leaves two bad choices: somebody with a quantum computer takes them one day, or the network locks them.</p>
+<p>BIP 361 wants to lock them, with a way back for holders who can prove more than the key. Another idea, called Hourglass, would let the oldest coins out only slowly. The group of developers takes no side on this and works on the new address type alone.</p>
+</section>
+
+<section id="what-can-holders-do-now" aria-labelledby="what-can-holders-do-now-h">
+<h2 id="what-can-holders-do-now-h">What can holders do now?</h2>
+<ol>
+  <li><b>Take a fresh address for every payment you receive.</b> Many wallets offer one each time. Do not give out the old one again.</li>
+  <li><b>Empty an address when you pay from it.</b> Do not leave a rest behind, and do not send the change back to it. A good wallet does this for you.</li>
+  <li><b>Think about who has your xpub.</b> For coins that are meant to lie for decades, give it to nobody.</li>
+  <li><b>Be able to move.</b> If a new kind of address comes, every holder has to send their coins there themselves. Know where your recovery phrase is, and check that somebody could do it if you cannot.</li>
+  <li><b>Ask the maker of your wallet</b> what they plan, and with which signature. If your coins are at an exchange, it holds the keys, and the question goes there.</li>
+  <li><b>Never type your recovery phrase into a website,</b> whatever it promises. As the drafts stand, the move will be a normal payment to a new address that your own wallet makes. Nobody needs your 12 or 24 words for a &quot;quantum update&quot;.</li>
+</ol>
+<h3>Do I have to move my coins today?</h3>
+<p>No. No computer can use a visible key today. BIP 362 does advise moving coins with a visible key, as soon as there is a place you trust. But every payment costs a fee, everybody can see it, and a mistake cannot be undone. If you do it, do it calmly, and with a small amount first.</p>
+<h3>Is there already a quantum resistant way to hold bitcoin?</h3>
+<p>Not on the Bitcoin network. It accepts only signatures that rest on an elliptic curve. An app can store your keys in a better way, but it cannot change what the network accepts. If somebody sells you a &quot;quantum-proof Bitcoin wallet&quot;, ask which signature the network checks.</p>
+</section>
+
+<section id="what-qid-does-here-and-what-it-does-not" aria-labelledby="what-qid-does-here-and-what-it-does-not-h">
+<h2 id="what-qid-does-here-and-what-it-does-not-h">What qID does here, and what it does not</h2>
+<ul>
+  <li><b>qID does not protect bitcoin from <span class="nb">Q-Day</span>.</b> The Bitcoin wallet that comes from the 24 words of a qID uses the same classic keys as any other. It is in beta on bonuz ID.</li>
+  <li><b>It has a single address,</b> always the same one. That is simple, but it is the opposite of the first rule above. To receive often, or to keep coins for a long time, take a wallet that makes fresh addresses.</li>
+  <li><b>BTX is not Bitcoin.</b> It is a chain of its own with coins of its own, although the names look alike. It is small and young, and it began in 2026 with the kind of signature that Bitcoin is still discussing: <span class="nb">ML-DSA-44</span>. qID makes a wallet for it. That does nothing for your bitcoin. Its addresses start with <code>btx1z</code>, not with <code>bc1z</code>.</li>
+  <li><b>What qID is for is the sign-in.</b> On <span class="nb">Q-Day</span>, sign-ins built on RSA and elliptic curves can be forged. A qID sign-in is not built on them.</li>
+  <li><b>The independent human audit has not happened yet.</b></li>
+</ul>
+<p class="remember">For your sign-in you can choose a new signature today. For your bitcoin, the network has to choose first.</p>
+</section>
+
+</div>
+
+<div class="related">
+<h2>Read next</h2>
+<ul>
+  <li><a href="/articles/quantum-resistant-crypto/">Is your crypto quantum resistant? A chain-by-chain check</a></li>
+  <li><a href="/articles/what-is-q-day/">What is <span class="nb">Q-Day</span>? What breaks, what does not, and when</a></li>
+  <li>On postquantum.wiki: <a href="https://postquantum.wiki/is-bitcoin-quantum-safe" target="_blank" rel="noopener">Is Bitcoin quantum safe?</a>, with the sizes of the machines, and more about <a href="https://postquantum.wiki/bip-360" target="_blank" rel="noopener">BIP 360</a> and <a href="https://postquantum.wiki/bip-361" target="_blank" rel="noopener">BIP 361</a></li>
+  <li>On pq-wallet.com: <a href="https://pq-wallet.com/learn/post-quantum-wallet" target="_blank" rel="noopener">What is a post-quantum wallet?</a></li>
+</ul>
+</div>
+
+<div class="sources">
+<h2>Sources</h2>
+<p>Opened and read on 24 December 2026.</p>
+<ul>
+  <li>The census at block <span class="nb">975 019</span>, 18 November 2026, and the second count of 5 December in the same thread: <a href="https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088" target="_blank" rel="noopener">delvingbitcoin.org</a></li>
+  <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener">BIP 360</a>, version 0.13.0, with the list of address types, and <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" target="_blank" rel="noopener">BIP 361</a></li>
+  <li>Not accepted into the collection yet: <a href="https://github.com/bitcoin/bips/pull/2294" target="_blank" rel="noopener">BIP 362</a>, on visible keys and what to do, and <a href="https://github.com/bitcoin/bips/pull/2407" target="_blank" rel="noopener">BIP 363</a>, on SHRINCS</li>
+  <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki" target="_blank" rel="noopener">BIP 341</a>, on why Taproot shows the key, and the example addresses in <a href="https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki" target="_blank" rel="noopener">BIP 84</a> and <a href="https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki" target="_blank" rel="noopener">BIP 86</a></li>
+  <li>Statement of nine developers, 3 December 2026: <a href="https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166" target="_blank" rel="noopener">delvingbitcoin.org</a>, and the design of 7 December: <a href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" target="_blank" rel="noopener">delvingbitcoin.org</a></li>
+  <li>Waystone, 17 December 2026, with the choice of signatures and the reasons against <span class="nb">ML-DSA</span> for now: <a href="https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789" target="_blank" rel="noopener">delvingbitcoin.org</a></li>
+  <li>Bitcoin Optech, the year 2026 in review, with the sizes and Hourglass, 18 December 2026: <a href="https://bitcoinops.org/en/newsletters/2026/12/18/" target="_blank" rel="noopener">bitcoinops.org</a></li>
+  <li>CIRG, first statement on the new research on lattices, the math behind <span class="nb">ML-DSA</span>, 30 November 2026: <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">cirg.org</a></li>
+  <li>Anthropic and OpenAI, joint statement, December 2026: <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">anthropic.com</a></li>
+  <li>bitcoin.org, on new addresses: <a href="https://bitcoin.org/en/protect-your-privacy" target="_blank" rel="noopener">bitcoin.org</a></li>
+  <li>The Bitcoin wallet of a qID, in our paper (section 10): <a href="/qid-paper.pdf" target="_blank" rel="noopener">the qID paper (PDF)</a></li>
+</ul>
+</div>
+</article>
+
+<div class="cta">
+  <a class="btn btn-primary" href="https://bonuz.id/app" target="_blank" rel="noopener">Try qID on bonuz ID</a>
+  <a class="btn btn-ghost" href="/explainer/">Watch the film, 2 min</a>
+  <a class="btn btn-ghost" href="/articles/">All articles</a>
+  <a class="btn btn-ghost" href="/faq/">Questions and answers</a>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 qID · Apache-2.0 license</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">qid.dev</a>
+      <a href="/articles/">Articles</a>
+      <a href="/articles/feed.xml">RSS</a>
+      <a href="/explainer/">Film</a>
+      <a href="/faq/">Questions</a>
+      <a href="/for/">Who can use it</a>
+      <a href="/#work-with-us">Work with us</a>
+      <a href="/contact/">Contact</a>
+      <a href="/connect/integrate/" target="_blank" rel="noopener">Integrate</a>
+      <a href="/history/">Timeline</a>
+      <a href="/qid-paper.pdf" target="_blank" rel="noopener">Paper</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/articles/article.js"></script>
+</body>
+</html>
