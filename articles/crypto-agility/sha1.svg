@@ -1,0 +1,25 @@
+<svg viewBox="0 0 400 146" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="18" y="18">SHA-1</text>
+  </g>
+  <g class="m-in t4">
+    <text class="d-bad" x="249" y="50" text-anchor="middle">25 years to get rid of it</text>
+  </g>
+  <path class="d-bar-old m-grow t2" d="M24 62h96v24h-96z" />
+  <path class="d-bar m-grow t5" d="M124 62h250v24h-250z" />
+  <g class="m-in t1">
+    <path class="d-line" d="M24 74V100" />
+    <text class="d-text" x="18" y="118">1995</text>
+    <text class="d-note" x="18" y="137">standard</text>
+  </g>
+  <g class="m-in t3">
+    <path class="d-line" d="M124 74V100" />
+    <text class="d-text" x="118" y="118">2005</text>
+    <text class="d-note" x="118" y="137">first weakness</text>
+  </g>
+  <g class="m-in t8">
+    <path class="d-line" d="M374 74V100" />
+    <text class="d-text" x="380" y="118" text-anchor="end">2030</text>
+    <text class="d-note" x="380" y="137" text-anchor="end">last uses gone</text>
+  </g>
+</svg>

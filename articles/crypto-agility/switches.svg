@@ -1,0 +1,38 @@
+<svg viewBox="0 0 400 242" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <rect class="d-box" x="5" y="4" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="27">Signing with ML-DSA</text>
+    <text class="d-note" x="18" y="45">sizes 44, 65 and 87</text>
+  </g>
+  <g class="m-from-right t2">
+    <rect class="d-box-bad" x="310" y="14" width="72" height="32" rx="10" />
+    <text class="d-bad" x="346" y="35" text-anchor="middle">off</text>
+  </g>
+  <g class="m-in t4">
+    <rect class="d-box" x="5" y="64" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="87">Signing with SLH-DSA</text>
+    <text class="d-note" x="18" y="105">the second method</text>
+  </g>
+  <g class="m-from-right t5">
+    <rect class="d-box-good" x="310" y="74" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="95" text-anchor="middle">on</text>
+  </g>
+  <g class="m-in t7">
+    <rect class="d-box" x="5" y="124" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="147">Hash functions</text>
+    <text class="d-note" x="18" y="165">SLH-DSA is built from them</text>
+  </g>
+  <g class="m-from-right t8">
+    <rect class="d-box-good" x="310" y="134" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="155" text-anchor="middle">on</text>
+  </g>
+  <g class="m-in t9">
+    <rect class="d-box" x="5" y="184" width="390" height="52" rx="10" />
+    <text class="d-text" x="18" y="207">Checking signatures</text>
+    <text class="d-note" x="18" y="225">old ones and new ones</text>
+  </g>
+  <g class="m-from-right t10">
+    <rect class="d-box-good" x="310" y="194" width="72" height="32" rx="10" />
+    <text class="d-good" x="346" y="215" text-anchor="middle">on</text>
+  </g>
+</svg>
