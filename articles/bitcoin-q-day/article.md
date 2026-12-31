@@ -106,6 +106,8 @@ In December things sped up. On 3 December nine well-known Bitcoin developers wro
 
 The reason they give is not only the quantum computer. They point to discoveries that the US government spoke of on 2 December. Two AI companies, Anthropic and OpenAI, say that their researchers found weaknesses in the math under some of the cryptography that protects the internet. They have not published how, and they say that it is no immediate threat to the public. The nine developers write that they know of no concrete attack.
 
+On 16 and 30 December two Ethereum researchers claimed more attacks on elliptic curves. The second claim is about the curves P-384 and P-521 and comes from a group that works with AI. The details are not published, and nobody has confirmed them. We know of no confirmed attack that breaks Bitcoin's keys today.
+
 ### Would Waystone make bitcoin quantum resistant?
 
 It could, but not by itself. Waystone takes the new address from BIP 360 and lets every wallet choose how it signs: with SHRINCS, with a larger elliptic curve called P-521, or with both.
@@ -171,5 +173,7 @@ Not on the Bitcoin network. It accepts only signatures that rest on an elliptic 
 - Bitcoin Optech, the year 2026 in review, with the sizes and Hourglass, 18 December 2026: [bitcoinops.org](https://bitcoinops.org/en/newsletters/2026/12/18/)
 - CIRG, first statement on the new research on lattices, the math behind ML-DSA, 30 November 2026: [cirg.org](https://cirg.org/statements/1/)
 - Anthropic and OpenAI, joint statement, December 2026: [anthropic.com](https://www.anthropic.com/news/joint-statement-cryptography)
+- Justin Drake in a webinar on 16 December 2026, as reported, read on 31 December: [theblock.co](https://theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926)
+- Antonio Sanso, 30 December 2026, read on 31 December: [x.com](https://x.com/asanso/status/2138232605560439034)
 - bitcoin.org, on new addresses: [bitcoin.org](https://bitcoin.org/en/protect-your-privacy)
 - The Bitcoin wallet of a qID, in our paper (section 10): [the qID paper (PDF)](/qid-paper.pdf)

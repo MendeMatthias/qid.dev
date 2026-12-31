@@ -47,7 +47,7 @@
       "inLanguage": "en",
       "datePublished": "2026-12-31",
       "dateModified": "2026-12-31",
-      "wordCount": 2354,
+      "wordCount": 2408,
       "author": {
         "@type": "Organization",
         "name": "qID",
@@ -83,6 +83,8 @@
         "https://bitcoinops.org/en/newsletters/2026/12/18/",
         "https://cirg.org/statements/1/",
         "https://www.anthropic.com/news/joint-statement-cryptography",
+        "https://theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926",
+        "https://x.com/asanso/status/2138232605560439034",
         "https://bitcoin.org/en/protect-your-privacy"
       ]
     },
@@ -321,6 +323,7 @@ inside(&quot;bc1qcr8te4kr609gcawutmrza0&quot;,
 </ul>
 <p>In December things sped up. On 3 December nine well-known Bitcoin developers wrote that new signatures are now their top priority. They want to have proposals ready by the end of January 2027. A first design followed on 7 December. After many comments the group changed it, and since 17 December it is called Waystone.</p>
 <p>The reason they give is not only the quantum computer. They point to discoveries that the US government spoke of on 2 December. Two AI companies, Anthropic and OpenAI, say that their researchers found weaknesses in the math under some of the cryptography that protects the internet. They have not published how, and they say that it is no immediate threat to the public. The nine developers write that they know of no concrete attack.</p>
+<p>On 16 and 30 December two Ethereum researchers claimed more attacks on elliptic curves. The second claim is about the curves <span class="nb">P-384</span> and <span class="nb">P-521</span> and comes from a group that works with AI. The details are not published, and nobody has confirmed them. We know of no confirmed attack that breaks Bitcoin's keys today.</p>
 <h3>Would Waystone make bitcoin quantum resistant?</h3>
 <p>It could, but not by itself. Waystone takes the new address from BIP 360 and lets every wallet choose how it signs: with SHRINCS, with a larger elliptic curve called <span class="nb">P-521</span>, or with both.</p>
 <p>The difference matters. <span class="nb">P-521</span> is there in case today's smaller curve turns out to be weaker than people thought. It does not hold against a large quantum computer, because it is an elliptic curve, too. SHRINCS is made to hold. So a <code>bc1z</code> address alone would not tell you that coins are ready for <span class="nb">Q-Day</span>. You would have to know which signature your wallet uses.</p>
@@ -386,6 +389,8 @@ inside(&quot;bc1qcr8te4kr609gcawutmrza0&quot;,
   <li>Bitcoin Optech, the year 2026 in review, with the sizes and Hourglass, 18 December 2026: <a href="https://bitcoinops.org/en/newsletters/2026/12/18/" target="_blank" rel="noopener">bitcoinops.org</a></li>
   <li>CIRG, first statement on the new research on lattices, the math behind <span class="nb">ML-DSA</span>, 30 November 2026: <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">cirg.org</a></li>
   <li>Anthropic and OpenAI, joint statement, December 2026: <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">anthropic.com</a></li>
+  <li>Justin Drake in a webinar on 16 December 2026, as reported, read on 31 December: <a href="https://theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926" target="_blank" rel="noopener">theblock.co</a></li>
+  <li>Antonio Sanso, 30 December 2026, read on 31 December: <a href="https://x.com/asanso/status/2138232605560439034" target="_blank" rel="noopener">x.com</a></li>
   <li>bitcoin.org, on new addresses: <a href="https://bitcoin.org/en/protect-your-privacy" target="_blank" rel="noopener">bitcoin.org</a></li>
   <li>The Bitcoin wallet of a qID, in our paper (section 10): <a href="/qid-paper.pdf" target="_blank" rel="noopener">the qID paper (PDF)</a></li>
 </ul>
