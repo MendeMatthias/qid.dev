@@ -1,0 +1,36 @@
+<svg viewBox="0 0 400 268" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-note" x="5" y="72">X25519</text>
+    <text class="d-note" x="5" y="120">ML-KEM-1024</text>
+    <text class="d-note" x="5" y="168">FrodoKEM-1344</text>
+    <text class="d-text" x="5" y="236">The letter</text>
+  </g>
+  <g class="m-in t1">
+    <text class="d-note" x="170.5" y="33" text-anchor="middle">today</text>
+    <rect class="d-box-good" x="128" y="48" width="85" height="38" rx="10" />,<text class="d-good" x="170.5" y="72" text-anchor="middle">holds</text>
+    <rect class="d-box-good" x="128" y="96" width="85" height="38" rx="10" />,<text class="d-good" x="170.5" y="120" text-anchor="middle">holds</text>
+    <rect class="d-box-good" x="128" y="144" width="85" height="38" rx="10" />,<text class="d-good" x="170.5" y="168" text-anchor="middle">holds</text>
+  </g>,  <g class="m-rise t3">
+    <rect class="d-box-good" x="128" y="210" width="85" height="42" rx="10" />
+    <text class="d-good" x="170.5" y="236" text-anchor="middle">closed</text>
+  </g>
+  <g class="m-in t4">
+    <text class="d-note" x="261.5" y="33" text-anchor="middle">on Q-Day</text>
+    <rect class="d-box-bad" x="219" y="48" width="85" height="38" rx="10" />,<text class="d-bad" x="261.5" y="72" text-anchor="middle">open</text>
+    <rect class="d-box-good" x="219" y="96" width="85" height="38" rx="10" />,<text class="d-good" x="261.5" y="120" text-anchor="middle">holds</text>
+    <rect class="d-box-good" x="219" y="144" width="85" height="38" rx="10" />,<text class="d-good" x="261.5" y="168" text-anchor="middle">holds</text>
+  </g>,  <g class="m-rise t6">
+    <rect class="d-box-good" x="219" y="210" width="85" height="42" rx="10" />
+    <text class="d-good" x="261.5" y="236" text-anchor="middle">closed</text>
+  </g>
+  <g class="m-in t7">
+    <text class="d-note" x="395" y="15" text-anchor="end">and if ML-KEM</text>
+    <text class="d-note" x="395" y="33" text-anchor="end">falls as well</text>
+    <rect class="d-box-bad" x="310" y="48" width="85" height="38" rx="10" />,<text class="d-bad" x="352.5" y="72" text-anchor="middle">open</text>
+    <rect class="d-box-bad" x="310" y="96" width="85" height="38" rx="10" />,<text class="d-bad" x="352.5" y="120" text-anchor="middle">open</text>
+    <rect class="d-box-good" x="310" y="144" width="85" height="38" rx="10" />,<text class="d-good" x="352.5" y="168" text-anchor="middle">holds</text>
+  </g>,  <g class="m-rise t9">
+    <rect class="d-box-good" x="310" y="210" width="85" height="42" rx="10" />
+    <text class="d-good" x="352.5" y="236" text-anchor="middle">closed</text>
+  </g>
+</svg>

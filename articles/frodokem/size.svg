@@ -1,0 +1,14 @@
+<svg viewBox="0 0 400 172" xmlns="http://www.w3.org/2000/svg">
+  <g class="m-in t1">
+    <text class="d-text" x="5" y="20">X25519</text>
+    <text class="d-note" x="395" y="20" text-anchor="end">32</text>
+  </g>,  <rect class="d-bar-old m-grow t2" x="5" y="29" width="1" height="20" />
+  <g class="m-in t3">
+    <text class="d-text" x="5" y="76">ML-KEM-1024</text>
+    <text class="d-note" x="395" y="76" text-anchor="end">1 568</text>
+  </g>,  <rect class="d-bar m-grow t4" x="5" y="85" width="28.2" height="20" />
+  <g class="m-in t5">
+    <text class="d-text" x="5" y="132">FrodoKEM-1344</text>
+    <text class="d-note" x="395" y="132" text-anchor="end">21 696</text>
+  </g>,  <rect class="d-bar m-grow t6" x="5" y="141" width="390" height="20" />
+</svg>
